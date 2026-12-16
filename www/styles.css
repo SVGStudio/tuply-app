@@ -293,3 +293,88 @@ button.stat{border:0;font:inherit;color:inherit}
 #defis-jour .tupi{align-self:center}
 @media (prefers-reduced-motion:reduce){.tupi.grand,.tupi-bulle .tupi,.tupi.hero{animation:none}}
 .done-hero .tupi{height:auto}
+
+/* ======================================================================
+   Grand écran (ordinateur, tablette en paysage) : menu sur le côté,
+   écrans en deux colonnes. Sur téléphone, rien ne change.
+   ====================================================================== */
+.nav-logo{display:none}
+@media (min-width:960px){
+  .screen{max-width:1120px;padding:36px 48px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:40px;row-gap:16px;align-content:start;align-items:start}
+  .screen>.grow{display:none}
+  .title{font-size:38px}
+
+  /* Menu sur le côté */
+  .nav{top:0;bottom:0;right:auto;width:240px;flex-direction:column;justify-content:flex-start;gap:6px;
+    border-top:0;border-right:1px solid var(--ln);padding:28px 16px}
+  .nav-logo{display:flex;align-items:center;gap:10px;font:700 26px var(--title);padding:0 12px 22px}
+  .nav-logo svg{width:30px;height:30px}
+  .nav button{flex:none;max-width:none;flex-direction:row;gap:14px;font-size:16px;padding:12px 14px;border-radius:14px}
+  .nav button[aria-current=page]{background:var(--vi-soft)}
+  .screen.with-nav{max-width:none;margin:0 0 0 240px;padding:36px max(48px,calc((100vw - 240px - 1040px) / 2)) 48px}
+  .top .logo{display:none}
+
+  /* Parcours */
+  #v-home{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+    grid-template-areas:"title top" "tupi pt" "alert mods" "obj mods" "res mods" "bac mods" ". mods";grid-template-rows:repeat(6,auto) 1fr}
+  #v-home .top{grid-area:top;justify-content:flex-end;align-self:center}
+  #home-title{grid-area:title}#home-tupi{grid-area:tupi}#streak-alert{grid-area:alert}#objectif{grid-area:obj}
+  #resume{grid-area:res}#v-home .bac-row{grid-area:bac}#parcours-title{grid-area:pt;align-self:end}#modules{grid-area:mods}
+
+  /* Liste des leçons d'un module, compte, confidentialité, niveau : une colonne plus large */
+  #v-module,#v-compte,#v-confid,#v-level{display:flex;max-width:760px}
+  #v-module,#v-compte,#v-confid,#v-level{align-items:stretch}
+  #v-module.with-nav,#v-compte.with-nav,#v-confid.with-nav{max-width:none;padding-left:max(48px,calc((100vw - 240px - 760px) / 2));padding-right:max(48px,calc((100vw - 240px - 760px) / 2))}
+  #v-level{justify-content:center}
+
+  /* Défis */
+  #v-defis{grid-template-areas:"t t" "p p" "card stats";grid-template-rows:auto auto 1fr}
+  #v-defis>.title{grid-area:t}#v-defis .a-intro{grid-area:p}#defis-jour{grid-area:card}#v-defis .stats{grid-area:stats}
+
+  /* Profil */
+  #v-profil{grid-template-areas:"t t" "stats stats" "ch bh" "cc badges" "plus badges" "s30 badges" "rh badges" "rc badges" "niv badges" "conf badges" "reset badges" ". badges";
+    grid-template-rows:repeat(11,auto) 1fr}
+  #v-profil>.title{grid-area:t}#v-profil>.stats{grid-area:stats;grid-template-columns:repeat(6,1fr)}#plus-banner{grid-area:plus}
+  #p-stats30-box{grid-area:s30}#v-profil .a-ch{grid-area:ch}#compte-card{grid-area:cc}#v-profil .a-bh{grid-area:bh}#p-badges{grid-area:badges;grid-template-columns:repeat(4,1fr)}
+  #v-profil .a-rh{grid-area:rh}#v-profil .a-rc{grid-area:rc}#v-profil .a-niv{grid-area:niv}#v-profil .a-conf{grid-area:conf}#reset{grid-area:reset}
+  #p-stats30-box{display:flex;flex-direction:column;gap:12px}
+
+  /* Série */
+  #v-serie{grid-template-areas:"bar bar" "hero mt" "tupi mois" "sem mois" "stats mois" "gh mois" "gels mois" "ph mois" "pal mois" ". mois";grid-template-rows:repeat(9,auto) 1fr}
+  #v-serie>.bar-top{grid-area:bar}.serie-hero{grid-area:hero}#s-tupi{grid-area:tupi}#v-serie .a-sem{grid-area:sem}#v-serie>.stats{grid-area:stats}
+  #v-serie .a-gh{grid-area:gh}#s-gels{grid-area:gels}#v-serie .a-ph{grid-area:ph}#s-paliers{grid-area:pal}#s-mois-t{grid-area:mt;align-self:end}#v-serie .a-mois{grid-area:mois}
+  .calendrier{gap:10px;font-size:16px}
+
+  /* Tuply Plus */
+  #v-plus{grid-template-areas:"bar bar" "hero offres" "maq go" "av msg" "av demo" "av note" ". .";grid-template-rows:repeat(6,auto) 1fr}
+  #v-plus>.bar-top{grid-area:bar}.plus-hero{grid-area:hero}#v-plus .maquette{grid-area:maq}#v-plus .avantages{grid-area:av}
+  #v-plus .a-offres{grid-area:offres}#plus-go{grid-area:go}#plus-msg{grid-area:msg}#v-plus .a-demo{grid-area:demo}#v-plus .a-note{grid-area:note}
+
+  /* Leçon : explication à gauche, code et résultat à droite */
+  #v-lesson{grid-template-areas:"bar bar" "k k" "t t" "x ex" "r out" "go out" ". out";grid-template-rows:repeat(6,auto) 1fr}
+  #v-lesson>.bar-top{grid-area:bar}#l-k{grid-area:k}#l-t{grid-area:t}#l-x{grid-area:x;font-size:17px}#l-ex{grid-area:ex}
+  #v-lesson>.panel{grid-area:out}#l-r{grid-area:r}#l-go{grid-area:go}
+
+  /* Exercice : consigne et boutons à gauche, éditeur et console à droite */
+  #v-ex{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    grid-template-areas:"bar bar" "k k" "q code" "msg code" "act code" "nx code" "st code" ". code";grid-template-rows:repeat(7,auto) 1fr}
+  #v-ex>.bar-top{grid-area:bar}#e-k{grid-area:k}#e-q{grid-area:q}#e-code,#e-qcm{grid-area:code}#e-msg{grid-area:msg}
+  #e-actions{grid-area:act}#e-next{grid-area:nx}#py-status{grid-area:st}
+  .editor{min-height:320px}
+  #v-ex.libre #e-q{grid-area:q}
+  @media (pointer:fine){.keys{display:none}}
+
+  /* Fin de leçon */
+  #v-done{grid-template-areas:"hero stats" "hero week" "hero weekt" "hero ann" "hero badges" "hero compte" "hero next" "hero home" "hero .";
+    grid-template-rows:repeat(8,auto) 1fr;align-items:start}
+  .done-hero{grid-area:hero;align-self:center}#v-done>.stats{grid-area:stats}#d-week{grid-area:week}#d-week-t{grid-area:weekt}
+  #d-annonces{grid-area:ann}#d-badges{grid-area:badges}#d-compte{grid-area:compte}#d-next{grid-area:next}#d-home{grid-area:home}
+  .tupi.hero{width:240px}
+
+  /* Accueil (première ouverture) */
+  #v-welcome{grid-template-areas:"tupi logo" "tupi title" "tupi p" "tupi btn" "bulle .";align-content:center;text-align:left;justify-items:start;max-width:980px}
+  #w-tupi{grid-area:tupi;justify-self:center;align-self:center}#v-welcome .title{font-size:48px;line-height:1.1}#v-welcome .bulle{grid-area:bulle;justify-self:center}#v-welcome .logo{grid-area:logo}
+  #v-welcome .title{grid-area:title}#v-welcome>.mu{grid-area:p}#v-welcome>.btn{grid-area:btn;max-width:360px}
+  #v-welcome .tupi.grand{width:300px}
+}
