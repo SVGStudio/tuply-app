@@ -1,5 +1,6 @@
 -- Tuply : base de données Supabase
--- À coller une seule fois dans Supabase : SQL Editor > New query > Run.
+-- À coller dans Supabase : SQL Editor > New query > Run.
+-- On peut le relancer sans risque : il ne supprime aucune donnée.
 
 -- Une ligne par compte : le pseudo et la progression (en JSON).
 create table if not exists public.progression (
@@ -8,6 +9,11 @@ create table if not exists public.progression (
   etat jsonb not null default '{}'::jsonb,
   maj timestamptz not null default now()
 );
+
+-- Droits d'accès par l'API : seuls les comptes connectés y accèdent (aucun accès anonyme).
+-- (Les projets Supabase récents ne donnent plus ces droits automatiquement.)
+revoke all on table public.progression from anon;
+grant select, insert, update on table public.progression to authenticated;
 
 -- Chaque personne ne peut lire et modifier que sa propre ligne.
 alter table public.progression enable row level security;

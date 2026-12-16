@@ -55,14 +55,14 @@ const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st));
 async function envoyer() {
   if (!sb || !Compte.user) return;
   const { error } = await sb.from("progression").upsert({ user_id: Compte.user.id, pseudo: Compte.pseudo || null, etat: etatPartage(), maj: new Date().toISOString() });
-  Compte.erreur = error ? "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement." : null;
+  Compte.erreur = error ? erreurBase(error, "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement.") : null;
   if (!error) Compte.derniere = new Date();
   majCarteCompte();
 }
 async function synchroniser() {
   if (!sb || !Compte.user) return;
   const { data, error } = await sb.from("progression").select("pseudo, etat").eq("user_id", Compte.user.id).maybeSingle();
-  if (error) { Compte.erreur = "Impossible de joindre le serveur. Ta progression reste enregistrée sur ce téléphone."; return majCarteCompte(); }
+  if (error) { Compte.erreur = erreurBase(error); return majCarteCompte(); }
   Compte.pseudo = (data && data.pseudo) || (Compte.user.user_metadata && Compte.user.user_metadata.pseudo) || "";
   if (data && data.etat) { Object.assign(st, fusionner(st, data.etat)); ecrireLocal(); }
   await envoyer();
@@ -79,6 +79,18 @@ window.apresSauvegarde = () => {
 };
 
 /* ---------- Messages d'erreur en français ---------- */
+// Erreurs de la base (table progression) : on dit la vraie cause, pour pouvoir la corriger
+function erreurBase(e, defaut) {
+  const m = (e && (e.message || "")) + " " + (e && e.code || "");
+  console.warn("Supabase :", e);
+  if (/PGRST205|42P01|does not exist|Could not find the table/i.test(m))
+    return "La base en ligne n'est pas prête : la table « progression » n'existe pas. Lance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur ce téléphone.";
+  if (/42501|permission denied/i.test(m))
+    return "La base en ligne refuse l'accès à la table « progression ». Relance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur ce téléphone.";
+  if (/Failed to fetch|NetworkError|network|Load failed/i.test(m))
+    return "Impossible de joindre le serveur (pas de connexion ?). Ta progression reste enregistrée sur ce téléphone.";
+  return defaut || "La synchronisation a échoué (" + (e.code || e.message || "erreur inconnue") + "). Ta progression reste enregistrée sur ce téléphone.";
+}
 function erreurCompte(e) {
   const m = (e && (e.message || e.error_description)) || String(e);
   if (/Invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect.";
