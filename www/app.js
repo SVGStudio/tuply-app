@@ -431,12 +431,13 @@ function vueProfil() {
     return `<div class="badge ${on ? "" : "off"}">${iconeBadge(b, on)}<b>${esc(b.titre)}</b><span>${esc(b.desc)}</span></div>`;
   }).join("");
   $("#plus-banner").innerHTML = st.plusDemo
-    ? `<b>Aperçu Tuply Plus actif</b><span>Gels, défis à volonté et statistiques débloqués sur ce téléphone.</span>`
+    ? `<b>Aperçu Tuply Plus actif</b><span>Gels, défis à volonté et statistiques débloqués sur cet appareil.</span>`
     : `<b>Passe à Tuply Plus</b><span>Plus de gels de série, défis à volonté, statistiques détaillées.</span>`;
   $("#p-stats30-box").hidden = !st.plusDemo;
   if (st.plusDemo) $("#p-stats30").innerHTML = statsXp30();
   $("#sons-on").checked = st.sons !== false;
   $$("#objectifs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.obj === st.objectif ? "true" : "false"));
+  $("#rappel-bloc").hidden = !natif; // pas de rappel dans la version web
   $("#rappel-on").checked = st.rappel.actif;
   $("#rappel-heure").value = st.rappel.heure;
   $("#rappel-heure-l").hidden = !st.rappel.actif;
@@ -466,7 +467,11 @@ async function planifierRappel() {
 function messageRappel(t) { $("#rappel-msg").textContent = t; $("#rappel-msg").hidden = false; }
 $("#rappel-on").addEventListener("change", async (e) => {
   const on = e.target.checked;
-  if (on && !Notifs) { e.target.checked = false; return messageRappel("Les rappels fonctionnent dans l'application Android, pas dans un navigateur."); }
+  if (on && !Notifs) {
+    e.target.checked = false;
+    return messageRappel(natif ? "Le module de notifications n'est pas installé dans cette version de l'app. Dans le dossier du projet : npm install, puis npx cap sync android, puis recompile."
+      : "Les rappels fonctionnent dans l'application Android, pas dans un navigateur.");
+  }
   if (on) {
     let perm = { display: "denied" };
     try { perm = await Notifs.requestPermissions(); } catch (err) {}
@@ -914,7 +919,7 @@ function vueSerie() {
 function vueBac() {
   afficherExercice({
     type: "code",
-    consigne: "Terrain de jeu : écris le programme que tu veux, puis appuie sur Exécuter. Ton code reste sur ce téléphone.",
+    consigne: "Terrain de jeu : écris le programme que tu veux, puis appuie sur Exécuter. Ton code reste sur cet appareil.",
     depart: st.bac ?? 'nom = "Tuply"\nfor i in range(3):\n    print("Bonjour", nom, i)\n',
   }, { kicker: "Terrain de jeu", etape: [0, 0], libre: true });
 }

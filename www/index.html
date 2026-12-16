@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F4F3FF">
+<meta name="description" content="Tuply : apprends Python en codant, en français. De courtes leçons, du code à écrire et une correction immédiate.">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Tuply</title>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,7 +20,7 @@
   <p class="bulle centre">Salut, moi c'est Tupi ! Je t'accompagne pour apprendre Python.</p>
   <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="none" stroke="#5B4BFF" stroke-width="5"/><circle cx="23" cy="7" r="4.5" fill="#14162B"/></svg>Tuply</div>
   <h1 class="title">Apprends Python en codant</h1>
-  <p class="mu">De courtes leçons, du code à écrire tout de suite, et une correction immédiate. Python tourne directement dans ton téléphone, même sans connexion.</p>
+  <p class="mu">De courtes leçons, du code à écrire tout de suite, et une correction immédiate. Python tourne directement sur ton appareil, même sans connexion.</p>
   <div class="grow"></div>
   <button class="btn" data-go="level">Commencer</button>
 </section>
@@ -101,10 +105,12 @@
       <button type="button" data-obj="10">10 XP</button><button type="button" data-obj="20">20 XP</button>
       <button type="button" data-obj="30">30 XP</button><button type="button" data-obj="50">50 XP</button>
     </div>
+    <div id="rappel-bloc" class="stack">
     <label class="switch"><span><b>Rappel quotidien</b><span class="s mu small">Une notification pour garder ta série.</span></span>
       <input type="checkbox" id="rappel-on" role="switch"></label>
     <label class="heure" id="rappel-heure-l"><span>Heure du rappel</span><input type="time" id="rappel-heure" value="18:00"></label>
     <p class="mu small" id="rappel-msg" hidden></p>
+    </div>
   </div>
   <button class="btn alt" data-go="level">Changer de niveau</button>
   <button class="link plain" data-go="confid">Politique de confidentialité</button>
@@ -158,7 +164,7 @@
   </div>
   <button class="btn" id="plus-go">Essayer 7 jours gratuitement</button>
   <div class="msg" id="plus-msg" hidden></div>
-  <label class="switch card"><span><b>Aperçu de Tuply Plus</b><span class="s mu small">Active les fonctions Plus sur ce téléphone pour les essayer (démo).</span></span>
+  <label class="switch card"><span><b>Aperçu de Tuply Plus</b><span class="s mu small">Active les fonctions Plus sur cet appareil pour les essayer (démo).</span></span>
     <input type="checkbox" id="plus-demo" role="switch"></label>
   <p class="mu small">Prix indicatifs. L'abonnement se renouvellerait automatiquement et pourrait être résilié à tout moment depuis Google Play.</p>
 </section>
@@ -176,7 +182,7 @@
       <button type="button" data-mode="connexion" aria-pressed="false">Me connecter</button>
     </div>
     <label class="field" id="c-pseudo-l"><span>Pseudo</span><input id="c-pseudo" maxlength="30" autocomplete="nickname" autocapitalize="off"></label>
-    <label class="field"><span>E-mail</span><input id="c-email" type="email" autocomplete="email" autocapitalize="off" inputmode="email"></label>
+    <label class="field" id="c-email-l"><span>E-mail</span><input id="c-email" type="email" autocomplete="email" autocapitalize="off" inputmode="email"></label>
     <label class="field"><span>Mot de passe (8 caractères au moins)</span><input id="c-mdp" type="password" autocomplete="new-password"></label>
     <label class="check" id="c-accord-l"><input type="checkbox" id="c-accord"><span>J'ai lu la <a href="#" data-go="confid">politique de confidentialité</a>. Si j'ai moins de 15 ans, un parent est d'accord.</span></label>
     <div class="msg" id="c-msg" hidden></div>
@@ -197,7 +203,7 @@
     <h3>Qui est responsable ?</h3>
     <p>Tuply est éditée par [NOM DE L'ÉDITEUR À COMPLÉTER]. Contact : [ADRESSE E-MAIL À COMPLÉTER].</p>
     <h3>Sans compte</h3>
-    <p>Ta progression reste uniquement sur ton téléphone. Rien n'est envoyé sur internet. Le code Python que tu écris s'exécute sur ton téléphone.</p>
+    <p>Ta progression reste uniquement sur ton appareil (téléphone ou navigateur). Rien n'est envoyé sur internet. Le code Python que tu écris s'exécute sur ton appareil.</p>
     <h3>Avec un compte</h3>
     <p>Nous gardons ton adresse e-mail, ton pseudo et ta progression (leçons, exercices, série, XP, badges). Ils servent uniquement à sauvegarder ta progression et à la retrouver sur un autre appareil.</p>
     <h3>Où sont les données ?</h3>

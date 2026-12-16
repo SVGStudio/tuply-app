@@ -10,10 +10,15 @@
 
 const CFG = window.TUPLY_CONFIG || {};
 const sb = CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase
-  ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } })
+  ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {
+      // Sur le site, le lien « mot de passe oublié » revient avec un code dans l'adresse (flux PKCE)
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !natif, flowType: "pkce" },
+    })
   : null;
+// Adresse de la version web : le lien « mot de passe oublié » y mène
+const URL_WEB = CFG.siteWeb || "https://svgstudio.github.io/tuply-site/app/";
 
-const Compte = { user: null, pseudo: "", derniere: null, erreur: null, timer: null };
+const Compte = { user: null, pseudo: "", derniere: null, erreur: null, timer: null, recuperation: false };
 const DELAI_ENVOI_MS = 3000;
 const PROPOSER_APRES = 3;      // leçons terminées avant de proposer un compte
 const REPROPOSER_TOUTES = 5;   // si « Plus tard », on repropose 5 leçons plus loin
@@ -84,12 +89,12 @@ function erreurBase(e, defaut) {
   const m = (e && (e.message || "")) + " " + (e && e.code || "");
   console.warn("Supabase :", e);
   if (/PGRST205|42P01|does not exist|Could not find the table/i.test(m))
-    return "La base en ligne n'est pas prête : la table « progression » n'existe pas. Lance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur ce téléphone.";
+    return "La base en ligne n'est pas prête : la table « progression » n'existe pas. Lance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur cet appareil.";
   if (/42501|permission denied/i.test(m))
-    return "La base en ligne refuse l'accès à la table « progression ». Relance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur ce téléphone.";
+    return "La base en ligne refuse l'accès à la table « progression ». Relance le fichier supabase/schema.sql dans Supabase (SQL Editor). Ta progression reste sur cet appareil.";
   if (/Failed to fetch|NetworkError|network|Load failed/i.test(m))
-    return "Impossible de joindre le serveur (pas de connexion ?). Ta progression reste enregistrée sur ce téléphone.";
-  return defaut || "La synchronisation a échoué (" + (e.code || e.message || "erreur inconnue") + "). Ta progression reste enregistrée sur ce téléphone.";
+    return "Impossible de joindre le serveur (pas de connexion ?). Ta progression reste enregistrée sur cet appareil.";
+  return defaut || "La synchronisation a échoué (" + (e.code || e.message || "erreur inconnue") + "). Ta progression reste enregistrée sur cet appareil.";
 }
 function erreurCompte(e) {
   const m = (e && (e.message || e.error_description)) || String(e);
@@ -112,24 +117,49 @@ function vueCompte() {
     $("#c-info").textContent = "Les comptes ne sont pas encore activés dans cette version de Tuply.";
     return;
   }
-  if (Compte.user) return go({ v: "profil" }, true);
   $("#c-form").hidden = false;
-  $("#c-info").textContent = "Un compte sert à retrouver ta progression si tu changes de téléphone. Il reste facultatif.";
+  if (Compte.recuperation) return modeNouveauMdp();
+  $("#c-email-l").hidden = false;
+  $("#c-modes").hidden = false;
+  if (Compte.user) return go({ v: "profil" }, true);
+  $("#c-info").textContent = "Un compte sert à retrouver ta progression si tu changes d'appareil (téléphone ou ordinateur). Il reste facultatif.";
   changerMode(modeCompte);
 }
 function changerMode(m) {
   modeCompte = m;
   $$("#c-modes button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"));
   $("#c-pseudo-l").hidden = m !== "creer";
+  $("#c-accord-l").hidden = m !== "creer";
   $("#c-mdp").autocomplete = m === "creer" ? "new-password" : "current-password";
   $("#c-go").textContent = m === "creer" ? "Créer mon compte" : "Me connecter";
   $("#c-oubli").hidden = m === "creer";
   $("#c-msg").hidden = true;
 }
+// Retour depuis l'e-mail « mot de passe oublié » : on choisit un nouveau mot de passe
+function modeNouveauMdp() {
+  $("#c-info").textContent = "Choisis ton nouveau mot de passe.";
+  $("#c-modes").hidden = true;
+  $("#c-email-l").hidden = true;
+  $("#c-pseudo-l").hidden = true;
+  $("#c-accord-l").hidden = true;
+  $("#c-oubli").hidden = true;
+  $("#c-mdp").autocomplete = "new-password";
+  $("#c-go").textContent = "Changer mon mot de passe";
+}
 function messageCompte(t, type = "ko") { const m = $("#c-msg"); m.className = "msg " + type; m.textContent = t; m.hidden = false; }
 
 async function validerCompte(e) {
   e.preventDefault();
+  if (Compte.recuperation) {
+    const mdp = $("#c-mdp").value;
+    if (mdp.length < 8) return messageCompte("Le mot de passe doit faire au moins 8 caractères.");
+    const { error } = await sb.auth.updateUser({ password: mdp });
+    if (error) return messageCompte(erreurCompte(error));
+    Compte.recuperation = false;
+    $("#c-mdp").value = "";
+    go({ v: "profil" }, true);
+    return;
+  }
   const email = $("#c-email").value.trim(), mdp = $("#c-mdp").value, pseudo = $("#c-pseudo").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Cette adresse e-mail n'est pas valide.");
   if (mdp.length < 8) return messageCompte("Le mot de passe doit faire au moins 8 caractères.");
@@ -168,7 +198,7 @@ async function validerCompte(e) {
 async function motDePasseOublie() {
   const email = $("#c-email").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Écris d'abord ton adresse e-mail ci-dessus.");
-  const { error } = await sb.auth.resetPasswordForEmail(email);
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: URL_WEB });
   messageCompte(error ? erreurCompte(error) : "Si un compte existe avec cette adresse, un e-mail pour changer le mot de passe vient d'être envoyé.", error ? "ko" : "info");
 }
 
@@ -177,11 +207,11 @@ function majCarteCompte() {
   const c = $("#compte-card");
   if (!c) return;
   if (!sb) {
-    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur ce téléphone.</p>`;
+    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur cet appareil.</p>`;
     return;
   }
   if (!Compte.user) {
-    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur ce téléphone seulement. Crée un compte pour la retrouver sur un autre appareil.</p>
+    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur cet appareil seulement. Crée un compte pour la retrouver sur un autre appareil.</p>
       <button class="btn" data-go="compte">Créer un compte ou me connecter</button>`;
     return;
   }
@@ -205,7 +235,7 @@ function majCarteCompte() {
     Compte.erreur = null;
     majCarteCompte();
     const p = $("#compte-card");
-    p.insertAdjacentHTML("afterbegin", `<div class="msg info">Ton compte a été supprimé. Ta progression reste sur ce téléphone.</div>`);
+    p.insertAdjacentHTML("afterbegin", `<div class="msg info">Ton compte a été supprimé. Ta progression reste sur cet appareil.</div>`);
   };
 }
 
@@ -218,7 +248,7 @@ window.proposerCompte = (r) => {
   const seuil = st.compteProposeA == null ? PROPOSER_APRES : st.compteProposeA + REPROPOSER_TOUTES;
   if (n < seuil) return;
   box.innerHTML = `<div class="card stack"><b>Ne perds pas ta progression</b>
-    <p class="mu small">Avec un compte gratuit, tu retrouves tes leçons, ta série et tes badges sur n'importe quel téléphone.</p>
+    <p class="mu small">Avec un compte gratuit, tu retrouves tes leçons, ta série et tes badges sur n'importe quel appareil, dans l'app ou sur le site.</p>
     <div class="pair"><button class="btn alt" id="dc-plus-tard">Plus tard</button><button class="btn" data-go="compte">Créer un compte</button></div></div>`;
   $("#dc-plus-tard").onclick = () => { st.compteProposeA = n; save(); box.innerHTML = ""; };
 };
@@ -230,6 +260,7 @@ $$("#c-modes button").forEach((b) => (b.onclick = () => changerMode(b.dataset.mo
 if (sb) {
   sb.auth.onAuthStateChange((evenement, session) => {
     const avant = Compte.user && Compte.user.id;
+    if (evenement === "PASSWORD_RECOVERY") { Compte.recuperation = true; setTimeout(() => go({ v: "compte" }, true), 0); }
     Compte.user = session ? session.user : null;
     if (!Compte.user) { Compte.derniere = null; Compte.pseudo = ""; }
     majCarteCompte();
