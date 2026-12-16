@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F3FF">
+<title>Tuply</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Première ouverture : présentation -->
+<section class="screen welcome" id="v-welcome" hidden>
+  <div class="grow"></div>
+  <div class="tupi-accueil" id="w-tupi"></div>
+  <p class="bulle centre">Salut, moi c'est Tupi ! Je t'accompagne pour apprendre Python.</p>
+  <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="none" stroke="#5B4BFF" stroke-width="5"/><circle cx="23" cy="7" r="4.5" fill="#14162B"/></svg>Tuply</div>
+  <h1 class="title">Apprends Python en codant</h1>
+  <p class="mu">De courtes leçons, du code à écrire tout de suite, et une correction immédiate. Python tourne directement dans ton téléphone, même sans connexion.</p>
+  <div class="grow"></div>
+  <button class="btn" data-go="level">Commencer</button>
+</section>
+
+<!-- Choix du niveau -->
+<section class="screen" id="v-level" hidden>
+  <h1 class="title">Où en es-tu ?</h1>
+  <p class="mu">On adapte le point de départ. Tu pourras toujours revoir les modules passés.</p>
+  <div class="stack">
+    <button class="row" data-lvl="0"><span><b>Je n'ai jamais codé</b><span class="s">On commence tout doucement.</span></span></button>
+    <button class="row" data-lvl="1"><span><b>J'ai déjà vu un peu de code</b><span class="s">On passe les tout premiers pas.</span></span></button>
+    <button class="row" data-lvl="2"><span><b>Je code déjà dans un autre langage</b><span class="s">On va droit aux listes et aux dictionnaires.</span></span></button>
+  </div>
+</section>
+
+<!-- Onglet Parcours -->
+<section class="screen with-nav" id="v-home" hidden>
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="none" stroke="#5B4BFF" stroke-width="5"/><circle cx="23" cy="7" r="4.5" fill="#14162B"/></svg>Tuply</div>
+    <button class="pill" id="streak-pill" data-go="serie" aria-label="Voir ma série"></button>
+  </div>
+  <h1 class="title" id="home-title">Prêt à boucler la boucle ?</h1>
+  <div class="tupi-bulle" id="home-tupi"></div>
+  <div class="alerte" id="streak-alert" hidden></div>
+  <div class="card objectif" id="objectif"></div>
+  <div id="resume"></div>
+  <button class="row bac-row" data-go="bac"><span class="dot code">&lt;/&gt;</span><span><b>Terrain de jeu</b><span class="s">Écris et teste ton propre code Python</span></span></button>
+  <h2 class="h2" id="parcours-title"></h2>
+  <div class="stack" id="modules"></div>
+</section>
+
+<!-- Liste des leçons d'un module -->
+<section class="screen" id="v-module" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="progress"><i id="mod-bar"></i></div>
+  </div>
+  <p class="mu small" id="mod-k"></p>
+  <h1 class="title" id="mod-t"></h1>
+  <p class="mu" id="mod-s"></p>
+  <div class="stack" id="lessons"></div>
+</section>
+
+<!-- Onglet Défis -->
+<section class="screen with-nav" id="v-defis" hidden>
+  <h1 class="title">Défis</h1>
+  <p class="mu">Chaque jour, 3 activités courtes : tes révisions d'abord, puis des défis sur les notions déjà vues.</p>
+  <div class="card stack" id="defis-jour"></div>
+  <div class="stats">
+    <div class="stat"><b id="df-reussis"></b><span>défis réussis</span></div>
+    <div class="stat"><b id="df-revisions"></b><span>à réviser</span></div>
+    <div class="stat"><b id="df-dispo"></b><span>débloqués</span></div>
+  </div>
+</section>
+
+<!-- Onglet Profil -->
+<section class="screen with-nav" id="v-profil" hidden>
+  <h1 class="title">Profil</h1>
+  <div class="stats">
+    <div class="stat"><b id="p-xp"></b><span>XP</span></div>
+    <button class="stat" data-go="serie"><b id="p-streak"></b><span>jours de série</span></button>
+    <div class="stat"><b id="p-record"></b><span>record</span></div>
+    <div class="stat"><b id="p-done"></b><span>leçons</span></div>
+    <div class="stat"><b id="p-propres"></b><span>sans aide</span></div>
+    <div class="stat"><b id="p-defis"></b><span>défis</span></div>
+  </div>
+  <button class="plus-banner" id="plus-banner" data-go="plus"></button>
+  <div id="p-stats30-box" hidden>
+    <h2 class="h2">Tes 30 derniers jours <span class="tag-plus">Plus</span></h2>
+    <div class="card stack" id="p-stats30"></div>
+  </div>
+  <h2 class="h2">Compte</h2>
+  <div class="card stack" id="compte-card"></div>
+  <h2 class="h2">Badges <span class="mu small" id="p-badges-n"></span></h2>
+  <div class="badges" id="p-badges"></div>
+  <h2 class="h2">Réglages</h2>
+  <div class="card stack">
+    <label class="switch"><span><b>Effets sonores</b><span class="s mu small">Un son quand tu réussis, te trompes ou finis une leçon.</span></span>
+      <input type="checkbox" id="sons-on" role="switch"></label>
+    <div><b>Objectif du jour</b><span class="s mu small" style="display:block">Le nombre d'XP à gagner chaque jour.</span></div>
+    <div class="modes obj" id="objectifs" role="group" aria-label="Objectif du jour">
+      <button type="button" data-obj="10">10 XP</button><button type="button" data-obj="20">20 XP</button>
+      <button type="button" data-obj="30">30 XP</button><button type="button" data-obj="50">50 XP</button>
+    </div>
+    <label class="switch"><span><b>Rappel quotidien</b><span class="s mu small">Une notification pour garder ta série.</span></span>
+      <input type="checkbox" id="rappel-on" role="switch"></label>
+    <label class="heure" id="rappel-heure-l"><span>Heure du rappel</span><input type="time" id="rappel-heure" value="18:00"></label>
+    <p class="mu small" id="rappel-msg" hidden></p>
+  </div>
+  <button class="btn alt" data-go="level">Changer de niveau</button>
+  <button class="link plain" data-go="confid">Politique de confidentialité</button>
+  <button class="link plain" id="reset">Tout recommencer à zéro</button>
+</section>
+
+<!-- Série : semaine, gels, paliers, calendrier -->
+<section class="screen" id="v-serie" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <div class="serie-hero">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.8 3.6 5.5 6 5.5 11.5a5.5 5.5 0 01-11 0c0-2.8 1.4-4.6 2.9-6.2.2 2 1.2 3.3 2.6 3.9-.9-3.3-.6-6.3 0-9.2z"/></svg>
+    <b id="s-n">0</b><span id="s-l">jours de série</span>
+  </div>
+  <div class="tupi-bulle" id="s-tupi"></div>
+  <div class="card"><div class="semaine" id="s-semaine"></div></div>
+  <div class="stats">
+    <div class="stat"><b id="s-record"></b><span>record</span></div>
+    <div class="stat"><b id="s-gels-n"></b><span>gels</span></div>
+    <div class="stat"><b id="s-xp"></b><span>XP aujourd'hui</span></div>
+  </div>
+  <h2 class="h2">Gels de série</h2>
+  <div class="card stack" id="s-gels"></div>
+  <h2 class="h2">Paliers</h2>
+  <div class="card stack" id="s-paliers"></div>
+  <h2 class="h2" id="s-mois-t"></h2>
+  <div class="card"><div class="calendrier" id="s-mois"></div></div>
+</section>
+
+<!-- Tuply Plus : maquette de l'offre payante (aucun paiement branché) -->
+<section class="screen" id="v-plus" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <div class="plus-hero">
+    <div class="plus-tete"><span class="tag-plus grand">Tuply Plus</span><span id="plus-tupi"></span></div>
+    <h1 class="title">Va plus loin en Python</h1>
+    <p>Tout le parcours reste gratuit. Plus ajoute de quoi t'entraîner davantage.</p>
+  </div>
+  <p class="maquette">Maquette : le paiement n'est pas encore branché. Aucun achat n'est possible.</p>
+  <div class="card stack avantages">
+    <div><span class="dot">❄</span><span><b>Jusqu'à 5 gels de série</b><span class="s">au lieu de 2, pour les semaines chargées</span></span></div>
+    <div><span class="dot">⚡</span><span><b>Défis à volonté</b><span class="s">une nouvelle série dès que tu as fini celle du jour</span></span></div>
+    <div><span class="dot">📊</span><span><b>Statistiques détaillées</b><span class="s">ton XP jour par jour sur 30 jours</span></span></div>
+    <div><span class="dot">🧩</span><span><b>Modules avancés</b><span class="s">programmation objet et projets guidés (bientôt)</span></span></div>
+  </div>
+  <div class="stack" role="radiogroup" aria-label="Formule">
+    <button class="offre" role="radio" data-offre="an"><span class="tag">-33 %</span><b>Annuel</b><span>39,99 € par an, soit 3,33 € par mois</span></button>
+    <button class="offre" role="radio" data-offre="mois"><b>Mensuel</b><span>4,99 € par mois</span></button>
+  </div>
+  <button class="btn" id="plus-go">Essayer 7 jours gratuitement</button>
+  <div class="msg" id="plus-msg" hidden></div>
+  <label class="switch card"><span><b>Aperçu de Tuply Plus</b><span class="s mu small">Active les fonctions Plus sur ce téléphone pour les essayer (démo).</span></span>
+    <input type="checkbox" id="plus-demo" role="switch"></label>
+  <p class="mu small">Prix indicatifs. L'abonnement se renouvellerait automatiquement et pourrait être résilié à tout moment depuis Google Play.</p>
+</section>
+
+<!-- Compte : création et connexion -->
+<section class="screen" id="v-compte" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <h1 class="title">Ton compte</h1>
+  <p class="mu" id="c-info"></p>
+  <form class="stack" id="c-form" novalidate>
+    <div class="modes" id="c-modes" role="group" aria-label="Choix">
+      <button type="button" data-mode="creer" aria-pressed="true">Créer un compte</button>
+      <button type="button" data-mode="connexion" aria-pressed="false">Me connecter</button>
+    </div>
+    <label class="field" id="c-pseudo-l"><span>Pseudo</span><input id="c-pseudo" maxlength="30" autocomplete="nickname" autocapitalize="off"></label>
+    <label class="field"><span>E-mail</span><input id="c-email" type="email" autocomplete="email" autocapitalize="off" inputmode="email"></label>
+    <label class="field"><span>Mot de passe (8 caractères au moins)</span><input id="c-mdp" type="password" autocomplete="new-password"></label>
+    <label class="check" id="c-accord-l"><input type="checkbox" id="c-accord"><span>J'ai lu la <a href="#" data-go="confid">politique de confidentialité</a>. Si j'ai moins de 15 ans, un parent est d'accord.</span></label>
+    <div class="msg" id="c-msg" hidden></div>
+    <button class="btn" id="c-go" type="submit">Créer mon compte</button>
+    <button class="link plain" id="c-oubli" type="button" hidden>Mot de passe oublié ?</button>
+  </form>
+  <p class="mu small">Gardé en ligne : ton e-mail, ton pseudo et ta progression. Rien d'autre, et pas de publicité.</p>
+</section>
+
+<!-- Politique de confidentialité -->
+<section class="screen" id="v-confid" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <h1 class="title">Confidentialité</h1>
+  <div class="card stack prose">
+    <p class="mu small">Dernière mise à jour : 16 décembre 2026</p>
+    <h3>Qui est responsable ?</h3>
+    <p>Tuply est éditée par [NOM DE L'ÉDITEUR À COMPLÉTER]. Contact : [ADRESSE E-MAIL À COMPLÉTER].</p>
+    <h3>Sans compte</h3>
+    <p>Ta progression reste uniquement sur ton téléphone. Rien n'est envoyé sur internet. Le code Python que tu écris s'exécute sur ton téléphone.</p>
+    <h3>Avec un compte</h3>
+    <p>Nous gardons ton adresse e-mail, ton pseudo et ta progression (leçons, exercices, série, XP, badges). Ils servent uniquement à sauvegarder ta progression et à la retrouver sur un autre appareil.</p>
+    <h3>Où sont les données ?</h3>
+    <p>Chez notre hébergeur Supabase, sur des serveurs situés dans l'Union européenne. Elles ne sont ni vendues, ni utilisées pour de la publicité.</p>
+    <h3>Combien de temps ?</h3>
+    <p>Tant que ton compte existe. Tu peux le supprimer à tout moment depuis l'onglet Profil : ton e-mail, ton pseudo et ta sauvegarde en ligne sont alors effacés.</p>
+    <h3>Notifications</h3>
+    <p>Le rappel quotidien est programmé sur ton téléphone. Tu peux le couper dans l'onglet Profil.</p>
+    <h3>Moins de 15 ans</h3>
+    <p>Si tu as moins de 15 ans, demande l'accord d'un parent avant de créer un compte.</p>
+    <h3>Tes droits</h3>
+    <p>Tu peux accéder à tes données, les corriger ou les effacer en nous écrivant à l'adresse ci-dessus. Tu peux aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+  </div>
+</section>
+
+<!-- Leçon : explication et exemple -->
+<section class="screen" id="v-lesson" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="progress"><i class="lesson-bar"></i></div>
+    <button class="icon" data-close aria-label="Quitter la leçon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="mu small" id="l-k"></p>
+  <h1 class="title" id="l-t"></h1>
+  <p id="l-x"></p>
+  <pre class="code" id="l-ex"></pre>
+  <div class="panel"><div class="lbl">Résultat</div><pre id="l-out" aria-live="polite"></pre></div>
+  <div class="retenir" id="l-r"></div>
+  <div class="grow"></div>
+  <button class="btn" id="l-go">À toi de jouer</button>
+</section>
+
+<!-- Exercice -->
+<section class="screen" id="v-ex" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="progress"><i class="lesson-bar"></i></div>
+    <button class="icon" data-close aria-label="Quitter la leçon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="mu small" id="e-k"></p>
+  <div class="card consigne" id="e-q"></div>
+
+  <!-- Exercice de code -->
+  <div id="e-code" class="stack" style="gap:16px">
+    <div class="editor">
+      <div class="gutter" id="gutter" aria-hidden="true">1</div>
+      <div class="ed-area"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Ton code Python"></textarea></div>
+    </div>
+    <div class="panel"><div class="lbl">Console</div><pre id="console" aria-live="polite"></pre></div>
+    <div id="hints" class="stack"></div>
+    <button class="link" id="hint-btn"></button>
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <!-- QCM -->
+  <div id="e-qcm" class="stack"></div>
+
+  <div class="msg" id="e-msg" hidden></div>
+  <div class="grow"></div>
+  <p class="mu small" id="py-status" hidden>Démarrage de Python…</p>
+  <div class="pair" id="e-actions">
+    <button class="btn alt" id="run">Exécuter</button>
+    <button class="btn" id="check">Valider</button>
+  </div>
+  <button class="btn" id="e-next" hidden>Continuer</button>
+</section>
+
+<!-- Fin de leçon -->
+<section class="screen" id="v-done" hidden>
+  <div class="done-hero">
+    <div id="d-tupi"></div>
+    <h1 class="title" id="d-t">Boucle fermée !</h1>
+    <p class="mu" id="d-s"></p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="d-xp"></b><span>XP</span></div>
+    <div class="stat"><b id="d-streak"></b><span>jours de série</span></div>
+    <div class="stat"><b id="d-ex"></b><span>sans aide</span></div>
+  </div>
+  <div class="week" id="d-week" aria-hidden="true"></div>
+  <p class="mu small" style="text-align:center" id="d-week-t"></p>
+  <div class="stack" id="d-annonces"></div>
+  <div class="stack" id="d-badges"></div>
+  <div id="d-compte"></div>
+  <div class="grow"></div>
+  <button class="btn" id="d-next">Leçon suivante</button>
+  <button class="link plain" id="d-home">Retour au parcours</button>
+</section>
+
+<nav class="nav" id="nav" hidden>
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/></svg>Parcours</button>
+  <button data-tab="defis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Défis</button>
+  <button data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
+</nav>
+
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="content/bases-python.js"></script>
+<script src="content/defis.js"></script>
+<script src="sons.js"></script>
+<script src="mascotte.js"></script>
+<script src="app.js"></script>
+<script src="compte.js"></script>
+</body>
+</html>

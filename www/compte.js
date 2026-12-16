@@ -1,0 +1,220 @@
+/*
+  Tuply : comptes et sauvegarde en ligne (Supabase)
+
+  Le compte est facultatif. Sans compte, la progression reste sur le téléphone (mode invité).
+  Avec un compte, la progression est fusionnée avec celle déjà enregistrée en ligne,
+  puis envoyée à chaque changement (quelques secondes plus tard, pour grouper les envois).
+  Données gardées en ligne : e-mail (par Supabase), pseudo, progression.
+*/
+"use strict";
+
+const CFG = window.TUPLY_CONFIG || {};
+const sb = CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase
+  ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } })
+  : null;
+
+const Compte = { user: null, pseudo: "", derniere: null, erreur: null, timer: null };
+const DELAI_ENVOI_MS = 3000;
+const PROPOSER_APRES = 3;      // leçons terminées avant de proposer un compte
+const REPROPOSER_TOUTES = 5;   // si « Plus tard », on repropose 5 leçons plus loin
+
+/* ---------- Fusion : rien de ce qui a été fait sur un appareil ne se perd ---------- */
+function fusionner(a, b) {
+  const u = (x, y) => [...new Set([...(x || []), ...(y || [])])];
+  const vraiesFaites = (e) => (e.faites || []).filter((id) => !(e.sautes || []).includes(id));
+  const vraies = u(vraiesFaites(a), vraiesFaites(b));
+  const exos = { ...(b.exos || {}) };
+  for (const [k, v] of Object.entries(a.exos || {})) if (!exos[k] || v === "p") exos[k] = v;
+  return {
+    niveau: a.niveau ?? b.niveau ?? null,
+    faites: u(a.faites, b.faites),
+    sautes: u(a.sautes, b.sautes).filter((id) => !vraies.includes(id)),
+    xp: Math.max(a.xp || 0, b.xp || 0),
+    jours: u(a.jours, b.jours).sort().slice(-400),
+    exos,
+    revis: { ...(b.revis || {}), ...(a.revis || {}) },
+    revisOk: Math.max(a.revisOk || 0, b.revisOk || 0),
+    defisOk: { ...(b.defisOk || {}), ...(a.defisOk || {}) },
+    badges: u(a.badges, b.badges),
+    xpJours: Object.fromEntries(Object.keys({ ...(a.xpJours || {}), ...(b.xpJours || {}) })
+      .map((k) => [k, Math.max((a.xpJours || {})[k] || 0, (b.xpJours || {})[k] || 0)])),
+    gels: Math.max(a.gels || 0, b.gels || 0),
+    geles: u(a.geles, b.geles).sort().slice(-100),
+    paliers: u(a.paliers, b.paliers),
+    objectif: a.objectif || b.objectif || 20,
+  };
+}
+// Ce qui part en ligne : tout sauf les réglages propres au téléphone
+function etatPartage() {
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, ...reste } = st;
+  return reste;
+}
+const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
+
+/* ---------- Synchronisation ---------- */
+async function envoyer() {
+  if (!sb || !Compte.user) return;
+  const { error } = await sb.from("progression").upsert({ user_id: Compte.user.id, pseudo: Compte.pseudo || null, etat: etatPartage(), maj: new Date().toISOString() });
+  Compte.erreur = error ? "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement." : null;
+  if (!error) Compte.derniere = new Date();
+  majCarteCompte();
+}
+async function synchroniser() {
+  if (!sb || !Compte.user) return;
+  const { data, error } = await sb.from("progression").select("pseudo, etat").eq("user_id", Compte.user.id).maybeSingle();
+  if (error) { Compte.erreur = "Impossible de joindre le serveur. Ta progression reste enregistrée sur ce téléphone."; return majCarteCompte(); }
+  Compte.pseudo = (data && data.pseudo) || (Compte.user.user_metadata && Compte.user.user_metadata.pseudo) || "";
+  if (data && data.etat) { Object.assign(st, fusionner(st, data.etat)); ecrireLocal(); }
+  await envoyer();
+  verifierBadges();
+  // Rafraîchit l'écran affiché avec la progression fusionnée
+  const v = (history.state || {}).v;
+  if (["home", "profil", "defis", "compte"].includes(v)) render(history.state);
+}
+// Appelé par save() dans app.js : on regroupe les envois
+window.apresSauvegarde = () => {
+  if (!sb || !Compte.user) return;
+  clearTimeout(Compte.timer);
+  Compte.timer = setTimeout(envoyer, DELAI_ENVOI_MS);
+};
+
+/* ---------- Messages d'erreur en français ---------- */
+function erreurCompte(e) {
+  const m = (e && (e.message || e.error_description)) || String(e);
+  if (/Invalid login credentials/i.test(m)) return "E-mail ou mot de passe incorrect.";
+  if (/already registered|already been registered/i.test(m)) return "Un compte existe déjà avec cet e-mail. Connecte-toi plutôt.";
+  if (/Email not confirmed/i.test(m)) return "Confirme d'abord ton adresse : clique sur le lien reçu par e-mail.";
+  if (/Password should be|weak password/i.test(m)) return "Ce mot de passe est trop faible. Choisis-en un plus long (8 caractères au moins).";
+  if (/invalid.*email|email.*invalid|validate email/i.test(m)) return "Cette adresse e-mail n'est pas valide.";
+  if (/rate limit|too many/i.test(m)) return "Trop d'essais d'affilée. Réessaie dans quelques minutes.";
+  if (/Failed to fetch|NetworkError|network/i.test(m)) return "Pas de connexion internet. Réessaie quand tu es connecté.";
+  return "Une erreur est survenue : " + m;
+}
+
+/* ---------- Écran « Ton compte » ---------- */
+let modeCompte = "creer";
+function vueCompte() {
+  montrer("compte");
+  if (!sb) {
+    $("#c-form").hidden = true;
+    $("#c-info").textContent = "Les comptes ne sont pas encore activés dans cette version de Tuply.";
+    return;
+  }
+  if (Compte.user) return go({ v: "profil" }, true);
+  $("#c-form").hidden = false;
+  $("#c-info").textContent = "Un compte sert à retrouver ta progression si tu changes de téléphone. Il reste facultatif.";
+  changerMode(modeCompte);
+}
+function changerMode(m) {
+  modeCompte = m;
+  $$("#c-modes button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false"));
+  $("#c-pseudo-l").hidden = m !== "creer";
+  $("#c-mdp").autocomplete = m === "creer" ? "new-password" : "current-password";
+  $("#c-go").textContent = m === "creer" ? "Créer mon compte" : "Me connecter";
+  $("#c-oubli").hidden = m === "creer";
+  $("#c-msg").hidden = true;
+}
+function messageCompte(t, type = "ko") { const m = $("#c-msg"); m.className = "msg " + type; m.textContent = t; m.hidden = false; }
+
+async function validerCompte(e) {
+  e.preventDefault();
+  const email = $("#c-email").value.trim(), mdp = $("#c-mdp").value, pseudo = $("#c-pseudo").value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Cette adresse e-mail n'est pas valide.");
+  if (mdp.length < 8) return messageCompte("Le mot de passe doit faire au moins 8 caractères.");
+  if (modeCompte === "creer" && !pseudo) return messageCompte("Choisis un pseudo (il peut être inventé).");
+  if (modeCompte === "creer" && !$("#c-accord").checked) return messageCompte("Lis et accepte la politique de confidentialité pour créer un compte.");
+  const b = $("#c-go");
+  b.disabled = true;
+  try {
+    if (modeCompte === "creer") {
+      const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { data: { pseudo } } });
+      if (error) throw error;
+      Compte.pseudo = pseudo;
+      if (!data.session) {
+        changerMode("connexion");
+        return messageCompte("C'est presque fini : clique sur le lien reçu par e-mail pour confirmer ton adresse, puis connecte-toi ici.", "info");
+      }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password: mdp });
+      if (error) throw error;
+    }
+    $("#c-mdp").value = "";
+    go({ v: "profil" }, true);
+  } catch (err) {
+    messageCompte(erreurCompte(err));
+  } finally {
+    b.disabled = false;
+  }
+}
+async function motDePasseOublie() {
+  const email = $("#c-email").value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Écris d'abord ton adresse e-mail ci-dessus.");
+  const { error } = await sb.auth.resetPasswordForEmail(email);
+  messageCompte(error ? erreurCompte(error) : "Si un compte existe avec cette adresse, un e-mail pour changer le mot de passe vient d'être envoyé.", error ? "ko" : "info");
+}
+
+/* ---------- Carte « Compte » du profil ---------- */
+function majCarteCompte() {
+  const c = $("#compte-card");
+  if (!c) return;
+  if (!sb) {
+    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur ce téléphone.</p>`;
+    return;
+  }
+  if (!Compte.user) {
+    c.innerHTML = `<b>Ta progression</b><p class="mu small">Elle est enregistrée sur ce téléphone seulement. Crée un compte pour la retrouver sur un autre appareil.</p>
+      <button class="btn" data-go="compte">Créer un compte ou me connecter</button>`;
+    return;
+  }
+  const h = Compte.derniere ? Compte.derniere.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : null;
+  c.innerHTML = `<b>Connecté${Compte.pseudo ? " : " + esc(Compte.pseudo) : ""}</b>
+    <p class="mu small">${esc(Compte.user.email || "")}<br>${h ? `Progression sauvegardée en ligne à ${h}.` : "Synchronisation…"}</p>
+    ${Compte.erreur ? `<p class="small" style="color:var(--ko-ink)">${esc(Compte.erreur)}</p>` : ""}
+    <button class="btn alt" id="c-deco">Me déconnecter</button>
+    <button class="link plain" id="c-suppr" style="color:var(--ko-ink)">Supprimer mon compte</button>`;
+  $("#c-deco").onclick = async () => {
+    await envoyer();
+    await sb.auth.signOut();
+  };
+  $("#c-suppr").onclick = async (e) => {
+    const b = e.currentTarget;
+    if (!b.dataset.confirm) { b.dataset.confirm = "1"; b.textContent = "Appuie encore : le compte et la sauvegarde en ligne seront effacés"; return; }
+    b.disabled = true;
+    const { error } = await sb.rpc("supprimer_mon_compte");
+    if (error) { b.disabled = false; Compte.erreur = erreurCompte(error); return majCarteCompte(); }
+    await sb.auth.signOut();
+    Compte.erreur = null;
+    majCarteCompte();
+    const p = $("#compte-card");
+    p.insertAdjacentHTML("afterbegin", `<div class="msg info">Ton compte a été supprimé. Ta progression reste sur ce téléphone.</div>`);
+  };
+}
+
+/* ---------- Proposition de compte en fin de leçon ---------- */
+window.proposerCompte = (r) => {
+  const box = $("#d-compte");
+  box.innerHTML = "";
+  if (!sb || Compte.user || r.defis) return;
+  const n = st.faites.length - st.sautes.length;
+  const seuil = st.compteProposeA == null ? PROPOSER_APRES : st.compteProposeA + REPROPOSER_TOUTES;
+  if (n < seuil) return;
+  box.innerHTML = `<div class="card stack"><b>Ne perds pas ta progression</b>
+    <p class="mu small">Avec un compte gratuit, tu retrouves tes leçons, ta série et tes badges sur n'importe quel téléphone.</p>
+    <div class="pair"><button class="btn alt" id="dc-plus-tard">Plus tard</button><button class="btn" data-go="compte">Créer un compte</button></div></div>`;
+  $("#dc-plus-tard").onclick = () => { st.compteProposeA = n; save(); box.innerHTML = ""; };
+};
+
+/* ---------- Démarrage ---------- */
+$("#c-form").addEventListener("submit", validerCompte);
+$("#c-oubli").onclick = motDePasseOublie;
+$$("#c-modes button").forEach((b) => (b.onclick = () => changerMode(b.dataset.mode)));
+if (sb) {
+  sb.auth.onAuthStateChange((evenement, session) => {
+    const avant = Compte.user && Compte.user.id;
+    Compte.user = session ? session.user : null;
+    if (!Compte.user) { Compte.derniere = null; Compte.pseudo = ""; }
+    majCarteCompte();
+    // Connexion (ou session retrouvée au démarrage) : on fusionne avec la sauvegarde en ligne
+    if (Compte.user && Compte.user.id !== avant) setTimeout(synchroniser, 0);
+  });
+}

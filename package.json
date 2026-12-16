@@ -1,0 +1,1 @@
+{"name":"tuply","version":"0.1.0","private":true,"description":"Tuply : apprendre Python pas à pas","dependencies":{"@capacitor/android":"^9.2.0","@capacitor/app":"^9.0.2","@capacitor/cli":"^8.7.1","@capacitor/core":"^9.2.0","@capacitor/local-notifications":"^9.0.0","pyodide":"^314.0.8"}}

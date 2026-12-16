@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône de l'application : Tupi, la mascotte (premier plan de l'icône adaptative) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.56"
+        android:scaleY="0.56"
+        android:translateX="19.28"
+        android:translateY="22.52">
+        <path android:pathData="M74.8,44.7A34,34 0,1 1,46.1,36.5" android:strokeColor="#5B4BFF" android:strokeWidth="20" android:strokeLineCap="round" />
+        <path android:fillColor="#C6F432" android:pathData="M81.1,58.7a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM82.6,75.5a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM75.8,90.9a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM62.5,101.2a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM45.9,103.9a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM30.0,98.2a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM18.8,85.7a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM15.0,69.3a3,3 0,1 0,6,0a3,3 0,1 0,-6,0zM19.5,53.1a3,3 0,1 0,6,0a3,3 0,1 0,-6,0z" />
+        <path android:fillColor="#5B4BFF" android:pathData="M65.0,34.0a23,23 0,1 0,46,0a23,23 0,1 0,-46,0z" />
+        <path android:fillColor="#FF9BB8" android:fillAlpha="0.8" android:pathData="M68.5,41.0a3.5,3.5 0,1 0,7.0,0a3.5,3.5 0,1 0,-7.0,0zM100.5,41.0a3.5,3.5 0,1 0,7.0,0a3.5,3.5 0,1 0,-7.0,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M73.0,30.0a7,7 0,1 0,14,0a7,7 0,1 0,-14,0zM89.0,30.0a7,7 0,1 0,14,0a7,7 0,1 0,-14,0z" />
+        <path android:fillColor="#14162B" android:pathData="M77.9,31.0a3.6,3.6 0,1 0,7.2,0a3.6,3.6 0,1 0,-7.2,0zM93.9,31.0a3.6,3.6 0,1 0,7.2,0a3.6,3.6 0,1 0,-7.2,0z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M81.4,29.6a1.2,1.2 0,1 0,2.4,0a1.2,1.2 0,1 0,-2.4,0zM97.4,29.6a1.2,1.2 0,1 0,2.4,0a1.2,1.2 0,1 0,-2.4,0z" />
+        <path android:strokeColor="#14162B" android:strokeWidth="2.8" android:strokeLineCap="round" android:pathData="M83,42q5,4 10,0" />
+    </group>
+</vector>

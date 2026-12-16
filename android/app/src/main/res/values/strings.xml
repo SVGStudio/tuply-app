@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Tuply</string>
+    <string name="title_activity_main">Tuply</string>
+    <string name="package_name">fr.tuply.app</string>
+    <string name="custom_url_scheme">fr.tuply.app</string>
+    <string name="widget_serie_nom">Série Tuply</string>
+    <string name="widget_serie_desc">Ta série de jours en un coup d\'œil.</string>
+    <string name="widget_serie_grand_nom">Série et objectif Tuply</string>
+    <string name="widget_serie_grand_desc">Tupi, ta série, ta semaine et ton objectif du jour.</string>
+</resources>
