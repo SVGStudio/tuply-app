@@ -12,6 +12,8 @@ Une application mobile en français, avec Tupi, la mascotte qui t'accompagne.</p
   <img src="docs/fin-de-lecon.png" width="200" alt="Fin de leçon">
 </p>
 
+**Site :** https://svgstudio.github.io/tuply-app/ · **Appli web :** https://svgstudio.github.io/tuply-app/app/
+
 ## L'application
 
 Tuply apprend Python par la pratique. Chaque leçon est courte : une explication, un exemple qui s'exécute, puis des exercices où l'on écrit du vrai code. La correction est immédiate et en français, avec des indices quand on bloque.
@@ -89,6 +91,9 @@ Sans configuration, l'app fonctionne entièrement en mode invité.
 | `www/pyodide/` | Python pour le navigateur (Pyodide). |
 | `android/` | Le projet Android (Capacitor), avec les widgets et l'icône. |
 | `supabase/schema.sql` | La base de données des comptes. |
+| `site/` | Le site de présentation et le devlog. |
+| `site/app-config.js` | La configuration Supabase de l'appli web (clé publique seulement). |
+| `.github/workflows/pages.yml` | Publie `site/` et l'appli web (`www/` dans `app/`) sur GitHub Pages à chaque push. |
 
 ## Licences
 

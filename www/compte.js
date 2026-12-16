@@ -16,7 +16,7 @@ const sb = CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase
     })
   : null;
 // Adresse de la version web : le lien « mot de passe oublié » y mène
-const URL_WEB = CFG.siteWeb || "https://svgstudio.github.io/tuply-site/app/";
+const URL_WEB = CFG.siteWeb || "https://svgstudio.github.io/tuply-app/app/";
 
 const Compte = { user: null, pseudo: "", derniere: null, erreur: null, timer: null, recuperation: false };
 const DELAI_ENVOI_MS = 3000;

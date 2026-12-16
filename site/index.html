@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuply : apprends Python en codant</title>
+<meta name="description" content="Une application mobile en français pour apprendre Python pas à pas : courtes leçons, exercices corrigés tout de suite, et Python qui tourne dans ton téléphone, même sans connexion.">
+<meta name="theme-color" content="#5B4BFF">
+<meta property="og:title" content="Tuply : apprends Python en codant">
+<meta property="og:description" content="De courtes leçons, du code à écrire tout de suite, et une correction immédiate. En français, pour les débutants.">
+<meta property="og:image" content="assets/img/ecran-accueil.png">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><img src="assets/img/logo.svg" alt="" width="30" height="30"><span data-nom>Tuply</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#programme">Programme</a>
+      <a href="#ecrans">Écrans</a>
+      <a href="#faq">Questions</a>
+      <a href="devlog.html">Devlog</a>
+      <a href="app/">Appli web</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- Accueil -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="tag">Bientôt sur Android</p>
+      <h1>Apprends Python en codant, pas en lisant.</h1>
+      <p class="lead">De courtes leçons, du code à écrire tout de suite, et une correction immédiate. En français, pensé pour les grands débutants. Python tourne directement dans ton téléphone, même sans connexion.</p>
+      <div class="cta">
+        <a class="btn" href="app/">Ouvrir l'appli web</a>
+        <a class="btn alt" href="#programme">Voir le programme</a>
+        <a class="btn alt" href="#fonctionnalites">Comment ça marche</a>
+      </div>
+      <ul class="stats" aria-label="En chiffres">
+        <li><b>7</b><span>modules</span></li>
+        <li><b>31</b><span>leçons</span></li>
+        <li><b>74</b><span>exercices</span></li>
+        <li><b>30</b><span>défis</span></li>
+      </ul>
+    </div>
+    <div class="hero-img">
+      <div class="phone"><img src="assets/img/ecran-accueil.png" alt="Écran d'accueil de l'application : reprendre la leçon en cours et liste des modules" width="400" height="860"></div>
+      <div class="phone back"><img src="assets/img/ecran-exercice.png" alt="Écran d'exercice : éditeur de code, console et indice" width="400" height="860" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Comment ça marche -->
+<section class="sec" id="fonctionnalites">
+  <div class="wrap">
+    <p class="kicker">Comment ça marche</p>
+    <h2>Une notion, un exemple, et tout de suite à toi de jouer.</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>Lis une explication courte</h3><p>Chaque leçon dure 5 à 10 minutes, avec des exemples simples et concrets que tu peux exécuter.</p></li>
+      <li><span class="num">2</span><h3>Écris ton propre code</h3><p>Un éditeur avec coloration et des touches pour le code (Tab, deux-points, parenthèses, guillemets), faciles à taper sur un téléphone.</p></li>
+      <li><span class="num">3</span><h3>Exécute et valide</h3><p>Le résultat s'affiche dans la console, puis l'application vérifie ta réponse et t'explique ce qui ne va pas.</p></li>
+    </ol>
+
+    <div class="grid">
+      <article class="card">
+        <div class="ic">▶</div>
+        <h3>Python dans ton téléphone</h3>
+        <p>Le code s'exécute sur l'appareil, sans serveur. Tu peux pratiquer dans le train ou en mode avion.</p>
+      </article>
+      <article class="card">
+        <div class="ic">?</div>
+        <h3>Des indices progressifs</h3>
+        <p>Un premier indice, puis un second, puis la solution. Tu avances à ton rythme sans rester bloqué.</p>
+      </article>
+      <article class="card">
+        <div class="ic">!</div>
+        <h3>Les erreurs expliquées en français</h3>
+        <p>Les messages d'erreur de Python sont traduits en explications simples, pour comprendre et corriger.</p>
+      </article>
+      <article class="card">
+        <div class="ic">✓</div>
+        <h3>Code et QCM</h3>
+        <p>Des exercices de code testés automatiquement, et des questions rapides pour vérifier que tu as compris.</p>
+      </article>
+      <article class="card">
+        <div class="ic">⚡</div>
+        <h3>30 défis</h3>
+        <p>« Prédis le résultat » et « Corrige le bug » : des défis qui se débloquent au fil des leçons.</p>
+      </article>
+      <article class="card">
+        <div class="ic">↻</div>
+        <h3>Révision espacée</h3>
+        <p>Les anciens exercices reviennent au bon moment, pour que les notions restent en mémoire.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Motivation -->
+<section class="sec dark">
+  <div class="wrap split">
+    <div>
+      <p class="kicker lime">Garder le rythme</p>
+      <h2>Un peu chaque jour, c'est ce qui marche.</h2>
+      <p class="lead">Ta série de jours consécutifs, des points d'expérience, 16 badges à gagner et un rappel quotidien à l'heure que tu choisis. De quoi revenir demain, puis après-demain.</p>
+      <ul class="chips">
+        <li>Série de jours</li><li>XP</li><li>16 badges</li><li>Rappel quotidien</li><li>Reprise là où tu t'étais arrêté</li>
+      </ul>
+    </div>
+    <div class="phone solo"><img src="assets/img/ecran-fin.png" alt="Écran de fin de leçon : XP gagnés, jours de série et exercices réussis" width="400" height="860" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- Programme -->
+<section class="sec" id="programme">
+  <div class="wrap">
+    <p class="kicker">Le programme</p>
+    <h2>Bases de Python, en 7 modules.</h2>
+    <p class="lead narrow">Du tout premier <code>print</code> jusqu'à un mini-projet complet. Chaque module se débloque quand tu as terminé le précédent.</p>
+    <ol class="modules">
+      <li><span class="n">1</span><div><b>Premiers pas</b><small>print, calculs, variables, textes, types</small></div></li>
+      <li><span class="n">2</span><div><b>Décisions</b><small>if, else, elif, comparaisons</small></div></li>
+      <li><span class="n">3</span><div><b>Boucles</b><small>for, while, range, break</small></div></li>
+      <li><span class="n">4</span><div><b>Listes et dictionnaires</b><small>ranger plusieurs valeurs</small></div></li>
+      <li><span class="n">5</span><div><b>Fonctions</b><small>def, paramètres, return</small></div></li>
+      <li><span class="n">6</span><div><b>Fichiers et erreurs</b><small>erreurs, try, except, fichiers</small></div></li>
+      <li><span class="n">7</span><div><b>Mini-projet final</b><small>un carnet de notes, étape par étape</small></div></li>
+    </ol>
+
+    <div class="code-demo" aria-label="Exemple de leçon">
+      <div class="code"><pre><code><span class="k">for</span> fruit <span class="k">in</span> [<span class="s">"pomme"</span>, <span class="s">"kiwi"</span>, <span class="s">"mangue"</span>]:
+    print(<span class="s">"Miam :"</span>, fruit)</code></pre></div>
+      <div class="out"><small>Console</small><pre>Miam : pomme
+Miam : kiwi
+Miam : mangue</pre></div>
+      <p class="retenir"><b>À retenir :</b> les 4 espaces devant print indiquent ce qui est répété.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Écrans -->
+<section class="sec tint" id="ecrans">
+  <div class="wrap">
+    <p class="kicker">Aperçu</p>
+    <h2>L'application en quatre écrans.</h2>
+    <div class="gallery">
+      <figure><div class="phone"><img src="assets/img/ecran-accueil.png" alt="Accueil" width="400" height="860" loading="lazy"></div><figcaption>Tu reprends là où tu t'étais arrêté.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/img/ecran-lecon.png" alt="Leçon" width="400" height="860" loading="lazy"></div><figcaption>Une explication courte et un exemple à exécuter.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/img/ecran-exercice.png" alt="Exercice" width="400" height="860" loading="lazy"></div><figcaption>Tu écris le code, tu exécutes, tu valides.</figcaption></figure>
+      <figure><div class="phone"><img src="assets/img/ecran-fin.png" alt="Fin de leçon" width="400" height="860" loading="lazy"></div><figcaption>Boucle fermée : XP et série à jour.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Compte et vie privée -->
+<section class="sec">
+  <div class="wrap split rev">
+    <div class="privacy">
+      <div class="lock">🔒</div>
+      <ul>
+        <li>Pas de compte obligatoire pour commencer</li>
+        <li>Progression gardée sur ton téléphone</li>
+        <li>Compte facultatif pour la synchroniser</li>
+        <li>Données hébergées en Europe</li>
+        <li>Seulement l'essentiel : e-mail, pseudo, progression</li>
+      </ul>
+    </div>
+    <div>
+      <p class="kicker">Sans inscription</p>
+      <h2>Tu commences tout de suite, sans compte.</h2>
+      <p class="lead">Ouvre l'application et lance ta première leçon. Si tu veux retrouver ta progression sur un autre appareil, tu peux créer un compte plus tard. C'est toi qui choisis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec tint" id="faq">
+  <div class="wrap narrow-wrap">
+    <p class="kicker">Questions</p>
+    <h2>Questions fréquentes</h2>
+    <details><summary>Faut-il déjà savoir programmer ?</summary><p>Non. <span data-nom>Tuply</span> est pensée pour les débutants complets : on part de zéro, avec des leçons courtes et des exemples simples.</p></details>
+    <details><summary>Est-ce que ça marche sans Internet ?</summary><p>Oui. Python est intégré à l'application et tourne directement sur ton téléphone. Les leçons et les exercices fonctionnent hors ligne.</p></details>
+    <details><summary>Faut-il créer un compte ?</summary><p>Non. Tu peux tout faire en mode invité, ta progression reste sur ton appareil. Le compte sert seulement à la sauvegarder et à la synchroniser.</p></details>
+    <details><summary>Quand sort l'application ?</summary><p>L'application est en cours de finalisation pour Android. Une version iOS est prévue ensuite.</p></details>
+    <details><summary>Combien de temps par jour ?</summary><p>Une leçon dure 5 à 10 minutes. Un rappel quotidien, à l'heure que tu choisis, t'aide à garder le rythme.</p></details>
+  </div>
+</section>
+
+<!-- Appel final -->
+<section class="final">
+  <div class="wrap">
+    <h2>Prêt à boucler la boucle ?</h2>
+    <p><span data-nom>Tuply</span> arrive bientôt sur Android.</p>
+    <a class="btn lime" href="#programme">Découvrir le programme</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo small"><img src="assets/img/logo.svg" alt="" width="22" height="22"><span data-nom>Tuply</span></span>
+    <span><a href="devlog.html">Devlog</a> · © <span id="annee">2026</span> <span data-nom>Tuply</span>. Apprendre Python, en français.</span>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
