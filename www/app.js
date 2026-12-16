@@ -2,6 +2,11 @@
 "use strict";
 
 const P = window.TUPLY_PARCOURS;
+/* Modules avancés (Tuply Plus) : ajoutés à la suite, marqués plus: true. Les badges et le diplôme ne comptent que les bases. */
+const NB_BASES = P.modules.length;
+(window.TUPLY_AVANCES ? window.TUPLY_AVANCES.modules : []).forEach((m) => P.modules.push({ ...m, plus: true }));
+const BASES = P.modules.slice(0, NB_BASES);
+const nomModule = (i) => (P.modules[i].plus ? `Module avancé ${i - NB_BASES + 1}` : `Module ${i + 1}`);
 const DEFIS = window.TUPLY_DEFIS || [];
 // Barème d'XP
 const XP = { exercice: 5, exerciceAide: 2, lecon: 10, module: 30, defi: 5, revision: 3 };
@@ -132,7 +137,7 @@ function gagner(xp) {
 /* ---------- Parcours : état des modules et des leçons ---------- */
 const fait = (l) => st.faites.includes(l.id);
 const modFini = (m) => m.lecons.length > 0 && m.lecons.every(fait);
-const modOuvert = (i) => P.modules[i].lecons.length > 0 && (i === 0 || modFini(P.modules[i - 1]) || P.modules[i].lecons.some(fait));
+const modOuvert = (i) => P.modules[i].lecons.length > 0 && (P.modules[i].plus ? !!st.plusDemo : i === 0 || modFini(P.modules[i - 1]) || P.modules[i].lecons.some(fait));
 const modGagne = (m) => modFini(m) && !m.lecons.some((l) => st.sautes.includes(l.id));
 const modProgres = (m) => (m.lecons.length ? m.lecons.filter(fait).length / m.lecons.length : 0);
 function prochaine() {
@@ -360,16 +365,21 @@ function vueAccueil() {
     $("#resume").innerHTML = `<div class="resume"><div class="t">Bravo${NB}!</div><div class="d">Tu as terminé toutes les leçons disponibles. De nouveaux modules arrivent bientôt.</div></div>`;
   }
   const cur = p ? p.m : -1;
-  $("#modules").innerHTML = P.modules.map((m, i) => {
+  const ligneModule = (m, i) => {
     const fini = modFini(m), ouvert = modOuvert(i);
     let dot, sous = esc(m.sujet), cls = "";
     if (fini) dot = `<span class="dot done">${ICON_CHECK}</span>`;
     else if (i === cur) { dot = `<span class="dot cur">${i + 1}</span>`; sous += " · en cours"; cls = "cur"; }
     else if (ouvert) dot = `<span class="dot">${i + 1}</span>`;
     else { dot = `<span class="dot lock">${ICON_LOCK}</span>`; sous = m.lecons.length ? "à débloquer" : "bientôt disponible"; cls = "locked"; }
-    return `<button class="row ${cls}" data-mod="${i}" ${cls === "locked" ? 'aria-disabled="true"' : ""}>${dot}<span><b>${esc(m.titre)}</b><span class="s">${sous}</span></span></button>`;
-  }).join("") + `<button class="row plus-row" data-go="plus"><span class="dot plus">${ICON_PLUS}</span><span><b>Modules avancés <span class="tag-plus">Plus</span></b>
-    <span class="s">Programmation objet, projets guidés · bientôt</span></span></button>`;
+    const num = m.plus ? i - NB_BASES + 1 : i + 1, tag = m.plus ? ' <span class="tag-plus">Plus</span>' : "";
+    return `<button class="row ${cls}" data-mod="${i}" ${cls === "locked" ? 'aria-disabled="true"' : ""}>${dot.replace(`>${i + 1}<`, `>${num}<`)}<span><b>${esc(m.titre)}${tag}</b><span class="s">${sous}</span></span></button>`;
+  };
+  const avances = P.modules.slice(NB_BASES);
+  $("#modules").innerHTML = BASES.map(ligneModule).join("") + (st.plusDemo && avances.length
+    ? `<h2 class="h2 avances-titre">Modules avancés <span class="tag-plus">Plus</span></h2>` + avances.map((m, k) => ligneModule(m, NB_BASES + k)).join("")
+    : `<button class="row plus-row" data-go="plus"><span class="dot plus">${ICON_PLUS}</span><span><b>Modules avancés <span class="tag-plus">Plus</span></b>
+    <span class="s">Programmation objet, projets guidés · avec Tuply Plus</span></span></button>`);
 }
 
 /* ---------- Module ---------- */
@@ -377,7 +387,7 @@ function vueModule(mi) {
   const m = P.modules[mi];
   if (!m) return go({ v: "home" }, true);
   montrer("module");
-  $("#mod-k").textContent = `Module ${mi + 1}`;
+  $("#mod-k").textContent = nomModule(mi);
   $("#mod-t").textContent = m.titre;
   const n = m.lecons.filter(fait).length;
   $("#mod-s").textContent = `${n} sur ${m.lecons.length} leçons terminées`;
@@ -400,8 +410,8 @@ const BADGES = [
   { id: "chasseur", titre: "Chasseur de bugs", desc: "10 défis réussis", ok: () => Object.keys(st.defisOk).length >= 10 },
   { id: "memoire", titre: "Bonne mémoire", desc: "5 révisions réussies", ok: () => st.revisOk >= 5 },
   { id: "xp-500", titre: "500 XP", desc: "Gagner 500 XP", ok: () => st.xp >= 500 },
-  ...P.modules.map((m, i) => ({ id: "module-" + (i + 1), titre: m.titre, desc: `Terminer le module ${i + 1}`, ok: () => modGagne(m), module: true })),
-  { id: "parcours", titre: "Diplôme Tuply", desc: "Terminer tout le parcours", ok: () => P.modules.every((m) => !m.lecons.length || modGagne(m)) },
+  ...BASES.map((m, i) => ({ id: "module-" + (i + 1), titre: m.titre, desc: `Terminer le module ${i + 1}`, ok: () => modGagne(m), module: true })),
+  { id: "parcours", titre: "Diplôme Tuply", desc: "Terminer tout le parcours", ok: () => BASES.every((m) => !m.lecons.length || modGagne(m)) },
 ];
 function iconeBadge(b, on = true) {
   const anneau = b.module ? "#5B4BFF" : "#C6F432", point = b.module ? "#C6F432" : "#5B4BFF";
@@ -505,7 +515,7 @@ function vueLecon(mi, li) {
   if (!l) return go({ v: "home" }, true);
   montrer("lesson");
   barre(0, l.exercices.length + 1);
-  $("#l-k").textContent = `Module ${mi + 1} · Leçon ${li + 1}`;
+  $("#l-k").textContent = `${nomModule(mi)} · Leçon ${li + 1}`;
   $("#l-t").textContent = l.titre;
   $("#l-x").textContent = l.explication;
   $("#l-ex").innerHTML = colorer(l.exemple);

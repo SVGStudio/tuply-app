@@ -299,6 +299,7 @@ button.stat{border:0;font:inherit;color:inherit}
    écrans en deux colonnes. Sur téléphone, rien ne change.
    ====================================================================== */
 .nav-logo{display:none}
+.avances-titre{margin:14px 0 2px}
 @media (min-width:960px){
   .screen{max-width:1120px;padding:36px 48px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     column-gap:40px;row-gap:16px;align-content:start;align-items:start}
