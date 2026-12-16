@@ -130,9 +130,16 @@ async function validerCompte(e) {
       const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { data: { pseudo } } });
       if (error) throw error;
       Compte.pseudo = pseudo;
+      // Sans vérification par e-mail (« Confirm email » désactivé dans Supabase), l'inscription
+      // connecte directement. Sinon, on tente quand même la connexion tout de suite.
       if (!data.session) {
-        changerMode("connexion");
-        return messageCompte("C'est presque fini : clique sur le lien reçu par e-mail pour confirmer ton adresse, puis connecte-toi ici.", "info");
+        const { error: e2 } = await sb.auth.signInWithPassword({ email, password: mdp });
+        if (e2) {
+          changerMode("connexion");
+          return messageCompte(/confirm/i.test(e2.message || "")
+            ? "Ton compte est créé, mais Supabase demande encore de confirmer l'adresse e-mail. Désactive « Confirm email » dans Supabase (Authentication > Sign In / Providers > Email), ou clique sur le lien reçu."
+            : erreurCompte(e2), "info");
+        }
       }
     } else {
       const { error } = await sb.auth.signInWithPassword({ email, password: mdp });
