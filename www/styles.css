@@ -477,7 +477,7 @@ textarea:focus{outline:none;border-color:var(--vi)}
 .ligue-sep.monte{color:#1E9E5A}.ligue-sep.descend{color:#D9473F}
 .vide-ligue{align-items:center;text-align:center}
 .sans-anim .ligue-ligne,.sans-anim .ligue-tete svg{animation:none}
-@media (min-width:1024px){#v-ligue:not([hidden]){display:block;max-width:760px}}
+@media (min-width:960px){#v-ligue:not([hidden]){display:block;max-width:760px}}
 
 /* ---------- Amis ---------- */
 .amis-champ{display:flex;gap:8px}.amis-champ input{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:#fff;color:inherit}
@@ -514,6 +514,6 @@ textarea:focus{outline:none;border-color:var(--vi)}
 
 .nav button{position:relative}
 .nav-pastille{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF5A5F;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;animation:pop .4s ease}
-@media (min-width:1024px){.nav-pastille{left:auto;right:14px;top:50%;margin-top:-9px}#v-quetes:not([hidden]){display:block;max-width:760px}}
+@media (min-width:960px){.nav-pastille{left:auto;right:14px;top:50%;margin-top:-9px}#v-quetes:not([hidden]){display:block;max-width:760px}}
 .missions{margin-top:0}
 .missions-tete .s{display:block}
