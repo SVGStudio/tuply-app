@@ -22,3 +22,18 @@ Ouvrir `index.html` dans un navigateur suffit.
 | `site.js` | Applique le nom partout |
 | `assets/img/` | Logo et captures d'écran de l'application |
 | `assets/fonts/` | Polices Inter, Space Grotesk et JetBrains Mono (licence OFL, fichiers inclus) |
+
+## Traductions (anglais, allemand, espagnol)
+
+Les pages françaises (`index.html`, `devlog.html`, pages légales) sont la source.
+Les versions traduites sont dans `en/`, `de/` et `es/`. Elles sont générées par `tools/traduire_site.py`
+à partir des traductions rangées dans `i18n/en.json`, `i18n/de.json` et `i18n/es.json`.
+
+Après une modification d'une page française :
+
+1. `python3 tools/traduire_site.py --extraire` liste les textes sans traduction.
+2. Ajouter leurs traductions dans les trois fichiers JSON (texte français → traduction).
+3. `python3 tools/traduire_site.py` régénère les pages traduites et `sitemap.xml` (avec les liens hreflang).
+
+La publication (GitHub Actions) relance aussi la génération : un texte pas encore traduit apparaît en français
+dans les versions traduites, sans casser la page.

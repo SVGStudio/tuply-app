@@ -192,3 +192,12 @@ details p{color:var(--mu);padding-bottom:20px}
 .atelier{background:var(--ink);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 .atelier .lead{color:#C9CBE0}
 @media (max-width:900px){.atelier{grid-template-columns:1fr;padding:32px 24px;gap:24px}}
+
+/* Sélecteur de langue */
+.top-in{gap:20px}
+.lang-switch{display:flex;gap:2px;margin-left:auto;background:#fff;border:1px solid var(--ln);border-radius:99px;padding:3px}
+.nav + .lang-switch{margin-left:0}
+.lang-switch a{font-weight:700;font-size:13px;color:var(--mu);text-decoration:none;padding:5px 9px;border-radius:99px;line-height:1}
+.lang-switch a:hover{color:var(--vi)}
+.lang-switch a[aria-current]{background:var(--vi);color:#fff}
+@media (max-width:900px){.nav{margin-left:auto}}

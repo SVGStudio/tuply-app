@@ -24,6 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Générer les versions traduites du site (en, de, es)
+        run: |
+          pip install --quiet beautifulsoup4
+          python3 tools/traduire_site.py
       - name: Assembler le site
         run: |
           mkdir _site
