@@ -314,7 +314,7 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis"];
+const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis"];
 const VUE_DOM = { defi: "ex", bac: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
@@ -325,7 +325,8 @@ function montrer(v) {
   VUES.forEach((x) => ($("#v-" + x).hidden = x !== v));
   // Transition d'écran (pas quand on reste sur le même écran, par exemple d'une étape à l'autre)
   if (v !== vueActuelle) { anime($("#v-" + v), "ecran-entre"); vueActuelle = v; }
-  const tab = ["home", "defis", "ligue", "profil"].includes(v);
+  const tab = ["home", "defis", "quetes", "ligue", "profil"].includes(v);
+  majPastilleQuetes();
   $("#nav").hidden = !tab;
   $$("#nav button").forEach((b) => (b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   scrollTo(0, 0);
@@ -333,7 +334,7 @@ function montrer(v) {
 function render(r) {
   if (!r || !(VUES.includes(r.v) || VUE_DOM[r.v])) r = { v: st.niveau === null ? "welcome" : "home" };
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
-     defis: vueDefis, ligue: vueLigue, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
+     defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
      serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis })[r.v]();
 }
@@ -639,7 +640,7 @@ function vueExercice(mi, li, ei) {
     etape: [etapesDe(l).length + ei, nbEtapes(l)],
     rate: () => aReviser(cle),
     reussi(propre) {
-      compter_("exo"); if (propre) compter_("propre");
+      compter_("exo"); if (propre) compter_("propre"); if (!X.echecs && !X.aide) compter_("parfait");
       if (propre) L.propres.add(ei);
       if (!st.exos[cle]) L.gain += gagner(propre ? XP.exercice : XP.exerciceAide);
       if (propre || !st.exos[cle]) st.exos[cle] = propre ? "p" : "a";
@@ -971,7 +972,6 @@ function infoRef(ref) {
 }
 function vueDefis() {
   montrer("defis");
-  dessinerMissions(); chargerEquipe();
   const S = sessionDuJour(), box = $("#defis-jour");
   $("#df-reussis").textContent = Object.keys(st.defisOk).length;
   $("#df-revisions").textContent = Object.keys(st.revis).length;
@@ -1114,21 +1114,26 @@ function mq() {
 }
 function compter_(type, n = 1) { const M = mq(); M.cj[type] = (M.cj[type] || 0) + n; M.cs[type] = (M.cs[type] || 0) + n; }
 const MISSIONS_JOUR = [
-  { id: "xp", t: (n) => `Gagner ${n} XP`, n: () => Math.max(20, st.objectif) },
-  { id: "lecon", t: () => "Terminer une leçon", n: () => 1 },
-  { id: "exo", t: (n) => `Réussir ${n} exercices`, n: () => 5 },
+  { id: "xp", t: (n) => `Gagner ${n} XP`, n: (g) => [20, 30, 50][g % 3] },
+  { id: "lecon", t: (n) => n > 1 ? `Terminer ${n} leçons` : "Terminer une leçon", n: (g) => 1 + (g % 2) },
+  { id: "exo", t: (n) => `Réussir ${n} exercices`, n: (g) => [4, 5, 6][g % 3] },
+  { id: "parfait", t: (n) => `Réussir ${n} exercices sans faute`, n: (g) => 2 + (g % 2) },
   { id: "propre", t: (n) => `Réussir ${n} exercices sans indice`, n: () => 3 },
   { id: "defi", t: (n) => `Relever ${n} défis`, n: () => 2 },
 ];
 const MISSIONS_SEMAINE = [
   { id: "xp", t: (n) => `Gagner ${n} XP`, n: () => 250 },
+  { id: "parfait", t: (n) => `Réussir ${n} exercices sans faute`, n: () => 20 },
   { id: "lecon", t: (n) => `Terminer ${n} leçons`, n: () => 5 },
   { id: "jours", t: (n) => `Apprendre ${n} jours différents`, n: () => 5 },
   { id: "defi", t: (n) => `Relever ${n} défis`, n: () => 8 },
 ];
+function graine(t) { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function majPastilleQuetes() { const b = $("#nav-quetes"); if (b) { const n = nbMissionsPretes(); b.hidden = !n; b.textContent = n; } }
+function vueQuetes() { montrer("quetes"); dessinerMissions(); chargerEquipe(); }
 function missionsDuJour() {
   const M = mq(), choix = melanger(MISSIONS_JOUR, M.j).slice(0, 3);
-  return choix.map((m) => ({ ...m, but: m.n(), fait: M.cj[m.id] || 0, recupere: M.rj.includes(m.id), gain: 10 }));
+  return choix.map((m, i) => ({ ...m, but: m.n(graine(M.j) + i), fait: M.cj[m.id] || 0, recupere: M.rj.includes(m.id), gain: 10 }));
 }
 function missionsSemaine() {
   const M = mq(), joursSem = st.jours.filter((d) => d >= M.s).length;
@@ -1151,7 +1156,7 @@ async function chargerEquipe() {
   EQUIPE.charge = true;
   const r = await window.queteAmis();
   EQUIPE.charge = false;
-  if (r.ok) { EQUIPE.etat = r.data; if (history.state && history.state.v === "defis") dessinerMissions(); }
+  if (r.ok) { EQUIPE.etat = r.data; if (history.state && history.state.v === "quetes") dessinerMissions(); }
 }
 function dessinerMissions() {
   const box = $("#missions");
@@ -1161,7 +1166,7 @@ function dessinerMissions() {
   let equipe = "";
   if (E && E.nb_amis > 0) {
     const f = Math.min(1, E.total / E.objectif), fini = E.total >= E.objectif;
-    equipe = `<h2 class="h2">Mission d'équipe <span class="mu small">avec ${pluriel(E.nb_amis, "ami")}</span></h2>
+    equipe = `<h3 class="h3">Quête entre amis <span class="mu small">avec ${pluriel(E.nb_amis, "ami")}</span></h3>
       <div class="card stack mission-equipe">
         <b>Ensemble, gagnez ${E.objectif} XP cette semaine</b>
         <div class="jauge grande"><i style="width:${f * 100}%"></i></div>
@@ -1170,11 +1175,11 @@ function dessinerMissions() {
         ${M.ra ? `<span class="mission-ok">✓ Récompense récupérée</span>` : fini ? `<button class="btn lime" data-mission="equipe:equipe">Récupérer la récompense</button>` : ""}
       </div>`;
   } else if (window.emailCompte && window.emailCompte()) {
-    equipe = `<div class="card stack mission-equipe vide"><b>Mission d'équipe</b><p class="mu small">Ajoute des amis dans ton Profil pour relever une mission à plusieurs chaque semaine.</p>
+    equipe = `<div class="card stack mission-equipe vide"><b>Quête entre amis</b><p class="mu small">Ajoute des amis dans ton Profil pour relever une quête à plusieurs chaque semaine.</p>
       <button class="btn alt petit" data-tab="profil">Ajouter des amis</button></div>`;
   }
-  box.innerHTML = `<div class="missions-tete">${tupi(nbMissionsPretes() ? "joie" : "content", "mini")}<div><h2 class="h2">Missions de Tupi</h2>
-      <span class="mu small">Récompenses en XP et en gels de série</span></div></div>
+  box.innerHTML = `<div class="missions-tete">${tupi(nbMissionsPretes() ? "joie" : "content", "mini")}<div><b>Les quêtes de Tupi</b>
+      <span class="s mu small">De nouvelles quêtes chaque jour et chaque lundi. Récompenses en XP et en gels de série.</span></div></div>
     <h3 class="h3">Aujourd'hui</h3><div class="card missions-liste">${missionsDuJour().map((m) => carteMission(m, "jour")).join("")}</div>
     <h3 class="h3">Cette semaine <span class="mu small">· ${finSemaine === 1 ? "dernier jour" : `encore ${finSemaine} jours`}</span></h3>
     <div class="card missions-liste">${missionsSemaine().map((m) => carteMission(m, "semaine")).join("")}</div>
@@ -1191,7 +1196,7 @@ function recupererMission(cle) {
   let gelOk = false;
   if (gel && st.gels < GELS_MAX()) { st.gels++; gelOk = true; }
   save(); son("badge"); confettis();
-  dessinerMissions();
+  dessinerMissions(); majPastilleQuetes();
   const msg = document.createElement("div");
   msg.className = "msg ok mission-msg";
   msg.textContent = `+${xp} XP${gelOk ? " et 1 gel de série" : gel ? " (tes gels sont déjà au maximum)" : ""} !`;
