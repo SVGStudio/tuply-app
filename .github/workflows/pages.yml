@@ -35,6 +35,10 @@ jobs:
           rm _site/app-config.js
           cp -r www _site/app
           cp site/app-config.js _site/app/config.js
+          # Numéro de version sur les fichiers de l'appli : après une mise à jour, le navigateur
+          # recharge les nouveaux fichiers au lieu de garder d'anciens en cache.
+          V=${GITHUB_SHA::7}
+          sed -i -E "s#(src|href)=\"((content/|vendor/)?[A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2?v=$V\"#g" _site/app/index.html
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

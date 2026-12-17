@@ -19,7 +19,9 @@
 
   // Les dictionnaires de la langue choisie sont chargés juste après ce fichier.
   if (LANG !== "fr") {
-    document.write(`<script src="i18n/ui-${LANG}.js"><\/script><script src="i18n/cours-${LANG}.js"><\/script>`);
+    const v = ((document.currentScript && document.currentScript.src) || "").split("?")[1];
+    const q = v ? "?" + v : "";
+    document.write(`<script src="i18n/ui-${LANG}.js${q}"><\/script><script src="i18n/cours-${LANG}.js${q}"><\/script>`);
   }
 
   const norm = (t) => t.replace(/\s+/g, " ").trim();
