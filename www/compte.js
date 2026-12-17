@@ -256,6 +256,7 @@ async function appelAmis(fn, args) {
     return { ok: true, data };
   } catch (e) { return { ok: false, erreur: "Pas de connexion : réessaie plus tard." }; }
 }
+window.queteAmis = () => appelAmis("quete_amis", {});
 window.amis = {
   liste: () => appelAmis("amis_liste", {}),
   demander: async (pseudo) => {

@@ -147,6 +147,7 @@ function gagner(xp) {
   const j = jour(), avant = st.xpJours[j] || 0;
   st.xp += xp;
   st.xpJours[j] = avant + xp;
+  if (!gainMission) compter_("xp", xp);
   if (window.ligueGain) window.ligueGain(xp);
   if (avant < st.objectif && avant + xp >= st.objectif) annoncer("objectif", true);
   const cles = Object.keys(st.xpJours).sort();
@@ -638,6 +639,7 @@ function vueExercice(mi, li, ei) {
     etape: [etapesDe(l).length + ei, nbEtapes(l)],
     rate: () => aReviser(cle),
     reussi(propre) {
+      compter_("exo"); if (propre) compter_("propre");
       if (propre) L.propres.add(ei);
       if (!st.exos[cle]) L.gain += gagner(propre ? XP.exercice : XP.exerciceAide);
       if (propre || !st.exos[cle]) st.exos[cle] = propre ? "p" : "a";
@@ -866,6 +868,7 @@ function terminer() {
   const m = P.modules[L.m], l = m.lecons[L.l];
   let gain = L.gain;
   st.sautes = st.sautes.filter((id) => id !== l.id);
+  compter_("lecon");
   if (!fait(l)) {
     st.faites.push(l.id);
     gain += gagner(XP.lecon);
@@ -968,6 +971,7 @@ function infoRef(ref) {
 }
 function vueDefis() {
   montrer("defis");
+  dessinerMissions(); chargerEquipe();
   const S = sessionDuJour(), box = $("#defis-jour");
   $("#df-reussis").textContent = Object.keys(st.defisOk).length;
   $("#df-revisions").textContent = Object.keys(st.revis).length;
@@ -1010,6 +1014,7 @@ function vueDefi(i) {
         }
         S.gain += gagner(XP.revision);
       } else {
+        compter_("defi");
         if (!st.defisOk[ref.id]) S.gain += gagner(XP.defi);
         st.defisOk[ref.id] = 1;
       }
@@ -1094,6 +1099,108 @@ function vueBac() {
   }, { kicker: "Terrain de jeu", etape: [0, 0], libre: true });
 }
 
+
+
+/* ---------- Missions de Tupi : du jour, de la semaine, et d'équipe avec les amis ---------- */
+let gainMission = false;
+function lundi(d = new Date()) { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return jour(x); }
+function mq() {
+  const j = jour(), s = lundi();
+  if (!st.mq) st.mq = {};
+  const M = st.mq;
+  if (M.j !== j) Object.assign(M, { j, cj: {}, rj: [] });
+  if (M.s !== s) Object.assign(M, { s, cs: {}, rs: [], ra: false });
+  return M;
+}
+function compter_(type, n = 1) { const M = mq(); M.cj[type] = (M.cj[type] || 0) + n; M.cs[type] = (M.cs[type] || 0) + n; }
+const MISSIONS_JOUR = [
+  { id: "xp", t: (n) => `Gagner ${n} XP`, n: () => Math.max(20, st.objectif) },
+  { id: "lecon", t: () => "Terminer une leçon", n: () => 1 },
+  { id: "exo", t: (n) => `Réussir ${n} exercices`, n: () => 5 },
+  { id: "propre", t: (n) => `Réussir ${n} exercices sans indice`, n: () => 3 },
+  { id: "defi", t: (n) => `Relever ${n} défis`, n: () => 2 },
+];
+const MISSIONS_SEMAINE = [
+  { id: "xp", t: (n) => `Gagner ${n} XP`, n: () => 250 },
+  { id: "lecon", t: (n) => `Terminer ${n} leçons`, n: () => 5 },
+  { id: "jours", t: (n) => `Apprendre ${n} jours différents`, n: () => 5 },
+  { id: "defi", t: (n) => `Relever ${n} défis`, n: () => 8 },
+];
+function missionsDuJour() {
+  const M = mq(), choix = melanger(MISSIONS_JOUR, M.j).slice(0, 3);
+  return choix.map((m) => ({ ...m, but: m.n(), fait: M.cj[m.id] || 0, recupere: M.rj.includes(m.id), gain: 10 }));
+}
+function missionsSemaine() {
+  const M = mq(), joursSem = st.jours.filter((d) => d >= M.s).length;
+  return melanger(MISSIONS_SEMAINE, M.s).slice(0, 3).map((m) => ({ ...m, but: m.n(), fait: m.id === "jours" ? joursSem : (M.cs[m.id] || 0), recupere: M.rs.includes(m.id), gain: 40, gel: true }));
+}
+const nbMissionsPretes = () => [...missionsDuJour(), ...missionsSemaine()].filter((m) => m.fait >= m.but && !m.recupere).length;
+function carteMission(m, quand) {
+  const f = Math.min(1, m.fait / m.but), fini = m.fait >= m.but;
+  return `<div class="mission ${fini ? "finie" : ""} ${m.recupere ? "recuperee" : ""}">
+    <div class="mission-txt"><b>${m.t(m.but)}</b>
+      <div class="jauge" role="progressbar" aria-valuemin="0" aria-valuemax="${m.but}" aria-valuenow="${Math.min(m.fait, m.but)}"><i style="width:${f * 100}%"></i></div>
+      <span class="s mu small">${Math.min(m.fait, m.but)} / ${m.but} · ${m.gain} XP${m.gel ? " + 1 gel" : ""}</span></div>
+    ${m.recupere ? `<span class="mission-ok" aria-label="Récupérée">✓</span>`
+      : fini ? `<button class="btn lime petit" data-mission="${quand}:${m.id}">Récupérer</button>`
+      : `<span class="mission-coffre" aria-hidden="true">🎁</span>`}</div>`;
+}
+const EQUIPE = { etat: null, charge: false };
+async function chargerEquipe() {
+  if (EQUIPE.charge || !window.queteAmis) return;
+  EQUIPE.charge = true;
+  const r = await window.queteAmis();
+  EQUIPE.charge = false;
+  if (r.ok) { EQUIPE.etat = r.data; if (history.state && history.state.v === "defis") dessinerMissions(); }
+}
+function dessinerMissions() {
+  const box = $("#missions");
+  if (!box) return;
+  const M = mq(), E = EQUIPE.etat;
+  const finSemaine = 7 - ((new Date().getDay() + 6) % 7);
+  let equipe = "";
+  if (E && E.nb_amis > 0) {
+    const f = Math.min(1, E.total / E.objectif), fini = E.total >= E.objectif;
+    equipe = `<h2 class="h2">Mission d'équipe <span class="mu small">avec ${pluriel(E.nb_amis, "ami")}</span></h2>
+      <div class="card stack mission-equipe">
+        <b>Ensemble, gagnez ${E.objectif} XP cette semaine</b>
+        <div class="jauge grande"><i style="width:${f * 100}%"></i></div>
+        <span class="s mu small">${E.total} / ${E.objectif} XP · récompense : 50 XP + 1 gel</span>
+        <div class="equipe">${E.membres.map((x) => `<span class="${x.moi ? "moi" : ""}">${echapper(x.pseudo)} <b>${x.xp}</b></span>`).join("")}</div>
+        ${M.ra ? `<span class="mission-ok">✓ Récompense récupérée</span>` : fini ? `<button class="btn lime" data-mission="equipe:equipe">Récupérer la récompense</button>` : ""}
+      </div>`;
+  } else if (window.emailCompte && window.emailCompte()) {
+    equipe = `<div class="card stack mission-equipe vide"><b>Mission d'équipe</b><p class="mu small">Ajoute des amis dans ton Profil pour relever une mission à plusieurs chaque semaine.</p>
+      <button class="btn alt petit" data-tab="profil">Ajouter des amis</button></div>`;
+  }
+  box.innerHTML = `<div class="missions-tete">${tupi(nbMissionsPretes() ? "joie" : "content", "mini")}<div><h2 class="h2">Missions de Tupi</h2>
+      <span class="mu small">Récompenses en XP et en gels de série</span></div></div>
+    <h3 class="h3">Aujourd'hui</h3><div class="card missions-liste">${missionsDuJour().map((m) => carteMission(m, "jour")).join("")}</div>
+    <h3 class="h3">Cette semaine <span class="mu small">· ${finSemaine === 1 ? "dernier jour" : `encore ${finSemaine} jours`}</span></h3>
+    <div class="card missions-liste">${missionsSemaine().map((m) => carteMission(m, "semaine")).join("")}</div>
+    ${equipe}`;
+  $$("#missions .mission").forEach((x, i) => x.style.setProperty("--i", i));
+}
+function recupererMission(cle) {
+  const [quand, id] = cle.split(":"), M = mq();
+  let xp = 0, gel = false;
+  if (quand === "jour") { const m = missionsDuJour().find((x) => x.id === id); if (!m || m.recupere || m.fait < m.but) return; M.rj.push(id); xp = m.gain; }
+  else if (quand === "semaine") { const m = missionsSemaine().find((x) => x.id === id); if (!m || m.recupere || m.fait < m.but) return; M.rs.push(id); xp = m.gain; gel = true; }
+  else { const E = EQUIPE.etat; if (!E || M.ra || E.total < E.objectif) return; M.ra = true; xp = 50; gel = true; }
+  gainMission = true; gagner(xp); gainMission = false;
+  let gelOk = false;
+  if (gel && st.gels < GELS_MAX()) { st.gels++; gelOk = true; }
+  save(); son("badge"); confettis();
+  dessinerMissions();
+  const msg = document.createElement("div");
+  msg.className = "msg ok mission-msg";
+  msg.textContent = `+${xp} XP${gelOk ? " et 1 gel de série" : gel ? " (tes gels sont déjà au maximum)" : ""} !`;
+  $("#missions").prepend(msg);
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-mission]");
+  if (t) recupererMission(t.dataset.mission);
+});
 
 /* ---------- Ligue de la semaine (classement calculé par Supabase) ---------- */
 const DIVISIONS = [

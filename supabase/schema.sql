@@ -359,3 +359,35 @@ end $$;
 
 revoke all on function public.amis_demander(text), public.amis_repondre(uuid, boolean), public.amis_retirer(uuid), public.amis_liste() from public, anon;
 grant execute on function public.amis_demander(text), public.amis_repondre(uuid, boolean), public.amis_retirer(uuid), public.amis_liste() to authenticated;
+
+
+-- ============================================================
+-- Mission d'équipe : toi et tes amis, vous additionnez vos XP de ligue de la semaine.
+-- Les XP viennent de la ligue (déjà plafonnés), donc pas de nouvelle porte pour tricher.
+-- Seuls les pseudos sont renvoyés.
+-- ============================================================
+create or replace function public.quete_amis() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); sem date := public.ligue_semaine(); res jsonb; n int;
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  with equipe as (
+    select uid as id
+    union
+    select case when de = uid then a else de end from public.amis where accepte and (de = uid or a = uid)
+  )
+  select count(*), coalesce(jsonb_agg(jsonb_build_object(
+      'pseudo', coalesce(p.pseudo, 'Anonyme'), 'xp', coalesce(lm.xp, 0), 'moi', e.id = uid)
+      order by coalesce(lm.xp, 0) desc), '[]'::jsonb)
+    into n, res
+    from equipe e
+    left join public.progression p on p.user_id = e.id
+    left join public.ligue_membres lm on lm.user_id = e.id and lm.semaine = sem;
+  return jsonb_build_object(
+    'semaine', sem, 'nb_amis', n - 1,
+    'objectif', 300 * least(n, 5),
+    'total', (select coalesce(sum((x->>'xp')::int), 0) from jsonb_array_elements(res) x),
+    'membres', res);
+end $$;
+revoke all on function public.quete_amis() from public, anon;
+grant execute on function public.quete_amis() to authenticated;

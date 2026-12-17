@@ -491,3 +491,23 @@ textarea:focus{outline:none;border-color:var(--vi)}
 .icon.petit{width:32px;height:32px;font-size:14px;color:var(--mu)}
 .amis-vide{align-items:flex-start}
 .sans-anim .ami{animation:none}
+
+/* ---------- Missions de Tupi ---------- */
+.missions{margin-top:18px}
+.missions-tete{display:flex;align-items:center;gap:12px}.missions-tete .h2{margin:0}
+.missions .h3{font-size:15px;margin:6px 0 0;font-weight:700}
+.missions-liste{padding:4px 0}
+.mission{display:flex;align-items:center;gap:12px;padding:12px 16px;animation:entree .35s ease both;animation-delay:calc(var(--i,0)*40ms)}
+.mission+.mission{border-top:1px solid var(--ln)}
+.mission-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.jauge{height:10px;border-radius:5px;background:var(--vi-soft);overflow:hidden}.jauge.grande{height:14px;border-radius:7px}
+.jauge i{display:block;height:100%;background:var(--vi);border-radius:inherit;transition:width .6s ease}
+.mission.finie .jauge i{background:#7BC11F}
+.mission.recuperee{opacity:.6}
+.mission-coffre{font-size:24px;filter:grayscale(.4)}
+.mission-ok{font-weight:700;color:#1E9E5A}
+.mission.finie:not(.recuperee) .btn{animation:rebond 1.6s ease infinite}
+.equipe{display:flex;flex-wrap:wrap;gap:6px}.equipe span{background:var(--vi-soft);border-radius:99px;padding:4px 10px;font-size:13px}
+.equipe span.moi{background:var(--vi);color:#fff}
+.mission-msg{animation:pop-msg .3s ease}
+.sans-anim .mission,.sans-anim .mission.finie .btn{animation:none}
