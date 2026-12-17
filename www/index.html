@@ -136,6 +136,8 @@
   <div class="card stack">
     <button class="row plat" data-go="avis"><span><b>Donner mon avis</b><span class="s">Un bug, une idée, une leçon pas claire : écris au développeur</span></span><span class="chev">›</span></button>
     <button class="row plat" data-go="confid"><span><b>Politique de confidentialité</b></span><span class="chev">›</span></button>
+    <a class="row plat" href="https://svgstudio.github.io/tuply-app/conditions.html" target="_blank" rel="noopener"><span><b>Conditions d'utilisation</b><span class="s">S'ouvre dans le navigateur</span></span><span class="chev">›</span></a>
+    <a class="row plat" href="https://svgstudio.github.io/tuply-app/mentions-legales.html" target="_blank" rel="noopener"><span><b>Mentions légales</b><span class="s">S'ouvre dans le navigateur</span></span><span class="chev">›</span></a>
   </div>
   <button class="link plain" id="reset">Tout recommencer à zéro</button>
   <p class="mu small centre" id="version">Tuply · version 1.1</p>
@@ -233,7 +235,7 @@
     <label class="field" id="c-pseudo-l"><span>Pseudo</span><input id="c-pseudo" maxlength="30" autocomplete="nickname" autocapitalize="off"></label>
     <label class="field" id="c-email-l"><span>E-mail</span><input id="c-email" type="email" autocomplete="email" autocapitalize="off" inputmode="email"></label>
     <label class="field"><span>Mot de passe (8 caractères au moins)</span><input id="c-mdp" type="password" autocomplete="new-password"></label>
-    <label class="check" id="c-accord-l"><input type="checkbox" id="c-accord"><span>J'ai lu la <a href="#" data-go="confid">politique de confidentialité</a>. Si j'ai moins de 15 ans, un parent est d'accord.</span></label>
+    <label class="check" id="c-accord-l"><input type="checkbox" id="c-accord"><span>J'accepte les <a href="https://svgstudio.github.io/tuply-app/conditions.html" target="_blank" rel="noopener">conditions d'utilisation</a> et j'ai lu la <a href="#" data-go="confid">politique de confidentialité</a>. Si j'ai moins de 15 ans, un parent est d'accord.</span></label>
     <div class="msg" id="c-msg" hidden></div>
     <button class="btn" id="c-go" type="submit">Créer mon compte</button>
     <button class="link plain" id="c-oubli" type="button" hidden>Mot de passe oublié ?</button>
@@ -248,25 +250,28 @@
   </div>
   <h1 class="title">Confidentialité</h1>
   <div class="card stack prose">
-    <p class="mu small">Dernière mise à jour : 16 décembre 2026</p>
+    <p class="mu small">Dernière mise à jour : 17 décembre 2026</p>
     <h3>Qui est responsable ?</h3>
-    <p>Tuply est éditée par [NOM DE L'ÉDITEUR À COMPLÉTER]. Contact : [ADRESSE E-MAIL À COMPLÉTER].</p>
+    <p>Tuply est éditée par la Junior Association SVG STUDIOS (Start Vidéo Game Studios) et développée par Natéo, avec l'aide de Claude, une intelligence artificielle d'Anthropic. Contact : tuply-app@protonmail.com.</p>
     <h3>Sans compte</h3>
     <p>Ta progression reste uniquement sur ton appareil (téléphone ou navigateur). Rien n'est envoyé sur internet. Le code Python que tu écris s'exécute sur ton appareil.</p>
     <h3>Avec un compte</h3>
-    <p>Nous gardons ton adresse e-mail, ton pseudo et ta progression (leçons, exercices, série, XP, badges). Ils servent uniquement à sauvegarder ta progression et à la retrouver sur un autre appareil.</p>
+    <p>Nous gardons ton adresse e-mail, ton mot de passe (chiffré), ton pseudo et ta progression (leçons, exercices, série, XP, badges). Ils servent uniquement à sauvegarder ta progression et à la retrouver sur un autre appareil.</p>
+    <h3>Avis envoyés</h3>
+    <p>Quand tu envoies un avis, nous gardons ton message, ta note, ton e-mail si tu l'as donné, la version de l'appli et le type d'appareil. Ils servent seulement à améliorer Tuply et à te répondre, et sont gardés au plus 2 ans.</p>
+    <h3>Accès test Tuply Plus</h3>
+    <p>Si tu entres un code d'accès test, nous gardons la date de chaque essai et, si l'accès est activé, ton e-mail, ton pseudo, la version de l'appli et le type d'appareil, au plus 2 ans.</p>
     <h3>Où sont les données ?</h3>
-    <p>Chez notre hébergeur Supabase, sur des serveurs situés dans l'Union européenne. Elles ne sont ni vendues, ni utilisées pour de la publicité.</p>
+    <p>Chez notre hébergeur Supabase, sur des serveurs situés à Francfort (Allemagne, Union européenne). La version web est hébergée par GitHub Pages. Les données ne sont ni vendues, ni utilisées pour de la publicité. Aucun outil de suivi.</p>
     <h3>Combien de temps ?</h3>
     <p>Tant que ton compte existe. Tu peux le supprimer à tout moment depuis Profil › Paramètres : ton e-mail, ton pseudo et ta sauvegarde en ligne sont alors effacés.</p>
     <h3>Notifications</h3>
     <p>Le rappel quotidien est programmé sur ton téléphone. Tu peux le couper dans Profil › Paramètres.</p>
-    <h3>Avis envoyés</h3>
-    <p>Quand tu envoies un avis, nous gardons ton message, ta note, ton e-mail si tu l'as donné, la version de l'appli et le type d'appareil. Ils servent seulement à améliorer Tuply et à te répondre.</p>
     <h3>Moins de 15 ans</h3>
-    <p>Si tu as moins de 15 ans, demande l'accord d'un parent avant de créer un compte.</p>
+    <p>Tuply est ouverte à tout le monde. Si tu as moins de 15 ans, demande l'accord d'un parent avant de créer un compte.</p>
     <h3>Tes droits</h3>
-    <p>Tu peux accéder à tes données, les corriger ou les effacer en nous écrivant à l'adresse ci-dessus. Tu peux aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+    <p>Tu peux accéder à tes données, les corriger, les effacer ou en recevoir une copie en écrivant à tuply-app@protonmail.com. Tu peux aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+    <p><a href="https://svgstudio.github.io/tuply-app/confidentialite.html" target="_blank" rel="noopener">Politique complète</a> · <a href="https://svgstudio.github.io/tuply-app/conditions.html" target="_blank" rel="noopener">Conditions d'utilisation</a> · <a href="https://svgstudio.github.io/tuply-app/mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a></p>
   </div>
 </section>
 

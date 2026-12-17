@@ -164,7 +164,7 @@ async function validerCompte(e) {
   if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Cette adresse e-mail n'est pas valide.");
   if (mdp.length < 8) return messageCompte("Le mot de passe doit faire au moins 8 caractères.");
   if (modeCompte === "creer" && !pseudo) return messageCompte("Choisis un pseudo (il peut être inventé).");
-  if (modeCompte === "creer" && !$("#c-accord").checked) return messageCompte("Lis et accepte la politique de confidentialité pour créer un compte.");
+  if (modeCompte === "creer" && !$("#c-accord").checked) return messageCompte("Accepte les conditions d'utilisation et la politique de confidentialité pour créer un compte.");
   const b = $("#c-go");
   b.disabled = true;
   try {
