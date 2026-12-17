@@ -47,10 +47,28 @@ const ETAT_VIDE = () => ({
   paliers: [],       // paliers de série déjà récompensés (en jours)
   bac: null,         // code du terrain de jeu
   plusDemo: false,   // aperçu de Tuply Plus (maquette, aucun paiement)
+  animations: true,  // transitions et petits mouvements
 });
 let st = ETAT_VIDE();
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) {}
 window.sonsActifs = () => st.sons !== false;
+// Animations : coupées si la personne l'a choisi, ou si son appareil demande moins de mouvement
+const animsOff = () => st.animations === false || matchMedia("(prefers-reduced-motion: reduce)").matches;
+const majAnims = () => document.documentElement.classList.toggle("sans-anim", animsOff());
+function anime(el, c) {
+  if (!el || animsOff()) return;
+  el.classList.remove(c);
+  void el.offsetWidth; // relance l'animation si elle vient de jouer
+  el.classList.add(c);
+  el.addEventListener("animationend", () => el.classList.remove(c), { once: true });
+}
+// Fait défiler un nombre jusqu'à sa valeur (écran de fin)
+function compter(el, fin, prefixe = "") {
+  if (animsOff() || !(fin > 0)) return (el.textContent = prefixe + fin);
+  const t0 = performance.now(), d = 700;
+  const pas = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = prefixe + Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas);
+}
 const son = (nom) => window.Sons && Sons.jouer(nom);
 const save = () => {
   try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {}
@@ -293,14 +311,17 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus"];
+const VUES = ["welcome", "level", "home", "module", "defis", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis"];
 const VUE_DOM = { defi: "ex", bac: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
   render(route);
 }
+let vueActuelle = null;
 function montrer(v) {
   VUES.forEach((x) => ($("#v-" + x).hidden = x !== v));
+  // Transition d'écran (pas quand on reste sur le même écran, par exemple d'une étape à l'autre)
+  if (v !== vueActuelle) { anime($("#v-" + v), "ecran-entre"); vueActuelle = v; }
   const tab = ["home", "defis", "profil"].includes(v);
   $("#nav").hidden = !tab;
   $$("#nav button").forEach((b) => (b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
@@ -309,9 +330,9 @@ function montrer(v) {
 function render(r) {
   if (!r || !(VUES.includes(r.v) || VUE_DOM[r.v])) r = { v: st.niveau === null ? "welcome" : "home" };
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
-     defis: vueDefis, profil: vueProfil, lesson: () => vueLecon(r.m, r.l), ex: () => vueExercice(r.m, r.l, r.e),
+     defis: vueDefis, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
-     serie: vueSerie, plus: vuePlus, bac: vueBac })[r.v]();
+     serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis })[r.v]();
 }
 addEventListener("popstate", (e) => render(e.state));
 
@@ -445,7 +466,14 @@ function vueProfil() {
     : `<b>Passe à Tuply Plus</b><span>Plus de gels de série, défis à volonté, statistiques détaillées.</span>`;
   $("#p-stats30-box").hidden = !st.plusDemo;
   if (st.plusDemo) $("#p-stats30").innerHTML = statsXp30();
+}
+
+/* ---------- Paramètres ---------- */
+function vueParams() {
+  montrer("params");
   $("#sons-on").checked = st.sons !== false;
+  $("#anim-on").checked = st.animations !== false;
+  $("#prm-plus").textContent = st.plusDemo ? "Aperçu actif sur cet appareil" : "Découvrir l'offre et l'aperçu";
   $$("#objectifs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.obj === st.objectif ? "true" : "false"));
   $("#rappel-bloc").hidden = !natif; // pas de rappel dans la version web
   $("#rappel-on").checked = st.rappel.actif;
@@ -509,30 +537,83 @@ function demarrer(mi, li) {
 }
 function barre(etape, total) { $$(".lesson-bar").forEach((b) => (b.style.width = ((etape + 1) / (total + 1)) * 100 + "%")); }
 const exemples = new Map();
+// Texte d'une étape : `code` en ligne, **gras**, et retours à la ligne
+const fmt = (t) => esc(t || "").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+// Les étapes d'une leçon (les anciennes leçons n'ont qu'une explication et un exemple)
+const etapesDe = (l) => l.etapes || [{ texte: l.explication, code: l.exemple }];
+const nbEtapes = (l) => etapesDe(l).length + l.exercices.length;
+function executerExemple(cle, code, out) {
+  if (exemples.has(cle)) return (out.textContent = exemples.get(cle));
+  out.innerHTML = '<span class="mu">Exécution…</span>';
+  Python.run(code).then((r) => {
+    const t = r.out + (r.err ? (r.out ? "\n" : "") + `${r.err.type}: ${r.err.msg}` : "");
+    exemples.set(cle, t);
+    if (out.isConnected) out.textContent = t;
+  });
+}
+function quizHtml(q, attr) {
+  return `<div class="quiz stack"><p class="q"><b>${fmt(q.question)}</b></p>` + (q.code ? `<pre class="code">${colorer(q.code)}</pre>` : "") +
+    `<div class="stack" role="radiogroup" aria-label="Réponses">` +
+    q.choix.map((c, i) => `<button class="choice" role="radio" aria-checked="false" ${attr}="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${fmt(c)}</span></button>`).join("") +
+    `</div><div class="msg" hidden></div></div>`;
+}
 
-function vueLecon(mi, li) {
+function vueLecon(mi, li, s = 0) {
   const l = demarrer(mi, li);
   if (!l) return go({ v: "home" }, true);
+  const E = etapesDe(l);
+  s = Math.max(0, Math.min(+s || 0, E.length - 1));
+  const e = E[s], dernier = s === E.length - 1;
   montrer("lesson");
-  barre(0, l.exercices.length + 1);
+  barre(s, nbEtapes(l));
   $("#l-k").textContent = `${nomModule(mi)} · Leçon ${li + 1}`;
   $("#l-t").textContent = l.titre;
-  $("#l-x").textContent = l.explication;
-  $("#l-ex").innerHTML = colorer(l.exemple);
-  $("#l-r").hidden = !l.retenir;
-  $("#l-r").innerHTML = `<b>À retenir${NB}:</b> ${esc(l.retenir || "")}`;
-  const out = $("#l-out");
-  if (exemples.has(l.id)) out.textContent = exemples.get(l.id);
-  else {
-    out.innerHTML = '<span class="mu">Exécution…</span>';
-    Python.run(l.exemple).then((r) => {
-      const t = r.out + (r.err ? (r.out ? "\n" : "") + `${r.err.type}: ${r.err.msg}` : "");
-      exemples.set(l.id, t);
-      if (L && L.m === mi && L.l === li && !$("#v-lesson").hidden) out.textContent = t;
-    });
+  $("#l-pts").innerHTML = E.map((_, i) => `<i class="${i < s ? "fait" : i === s ? "cur" : ""}"></i>`).join("") + `<span>Étape ${s + 1} sur ${E.length}</span>`;
+  const box = $("#l-step");
+  box.innerHTML = (e.texte ? `<p class="etape-txt">${fmt(e.texte)}</p>` : "") +
+    (e.code ? `<pre class="code">${colorer(e.code)}</pre>` + (e.sortie === false ? "" : `<div class="panel"><div class="lbl">Résultat</div><pre class="l-out"></pre></div>`) : "") +
+    (e.astuce ? `<div class="astuce">${fmt(e.astuce)}</div>` : "") +
+    (e.quiz ? quizHtml(e.quiz, "data-lchoice") : "") +
+    (dernier && l.retenir ? `<div class="retenir"><b>À retenir${NB}:</b> ${fmt(l.retenir)}</div>` : "");
+  anime(box, "entre");
+  if (e.code && e.sortie !== false) executerExemple(`${l.id}#${s}`, e.code, $(".l-out", box));
+  const cleQuiz = `${l.id}#${s}`;
+  L.quiz = L.quiz || new Set();
+  if (e.quiz && L.quiz.has(cleQuiz)) {
+    const b = $(`[data-lchoice="${e.quiz.bonne}"]`, box);
+    b.classList.add("good"); b.setAttribute("aria-checked", "true");
+    $$("[data-lchoice]", box).forEach((c) => (c.disabled = true));
   }
-  $("#l-go").textContent = l.exercices.length ? "À toi de jouer" : "Terminer la leçon";
-  $("#l-go").onclick = () => (l.exercices.length ? go({ v: "ex", m: mi, l: li, e: 0 }, true) : terminer());
+  const go_ = $("#l-go");
+  go_.disabled = !!e.quiz && !L.quiz.has(cleQuiz);
+  go_.textContent = !dernier ? "Continuer" : l.exercices.length ? "À toi de jouer" : "Terminer la leçon";
+  go_.onclick = () => {
+    son("tap");
+    if (!dernier) go({ v: "lesson", m: mi, l: li, s: s + 1 }, true);
+    else if (l.exercices.length) go({ v: "ex", m: mi, l: li, e: 0 }, true);
+    else terminer();
+  };
+}
+// Mini-question au milieu d'une leçon : pas d'XP, on peut réessayer
+function choixEtape(t) {
+  const r = history.state || {}, l = P.modules[r.m] && P.modules[r.m].lecons[r.l];
+  const e = l && etapesDe(l)[Math.max(0, +r.s || 0)];
+  if (!e || !e.quiz) return;
+  const q = e.quiz, i = +t.dataset.lchoice, box = $("#l-step"), m = $(".quiz .msg", box);
+  if (i === q.bonne) {
+    t.classList.add("good"); t.setAttribute("aria-checked", "true");
+    $$("[data-lchoice]", box).forEach((c) => (c.disabled = true));
+    L.quiz.add(`${l.id}#${+r.s || 0}`);
+    m.className = "msg ok"; m.innerHTML = `<div><b>Exact${NB}!</b>${q.explication ? `<span class="sub">${fmt(q.explication)}</span>` : ""}</div>`;
+    m.hidden = false;
+    son("ok"); anime(t, "rebond");
+    $("#l-go").disabled = false;
+  } else {
+    t.classList.add("bad"); t.disabled = true;
+    m.className = "msg ko"; m.innerHTML = `<div><b>Pas tout à fait.</b><span class="sub">${q.aide ? fmt(q.aide) : "Relis l'étape et essaie une autre réponse."}</span></div>`;
+    m.hidden = false;
+    son("ko"); anime(t, "secoue");
+  }
 }
 
 /* ---------- Exercice ---------- */
@@ -551,7 +632,7 @@ function vueExercice(mi, li, ei) {
   const cle = `${l.id}#${ei}`;
   afficherExercice(ex, {
     kicker: `Exercice ${ei + 1} sur ${l.exercices.length}`,
-    etape: [ei + 1, l.exercices.length + 1],
+    etape: [etapesDe(l).length + ei, nbEtapes(l)],
     rate: () => aReviser(cle),
     reussi(propre) {
       if (propre) L.propres.add(ei);
@@ -577,16 +658,35 @@ function afficherExercice(ex, ctx) {
   $("#e-next").hidden = true;
   $("#e-actions").hidden = false;
   $("#hints").innerHTML = "";
-  const qcm = ex.type === "qcm";
-  $("#e-code").hidden = qcm;
+  const qcm = ex.type === "qcm", code = !ex.type || ex.type === "code";
+  $("#e-code").hidden = !code;
   $("#e-qcm").hidden = !qcm;
-  $("#run").hidden = qcm;
+  $("#e-trous").hidden = ex.type !== "trous";
+  $("#e-ordre").hidden = ex.type !== "ordre";
+  $("#run").hidden = !code;
+  $("#e-actions").classList.toggle("seul", !code);
   if (qcm) {
     $("#e-q").innerHTML = esc(ex.question);
     $("#e-qcm").innerHTML = (ex.code ? `<pre class="code">${colorer(ex.code)}</pre>` : "") +
       `<div class="stack" role="radiogroup" aria-label="Réponses">` +
       ex.choix.map((c, i) => `<button class="choice" role="radio" aria-checked="false" data-choice="${i}"><span class="l">${"ABCDEF"[i]}</span><span>${esc(c)}</span></button>`).join("") + "</div>";
     $("#check").disabled = true;
+    majIndices();
+  } else if (ex.type === "trous") {
+    $("#e-q").textContent = ex.consigne;
+    let n = 0;
+    $("#e-trous").innerHTML = `<pre class="code trous">${ex.code.split("___").map((bout, i) => colorer(bout) +
+      (i < ex.reponses.length ? `<input class="trou" data-trou="${n++}" size="${Math.max(3, ...[].concat(ex.reponses[i]).map((x) => x.length)) + 1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Trou ${i + 1}">` : "")).join("")}</pre>` +
+      `<div class="panel" hidden><div class="lbl">Console</div><pre class="t-out"></pre></div>`;
+    $("#check").disabled = false;
+    majIndices();
+  } else if (ex.type === "ordre") {
+    $("#e-q").textContent = ex.consigne;
+    X.pose = [];
+    X.pioche = melanger(ex.lignes.map((t, i) => i), ex.lignes.join("|"));
+    if (X.pioche.every((v, i) => v === i)) X.pioche.reverse();
+    dessinerOrdre();
+    majIndices();
   } else {
     $("#e-q").textContent = ex.consigne;
     $("#src").value = ex.depart || "";
@@ -661,9 +761,9 @@ async function executer(valider) {
 }
 
 function majIndices() {
-  const ex = X.ex, total = (ex.indices || []).length + (ex.solution ? 1 : 0), b = $("#hint-btn");
+  const ex = X.ex, total = (ex.indices || []).length + (solutionDe(ex) ? 1 : 0), b = $("#hint-btn");
   b.hidden = X.indices >= total || X.reussi;
-  const estSolution = X.indices === total - 1 && ex.solution;
+  const estSolution = X.indices === total - 1 && solutionDe(ex);
   b.textContent = estSolution ? `Voir la solution (${total} sur ${total})` : `Besoin d'un indice${NB}? (${X.indices + 1} sur ${total})`;
 }
 function montrerIndice() {
@@ -673,12 +773,69 @@ function montrerIndice() {
   else {
     X.aide = true;
     X.ctx.rate && X.ctx.rate();
-    d.innerHTML = `<b>Solution</b><pre>${colorer(ex.solution)}</pre><button class="link">Mettre dans l'éditeur</button>`;
-    $("button", d).onclick = () => { $("#src").value = ex.solution; majEditeur(); };
+    d.innerHTML = `<b>Solution</b><pre>${colorer(solutionDe(ex))}</pre>` + (ex.type === "qcm" ? "" : `<button class="link">${ex.type === "trous" || ex.type === "ordre" ? "Remplir avec la solution" : "Mettre dans l'éditeur"}</button>`);
+    const b = $("button", d);
+    if (b) b.onclick = () => {
+      if (ex.type === "trous") $$(".trou").forEach((t, i) => (t.value = [].concat(ex.reponses[i])[0]));
+      else if (ex.type === "ordre") { X.pose = ex.lignes.map((_, i) => i); X.pioche = []; dessinerOrdre(); }
+      else { $("#src").value = ex.solution; majEditeur(); }
+    };
   }
   $("#hints").append(d);
   X.indices++;
   majIndices();
+}
+
+// Solution affichée en dernier indice, selon le genre d'exercice
+function solutionDe(ex) {
+  if (ex.type === "trous") { let i = 0; return ex.code.replace(/___/g, () => [].concat(ex.reponses[i++])[0]); }
+  if (ex.type === "ordre") return ex.lignes.join("\n");
+  return ex.type === "qcm" ? "" : ex.solution;
+}
+// Code à trous : on compare aux réponses prévues (espaces et guillemets ignorés), sinon on exécute pour comparer l'affichage
+const normTrou = (t) => t.replace(/\s+/g, "").replace(/'/g, '"');
+async function validerTrous() {
+  const ex = X.ex, champs = $$(".trou"), vals = champs.map((c) => c.value);
+  if (vals.some((v) => !v.trim())) return dire("Il reste un trou à remplir.", "ko");
+  const bons = vals.map((v, i) => [].concat(ex.reponses[i]).some((r) => normTrou(r) === normTrou(v)));
+  if (bons.every(Boolean)) return champs.forEach((c) => c.classList.add("ok")), reussir(ex.explication);
+  if (ex.attendu != null) {
+    let i = 0;
+    const code = ex.code.replace(/___/g, () => vals[i++]);
+    $("#check").disabled = true;
+    const r = await Python.run(code);
+    $("#check").disabled = false;
+    if (X.ex !== ex) return;
+    const p = $("#e-trous .panel");
+    p.hidden = false;
+    $(".t-out", p).textContent = r.out + (r.err ? (r.out ? "\n" : "") + `${r.err.type}: ${r.err.msg}` : "");
+    if (!r.err && !r.timeout && norm(r.out) === norm(ex.attendu)) return champs.forEach((c) => c.classList.add("ok")), reussir(ex.explication);
+  }
+  champs.forEach((c, i) => c.classList.toggle("ko", !bons[i]));
+  champs.filter((c, i) => !bons[i]).forEach((c) => anime(c, "secoue"));
+  echec();
+  dire("Pas tout à fait.", "ko", ex.attendu != null ? "Le programme n'affiche pas ce qui est demandé. Regarde les trous en rouge." : "Regarde les trous en rouge.");
+}
+// Lignes dans l'ordre : on touche une ligne pour la poser, on touche une ligne posée pour la retirer
+function dessinerOrdre() {
+  const ex = X.ex, ligne = (i, o) => `<button class="ligne" data-${o}="${i}">${colorer(ex.lignes[i]).replace(/^( +)/, (m) => "&nbsp;".repeat(m.length))}</button>`;
+  $("#e-ordre").innerHTML = `<div class="ordre-zone code">${X.pose.length ? X.pose.map((i) => ligne(i, "pose")).join("") : '<span class="mu small">Touche les lignes dans le bon ordre.</span>'}</div>
+    <div class="ordre-pioche">${X.pioche.map((i) => ligne(i, "pioche")).join("")}</div>`;
+  $$("#e-ordre [data-pioche]").forEach((b) => (b.onclick = () => { son("tap"); X.pioche = X.pioche.filter((x) => x !== +b.dataset.pioche); X.pose.push(+b.dataset.pioche); dessinerOrdre(); }));
+  $$("#e-ordre [data-pose]").forEach((b) => (b.onclick = () => { if (X.reussi) return; son("tap"); X.pose = X.pose.filter((x) => x !== +b.dataset.pose); X.pioche.push(+b.dataset.pose); dessinerOrdre(); }));
+  $("#check").disabled = !!X.pioche.length;
+}
+async function validerOrdre() {
+  const ex = X.ex, z = $(".ordre-zone");
+  if (X.pose.every((v, i) => v === i) || ex.lignes.join("\n") === X.pose.map((i) => ex.lignes[i]).join("\n")) return z.classList.add("ok"), reussir(ex.explication);
+  if (ex.attendu != null) {
+    const r = await Python.run(X.pose.map((i) => ex.lignes[i]).join("\n"));
+    if (X.ex !== ex) return;
+    if (!r.err && !r.timeout && norm(r.out) === norm(ex.attendu)) return z.classList.add("ok"), reussir(ex.explication);
+  }
+  echec();
+  anime(z, "secoue");
+  dire("Pas dans le bon ordre.", "ko", "Touche une ligne posée pour la retirer, puis réessaie.");
 }
 
 function validerQcm() {
@@ -735,7 +892,7 @@ function vueFin(r) {
     $("#d-ex").textContent = `${r.propres}/${l.exercices.length}`;
     nx = suivante(r.m, r.l);
   }
-  $("#d-xp").textContent = "+" + (r.gain || 0);
+  compter($("#d-xp"), r.gain || 0, "+");
   const a = annonce || {};
   annonce = null;
   const cartes = [];
@@ -971,7 +1128,7 @@ function statsXp30() {
 
 /* ---------- Confettis ---------- */
 function confettis() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (animsOff()) return;
   const box = document.createElement("div"), couleurs = ["#5B4BFF", "#C6F432", "#14162B", "#FF8A3D", "#9C92FF"];
   box.className = "confettis";
   for (let i = 0; i < 60; i++) {
@@ -986,6 +1143,53 @@ function confettis() {
 
 /* ---------- Réglages : sons et objectif ---------- */
 $("#sons-on").onchange = (e) => { st.sons = e.target.checked; save(); son("ok"); };
+$("#anim-on").onchange = (e) => { st.animations = e.target.checked; save(); majAnims(); };
+
+/* ---------- Avis pour le développeur ---------- */
+const AVIS = { type: null, note: null };
+function vueAvis() {
+  montrer("avis");
+  AVIS.type = null; AVIS.note = null;
+  $$("[data-atype]").forEach((b) => b.setAttribute("aria-checked", "false"));
+  $$("[data-anote]").forEach((b) => b.classList.remove("on"));
+  $("#a-msg").value = "";
+  $("#a-retour").hidden = true;
+  $("#a-go").disabled = false;
+  const mail = window.emailCompte && window.emailCompte();
+  if (mail && !$("#a-email").value) $("#a-email").value = mail;
+}
+$("#a-type").onclick = (e) => {
+  const b = e.target.closest("[data-atype]");
+  if (!b) return;
+  AVIS.type = b.dataset.atype;
+  $$("[data-atype]").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+  son("tap");
+};
+$("#a-note").onclick = (e) => {
+  const b = e.target.closest("[data-anote]");
+  if (!b) return;
+  AVIS.note = +b.dataset.anote;
+  $$("[data-anote]").forEach((x) => x.classList.toggle("on", +x.dataset.anote <= AVIS.note));
+  anime(b, "rebond");
+  son("tap");
+};
+$("#a-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const m = $("#a-retour"), dire_ = (t, type) => { m.className = "msg " + type; m.textContent = t; m.hidden = false; };
+  const message = $("#a-msg").value.trim(), email = $("#a-email").value.trim();
+  if (!AVIS.type) return dire_("Choisis d'abord le sujet de ton message.", "ko");
+  if (message.length < 3) return dire_("Écris quelques mots pour expliquer.", "ko");
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return dire_("Cette adresse e-mail ne semble pas valide.", "ko");
+  if (!window.envoyerAvis) return dire_("L'envoi d'avis n'est pas activé dans cette version de Tuply.", "ko");
+  $("#a-go").disabled = true;
+  const err = await window.envoyerAvis({ type: AVIS.type, note: AVIS.note, message, contact: email || null,
+    version: $("#version").textContent.replace(/^.*version\s*/, ""), plateforme: natif ? "android" : "web" });
+  $("#a-go").disabled = false;
+  if (err) return dire_(err, "ko");
+  dire_("Merci ! Ton avis a bien été envoyé.", "ok");
+  son("badge");
+  $("#a-msg").value = "";
+};
 $("#objectifs").onclick = (e) => {
   const b = e.target.closest("[data-obj]");
   if (!b) return;
@@ -1046,7 +1250,7 @@ TOUCHES.forEach(([lib, txt]) => {
 
 /* ---------- Clics ---------- */
 $("#run").onclick = () => executer(false);
-$("#check").onclick = () => (X.ex.type === "qcm" ? validerQcm() : executer(true));
+$("#check").onclick = () => (X.ex.type === "qcm" ? validerQcm() : X.ex.type === "trous" ? validerTrous() : X.ex.type === "ordre" ? validerOrdre() : executer(true));
 $("#e-next").onclick = () => X.ctx.suite();
 $("#hint-btn").onclick = montrerIndice;
 $("#reset").onclick = (e) => {
@@ -1059,7 +1263,7 @@ $("#reset").onclick = (e) => {
 };
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-go],[data-lvl],[data-mod],[data-lesson],[data-tab],[data-back],[data-close],[data-choice]");
+  const t = e.target.closest("[data-go],[data-lvl],[data-mod],[data-lesson],[data-tab],[data-back],[data-close],[data-choice],[data-lchoice]");
   if (!t) return;
   if (t.tagName === "A") e.preventDefault();
   const d = t.dataset;
@@ -1075,6 +1279,7 @@ document.addEventListener("click", (e) => {
   else if (d.tab) go({ v: d.tab }, true);
   else if ("back" in d) retour();
   else if ("close" in d) sortir();
+  else if (d.lchoice != null && !t.disabled) choixEtape(t);
   else if (d.choice != null && !t.disabled) {
     $$("[data-choice]").forEach((c) => c.setAttribute("aria-checked", c === t ? "true" : "false"));
     X.choix = +d.choice;
@@ -1090,7 +1295,11 @@ function sortir() {
 // Retour arrière : flèche de l'application et bouton retour d'Android
 function retour() {
   const s = history.state || {};
-  if (s.v === "ex") go(s.e > 0 ? { v: "ex", m: s.m, l: s.l, e: s.e - 1 } : { v: "lesson", m: s.m, l: s.l }, true);
+  if (s.v === "ex") {
+    const l = P.modules[s.m] && P.modules[s.m].lecons[s.l];
+    go(s.e > 0 ? { v: "ex", m: s.m, l: s.l, e: s.e - 1 } : { v: "lesson", m: s.m, l: s.l, s: l ? etapesDe(l).length - 1 : 0 }, true);
+  }
+  else if (s.v === "lesson" && s.s > 0) go({ ...s, s: s.s - 1 }, true);
   else if (s.v === "home" || s.v === "welcome" || !s.v) { if (natif && Cap.Plugins.App) Cap.Plugins.App.exitApp(); }
   else if (s.v === "defis" || s.v === "profil" || s.v === "done") go({ v: "home" }, true);
   else if (s.v === "level" && st.niveau === null) go({ v: "welcome" }, true);
@@ -1099,6 +1308,8 @@ function retour() {
 if (natif && Cap.Plugins.App) Cap.Plugins.App.addListener("backButton", retour);
 
 /* ---------- Démarrage ---------- */
+majAnims();
+matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", majAnims);
 Python.start();
 setTimeout(majWidget, 1500);
 $("#w-tupi").innerHTML = tupi("joie", "grand");

@@ -324,8 +324,8 @@ button.stat{border:0;font:inherit;color:inherit}
   #resume{grid-area:res}#v-home .bac-row{grid-area:bac}#parcours-title{grid-area:pt;align-self:end}#modules{grid-area:mods}
 
   /* Liste des leçons d'un module, compte, confidentialité, niveau : une colonne plus large */
-  #v-module,#v-compte,#v-confid,#v-level{display:flex;max-width:760px}
-  #v-module,#v-compte,#v-confid,#v-level{align-items:stretch}
+  #v-module,#v-compte,#v-confid,#v-level,#v-params,#v-avis{display:flex;max-width:760px}
+  #v-module,#v-compte,#v-confid,#v-level,#v-params,#v-avis{align-items:stretch}
   #v-module.with-nav,#v-compte.with-nav,#v-confid.with-nav{max-width:none;padding-left:max(48px,calc((100vw - 240px - 760px) / 2));padding-right:max(48px,calc((100vw - 240px - 760px) / 2))}
   #v-level{justify-content:center}
 
@@ -334,11 +334,10 @@ button.stat{border:0;font:inherit;color:inherit}
   #v-defis>.title{grid-area:t}#v-defis .a-intro{grid-area:p}#defis-jour{grid-area:card}#v-defis .stats{grid-area:stats}
 
   /* Profil */
-  #v-profil{grid-template-areas:"t t" "stats stats" "ch bh" "cc badges" "plus badges" "s30 badges" "rh badges" "rc badges" "niv badges" "conf badges" "reset badges" ". badges";
+  #v-profil{grid-template-areas:"t t" "stats stats" "plus bh" "s30 badges" "prm badges" ". badges";
     grid-template-rows:repeat(11,auto) 1fr}
-  #v-profil>.title{grid-area:t}#v-profil>.stats{grid-area:stats;grid-template-columns:repeat(6,1fr)}#plus-banner{grid-area:plus}
-  #p-stats30-box{grid-area:s30}#v-profil .a-ch{grid-area:ch}#compte-card{grid-area:cc}#v-profil .a-bh{grid-area:bh}#p-badges{grid-area:badges;grid-template-columns:repeat(4,1fr)}
-  #v-profil .a-rh{grid-area:rh}#v-profil .a-rc{grid-area:rc}#v-profil .a-niv{grid-area:niv}#v-profil .a-conf{grid-area:conf}#reset{grid-area:reset}
+  #v-profil>.titre-ligne{grid-area:t}#v-profil .a-prm{grid-area:prm}#v-profil>.stats{grid-area:stats;grid-template-columns:repeat(6,1fr)}#plus-banner{grid-area:plus}
+  #p-stats30-box{grid-area:s30}#v-profil .a-bh{grid-area:bh}#p-badges{grid-area:badges;grid-template-columns:repeat(4,1fr)}
   #p-stats30-box{display:flex;flex-direction:column;gap:12px}
 
   /* Série */
@@ -353,9 +352,10 @@ button.stat{border:0;font:inherit;color:inherit}
   #v-plus .a-offres{grid-area:offres}#plus-go{grid-area:go}#plus-msg{grid-area:msg}#v-plus .a-demo{grid-area:demo}#v-plus .a-note{grid-area:note}
 
   /* Leçon : explication à gauche, code et résultat à droite */
-  #v-lesson{grid-template-areas:"bar bar" "k k" "t t" "x ex" "r out" "go out" ". out";grid-template-rows:repeat(6,auto) 1fr}
-  #v-lesson>.bar-top{grid-area:bar}#l-k{grid-area:k}#l-t{grid-area:t}#l-x{grid-area:x;font-size:17px}#l-ex{grid-area:ex}
-  #v-lesson>.panel{grid-area:out}#l-r{grid-area:r}#l-go{grid-area:go}
+  #v-lesson{display:flex;max-width:820px}
+  #v-lesson.with-nav{max-width:none}
+  #l-go{align-self:flex-end;min-width:260px}
+  .etape-txt{font-size:18px}
 
   /* Exercice : consigne et boutons à gauche, éditeur et console à droite */
   #v-ex{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
@@ -379,3 +379,80 @@ button.stat{border:0;font:inherit;color:inherit}
   #v-welcome .title{grid-area:title}#v-welcome>.mu{grid-area:p}#v-welcome>.btn{grid-area:btn;max-width:360px}
   #v-welcome .tupi.grand{width:300px}
 }
+
+/* ---------- Leçon pas à pas ---------- */
+.etapes-pts{display:flex;align-items:center;gap:6px}
+.etapes-pts i{width:22px;height:6px;border-radius:3px;background:var(--ln);transition:background .3s,width .3s}
+.etapes-pts i.fait{background:var(--vi)}
+.etapes-pts i.cur{background:var(--vi);width:34px}
+.etapes-pts span{margin-left:6px;font-size:13px;color:var(--mu);font-weight:600}
+.etape{gap:14px}
+.etape-txt{font-size:17px;line-height:1.6}
+.etape-txt code,.retenir code,.astuce code,.quiz code,.msg code,.consigne code{font:500 .92em var(--mono);background:var(--vi-soft);color:#3A2EC8;border-radius:6px;padding:1px 5px}
+.astuce{background:#fff;border-left:4px solid var(--vi);border-radius:12px;padding:12px 14px;font-size:15px}
+.astuce::before{content:"Astuce · ";font-weight:700;color:var(--vi)}
+.quiz{background:#fff;border-radius:var(--r);padding:16px;gap:12px}
+.quiz .choice{background:var(--bg)}
+.quiz .q::before{content:"Vérifie · ";color:var(--vi);font-weight:700}
+
+/* ---------- Code à trous ---------- */
+pre.code.trous{white-space:pre-wrap;line-height:2.1}
+.trou{font:500 15px var(--mono);background:#2A2D52;color:#fff;border:2px dashed #8E86FF;border-radius:8px;padding:2px 6px;margin:0 2px;min-width:3ch;max-width:100%}
+.trou:focus{outline:none;border-style:solid;border-color:var(--li)}
+.trou.ok{border:2px solid var(--li);background:#33461A}
+.trou.ko{border:2px solid #FF8A8A;background:#4A2230}
+
+/* ---------- Lignes à remettre dans l'ordre ---------- */
+.ordre-zone{min-height:110px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r);padding:12px;transition:box-shadow .3s}
+.ordre-zone.ok{box-shadow:0 0 0 3px var(--li)}
+.ordre-pioche{display:flex;flex-direction:column;gap:8px}
+.ligne{font:500 14px/1.5 var(--mono);text-align:left;border:0;border-radius:12px;padding:10px 12px;white-space:pre}
+.ordre-pioche .ligne{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--ln);animation:entree .25s both}
+.ordre-zone .ligne{background:#262948;color:var(--code-ink);animation:entree .2s both}
+.ordre-pioche .ligne [class^=tk-]{filter:brightness(.62) saturate(1.4)}
+.pair.seul #run{display:none}
+
+/* ---------- Paramètres et avis ---------- */
+.titre-ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.icon.rond{background:#fff;border-radius:50%;width:46px;height:46px}
+.icon.rond svg,.row .dot svg{width:22px;height:22px}
+.row.plat{padding:10px 0;background:none;border-radius:0}
+.row.plat+.row.plat{border-top:1px solid var(--ln)}
+.chev{margin-left:auto;font-size:26px;color:var(--mu);line-height:1}
+.centre{text-align:center}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puces button{border:2px solid var(--ln);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.puces button[aria-checked=true]{border-color:var(--vi);background:var(--vi-soft)}
+.etoiles{display:flex;gap:6px}
+.etoiles button{border:0;background:none;font-size:34px;line-height:1;color:var(--ln);padding:2px;transition:color .2s,transform .2s}
+.etoiles button.on{color:#FFB800}
+textarea{font:inherit;width:100%;border:2px solid var(--ln);border-radius:14px;padding:12px 14px;background:#fff;resize:vertical}
+textarea:focus{outline:none;border-color:var(--vi)}
+
+/* ---------- Animations ---------- */
+.ecran-entre{animation:ecran .32s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ecran{from{opacity:0;transform:translateY(12px)}}
+.entre{animation:etape .35s cubic-bezier(.2,.8,.3,1) both}
+@keyframes etape{from{opacity:0;transform:translateX(26px)}}
+.rebond{animation:rebond .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rebond{40%{transform:scale(1.06)}}
+.secoue{animation:secoue .4s}
+@keyframes secoue{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.msg:not([hidden]){animation:pop-msg .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop-msg{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.btn,.row,.choice,.ligne,.puces button,.offre,.stat{transition:transform .12s,box-shadow .2s,border-color .2s,background .2s}
+.btn:active:not(:disabled),.row:active,.choice:active:not(:disabled),.ligne:active,.puces button:active{transform:scale(.97)}
+.progress i,.lesson-bar{transition:width .45s cubic-bezier(.2,.8,.3,1)}
+.ecran-entre .stack>.row,.ecran-entre .badges>.badge,.ecran-entre .stats>.stat,.ecran-entre .card{animation:entree .4s cubic-bezier(.2,.8,.3,1) both}
+.ecran-entre .stack>.row:nth-child(2),.ecran-entre .stats>.stat:nth-child(2),.ecran-entre .badges>.badge:nth-child(2){animation-delay:.04s}
+.ecran-entre .stack>.row:nth-child(3),.ecran-entre .stats>.stat:nth-child(3),.ecran-entre .badges>.badge:nth-child(3){animation-delay:.08s}
+.ecran-entre .stack>.row:nth-child(4),.ecran-entre .stats>.stat:nth-child(4),.ecran-entre .badges>.badge:nth-child(4){animation-delay:.12s}
+.ecran-entre .stack>.row:nth-child(5),.ecran-entre .stats>.stat:nth-child(5),.ecran-entre .badges>.badge:nth-child(5){animation-delay:.16s}
+.ecran-entre .stack>.row:nth-child(n+6),.ecran-entre .stats>.stat:nth-child(n+6),.ecran-entre .badges>.badge:nth-child(n+6){animation-delay:.2s}
+.tupi .yeux{animation:cligne 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cligne{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.choice.good{animation:rebond .45s cubic-bezier(.2,1.6,.4,1)}
+#d-xp{display:inline-block;animation:pop .5s .2s cubic-bezier(.2,1.5,.4,1) both}
+.new-badge,.annonce{animation:entree .45s cubic-bezier(.2,.8,.3,1) both}
+.annonce:nth-child(2){animation-delay:.1s}.annonce:nth-child(3){animation-delay:.2s}.annonce:nth-child(4){animation-delay:.3s}
+.sans-anim *,.sans-anim *::before,.sans-anim *::after{animation:none!important;transition:none!important}

@@ -46,7 +46,7 @@ window.tupi = (() => {
       <circle cx="88" cy="34" r="23" fill="${VI}"/>
       <path d="M68 44q20 12 40 0" fill="none" stroke="${VI_FONCE}" stroke-width="3" opacity=".35"/>
       <ellipse cx="72" cy="41" rx="4" ry="2.6" fill="${JOUE}" opacity=".8"/><ellipse cx="104" cy="41" rx="4" ry="2.6" fill="${JOUE}" opacity=".8"/>
-      ${yeux[h]}${bouche[h]}${extra[h] || ""}
+      <g class="yeux">${yeux[h]}</g>${bouche[h]}${extra[h] || ""}
     </svg>`;
   };
 })();

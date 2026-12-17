@@ -78,7 +78,8 @@
 
 <!-- Onglet Profil -->
 <section class="screen with-nav" id="v-profil" hidden>
-  <h1 class="title">Profil</h1>
+  <div class="titre-ligne a-pt"><h1 class="title">Profil</h1>
+    <button class="icon rond" data-go="params" aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
   <div class="stats">
     <div class="stat"><b id="p-xp"></b><span>XP</span></div>
     <button class="stat" data-go="serie"><b id="p-streak"></b><span>jours de série</span></button>
@@ -92,29 +93,79 @@
     <h2 class="h2">Tes 30 derniers jours <span class="tag-plus">Plus</span></h2>
     <div class="card stack" id="p-stats30"></div>
   </div>
-  <h2 class="h2 a-ch">Compte</h2>
-  <div class="card stack" id="compte-card"></div>
   <h2 class="h2 a-bh">Badges <span class="mu small" id="p-badges-n"></span></h2>
   <div class="badges" id="p-badges"></div>
-  <h2 class="h2 a-rh">Réglages</h2>
-  <div class="card stack a-rc">
-    <label class="switch"><span><b>Effets sonores</b><span class="s mu small">Un son quand tu réussis, te trompes ou finis une leçon.</span></span>
-      <input type="checkbox" id="sons-on" role="switch"></label>
+  <button class="row a-prm" data-go="params"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span><span><b>Paramètres</b><span class="s">Compte, sons, rappel, objectif, avis</span></span></button>
+</section>
+
+<!-- Paramètres : compte, réglages, avis -->
+<section class="screen" id="v-params" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <h1 class="title">Paramètres</h1>
+  <h2 class="h2">Compte</h2>
+  <div class="card stack" id="compte-card"></div>
+  <h2 class="h2">Apprentissage</h2>
+  <div class="card stack">
     <div><b>Objectif du jour</b><span class="s mu small" style="display:block">Le nombre d'XP à gagner chaque jour.</span></div>
     <div class="modes obj" id="objectifs" role="group" aria-label="Objectif du jour">
       <button type="button" data-obj="10">10 XP</button><button type="button" data-obj="20">20 XP</button>
       <button type="button" data-obj="30">30 XP</button><button type="button" data-obj="50">50 XP</button>
     </div>
-    <div id="rappel-bloc" class="stack">
+    <button class="row plat" data-go="level"><span><b>Changer de niveau</b><span class="s">Choisir à nouveau ton point de départ</span></span><span class="chev">›</span></button>
+    <button class="row plat" data-go="plus"><span><b>Tuply Plus</b><span class="s" id="prm-plus">Découvrir l'offre et l'aperçu</span></span><span class="chev">›</span></button>
+  </div>
+  <h2 class="h2">Sons et animations</h2>
+  <div class="card stack">
+    <label class="switch"><span><b>Effets sonores</b><span class="s mu small">Un son quand tu réussis, te trompes ou finis une leçon.</span></span>
+      <input type="checkbox" id="sons-on" role="switch"></label>
+    <label class="switch"><span><b>Animations</b><span class="s mu small">Transitions, confettis et petits mouvements de Tupi.</span></span>
+      <input type="checkbox" id="anim-on" role="switch"></label>
+  </div>
+  <div id="rappel-bloc">
+  <h2 class="h2">Rappel</h2>
+  <div class="card stack">
     <label class="switch"><span><b>Rappel quotidien</b><span class="s mu small">Une notification pour garder ta série.</span></span>
       <input type="checkbox" id="rappel-on" role="switch"></label>
     <label class="heure" id="rappel-heure-l"><span>Heure du rappel</span><input type="time" id="rappel-heure" value="18:00"></label>
     <p class="mu small" id="rappel-msg" hidden></p>
-    </div>
   </div>
-  <button class="btn alt a-niv" data-go="level">Changer de niveau</button>
-  <button class="link plain a-conf" data-go="confid">Politique de confidentialité</button>
+  </div>
+  <h2 class="h2">Aide et avis</h2>
+  <div class="card stack">
+    <button class="row plat" data-go="avis"><span><b>Donner mon avis</b><span class="s">Un bug, une idée, une leçon pas claire : écris au développeur</span></span><span class="chev">›</span></button>
+    <button class="row plat" data-go="confid"><span><b>Politique de confidentialité</b></span><span class="chev">›</span></button>
+  </div>
   <button class="link plain" id="reset">Tout recommencer à zéro</button>
+  <p class="mu small centre" id="version">Tuply · version 1.1</p>
+</section>
+
+<!-- Avis pour le développeur -->
+<section class="screen" id="v-avis" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <h1 class="title">Ton avis</h1>
+  <p class="mu">Ton message arrive directement au développeur de Tuply. Merci, ça aide vraiment à améliorer l'appli.</p>
+  <form class="stack" id="a-form" novalidate>
+    <div><b>C'est à propos de…</b></div>
+    <div class="puces" id="a-type" role="radiogroup" aria-label="Sujet">
+      <button type="button" role="radio" data-atype="bug" aria-checked="false">🐞 Un bug</button>
+      <button type="button" role="radio" data-atype="idee" aria-checked="false">💡 Une idée</button>
+      <button type="button" role="radio" data-atype="cours" aria-checked="false">📘 Un cours</button>
+      <button type="button" role="radio" data-atype="autre" aria-checked="false">💬 Autre chose</button>
+    </div>
+    <div><b>Ta note pour Tuply</b> <span class="mu small">(facultatif)</span></div>
+    <div class="etoiles" id="a-note" role="radiogroup" aria-label="Note sur 5">
+      <button type="button" data-anote="1" aria-label="1 sur 5">★</button><button type="button" data-anote="2" aria-label="2 sur 5">★</button><button type="button" data-anote="3" aria-label="3 sur 5">★</button><button type="button" data-anote="4" aria-label="4 sur 5">★</button><button type="button" data-anote="5" aria-label="5 sur 5">★</button>
+    </div>
+    <label class="field"><span>Ton message</span><textarea id="a-msg" rows="6" maxlength="2000" placeholder="Raconte-nous ce qui se passe, ou ce que tu aimerais voir dans Tuply."></textarea></label>
+    <label class="field"><span>Ton e-mail, si tu veux une réponse (facultatif)</span><input id="a-email" type="email" maxlength="200" autocomplete="email" autocapitalize="off" inputmode="email"></label>
+    <div class="msg" id="a-retour" hidden></div>
+    <button class="btn" id="a-go" type="submit">Envoyer</button>
+  </form>
+  <p class="mu small">On reçoit seulement ce que tu écris ici, ta note, la version de l'appli et le type d'appareil (téléphone ou navigateur).</p>
 </section>
 
 <!-- Série : semaine, gels, paliers, calendrier -->
@@ -209,9 +260,11 @@
     <h3>Où sont les données ?</h3>
     <p>Chez notre hébergeur Supabase, sur des serveurs situés dans l'Union européenne. Elles ne sont ni vendues, ni utilisées pour de la publicité.</p>
     <h3>Combien de temps ?</h3>
-    <p>Tant que ton compte existe. Tu peux le supprimer à tout moment depuis l'onglet Profil : ton e-mail, ton pseudo et ta sauvegarde en ligne sont alors effacés.</p>
+    <p>Tant que ton compte existe. Tu peux le supprimer à tout moment depuis Profil › Paramètres : ton e-mail, ton pseudo et ta sauvegarde en ligne sont alors effacés.</p>
     <h3>Notifications</h3>
-    <p>Le rappel quotidien est programmé sur ton téléphone. Tu peux le couper dans l'onglet Profil.</p>
+    <p>Le rappel quotidien est programmé sur ton téléphone. Tu peux le couper dans Profil › Paramètres.</p>
+    <h3>Avis envoyés</h3>
+    <p>Quand tu envoies un avis, nous gardons ton message, ta note, ton e-mail si tu l'as donné, la version de l'appli et le type d'appareil. Ils servent seulement à améliorer Tuply et à te répondre.</p>
     <h3>Moins de 15 ans</h3>
     <p>Si tu as moins de 15 ans, demande l'accord d'un parent avant de créer un compte.</p>
     <h3>Tes droits</h3>
@@ -228,12 +281,10 @@
   </div>
   <p class="mu small" id="l-k"></p>
   <h1 class="title" id="l-t"></h1>
-  <p id="l-x"></p>
-  <pre class="code" id="l-ex"></pre>
-  <div class="panel"><div class="lbl">Résultat</div><pre id="l-out" aria-live="polite"></pre></div>
-  <div class="retenir" id="l-r"></div>
+  <div class="etapes-pts" id="l-pts" aria-hidden="true"></div>
+  <div class="etape stack" id="l-step" aria-live="polite"></div>
   <div class="grow"></div>
-  <button class="btn" id="l-go">À toi de jouer</button>
+  <button class="btn" id="l-go">Continuer</button>
 </section>
 
 <!-- Exercice -->
@@ -253,13 +304,20 @@
       <div class="ed-area"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Ton code Python"></textarea></div>
     </div>
     <div class="panel"><div class="lbl">Console</div><pre id="console" aria-live="polite"></pre></div>
-    <div id="hints" class="stack"></div>
-    <button class="link" id="hint-btn"></button>
     <div class="keys" id="keys"></div>
   </div>
 
   <!-- QCM -->
   <div id="e-qcm" class="stack"></div>
+
+  <!-- Code à trous -->
+  <div id="e-trous" class="stack" hidden></div>
+
+  <!-- Lignes à remettre dans l'ordre -->
+  <div id="e-ordre" class="stack" hidden></div>
+
+  <div id="hints" class="stack"></div>
+  <button class="link" id="hint-btn"></button>
 
   <div class="msg" id="e-msg" hidden></div>
   <div class="grow"></div>
@@ -303,8 +361,17 @@
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="content/bases-python.js"></script>
+<script src="content/m1-premiers-pas.js"></script>
+<script src="content/m2-textes.js"></script>
+<script src="content/m3-decisions.js"></script>
+<script src="content/m4-boucles.js"></script>
+<script src="content/m5-listes.js"></script>
+<script src="content/m6-dictionnaires.js"></script>
+<script src="content/m7-fonctions.js"></script>
+<script src="content/m8-erreurs-fichiers.js"></script>
+<script src="content/m9-projet.js"></script>
 <script src="content/avances.js"></script>
-<script src="content/defis.js"></script>
+<script src="content/parcours.js"></script>
 <script src="sons.js"></script>
 <script src="mascotte.js"></script>
 <script src="app.js"></script>

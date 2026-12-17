@@ -45,3 +45,28 @@ $$;
 
 revoke all on function public.supprimer_mon_compte() from public, anon;
 grant execute on function public.supprimer_mon_compte() to authenticated;
+
+-- Avis envoyés depuis l'application (Paramètres › Donner mon avis).
+-- Tout le monde peut en envoyer, avec ou sans compte. Personne ne peut les relire par l'API :
+-- on les lit dans Supabase, Table Editor > avis.
+create table if not exists public.avis (
+  id bigint generated always as identity primary key,
+  cree timestamptz not null default now(),
+  type text not null check (type in ('bug', 'idee', 'cours', 'autre')),
+  note smallint check (note between 1 and 5),
+  message text not null check (char_length(message) between 3 and 2000),
+  contact text check (char_length(contact) <= 200),
+  version text check (char_length(version) <= 20),
+  plateforme text check (plateforme in ('android', 'web')),
+  user_id uuid references auth.users (id) on delete set null
+);
+
+revoke all on table public.avis from anon, authenticated;
+grant insert (type, note, message, contact, version, plateforme, user_id) on table public.avis to anon, authenticated;
+
+alter table public.avis enable row level security;
+
+drop policy if exists "envoyer un avis" on public.avis;
+create policy "envoyer un avis" on public.avis
+  for insert to anon, authenticated
+  with check (user_id is null or user_id = (select auth.uid()));

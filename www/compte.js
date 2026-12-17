@@ -74,7 +74,7 @@ async function synchroniser() {
   verifierBadges();
   // Rafraîchit l'écran affiché avec la progression fusionnée
   const v = (history.state || {}).v;
-  if (["home", "profil", "defis", "compte"].includes(v)) render(history.state);
+  if (["home", "profil", "defis", "compte", "params"].includes(v)) render(history.state);
 }
 // Appelé par save() dans app.js : on regroupe les envois
 window.apresSauvegarde = () => {
@@ -121,7 +121,7 @@ function vueCompte() {
   if (Compte.recuperation) return modeNouveauMdp();
   $("#c-email-l").hidden = false;
   $("#c-modes").hidden = false;
-  if (Compte.user) return go({ v: "profil" }, true);
+  if (Compte.user) return go({ v: "params" }, true);
   $("#c-info").textContent = "Un compte sert à retrouver ta progression si tu changes d'appareil (téléphone ou ordinateur). Il reste facultatif.";
   changerMode(modeCompte);
 }
@@ -157,7 +157,7 @@ async function validerCompte(e) {
     if (error) return messageCompte(erreurCompte(error));
     Compte.recuperation = false;
     $("#c-mdp").value = "";
-    go({ v: "profil" }, true);
+    go({ v: "params" }, true);
     return;
   }
   const email = $("#c-email").value.trim(), mdp = $("#c-mdp").value, pseudo = $("#c-pseudo").value.trim();
@@ -188,7 +188,7 @@ async function validerCompte(e) {
       if (error) throw error;
     }
     $("#c-mdp").value = "";
-    go({ v: "profil" }, true);
+    go({ v: "params" }, true);
   } catch (err) {
     messageCompte(erreurCompte(err));
   } finally {
@@ -202,7 +202,7 @@ async function motDePasseOublie() {
   messageCompte(error ? erreurCompte(error) : "Si un compte existe avec cette adresse, un e-mail pour changer le mot de passe vient d'être envoyé.", error ? "ko" : "info");
 }
 
-/* ---------- Carte « Compte » du profil ---------- */
+/* ---------- Carte « Compte » des paramètres ---------- */
 function majCarteCompte() {
   const c = $("#compte-card");
   if (!c) return;
@@ -238,6 +238,17 @@ function majCarteCompte() {
     p.insertAdjacentHTML("afterbegin", `<div class="msg info">Ton compte a été supprimé. Ta progression reste sur cet appareil.</div>`);
   };
 }
+
+/* ---------- Avis pour le développeur (table « avis ») ---------- */
+// Tout le monde peut envoyer un avis, avec ou sans compte. Personne ne peut relire les avis depuis l'appli.
+window.emailCompte = () => (Compte.user && Compte.user.email) || "";
+if (sb) window.envoyerAvis = async (a) => {
+  const { error } = await sb.from("avis").insert({ ...a, user_id: Compte.user ? Compte.user.id : null });
+  if (!error) return null;
+  if (error.code === "PGRST205" || error.code === "42P01") return "L'envoi des avis n'est pas encore prêt côté serveur (table « avis » manquante). Réessaie plus tard.";
+  if (error.code === "42501") return "Le serveur a refusé l'avis. Réessaie plus tard.";
+  return /fetch|network/i.test(error.message || "") ? "Pas de connexion internet. Réessaie quand tu seras connecté." : "L'envoi a échoué. Réessaie dans un moment.";
+};
 
 /* ---------- Proposition de compte en fin de leçon ---------- */
 window.proposerCompte = (r) => {

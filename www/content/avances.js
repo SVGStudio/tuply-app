@@ -17,8 +17,9 @@ window.TUPLY_AVANCES = {
           id: "plus-classes",
           titre: "Créer une classe",
           duree: 7,
-          explication: "Une classe est un modèle pour fabriquer des objets. La méthode __init__ s'exécute à la création de l'objet et range ses informations dans self.",
-          exemple: py`
+          notions: ["class"],
+          etapes: [
+            { texte: "Une classe est un modèle pour fabriquer des objets. La méthode __init__ s'exécute à la création de l'objet et range ses informations dans self.", code: py`
             class Chat:
                 def __init__(self, nom, age):
                     self.nom = nom
@@ -26,7 +27,9 @@ window.TUPLY_AVANCES = {
 
             minou = Chat("Minou", 3)
             print(minou.nom)
-            print(minou.age)`,
+            print(minou.age)` },
+            { texte: "Vérifie.", quiz: { question: "Dans minou = Chat(\"Minou\", 3), que vaut minou.age ?", choix: ["3", "\"Minou\"", "Chat"], bonne: 0, explication: "Le deuxième argument remplit age dans __init__.", aide: "Regarde l'ordre des paramètres de __init__." } }
+          ],
           retenir: "self désigne l'objet lui-même : self.nom est le nom de CE chat.",
           exercices: [
             {
@@ -96,8 +99,9 @@ window.TUPLY_AVANCES = {
           id: "plus-methodes",
           titre: "Les méthodes",
           duree: 7,
-          explication: "Une méthode est une fonction rangée dans une classe. Elle reçoit toujours self en premier : elle peut donc lire et modifier les informations de l'objet.",
-          exemple: py`
+          notions: ["pass"],
+          etapes: [
+            { texte: "Une méthode est une fonction rangée dans une classe. Elle reçoit toujours self en premier : elle peut donc lire et modifier les informations de l'objet.", code: py`
             class Compteur:
                 def __init__(self):
                     self.valeur = 0
@@ -108,7 +112,9 @@ window.TUPLY_AVANCES = {
             c = Compteur()
             c.ajouter()
             c.ajouter()
-            print(c.valeur)`,
+            print(c.valeur)` },
+            { texte: "Vérifie.", quiz: { question: "Comment appelle-t-on la méthode ajouter de l'objet c ?", choix: ["c.ajouter()", "ajouter(c)", "Compteur.ajouter"], bonne: 0, explication: "On appelle une méthode avec un point : objet.methode().", aide: "Relis le « À retenir »." } }
+          ],
           retenir: "on appelle une méthode avec un point : objet.methode().",
           exercices: [
             {
@@ -199,8 +205,9 @@ window.TUPLY_AVANCES = {
           id: "plus-heritage",
           titre: "L'héritage",
           duree: 8,
-          explication: "Une classe peut hériter d'une autre : elle récupère toutes ses méthodes, et peut en remplacer certaines. On écrit la classe parente entre parenthèses.",
-          exemple: py`
+          notions: [],
+          etapes: [
+            { texte: "Une classe peut hériter d'une autre : elle récupère toutes ses méthodes, et peut en remplacer certaines. On écrit la classe parente entre parenthèses.", code: py`
             class Animal:
                 def __init__(self, nom):
                     self.nom = nom
@@ -213,7 +220,9 @@ window.TUPLY_AVANCES = {
                     return "Miaou"
 
             felix = Chat("Félix")
-            print(felix.nom, "dit", felix.parler())`,
+            print(felix.nom, "dit", felix.parler())` },
+            { texte: "Vérifie.", quiz: { question: "Dans class Chat(Animal), qui est la classe parente ?", choix: ["Animal", "Chat", "Aucune"], bonne: 0, explication: "La classe entre parenthèses est le parent : Chat hérite d'Animal.", aide: "Le parent est écrit entre parenthèses." } }
+          ],
           retenir: "class Enfant(Parent) : l'enfant a tout ce qu'a le parent, en plus de ses propres méthodes.",
           exercices: [
             {
@@ -329,8 +338,9 @@ window.TUPLY_AVANCES = {
           id: "plus-projet-quiz",
           titre: "Projet : un quiz",
           duree: 8,
-          explication: "On assemble tout ce qu'on sait pour faire un vrai petit programme : une liste de questions, une boucle, un score. Ici les réponses du joueur sont déjà écrites dans une liste.",
-          exemple: py`
+          notions: [],
+          etapes: [
+            { texte: "On assemble tout ce qu'on sait pour faire un vrai petit programme : une liste de questions, une boucle, un score. Ici les réponses du joueur sont déjà écrites dans une liste.", code: py`
             questions = [("2 + 2 ?", "4"), ("Capitale de la France ?", "Paris")]
             reponses = ["4", "Lyon"]
             score = 0
@@ -338,7 +348,9 @@ window.TUPLY_AVANCES = {
                 q, bonne = questions[i]
                 if reponses[i] == bonne:
                     score += 1
-            print("Score :", score, "/", len(questions))`,
+            print("Score :", score, "/", len(questions))` },
+            { texte: "Vérifie.", quiz: { question: "Dans l'exemple, quel score est affiché ?", choix: ["1 / 2", "2 / 2", "0 / 2"], bonne: 0, explication: "Seule la réponse 4 est juste : Lyon n'est pas la capitale.", aide: "Compare chaque réponse à la bonne." } }
+          ],
           retenir: "un projet, c'est des petites briques connues mises bout à bout.",
           exercices: [
             {
@@ -400,13 +412,16 @@ window.TUPLY_AVANCES = {
           id: "plus-projet-budget",
           titre: "Projet : un budget",
           duree: 8,
-          explication: "Un dictionnaire est parfait pour suivre des dépenses par catégorie. On additionne, on compare, et on affiche un bilan clair.",
-          exemple: py`
+          notions: [],
+          etapes: [
+            { texte: "Un dictionnaire est parfait pour suivre des dépenses par catégorie. On additionne, on compare, et on affiche un bilan clair.", code: py`
             depenses = {"courses": 45, "sorties": 20, "transport": 15}
             total = sum(depenses.values())
             print("Total :", total, "€")
             for cat, montant in depenses.items():
-                print(cat, ":", montant)`,
+                print(cat, ":", montant)` },
+            { texte: "Vérifie.", quiz: { question: "Dans l'exemple, quel total est affiché ?", choix: ["80 €", "45 €", "3 €"], bonne: 0, explication: "45 + 20 + 15 = 80.", aide: "Additionne les trois valeurs." } }
+          ],
           retenir: "sum(d.values()) additionne toutes les valeurs d'un dictionnaire.",
           exercices: [
             {
@@ -468,8 +483,9 @@ window.TUPLY_AVANCES = {
           id: "plus-projet-jeu",
           titre: "Projet : le nombre mystère",
           duree: 9,
-          explication: "Le jeu : deviner un nombre, avec « plus grand » ou « plus petit » à chaque essai. Les essais du joueur sont déjà dans une liste, et la boucle s'arrête dès qu'il trouve.",
-          exemple: py`
+          notions: [],
+          etapes: [
+            { texte: "Le jeu : deviner un nombre, avec « plus grand » ou « plus petit » à chaque essai. Les essais du joueur sont déjà dans une liste, et la boucle s'arrête dès qu'il trouve.", code: py`
             mystere = 42
             essais = [50, 30, 42]
             for n in essais:
@@ -479,7 +495,9 @@ window.TUPLY_AVANCES = {
                     print(n, ": plus petit")
                 else:
                     print(n, ": gagné !")
-                    break`,
+                    break` },
+            { texte: "Vérifie.", quiz: { question: "Dans l'exemple, combien de lignes sont affichées ?", choix: ["3", "2", "1"], bonne: 0, explication: "50 (plus petit), 30 (plus grand), puis 42 : gagné, et break.", aide: "Suis chaque essai." } }
+          ],
           retenir: "break arrête la boucle tout de suite, dès que c'est gagné.",
           exercices: [
             {

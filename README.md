@@ -22,7 +22,7 @@ Python tourne **directement dans le téléphone** (Pyodide), sans serveur et mê
 
 ### Ce qu'on y trouve
 
-- **Un parcours complet** : 7 modules, 31 leçons, 74 exercices (code et QCM), des « Bases de Python » jusqu'à un mini-projet final.
+- **Un parcours complet, pas à pas** : 9 modules, 49 leçons découpées en étapes avec quiz, 147 exercices (code, QCM, textes à trous, lignes à remettre dans l'ordre), 58 défis, des « Bases de Python » jusqu'à un mini-projet final.
 - **Un éditeur de code** pensé pour le téléphone : coloration, numéros de ligne, indentation automatique, touches rapides (`Tab`, `:`, `(`, `"`…).
 - **Des messages d'erreur expliqués** simplement (par exemple « As-tu oublié le return ? »).
 - **Des défis chaque jour** : « prédis le résultat » et « corrige le bug », plus des révisions espacées des exercices ratés.
@@ -79,8 +79,10 @@ Sans configuration, l'app fonctionne entièrement en mode invité.
 
 | Fichier | Rôle |
 | --- | --- |
-| `www/content/bases-python.js` | Le contenu : modules, leçons, exercices, QCM, indices (mode d'emploi en haut du fichier). |
-| `www/content/defis.js` | Les défis de l'onglet Défis, débloqués leçon par leçon. |
+| `www/content/bases-python.js` | Mode d'emploi du format des leçons (étapes, quiz, exercices code, qcm, trous, ordre). |
+| `www/content/m1-…js` à `m9-…js` | Un fichier par module : leçons pas à pas, exercices et défis. |
+| `www/content/avances.js` | Les modules avancés Tuply Plus. |
+| `www/content/parcours.js` | Assemble le parcours et la liste des défis. |
 | `www/index.html` | Les écrans de l'application. |
 | `www/styles.css` | Couleurs, polices et mises en page. |
 | `www/app.js` | La logique : navigation, progression, série, XP, badges, défis, révisions, rappel, éditeur, correction. |
