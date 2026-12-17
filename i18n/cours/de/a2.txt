@@ -1,0 +1,219 @@
+@ titre
+Geführte Projekte
+@ sujet
+Quiz, Budget, Zahlenspiel
+@ lecons.0.titre
+Projekt: ein Quiz
+@ lecons.0.etapes.0.texte
+Wir setzen alles, was wir wissen, zu einem echten kleinen Programm zusammen: eine Liste von Fragen, eine Schleife, ein Punktestand. Hier stehen die Antworten des Spielers schon in einer Liste.
+@ lecons.0.etapes.0.code
+fragen = [("2 + 2?", "4"), ("Hauptstadt von Frankreich?", "Paris")]
+antworten = ["4", "Lyon"]
+punkte = 0
+for i in range(len(fragen)):
+    f, richtig = fragen[i]
+    if antworten[i] == richtig:
+        punkte += 1
+print("Punkte:", punkte, "/", len(fragen))
+@ lecons.0.etapes.1.texte
+Prüfe.
+@ lecons.0.etapes.1.quiz.question
+Welcher Punktestand wird im Beispiel angezeigt?
+@ lecons.0.etapes.1.quiz.explication
+Nur die Antwort 4 ist richtig: Lyon ist nicht die Hauptstadt.
+@ lecons.0.etapes.1.quiz.aide
+Vergleiche jede Antwort mit der richtigen.
+@ lecons.0.retenir
+Ein Projekt besteht aus kleinen, bekannten Bausteinen, die aneinandergereiht werden.
+@ lecons.0.exercices.0.consigne
+Berechne den Punktestand: +1 für jede Antwort, die gleich der richtigen Antwort ist. Zeige Punkte: 2 / 3 an.
+@ lecons.0.exercices.0.depart
+richtig = ["4", "Paris", "blau"]
+antworten = ["4", "Lyon", "blau"]
+punkte = 0
+# zähle die richtigen Antworten
+@ lecons.0.exercices.0.attendu
+Punkte: 2 / 3
+@ lecons.0.exercices.0.indices.0
+for i in range(len(richtig)): und dann vergleiche antworten[i] und richtig[i].
+@ lecons.0.exercices.0.indices.1
+Wenn sie gleich sind, punkte += 1. Am Ende: print("Punkte:", punkte, "/", len(richtig))
+@ lecons.0.exercices.0.solution
+richtig = ["4", "Paris", "blau"]
+antworten = ["4", "Lyon", "blau"]
+punkte = 0
+for i in range(len(richtig)):
+    if antworten[i] == richtig[i]:
+        punkte += 1
+print("Punkte:", punkte, "/", len(richtig))
+@ lecons.0.exercices.1.consigne
+Schreib eine Funktion urteil(punkte, gesamt), die „Super" zurückgibt, wenn mindestens die Hälfte richtig ist, sonst „Weiter so". Zeige urteil(2, 3) und dann urteil(1, 3) an.
+@ lecons.0.exercices.1.attendu
+Super
+Weiter so
+@ lecons.0.exercices.1.tests
+assert urteil(5, 10) == "Super", "Genau die Hälfte ist Super."
+assert urteil(0, 4) == "Weiter so"
+@ lecons.0.exercices.1.indices.0
+Vergleiche punkte * 2 und gesamt: Wenn punkte * 2 >= gesamt, ist es mindestens die Hälfte.
+@ lecons.0.exercices.1.indices.1
+if punkte * 2 >= gesamt: return "Super" und darunter return "Weiter so".
+@ lecons.0.exercices.1.solution
+def urteil(punkte, gesamt):
+    if punkte * 2 >= gesamt:
+        return "Super"
+    return "Weiter so"
+
+print(urteil(2, 3))
+print(urteil(1, 3))
+@ lecons.0.exercices.2.question
+Was wählst du, um eine Frage mit ihrer richtigen Antwort zu speichern?
+@ lecons.0.exercices.2.choix.0
+Ein Tupel (frage, antwort)
+@ lecons.0.exercices.2.choix.1
+Zwei print hintereinander
+@ lecons.0.exercices.2.choix.2
+Eine while-Schleife
+@ lecons.0.exercices.2.explication
+Ein Tupel hält beide zusammen, und man bekommt sie auf einmal zurück: f, richtig = fragen[i].
+@ lecons.1.titre
+Projekt: ein Budget
+@ lecons.1.etapes.0.texte
+Ein Wörterbuch ist perfekt, um Ausgaben nach Kategorien zu verfolgen. Man addiert, vergleicht und zeigt eine klare Übersicht an.
+@ lecons.1.etapes.0.code
+ausgaben = {"Einkauf": 45, "Ausgehen": 20, "Fahrten": 15}
+gesamt = sum(ausgaben.values())
+print("Gesamt:", gesamt, "€")
+for kat, betrag in ausgaben.items():
+    print(kat, ":", betrag)
+@ lecons.1.etapes.1.texte
+Prüfe.
+@ lecons.1.etapes.1.quiz.question
+Welche Summe wird im Beispiel angezeigt?
+@ lecons.1.etapes.1.quiz.aide
+Addiere die drei Werte.
+@ lecons.1.retenir
+sum(d.values()) addiert alle Werte eines Wörterbuchs.
+@ lecons.1.exercices.0.consigne
+Füge der Kategorie Ausgehen 12 € hinzu und zeige dann die Gesamtausgaben an.
+@ lecons.1.exercices.0.depart
+ausgaben = {"Einkauf": 45, "Ausgehen": 20, "Fahrten": 15}
+@ lecons.1.exercices.0.tests
+assert ausgaben["Ausgehen"] == 32, "Die Kategorie Ausgehen muss auf 32 steigen."
+@ lecons.1.exercices.0.indices.0
+ausgaben["Ausgehen"] += 12 addiert 12 zum vorhandenen Wert.
+@ lecons.1.exercices.0.indices.1
+Dann print(sum(ausgaben.values()))
+@ lecons.1.exercices.0.solution
+ausgaben = {"Einkauf": 45, "Ausgehen": 20, "Fahrten": 15}
+ausgaben["Ausgehen"] += 12
+print(sum(ausgaben.values()))
+@ lecons.1.exercices.1.consigne
+Finde die Kategorie, in der du am meisten ausgibst, und zeige ihren Namen an.
+@ lecons.1.exercices.1.depart
+ausgaben = {"Einkauf": 45, "Ausgehen": 60, "Fahrten": 15}
+groesste = ""
+hoechst = 0
+@ lecons.1.exercices.1.attendu
+Ausgehen
+@ lecons.1.exercices.1.indices.0
+Gehe for kat, betrag in ausgaben.items(): durch und vergleiche betrag mit hoechst.
+@ lecons.1.exercices.1.indices.1
+Wenn betrag > hoechst: hoechst = betrag und groesste = kat. Zeige am Ende groesste an.
+@ lecons.1.exercices.1.solution
+ausgaben = {"Einkauf": 45, "Ausgehen": 60, "Fahrten": 15}
+groesste = ""
+hoechst = 0
+for kat, betrag in ausgaben.items():
+    if betrag > hoechst:
+        hoechst = betrag
+        groesste = kat
+print(groesste)
+@ lecons.1.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.1.exercices.2.code
+budget = 100
+ausgaben = {"a": 30, "b": 50}
+print(budget - sum(ausgaben.values()))
+@ lecons.1.exercices.2.explication
+Die Ausgaben betragen 30 + 50 = 80, und es bleiben 100 - 80 = 20 übrig.
+@ lecons.2.titre
+Projekt: die geheime Zahl
+@ lecons.2.etapes.0.texte
+Das Spiel: eine Zahl erraten, mit „größer" oder „kleiner" nach jedem Versuch. Die Versuche des Spielers stehen schon in einer Liste, und die Schleife hört auf, sobald er sie findet.
+@ lecons.2.etapes.0.code
+geheim = 42
+versuche = [50, 30, 42]
+for n in versuche:
+    if n < geheim:
+        print(n, ": größer")
+    elif n > geheim:
+        print(n, ": kleiner")
+    else:
+        print(n, ": gewonnen!")
+        break
+@ lecons.2.etapes.1.texte
+Prüfe.
+@ lecons.2.etapes.1.quiz.question
+Wie viele Zeilen werden im Beispiel angezeigt?
+@ lecons.2.etapes.1.quiz.explication
+50 (kleiner), 30 (größer), dann 42: gewonnen, und break.
+@ lecons.2.etapes.1.quiz.aide
+Verfolge jeden Versuch.
+@ lecons.2.retenir
+break beendet die Schleife sofort, sobald gewonnen ist.
+@ lecons.2.exercices.0.consigne
+Zeige für jeden Versuch größer, kleiner oder gewonnen an, und hör auf, sobald gewonnen ist.
+@ lecons.2.exercices.0.depart
+geheim = 7
+versuche = [3, 9, 7, 5]
+@ lecons.2.exercices.0.attendu
+größer
+kleiner
+gewonnen
+@ lecons.2.exercices.0.indices.0
+for n in versuche: und dann if n < geheim / elif n > geheim / else.
+@ lecons.2.exercices.0.indices.1
+Im else: print("gewonnen") und dann break, damit die 5 nicht geprüft wird.
+@ lecons.2.exercices.0.solution
+geheim = 7
+versuche = [3, 9, 7, 5]
+for n in versuche:
+    if n < geheim:
+        print("größer")
+    elif n > geheim:
+        print("kleiner")
+    else:
+        print("gewonnen")
+        break
+@ lecons.2.exercices.1.consigne
+Zähle, nach wie vielen Versuchen der Spieler die Zahl findet, und zeige Gefunden nach 3 Versuchen an.
+@ lecons.2.exercices.1.depart
+geheim = 12
+versuche = [20, 10, 12, 15]
+nb = 0
+@ lecons.2.exercices.1.attendu
+Gefunden nach 3 Versuchen
+@ lecons.2.exercices.1.indices.0
+Addiere in der Schleife bei jedem Versuch 1 zu nb, dann break, wenn n == geheim.
+@ lecons.2.exercices.1.indices.1
+Nach der Schleife: print("Gefunden nach", nb, "Versuchen")
+@ lecons.2.exercices.1.solution
+geheim = 12
+versuche = [20, 10, 12, 15]
+nb = 0
+for n in versuche:
+    nb += 1
+    if n == geheim:
+        break
+print("Gefunden nach", nb, "Versuchen")
+@ lecons.2.exercices.2.question
+Die Zahl liegt zwischen 1 und 100. Was ist die beste Strategie?
+@ lecons.2.exercices.2.choix.0
+Mit 50 anfangen und dann halbieren
+@ lecons.2.exercices.2.choix.1
+1, 2, 3… der Reihe nach probieren
+@ lecons.2.exercices.2.choix.2
+Jedes Mal zufällig wählen
+@ lecons.2.exercices.2.explication
+Halbieren schließt bei jedem Versuch die Hälfte der Zahlen aus: 7 Versuche reichen immer. Das nennt man binäre Suche.

@@ -1,0 +1,265 @@
+@ titre
+Dictionaries and tuples
+@ sujet
+keys and values, looping, tuples
+@ lecons.0.titre
+Dictionaries
+@ lecons.0.etapes.0.texte
+A **dictionary** links **keys** to **values**, just like a real dictionary links a word to its definition.
+
+It's written between curly braces, with `key: value` pairs separated by commas.
+@ lecons.0.etapes.1.texte
+You read a value with its key in square brackets, like a list index, but with the key instead of the number.
+@ lecons.0.etapes.2.texte
+You **add** or **change** a value the same way: if the key exists, the value is replaced, otherwise it's added.
+@ lecons.0.etapes.2.code
+stock = {"apples": 10}
+stock["apples"] = 8
+stock["pears"] = 5
+print(stock)
+@ lecons.0.etapes.2.astuce
+A key is unique: you can't have "apples" twice. Values, on the other hand, can repeat.
+@ lecons.0.etapes.3.texte
+Check.
+@ lecons.0.etapes.3.quiz.question
+What will this code print?
+@ lecons.0.etapes.3.quiz.explication
+d["a"] is replaced by 5, then 5 + 2 = 7.
+@ lecons.0.etapes.3.quiz.aide
+The second line replaces the value of the key "a".
+@ lecons.0.retenir
+`d = {key: value}`, `d[key]` reads the value, `d[key] = v` adds or changes it.
+@ lecons.0.exercices.0.consigne
+Create a dictionary capitals with France → Paris and Italy → Rome, then print the capital of Italy.
+@ lecons.0.exercices.0.tests
+assert capitals == {"France": "Paris", "Italy": "Rome"}, "capitals must link France to Paris and Italy to Rome."
+@ lecons.0.exercices.0.indices.0
+capitals = {"France": "Paris", "Italy": "Rome"}
+@ lecons.0.exercices.0.indices.1
+print(capitals["Italy"])
+@ lecons.0.exercices.0.solution
+capitals = {"France": "Paris", "Italy": "Rome"}
+print(capitals["Italy"])
+@ lecons.0.exercices.1.consigne
+Fill in the blanks to add Spain → Madrid, then print the dictionary.
+@ lecons.0.exercices.1.code
+capitals = {"France": "Paris"}
+capitals[___] = ___
+print(capitals)
+@ lecons.0.exercices.1.reponses.0
+"Spain"
+@ lecons.0.exercices.1.attendu
+{'France': 'Paris', 'Spain': 'Madrid'}
+@ lecons.0.exercices.2.consigne
+Tom has won 3 points: add them to his score in the dictionary, then print his new score.
+@ lecons.0.exercices.2.indices.0
+scores["Tom"] += 3 adds 3 to the value.
+@ lecons.0.exercices.2.indices.1
+Then print(scores["Tom"]).
+@ lecons.1.titre
+Looking things up safely
+@ lecons.1.etapes.0.texte
+Asking for a key that doesn't exist causes a **KeyError**.
+@ lecons.1.etapes.0.code
+prices = {"bread": 1.2}
+print(prices["milk"])
+@ lecons.1.etapes.1.texte
+To avoid it, check first with `in`: with a dictionary, `in` looks at the **keys**.
+@ lecons.1.etapes.1.code
+prices = {"bread": 1.2}
+if "milk" in prices:
+    print(prices["milk"])
+else:
+    print("No milk")
+@ lecons.1.etapes.2.texte
+`.get(key, default)` gives the value if the key exists, otherwise the default value.
+@ lecons.1.etapes.2.code
+prices = {"bread": 1.2}
+print(prices.get("bread", 0))
+print(prices.get("milk", 0))
+@ lecons.1.etapes.2.quiz.question
+What will this code print?
+@ lecons.1.etapes.2.quiz.choix.2
+An error
+@ lecons.1.etapes.2.quiz.explication
+The key "y" doesn't exist: get gives the default value, 10.
+@ lecons.1.etapes.2.quiz.aide
+Does the requested key exist in d?
+@ lecons.1.retenir
+`key in d` checks that a key exists. `d.get(key, default)` avoids KeyErrors.
+@ lecons.1.exercices.0.consigne
+Print the price of the product you're looking for if it exists, otherwise print Not found. Use in.
+@ lecons.1.exercices.0.depart
+prices = {"pen": 2, "notebook": 4}
+wanted = "eraser"
+@ lecons.1.exercices.0.attendu
+Not found
+@ lecons.1.exercices.0.indices.0
+if wanted in prices:
+@ lecons.1.exercices.0.indices.1
+Otherwise: print("Not found").
+@ lecons.1.exercices.0.solution
+prices = {"pen": 2, "notebook": 4}
+wanted = "eraser"
+if wanted in prices:
+    print(prices[wanted])
+else:
+    print("Not found")
+@ lecons.1.exercices.1.consigne
+Fill in the blanks to print 0 if the player doesn't have a score yet.
+@ lecons.2.titre
+Looping through a dictionary
+@ lecons.2.etapes.0.texte
+A `for` loop over a dictionary goes through its **keys**.
+@ lecons.2.etapes.0.code
+ages = {"Lina": 16, "Tom": 14}
+for name in ages:
+    print(name, "is", ages[name])
+@ lecons.2.etapes.1.texte
+`.items()` gives the (key, value) pairs: you get both at once in the loop.
+@ lecons.2.etapes.1.code
+ages = {"Lina": 16, "Tom": 14}
+for name, age in ages.items():
+    print(f"{name}: {age} years old")
+@ lecons.2.etapes.2.texte
+`.values()` gives only the values, `.keys()` only the keys. Handy with `sum` or `max`.
+@ lecons.2.etapes.2.code
+expenses = {"groceries": 45, "cinema": 12, "bus": 8}
+print(sum(expenses.values()))
+print(list(expenses.keys()))
+@ lecons.2.etapes.2.quiz.question
+How many rounds does this loop do?
+@ lecons.2.etapes.2.quiz.explication
+One round per key-value pair: 3 pairs.
+@ lecons.2.etapes.2.quiz.aide
+items gives one pair per key.
+@ lecons.2.retenir
+`for k in d:` goes through the keys, `for k, v in d.items():` through the keys and the values.
+@ lecons.2.exercices.0.consigne
+Print each fruit and its price in the form fruit: price €, one line per fruit.
+@ lecons.2.exercices.0.depart
+prices = {"apple": 2, "kiwi": 3}
+@ lecons.2.exercices.0.attendu
+apple: 2 €
+kiwi: 3 €
+@ lecons.2.exercices.0.indices.0
+for fruit, p in prices.items():
+@ lecons.2.exercices.0.indices.1
+print(f"{fruit}: {p} €")
+@ lecons.2.exercices.0.solution
+prices = {"apple": 2, "kiwi": 3}
+for fruit, p in prices.items():
+    print(f"{fruit}: {p} €")
+@ lecons.2.exercices.1.consigne
+Print the total number of pupils in all the classes.
+@ lecons.2.exercices.1.indices.0
+classes.values() gives the class sizes.
+@ lecons.2.exercices.2.consigne
+Count how many times each letter appears in the word, in a dictionary, then print it.
+@ lecons.2.exercices.2.depart
+word = "banana"
+count = {}
+@ lecons.2.exercices.2.attendu
+{'b': 1, 'a': 3, 'n': 2}
+@ lecons.2.exercices.2.indices.0
+For each letter: if it's already in count, add 1, otherwise set it to 1.
+@ lecons.2.exercices.2.indices.1
+count[c] = count.get(c, 0) + 1 does both at once.
+@ lecons.2.exercices.2.solution
+word = "banana"
+count = {}
+for c in word:
+    count[c] = count.get(c, 0) + 1
+print(count)
+@ lecons.3.titre
+Tuples
+@ lecons.3.etapes.0.texte
+A **tuple** looks like a list, but it's written between **parentheses** and **can't be changed**. You use it to group values that belong together, like coordinates.
+@ lecons.3.etapes.1.texte
+You can **unpack** a tuple: store each of its values in a variable, in a single line.
+@ lecons.3.etapes.1.code
+point = (3, 7)
+x, y = point
+print("x =", x, "and y =", y)
+@ lecons.3.etapes.2.texte
+That's what happens with `.items()`: each pair is a (key, value) tuple, unpacked in the loop. A list of tuples is also very handy.
+@ lecons.3.etapes.2.code
+pupils = [("Lina", 15), ("Tom", 12)]
+for name, grade in pupils:
+    print(name, grade)
+@ lecons.3.etapes.2.quiz.question
+What will this code print?
+@ lecons.3.etapes.2.quiz.explication
+a gets 10 and b gets 20: 20 - 10 = 10.
+@ lecons.3.etapes.2.quiz.aide
+The first value goes into a, the second into b.
+@ lecons.3.retenir
+A tuple `(a, b)` can't be changed. `x, y = my_tuple` unpacks it into two variables.
+@ lecons.3.exercices.0.consigne
+Unpack the tuple date into three variables day, month, year, then print day/month/year in the form 14/7/1789.
+@ lecons.3.exercices.0.indices.0
+day, month, year = date
+@ lecons.3.exercices.0.indices.1
+print(f"{day}/{month}/{year}")
+@ lecons.3.exercices.0.solution
+date = (14, 7, 1789)
+day, month, year = date
+print(f"{day}/{month}/{year}")
+@ lecons.3.exercices.1.consigne
+Fill in the blanks to print each city and its population.
+@ lecons.3.exercices.1.code
+cities = [("Paris", 2100000), ("Lyon", 520000)]
+for ___, ___ in cities:
+    print(name, pop)
+@ lecons.3.exercices.1.reponses.0
+name
+@ lecons.3.exercices.2.question
+What happens with this code?
+@ lecons.3.exercices.2.choix.0
+t becomes (9, 2, 3)
+@ lecons.3.exercices.2.choix.1
+An error: a tuple can't be changed
+@ lecons.3.exercices.2.choix.2
+t becomes (9,)
+@ lecons.3.exercices.2.explication
+A tuple is fixed: you can't change its items. You'd need a list.
+@ defis.0.consigne
+Fix the bug: this code should print 3.
+@ defis.0.depart
+days = {"monday": 1, "tuesday": 2, "wednesday": 3}
+print(days[wednesday])
+@ defis.0.indices.0
+The key is a text.
+@ defis.0.indices.1
+It needs quotes: days["wednesday"].
+@ defis.0.solution
+days = {"monday": 1, "tuesday": 2, "wednesday": 3}
+print(days["wednesday"])
+@ defis.1.question
+What will this code print?
+@ defis.1.explication
+There are two keys, a and b. Changing d["a"] doesn't add a key.
+@ defis.2.question
+What will this code print?
+@ defis.2.code
+print(2 in {1: "one", 2: "two"})
+@ defis.2.choix.2
+two
+@ defis.2.explication
+in checks the keys: 2 really is a key.
+@ defis.3.consigne
+Fix the bug: we want to print the total of the prices, 15.
+@ defis.3.depart
+prices = {"a": 5, "b": 10}
+print(sum(prices))
+@ defis.3.indices.0
+sum(prices) tries to add up the keys, which are texts.
+@ defis.3.indices.1
+You need to add up the values: sum(prices.values()).
+@ defis.3.solution
+prices = {"a": 5, "b": 10}
+print(sum(prices.values()))
+@ defis.4.question
+What will this code print?
+@ defis.4.explication
+b, a makes the tuple (2, 1), unpacked into a and b: the two values are swapped.

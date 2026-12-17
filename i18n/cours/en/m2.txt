@@ -1,0 +1,404 @@
+@ titre
+Text and types
+@ sujet
+strings, f-strings, types, methods, indexes
+@ lecons.0.titre
+Joining text
+@ lecons.0.etapes.0.texte
+With text, `+` **glues** two pieces of text end to end. Careful: it doesn't add a space on its own.
+@ lecons.0.etapes.0.code
+name = "Lina"
+print("Hi " + name)
+print("Hi" + name)
+@ lecons.0.etapes.1.texte
+`*` **repeats** a piece of text a given number of times.
+@ lecons.0.etapes.2.texte
+`len` gives the **length** of a piece of text: its number of characters. Spaces count too.
+@ lecons.0.etapes.2.code
+print(len("Python"))
+print(len("Good night"))
+@ lecons.0.etapes.3.texte
+Check.
+@ lecons.0.etapes.3.quiz.question
+What will this code print?
+@ lecons.0.etapes.3.quiz.explication
+Just like in maths, * comes before +: "cd" * 2 gives "cdcd", then "ab" is glued in front.
+@ lecons.0.etapes.3.quiz.aide
+Repetition (*) happens before gluing (+).
+@ lecons.0.retenir
+`+` glues text, `*` repeats it, `len(text)` counts the characters.
+@ lecons.0.exercices.0.consigne
+Using the variables first_name and last_name, print Ada Lovelace (with a space in the middle), using +.
+@ lecons.0.exercices.0.depart
+first_name = "Ada"
+last_name = "Lovelace"
+@ lecons.0.exercices.0.indices.0
+Glue first_name, a space " ", then last_name.
+@ lecons.0.exercices.0.indices.1
+print(first_name + " " + last_name)
+@ lecons.0.exercices.0.solution
+first_name = "Ada"
+last_name = "Lovelace"
+print(first_name + " " + last_name)
+@ lecons.0.exercices.1.consigne
+Fill in the blank to print a line of 10 stars: **********
+@ lecons.0.exercices.2.consigne
+Print the length of the word incomprehensibilities, without counting it yourself.
+@ lecons.0.exercices.2.attendu
+21
+@ lecons.0.exercices.2.indices.0
+The len function counts characters.
+@ lecons.0.exercices.2.indices.1
+print(len("incomprehensibilities"))
+@ lecons.0.exercices.2.solution
+print(len("incomprehensibilities"))
+@ lecons.0.exercices.3.question
+What will this code print?
+@ lecons.0.exercices.3.explication
+A space is a character like any other: a, space, b makes 3.
+@ lecons.1.titre
+Putting values inside text
+@ lecons.1.etapes.0.texte
+An **f-string** is a piece of text with the letter `f` in front of it. Inside, everything between curly braces `{ }` is replaced by its value.
+@ lecons.1.etapes.0.code
+name = "Tom"
+print(f"Hello {name}!")
+@ lecons.1.etapes.1.texte
+You can put several variables, and even calculations, between the braces.
+@ lecons.1.etapes.1.code
+item = "notebook"
+price = 3
+print(f"A {item} costs {price} €, three cost {price * 3} €.")
+@ lecons.1.etapes.2.texte
+Without the `f` in front, the braces stay as they are: it's a common mistake.
+@ lecons.1.etapes.2.code
+age = 12
+print("I am {age} years old")
+print(f"I am {age} years old")
+@ lecons.1.etapes.2.quiz.question
+What will this code print?
+@ lecons.1.etapes.2.quiz.explication
+Each pair of braces is replaced by the value of what it contains.
+@ lecons.1.etapes.2.quiz.aide
+The f in front of the text turns on the replacement of the braces.
+@ lecons.1.retenir
+`f"Hello {name}"`: the braces are replaced by the value of what they contain.
+@ lecons.1.exercices.0.consigne
+Using an f-string, print: Lina is 16
+@ lecons.1.exercices.0.depart
+name = "Lina"
+age = 16
+@ lecons.1.exercices.0.attendu
+Lina is 16
+@ lecons.1.exercices.0.indices.0
+Start with print(f"…").
+@ lecons.1.exercices.0.indices.1
+print(f"{name} is {age}")
+@ lecons.1.exercices.0.solution
+name = "Lina"
+age = 16
+print(f"{name} is {age}")
+@ lecons.1.exercices.1.consigne
+Fill in the blanks to print: Total: 45 €
+@ lecons.1.exercices.1.code
+price = 15
+print(___"Total: {price * ___} €")
+@ lecons.1.exercices.1.attendu
+Total: 45 €
+@ lecons.1.exercices.2.consigne
+Fix the bug: this code should print Score: 120
+@ lecons.1.exercices.2.depart
+score = 120
+print("Score: {score}")
+@ lecons.1.exercices.2.attendu
+Score: 120
+@ lecons.1.exercices.2.indices.0
+The braces aren't replaced: something is missing in front of the text.
+@ lecons.1.exercices.2.indices.1
+Add an f just before the first quotation mark.
+@ lecons.1.exercices.2.solution
+score = 120
+print(f"Score: {score}")
+@ lecons.2.titre
+Types of values
+@ lecons.2.etapes.0.texte
+Every value has a **type**:
+• `int`: a whole number, like 42
+• `float`: a decimal number, like 3.5
+• `str`: text (a string), like "hello"
+
+`type(value)` tells you which one.
+@ lecons.2.etapes.0.code
+print(type(42))
+print(type(3.5))
+print(type("hello"))
+@ lecons.2.etapes.1.texte
+Careful: `"5"` in quotes is **text**, not a number. You can't add text and a number together.
+@ lecons.2.etapes.2.texte
+You **convert** with `int()`, `float()` and `str()`:
+• `int("5")` turns the text "5" into the number 5
+• `str(5)` turns the number 5 into the text "5"
+@ lecons.2.etapes.3.texte
+And to round a decimal number: `round(number, digits)`.
+@ lecons.2.etapes.3.quiz.question
+What will print("2" + "2") display?
+@ lecons.2.etapes.3.quiz.choix.2
+An error
+@ lecons.2.etapes.3.quiz.explication
+They're two pieces of text: + glues them, which gives "22".
+@ lecons.2.etapes.3.quiz.aide
+Look at the quotes: are these texts or numbers?
+@ lecons.2.retenir
+`int`, `float` and `str` are types. `int()`, `float()` and `str()` convert a value from one type to another.
+@ lecons.2.exercices.0.consigne
+Fix the bug: we want to print 15 (10 + 5), but number contains the text "10".
+@ lecons.2.exercices.0.depart
+number = "10"
+print(number + 5)
+@ lecons.2.exercices.0.indices.0
+number is text: it needs to be converted to an integer.
+@ lecons.2.exercices.0.indices.1
+print(int(number) + 5)
+@ lecons.2.exercices.0.solution
+number = "10"
+print(int(number) + 5)
+@ lecons.2.exercices.1.question
+What is the type of 7.0?
+@ lecons.2.exercices.1.explication
+With a decimal point, it's a decimal number: a float, even if the part after the point is 0.
+@ lecons.2.exercices.2.consigne
+Fill in the blank to print Level 3 by gluing a text and a number with +.
+@ lecons.2.exercices.2.code
+level = 3
+print("Level " + ___(level))
+@ lecons.2.exercices.2.attendu
+Level 3
+@ lecons.2.exercices.3.consigne
+Print 22 divided by 7, rounded to 2 decimal places.
+@ lecons.2.exercices.3.indices.0
+The calculation is 22 / 7.
+@ lecons.3.titre
+Transforming text
+@ lecons.3.etapes.0.texte
+Text has **methods**: actions you apply to it with a dot. `.upper()` puts everything in capitals, `.lower()` everything in lowercase.
+@ lecons.3.etapes.0.code
+word = "Python"
+print(word.upper())
+print(word.lower())
+@ lecons.3.etapes.1.texte
+`.replace(old, new)` replaces one piece of text with another.
+@ lecons.3.etapes.1.code
+sentence = "I like tea"
+print(sentence.replace("tea", "chocolate"))
+@ lecons.3.etapes.2.texte
+`.strip()` removes spaces at the start and the end. `.count(piece)` counts how many times a piece appears.
+@ lecons.3.etapes.2.code
+entry = "   hello   "
+print(entry.strip())
+print("banana".count("a"))
+@ lecons.3.etapes.2.astuce
+These methods don't change the variable: they give you a new text. To keep it, store it: word = word.upper().
+@ lecons.3.etapes.3.texte
+Check.
+@ lecons.3.etapes.3.quiz.question
+What will this code print?
+@ lecons.3.etapes.3.quiz.code
+s = "Hello"
+s.upper()
+print(s)
+@ lecons.3.etapes.3.quiz.choix.0
+HELLO
+@ lecons.3.etapes.3.quiz.choix.1
+Hello
+@ lecons.3.etapes.3.quiz.choix.2
+An error
+@ lecons.3.etapes.3.quiz.explication
+s.upper() creates a new text, but it isn't stored anywhere: s hasn't changed.
+@ lecons.3.etapes.3.quiz.aide
+Reread the tip: a text method doesn't change the variable.
+@ lecons.3.retenir
+`text.upper()`, `.lower()`, `.replace(a, b)`, `.strip()`, `.count(x)` give a new text (or a number).
+@ lecons.3.exercices.0.consigne
+Print the content of shout in capitals.
+@ lecons.3.exercices.0.depart
+shout = "we won"
+@ lecons.3.exercices.0.attendu
+WE WON
+@ lecons.3.exercices.0.indices.0
+Use the .upper() method.
+@ lecons.3.exercices.0.indices.1
+print(shout.upper())
+@ lecons.3.exercices.0.solution
+shout = "we won"
+print(shout.upper())
+@ lecons.3.exercices.1.consigne
+Fill in the blank to print: Hello Python
+@ lecons.3.exercices.1.code
+message = "Hello Java"
+print(message.___("Java", "Python"))
+@ lecons.3.exercices.1.attendu
+Hello Python
+@ lecons.3.exercices.2.consigne
+Count how many times the letter e appears in the sentence, and print that number.
+@ lecons.3.exercices.2.depart
+sentence = "the road ahead is even longer"
+@ lecons.3.exercices.2.indices.0
+The .count("e") method counts the e's.
+@ lecons.3.exercices.2.indices.1
+print(sentence.count("e"))
+@ lecons.3.exercices.2.solution
+sentence = "the road ahead is even longer"
+print(sentence.count("e"))
+@ lecons.4.titre
+Letter by letter
+@ lecons.4.etapes.0.texte
+Each character in a text has a **position**, called an **index**. Careful: counting starts at **0**.
+
+You read a character with square brackets: `word[0]`.
+@ lecons.4.etapes.0.code
+word = "Python"
+print(word[0])
+print(word[1])
+@ lecons.4.etapes.1.texte
+Negative indexes start from the end: `word[-1]` is the last character.
+@ lecons.4.etapes.1.code
+word = "Python"
+print(word[-1])
+print(word[-2])
+@ lecons.4.etapes.2.texte
+A **slice** `word[start:end]` cuts out a piece, from the start **included** up to the end **excluded**. If you leave out one side, it goes all the way to the edge.
+@ lecons.4.etapes.2.code
+word = "Python"
+print(word[0:3])
+print(word[2:])
+print(word[:2])
+@ lecons.4.etapes.3.texte
+Check.
+@ lecons.4.etapes.3.quiz.question
+What will this code print?
+@ lecons.4.etapes.3.quiz.code
+s = "Welcome"
+print(s[3])
+@ lecons.4.etapes.3.quiz.choix.0
+l
+@ lecons.4.etapes.3.quiz.choix.1
+c
+@ lecons.4.etapes.3.quiz.choix.2
+o
+@ lecons.4.etapes.3.quiz.explication
+W is at 0, e at 1, l at 2, c at 3.
+@ lecons.4.etapes.3.quiz.aide
+Don't forget: the first character is at index 0.
+@ lecons.4.retenir
+`text[0]` is the first character, `text[-1]` the last one, `text[a:b]` the piece from a included to b excluded.
+@ lecons.4.exercices.0.consigne
+Print the first letter of name, then its last letter (two lines).
+@ lecons.4.exercices.0.depart
+name = "Camille"
+@ lecons.4.exercices.0.exige.0
+name[
+@ lecons.4.exercices.0.indices.0
+The first letter is at index 0, the last one at index -1.
+@ lecons.4.exercices.0.indices.1
+print(name[0]) then print(name[-1])
+@ lecons.4.exercices.0.solution
+name = "Camille"
+print(name[0])
+print(name[-1])
+@ lecons.4.exercices.1.consigne
+Fill in the blanks to print Mon (the first 3 letters).
+@ lecons.4.exercices.1.code
+day = "Monday"
+print(day[___:___])
+@ lecons.4.exercices.1.attendu
+Mon
+@ lecons.4.exercices.2.question
+What will this code print?
+@ lecons.4.exercices.2.code
+word = "sunset"
+print(word[2:5])
+@ lecons.4.exercices.2.choix.0
+nse
+@ lecons.4.exercices.2.choix.1
+unse
+@ lecons.4.exercices.2.choix.2
+nset
+@ lecons.4.exercices.2.explication
+Indexes 2, 3 and 4 (5 is excluded): n, s, e.
+@ lecons.4.exercices.3.consigne
+Print the initials of Grace Hopper: the first letter of first_name glued to the first letter of last_name.
+@ lecons.4.exercices.3.depart
+first_name = "Grace"
+last_name = "Hopper"
+@ lecons.4.exercices.3.indices.0
+first_name[0] gives G, last_name[0] gives H.
+@ lecons.4.exercices.3.indices.1
+print(first_name[0] + last_name[0])
+@ lecons.4.exercices.3.solution
+first_name = "Grace"
+last_name = "Hopper"
+print(first_name[0] + last_name[0])
+@ defis.0.question
+What will this code print?
+@ defis.0.choix.2
+An error
+@ defis.0.explication
+"3" is text: * repeats it three times.
+@ defis.1.consigne
+Fix the bug: this code should print Hello Sam (with a space).
+@ defis.1.depart
+name = "Sam"
+print("Hello" + name)
+@ defis.1.attendu
+Hello Sam
+@ defis.1.indices.0
++ glues text together without adding a space.
+@ defis.1.indices.1
+Put a space at the end of "Hello ".
+@ defis.1.solution
+name = "Sam"
+print("Hello " + name)
+@ defis.2.question
+What will this code print?
+@ defis.2.explication
+{a * 2} becomes 6 and {a} becomes 3, glued without a space: 63.
+@ defis.3.question
+What will this code print?
+@ defis.3.choix.2
+An error
+@ defis.3.explication
+int("7") gives the number 7, and 7 × 2 = 14.
+@ defis.4.consigne
+Fix the bug: this code should print You are 12 years old
+@ defis.4.depart
+age = 12
+print("You are " + age + " years old")
+@ defis.4.attendu
+You are 12 years old
+@ defis.4.indices.0
+You can't glue text and a number with +.
+@ defis.4.indices.1
+Convert age to text with str(age).
+@ defis.4.solution
+age = 12
+print("You are " + str(age) + " years old")
+@ defis.5.question
+What will this code print?
+@ defis.5.explication
+The piece "ss" appears twice: Mi-ss-i-ss-ippi.
+@ defis.6.question
+What will this code print?
+@ defis.6.explication
+-3 is the third character from the end (d), and it goes all the way to the end.
+@ defis.7.consigne
+Fix the bug: this code should print the first letter, P.
+@ defis.7.indices.0
+Indexes start at 0.
+@ defis.7.indices.1
+Replace 1 with 0.
+@ defis.7.depart
+word = "Python"
+print(word[1])
+@ defis.7.solution
+word = "Python"
+print(word[0])

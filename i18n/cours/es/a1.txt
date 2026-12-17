@@ -1,0 +1,320 @@
+@ titre
+Programación orientada a objetos
+@ sujet
+clases, métodos, herencia
+@ lecons.0.titre
+Crear una clase
+@ lecons.0.etapes.0.texte
+Una clase es un modelo para fabricar objetos. El método __init__ se ejecuta al crear el objeto y guarda su información en self.
+@ lecons.0.etapes.0.code
+class Gato:
+    def __init__(self, nombre, edad):
+        self.nombre = nombre
+        self.edad = edad
+
+misi = Gato("Misi", 3)
+print(misi.nombre)
+print(misi.edad)
+@ lecons.0.etapes.1.texte
+Comprueba.
+@ lecons.0.etapes.1.quiz.question
+En misi = Gato("Misi", 3), ¿cuánto vale misi.edad?
+@ lecons.0.etapes.1.quiz.choix.1
+"Misi"
+@ lecons.0.etapes.1.quiz.choix.2
+Gato
+@ lecons.0.etapes.1.quiz.explication
+El segundo argumento rellena edad en __init__.
+@ lecons.0.etapes.1.quiz.aide
+Mira el orden de los parámetros de __init__.
+@ lecons.0.retenir
+self es el propio objeto: self.nombre es el nombre de ESTE gato.
+@ lecons.0.exercices.0.consigne
+Crea una clase Libro con un título y un autor. Crea el libro «El principito» de «Saint-Exupéry» y luego muestra su título.
+@ lecons.0.exercices.0.depart
+class Libro:
+    def __init__(self, titulo, autor):
+        # guarda titulo y autor en self
+
+
+libro = Libro("El principito", "Saint-Exupéry")
+@ lecons.0.exercices.0.attendu
+El principito
+@ lecons.0.exercices.0.exige.1
+self.titulo
+@ lecons.0.exercices.0.tests
+assert libro.autor == "Saint-Exupéry", "El libro también debe guardar su autor en self.autor."
+@ lecons.0.exercices.0.indices.0
+En __init__, escribe self.titulo = titulo, y luego lo mismo para el autor.
+@ lecons.0.exercices.0.indices.1
+Después de crear el libro, muestra libro.titulo con print.
+@ lecons.0.exercices.0.solution
+class Libro:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+
+libro = Libro("El principito", "Saint-Exupéry")
+print(libro.titulo)
+@ lecons.0.exercices.1.consigne
+Crea una clase Point con x e y. Crea el punto p = Point(3, 4) y muestra x + y.
+@ lecons.0.exercices.1.tests
+assert p.x == 3 and p.y == 4, "p debe tener x = 3 e y = 4."
+@ lecons.0.exercices.1.indices.0
+Escribe class Point: y luego def __init__(self, x, y): con self.x = x y self.y = y.
+@ lecons.0.exercices.1.indices.1
+Después p = Point(3, 4) y print(p.x + p.y).
+@ lecons.0.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.0.exercices.2.code
+class Perro:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+a = Perro("Rex")
+b = Perro("Toby")
+print(a.nombre)
+@ lecons.0.exercices.2.choix.1
+Toby
+@ lecons.0.exercices.2.choix.2
+Perro
+@ lecons.0.exercices.2.explication
+Cada objeto guarda su propia información: a se llama Rex, b se llama Toby.
+@ lecons.1.titre
+Los métodos
+@ lecons.1.etapes.0.texte
+Un método es una función guardada en una clase. Siempre recibe self en primer lugar: así puede leer y modificar la información del objeto.
+@ lecons.1.etapes.0.code
+class Contador:
+    def __init__(self):
+        self.valor = 0
+
+    def sumar(self):
+        self.valor += 1
+
+c = Contador()
+c.sumar()
+c.sumar()
+print(c.valor)
+@ lecons.1.etapes.1.texte
+Comprueba.
+@ lecons.1.etapes.1.quiz.question
+¿Cómo se llama al método sumar del objeto c?
+@ lecons.1.etapes.1.quiz.choix.0
+c.sumar()
+@ lecons.1.etapes.1.quiz.choix.1
+sumar(c)
+@ lecons.1.etapes.1.quiz.choix.2
+Contador.sumar
+@ lecons.1.etapes.1.quiz.explication
+Un método se llama con un punto: objeto.metodo().
+@ lecons.1.etapes.1.quiz.aide
+Vuelve a leer «Para recordar».
+@ lecons.1.retenir
+un método se llama con un punto: objeto.metodo().
+@ lecons.1.exercices.0.consigne
+Añade a la clase Rectangulo un método area que devuelva ancho × alto. El programa debe mostrar 15.
+@ lecons.1.exercices.0.depart
+class Rectangulo:
+    def __init__(self, ancho, alto):
+        self.ancho = ancho
+        self.alto = alto
+
+    # añade aquí el método area
+
+
+r = Rectangulo(5, 3)
+print(r.area())
+@ lecons.1.exercices.0.tests
+assert Rectangulo(2, 4).area() == 8, "area debe devolver ancho * alto, con return."
+@ lecons.1.exercices.0.indices.0
+Escribe def area(self): al mismo nivel que __init__.
+@ lecons.1.exercices.0.indices.1
+Dentro del método: return self.ancho * self.alto
+@ lecons.1.exercices.0.solution
+class Rectangulo:
+    def __init__(self, ancho, alto):
+        self.ancho = ancho
+        self.alto = alto
+
+    def area(self):
+        return self.ancho * self.alto
+
+r = Rectangulo(5, 3)
+print(r.area())
+@ lecons.1.exercices.1.consigne
+Completa la clase Hucha: depositar(cantidad) suma la cantidad al saldo. Deposita 10 y luego 5, y muestra el saldo.
+@ lecons.1.exercices.1.depart
+class Hucha:
+    def __init__(self):
+        self.saldo = 0
+
+    def depositar(self, cantidad):
+        pass
+
+
+h = Hucha()
+@ lecons.1.exercices.1.tests
+h2 = Hucha()
+h2.depositar(7)
+assert h2.saldo == 7, "depositar debe sumar la cantidad a self.saldo."
+@ lecons.1.exercices.1.indices.0
+Sustituye pass por self.saldo += cantidad.
+@ lecons.1.exercices.1.indices.1
+Luego h.depositar(10), h.depositar(5) y print(h.saldo).
+@ lecons.1.exercices.1.solution
+class Hucha:
+    def __init__(self):
+        self.saldo = 0
+
+    def depositar(self, cantidad):
+        self.saldo += cantidad
+
+h = Hucha()
+h.depositar(10)
+h.depositar(5)
+print(h.saldo)
+@ lecons.1.exercices.2.question
+¿Por qué falla este código?
+@ lecons.1.exercices.2.code
+class Lampara:
+    def encender():
+        print("¡Luz!")
+
+Lampara().encender()
+@ lecons.1.exercices.2.choix.0
+Falta self en encender
+@ lecons.1.exercices.2.choix.1
+Falta __init__
+@ lecons.1.exercices.2.choix.2
+print está prohibido en una clase
+@ lecons.1.exercices.2.explication
+Un método siempre recibe el objeto en primer lugar: hay que escribir def encender(self). __init__, en cambio, es opcional.
+@ lecons.2.titre
+La herencia
+@ lecons.2.etapes.0.texte
+Una clase puede heredar de otra: recibe todos sus métodos y puede sustituir algunos. La clase madre se escribe entre paréntesis.
+@ lecons.2.etapes.0.code
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hablar(self):
+        return "..."
+
+class Gato(Animal):
+    def hablar(self):
+        return "Miau"
+
+felix = Gato("Félix")
+print(felix.nombre, "dice", felix.hablar())
+@ lecons.2.etapes.1.texte
+Comprueba.
+@ lecons.2.etapes.1.quiz.question
+En class Gato(Animal), ¿cuál es la clase madre?
+@ lecons.2.etapes.1.quiz.choix.1
+Gato
+@ lecons.2.etapes.1.quiz.choix.2
+Ninguna
+@ lecons.2.etapes.1.quiz.explication
+La clase entre paréntesis es la madre: Gato hereda de Animal.
+@ lecons.2.etapes.1.quiz.aide
+La clase madre se escribe entre paréntesis.
+@ lecons.2.retenir
+class Hija(Madre): la hija tiene todo lo que tiene la madre, además de sus propios métodos.
+@ lecons.2.exercices.0.consigne
+Crea una clase Perro que herede de Animal y cuyo método hablar devuelva «Guau». El programa debe mostrar Rex dice Guau.
+@ lecons.2.exercices.0.depart
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hablar(self):
+        return "..."
+
+# crea aquí la clase Perro
+
+
+rex = Perro("Rex")
+print(rex.nombre, "dice", rex.hablar())
+@ lecons.2.exercices.0.attendu
+Rex dice Guau
+@ lecons.2.exercices.0.exige.0
+Perro(Animal)
+@ lecons.2.exercices.0.indices.0
+Escribe class Perro(Animal): y luego, desplazado, un método hablar(self).
+@ lecons.2.exercices.0.indices.1
+El método solo contiene: return "Guau". No hace falta __init__, viene de Animal.
+@ lecons.2.exercices.0.solution
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hablar(self):
+        return "..."
+
+class Perro(Animal):
+    def hablar(self):
+        return "Guau"
+
+rex = Perro("Rex")
+print(rex.nombre, "dice", rex.hablar())
+@ lecons.2.exercices.1.consigne
+Recorre la lista animales con un bucle y muestra lo que dice cada animal, uno por línea.
+@ lecons.2.exercices.1.depart
+class Animal:
+    def hablar(self):
+        return "..."
+
+class Gato(Animal):
+    def hablar(self):
+        return "Miau"
+
+class Vaca(Animal):
+    def hablar(self):
+        return "Muu"
+
+animales = [Gato(), Vaca(), Gato()]
+@ lecons.2.exercices.1.attendu
+Miau
+Muu
+Miau
+@ lecons.2.exercices.1.indices.0
+for a in animales: recorre cada objeto de la lista.
+@ lecons.2.exercices.1.indices.1
+Dentro del bucle: print(a.hablar())
+@ lecons.2.exercices.1.solution
+class Animal:
+    def hablar(self):
+        return "..."
+
+class Gato(Animal):
+    def hablar(self):
+        return "Miau"
+
+class Vaca(Animal):
+    def hablar(self):
+        return "Muu"
+
+animales = [Gato(), Vaca(), Gato()]
+for a in animales:
+    print(a.hablar())
+@ lecons.2.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.2.exercices.2.code
+class Vehiculo:
+    def ruedas(self):
+        return 4
+
+class Moto(Vehiculo):
+    def ruedas(self):
+        return 2
+
+class Coche(Vehiculo):
+    pass
+
+print(Coche().ruedas())
+@ lecons.2.exercices.2.choix.2
+Un error
+@ lecons.2.exercices.2.explication
+Coche no sustituye ruedas: usa el de Vehiculo, que devuelve 4.

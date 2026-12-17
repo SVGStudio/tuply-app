@@ -1,0 +1,272 @@
+@ titre
+Miniproyecto final
+@ sujet
+un cuaderno de notas, de la A a la Z
+@ lecons.0.titre
+Cuaderno de notas: la media
+@ lecons.0.etapes.0.texte
+Para terminar, vas a construir un pequeño programa de verdad, paso a paso: un **cuaderno de notas**. Cada lección añade una pieza.
+
+Las notas de cada alumno se guardan en un diccionario: el nombre como clave, la lista de notas como valor.
+@ lecons.0.etapes.0.code
+cuaderno = {
+    "Lina": [14, 16, 12],
+    "Tom": [9, 11, 8],
+}
+print(cuaderno["Lina"])
+@ lecons.0.etapes.1.texte
+Primera pieza: una función que calcula la media de una lista de notas, redondeada a 1 decimal.
+@ lecons.0.etapes.1.code
+def media(notas):
+    return round(sum(notas) / len(notas), 1)
+
+print(media([14, 16, 12]))
+@ lecons.0.etapes.1.quiz.question
+¿Qué devuelve media([10, 15])?
+@ lecons.0.etapes.1.quiz.aide
+La suma dividida entre el número de notas.
+@ lecons.0.retenir
+Un programa grande son funciones pequeñas y sencillas puestas juntas.
+@ lecons.0.exercices.0.consigne
+Escribe la función media(notas) y luego muestra la media de cada alumno con la forma Lina: 14.0
+@ lecons.0.exercices.0.depart
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+@ lecons.0.exercices.0.attendu
+Lina: 14.0
+Tom: 9.3
+@ lecons.0.exercices.0.tests
+assert media([10, 15]) == 12.5, "media([10, 15]) debe devolver 12.5."
+@ lecons.0.exercices.0.indices.0
+def media(notas): return round(sum(notas) / len(notas), 1)
+@ lecons.0.exercices.0.indices.1
+for nombre, notas in cuaderno.items(): print(f"{nombre}: {media(notas)}")
+@ lecons.0.exercices.0.solution
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+
+def media(notas):
+    return round(sum(notas) / len(notas), 1)
+
+for nombre, notas in cuaderno.items():
+    print(f"{nombre}: {media(notas)}")
+@ lecons.0.exercices.1.consigne
+Completa para añadir la nota 18 a las notas de Tom.
+@ lecons.0.exercices.1.code
+cuaderno = {"Tom": [9, 11]}
+cuaderno["Tom"].___(18)
+print(cuaderno)
+@ lecons.1.titre
+Cuaderno de notas: la calificación
+@ lecons.1.etapes.0.texte
+Segunda pieza: una función que da la **calificación** a partir de la media. Volvemos a usar `if` / `elif` / `else`, en el orden correcto.
+@ lecons.1.etapes.0.code
+def calificacion(med):
+    if med >= 16:
+        return "Sobresaliente"
+    elif med >= 14:
+        return "Notable alto"
+    elif med >= 12:
+        return "Notable"
+    elif med >= 10:
+        return "Aprobado"
+    return "Suspenso"
+
+print(calificacion(14.5))
+print(calificacion(8))
+@ lecons.1.etapes.1.texte
+Las dos piezas encajan: la media sirve para calcular la calificación.
+@ lecons.1.etapes.1.code
+def media(notas):
+    return round(sum(notas) / len(notas), 1)
+
+def calificacion(med):
+    if med >= 12:
+        return "Notable o mejor"
+    return "Puede mejorar"
+
+print(calificacion(media([13, 15])))
+@ lecons.1.etapes.1.quiz.question
+Con este código, ¿qué calificación tiene un 16?
+@ lecons.1.etapes.1.quiz.code
+def calificacion(m):
+    if m >= 10:
+        return "Aprobado"
+    elif m >= 16:
+        return "Sobresaliente"
+@ lecons.1.etapes.1.quiz.choix.0
+Sobresaliente
+@ lecons.1.etapes.1.quiz.choix.1
+Aprobado
+@ lecons.1.etapes.1.quiz.choix.2
+Ninguna
+@ lecons.1.etapes.1.quiz.explication
+16 >= 10 es verdadero primero: la función devuelve Aprobado. Hay que probar el umbral más alto primero.
+@ lecons.1.etapes.1.quiz.aide
+Solo cuenta la primera condición verdadera.
+@ lecons.1.retenir
+Prueba siempre los umbrales del más alto al más bajo.
+@ lecons.1.exercices.0.consigne
+Escribe calificacion(med): 16 o más → Sobresaliente, 12 o más → Notable, 10 o más → Aprobado, si no → Suspenso. Muestra calificacion(17), calificacion(13) y calificacion(4).
+@ lecons.1.exercices.0.attendu
+Sobresaliente
+Notable
+Suspenso
+@ lecons.1.exercices.0.tests
+assert calificacion(10) == "Aprobado", "calificacion(10) debe devolver Aprobado."
+assert calificacion(16) == "Sobresaliente", "calificacion(16) debe devolver Sobresaliente."
+@ lecons.1.exercices.0.indices.0
+Empieza con if med >= 16: return "Sobresaliente".
+@ lecons.1.exercices.0.indices.1
+Luego elif med >= 12, elif med >= 10, y un último return "Suspenso".
+@ lecons.1.exercices.0.solution
+def calificacion(med):
+    if med >= 16:
+        return "Sobresaliente"
+    elif med >= 12:
+        return "Notable"
+    elif med >= 10:
+        return "Aprobado"
+    return "Suspenso"
+
+print(calificacion(17))
+print(calificacion(13))
+print(calificacion(4))
+@ lecons.2.titre
+Cuaderno de notas: el boletín
+@ lecons.2.etapes.0.texte
+Tercera pieza: un **boletín** que lo junta todo. Para cada alumno se muestran la media y la calificación, y luego la media de la clase.
+@ lecons.2.etapes.0.code
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+
+def media(notas):
+    return round(sum(notas) / len(notas), 1)
+
+medias = []
+for nombre, notas in cuaderno.items():
+    m = media(notas)
+    medias.append(m)
+    print(f"{nombre}: {m}")
+print("Clase:", media(medias))
+@ lecons.2.etapes.1.texte
+También se puede buscar al **mejor alumno**: se guarda el nombre cuya media es la más alta.
+@ lecons.2.etapes.1.code
+cuaderno = {"Lina": [14, 16], "Tom": [9, 11], "Sam": [17, 18]}
+mejor = ""
+record = 0
+for nombre, notas in cuaderno.items():
+    m = sum(notas) / len(notas)
+    if m > record:
+        record = m
+        mejor = nombre
+print("Mejor:", mejor)
+@ lecons.2.etapes.1.quiz.question
+¿Por qué record empieza en 0?
+@ lecons.2.etapes.1.quiz.choix.0
+Para que la primera media lo supere seguro
+@ lecons.2.etapes.1.quiz.choix.1
+Porque es obligatorio
+@ lecons.2.etapes.1.quiz.choix.2
+Para contar a los alumnos
+@ lecons.2.etapes.1.quiz.explication
+Toda media es como mínimo 0: el primer alumno pasa a ser el mejor provisional, y luego se comparan los siguientes.
+@ lecons.2.etapes.1.quiz.aide
+¿Qué pasa en la primera vuelta del bucle?
+@ lecons.2.retenir
+Se combinan bucles, diccionarios y funciones para producir un resultado completo.
+@ lecons.2.exercices.0.consigne
+Muestra el nombre del alumno que tiene la mejor media.
+@ lecons.2.exercices.0.depart
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.0.indices.0
+Guarda un récord y un nombre, y compara cada media.
+@ lecons.2.exercices.0.indices.1
+Si sum(notas) / len(notas) > record, actualiza record y mejor.
+@ lecons.2.exercices.0.solution
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+mejor = ""
+record = 0
+for nombre, notas in cuaderno.items():
+    m = sum(notas) / len(notas)
+    if m > record:
+        record = m
+        mejor = nombre
+print(mejor)
+@ lecons.2.exercices.1.consigne
+Muestra los alumnos que tienen al menos 10 de media, uno por línea.
+@ lecons.2.exercices.1.depart
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.1.indices.0
+Recorre cuaderno.items().
+@ lecons.2.exercices.1.indices.1
+if sum(notas) / len(notas) >= 10: print(nombre)
+@ lecons.2.exercices.1.solution
+cuaderno = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+for nombre, notas in cuaderno.items():
+    if sum(notas) / len(notas) >= 10:
+        print(nombre)
+@ lecons.3.titre
+Cuaderno de notas: el guardado
+@ lecons.3.etapes.0.texte
+Última pieza: **guardar** el cuaderno en un archivo para recuperarlo más tarde. Una línea por alumno: el nombre y luego las notas, separados por puntos y comas.
+@ lecons.3.etapes.0.code
+cuaderno = {"Lina": [14, 16], "Tom": [9, 11]}
+with open("cuaderno.txt", "w") as f:
+    for nombre, notas in cuaderno.items():
+        trozos = [nombre] + [str(n) for n in notas]
+        f.write(";".join(trozos) + "\n")
+
+with open("cuaderno.txt", "r") as f:
+    print(f.read())
+@ lecons.3.etapes.1.texte
+Y para **volver a cargarlo**: se lee cada línea, se corta con `split` y se vuelven a convertir las notas en números.
+@ lecons.3.etapes.1.code
+with open("cuaderno.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11\n")
+
+cuaderno = {}
+with open("cuaderno.txt", "r") as f:
+    for linea in f:
+        trozos = linea.strip().split(";")
+        cuaderno[trozos[0]] = [int(n) for n in trozos[1:]]
+print(cuaderno)
+@ lecons.3.etapes.1.quiz.question
+¿Por qué int(n) al volver a cargar?
+@ lecons.3.etapes.1.quiz.choix.0
+Porque un archivo solo contiene texto
+@ lecons.3.etapes.1.quiz.choix.1
+Para redondear las notas
+@ lecons.3.etapes.1.quiz.choix.2
+Para ordenar las notas
+@ lecons.3.etapes.1.quiz.explication
+Todo lo que se lee de un archivo es texto: "14" tiene que volver a ser el número 14 para poder calcular.
+@ lecons.3.etapes.1.quiz.aide
+¿De qué tipo es lo que se obtiene al leer un archivo?
+@ lecons.3.retenir
+Escribir: convertir en texto. Volver a leer: cortar con split y volver a convertir con int.
+@ lecons.3.exercices.0.consigne
+El archivo cuaderno.txt ya existe. Vuelve a cargarlo en un diccionario cuaderno y luego muestra la media de Tom.
+@ lecons.3.exercices.0.depart
+with open("cuaderno.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+cuaderno = {}
+@ lecons.3.exercices.0.tests
+assert cuaderno == {"Lina": [14, 16], "Tom": [9, 11, 13]}, "cuaderno debe contener todas las notas, como números."
+@ lecons.3.exercices.0.indices.0
+Para cada línea: trozos = linea.strip().split(";").
+@ lecons.3.exercices.0.indices.1
+cuaderno[trozos[0]] = [int(n) for n in trozos[1:]], y luego la media de cuaderno["Tom"].
+@ lecons.3.exercices.0.solution
+with open("cuaderno.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+cuaderno = {}
+with open("cuaderno.txt", "r") as f:
+    for linea in f:
+        trozos = linea.strip().split(";")
+        cuaderno[trozos[0]] = [int(n) for n in trozos[1:]]
+notas = cuaderno["Tom"]
+print(sum(notas) / len(notas))
+@ defis.0.question
+¿Qué mostrará este código?
+@ defis.0.explication
+split da tres textos, y [1:] se queda con todo menos el primero. Siguen siendo textos.

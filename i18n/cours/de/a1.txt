@@ -1,0 +1,322 @@
+@ titre
+Objektorientierte Programmierung
+@ sujet
+Klassen, Methoden, Vererbung
+@ lecons.0.titre
+Eine Klasse erstellen
+@ lecons.0.etapes.0.texte
+Eine Klasse ist eine Vorlage, um Objekte herzustellen. Die Methode __init__ läuft beim Erstellen des Objekts und speichert seine Informationen in self.
+@ lecons.0.etapes.0.code
+class Katze:
+    def __init__(self, name, alter):
+        self.name = name
+        self.alter = alter
+
+mieze = Katze("Mieze", 3)
+print(mieze.name)
+print(mieze.alter)
+@ lecons.0.etapes.1.texte
+Prüfe.
+@ lecons.0.etapes.1.quiz.question
+Was ist mieze.alter bei mieze = Katze("Mieze", 3)?
+@ lecons.0.etapes.1.quiz.choix.1
+"Mieze"
+@ lecons.0.etapes.1.quiz.choix.2
+Katze
+@ lecons.0.etapes.1.quiz.explication
+Das zweite Argument füllt alter in __init__.
+@ lecons.0.etapes.1.quiz.aide
+Schau dir die Reihenfolge der Parameter von __init__ an.
+@ lecons.0.retenir
+self ist das Objekt selbst: self.name ist der Name DIESER Katze.
+@ lecons.0.exercices.0.consigne
+Erstelle eine Klasse Buch mit einem Titel und einem Autor. Erstelle das Buch „Der kleine Prinz" von „Saint-Exupéry" und zeige dann seinen Titel an.
+@ lecons.0.exercices.0.depart
+class Buch:
+    def __init__(self, titel, autor):
+        # speichere titel und autor in self
+
+
+buch = Buch("Der kleine Prinz", "Saint-Exupéry")
+@ lecons.0.exercices.0.attendu
+Der kleine Prinz
+@ lecons.0.exercices.0.exige.1
+self.titel
+@ lecons.0.exercices.0.tests
+assert buch.autor == "Saint-Exupéry", "Das Buch muss auch seinen Autor in self.autor speichern."
+@ lecons.0.exercices.0.indices.0
+Schreib in __init__ self.titel = titel und dann dasselbe für den Autor.
+@ lecons.0.exercices.0.indices.1
+Zeige nach dem Erstellen des Buchs buch.titel mit print an.
+@ lecons.0.exercices.0.solution
+class Buch:
+    def __init__(self, titel, autor):
+        self.titel = titel
+        self.autor = autor
+
+buch = Buch("Der kleine Prinz", "Saint-Exupéry")
+print(buch.titel)
+@ lecons.0.exercices.1.consigne
+Erstelle eine Klasse Point mit x und y. Erstelle den Punkt p = Point(3, 4) und zeige x + y an.
+@ lecons.0.exercices.1.tests
+assert p.x == 3 and p.y == 4, "p muss x = 3 und y = 4 haben."
+@ lecons.0.exercices.1.indices.0
+Schreib class Point: und dann def __init__(self, x, y): mit self.x = x und self.y = y.
+@ lecons.0.exercices.1.indices.1
+Dann p = Point(3, 4) und print(p.x + p.y).
+@ lecons.0.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.0.exercices.2.code
+class Hund:
+    def __init__(self, name):
+        self.name = name
+
+a = Hund("Rex")
+b = Hund("Bello")
+print(a.name)
+@ lecons.0.exercices.2.choix.1
+Bello
+@ lecons.0.exercices.2.choix.2
+Hund
+@ lecons.0.exercices.2.explication
+Jedes Objekt behält seine eigenen Informationen: a heißt Rex, b heißt Bello.
+@ lecons.1.titre
+Methoden
+@ lecons.1.etapes.0.texte
+Eine Methode ist eine Funktion, die in einer Klasse steht. Sie bekommt immer zuerst self: So kann sie die Informationen des Objekts lesen und ändern.
+@ lecons.1.etapes.0.code
+class Zaehler:
+    def __init__(self):
+        self.wert = 0
+
+    def erhoehen(self):
+        self.wert += 1
+
+z = Zaehler()
+z.erhoehen()
+z.erhoehen()
+print(z.wert)
+@ lecons.1.etapes.1.texte
+Prüfe.
+@ lecons.1.etapes.1.quiz.question
+Wie ruft man die Methode erhoehen des Objekts z auf?
+@ lecons.1.etapes.1.quiz.choix.0
+z.erhoehen()
+@ lecons.1.etapes.1.quiz.choix.1
+erhoehen(z)
+@ lecons.1.etapes.1.quiz.choix.2
+Zaehler.erhoehen
+@ lecons.1.etapes.1.quiz.explication
+Eine Methode ruft man mit einem Punkt auf: objekt.methode().
+@ lecons.1.etapes.1.quiz.aide
+Lies „Merke dir" noch einmal.
+@ lecons.1.retenir
+Eine Methode ruft man mit einem Punkt auf: objekt.methode().
+@ lecons.1.exercices.0.consigne
+Füge der Klasse Rechteck eine Methode flaeche hinzu, die breite × hoehe zurückgibt. Das Programm soll 15 anzeigen.
+@ lecons.1.exercices.0.depart
+class Rechteck:
+    def __init__(self, breite, hoehe):
+        self.breite = breite
+        self.hoehe = hoehe
+
+    # füge hier die Methode flaeche hinzu
+
+
+r = Rechteck(5, 3)
+print(r.flaeche())
+@ lecons.1.exercices.0.tests
+assert Rechteck(2, 4).flaeche() == 8, "flaeche muss breite * hoehe mit return zurückgeben."
+@ lecons.1.exercices.0.indices.0
+Schreib def flaeche(self): auf derselben Ebene wie __init__.
+@ lecons.1.exercices.0.indices.1
+In der Methode: return self.breite * self.hoehe
+@ lecons.1.exercices.0.solution
+class Rechteck:
+    def __init__(self, breite, hoehe):
+        self.breite = breite
+        self.hoehe = hoehe
+
+    def flaeche(self):
+        return self.breite * self.hoehe
+
+r = Rechteck(5, 3)
+print(r.flaeche())
+@ lecons.1.exercices.1.consigne
+Vervollständige die Klasse Sparschwein: einzahlen(betrag) addiert den Betrag zum Guthaben. Zahle 10 und dann 5 ein und zeige das Guthaben an.
+@ lecons.1.exercices.1.depart
+class Sparschwein:
+    def __init__(self):
+        self.guthaben = 0
+
+    def einzahlen(self, betrag):
+        pass
+
+
+s = Sparschwein()
+@ lecons.1.exercices.1.tests
+s2 = Sparschwein()
+s2.einzahlen(7)
+assert s2.guthaben == 7, "einzahlen muss den Betrag zu self.guthaben addieren."
+@ lecons.1.exercices.1.indices.0
+Ersetze pass durch self.guthaben += betrag.
+@ lecons.1.exercices.1.indices.1
+Dann s.einzahlen(10), s.einzahlen(5) und print(s.guthaben).
+@ lecons.1.exercices.1.solution
+class Sparschwein:
+    def __init__(self):
+        self.guthaben = 0
+
+    def einzahlen(self, betrag):
+        self.guthaben += betrag
+
+s = Sparschwein()
+s.einzahlen(10)
+s.einzahlen(5)
+print(s.guthaben)
+@ lecons.1.exercices.2.question
+Warum stürzt dieser Code ab?
+@ lecons.1.exercices.2.code
+class Lampe:
+    def einschalten():
+        print("Licht!")
+
+Lampe().einschalten()
+@ lecons.1.exercices.2.choix.0
+In einschalten fehlt self
+@ lecons.1.exercices.2.choix.1
+__init__ fehlt
+@ lecons.1.exercices.2.choix.2
+print ist in einer Klasse verboten
+@ lecons.1.exercices.2.explication
+Eine Methode bekommt immer zuerst das Objekt: Man muss def einschalten(self) schreiben. __init__ dagegen ist freiwillig.
+@ lecons.2.titre
+Vererbung
+@ lecons.2.etapes.0.texte
+Eine Klasse kann von einer anderen erben: Sie bekommt alle ihre Methoden und kann einige davon ersetzen. Die Elternklasse schreibt man in Klammern.
+@ lecons.2.etapes.0.code
+class Tier:
+    def __init__(self, name):
+        self.name = name
+
+    def sprechen(self):
+        return "..."
+
+class Katze(Tier):
+    def sprechen(self):
+        return "Miau"
+
+felix = Katze("Felix")
+print(felix.name, "sagt", felix.sprechen())
+@ lecons.2.etapes.1.texte
+Prüfe.
+@ lecons.2.etapes.1.quiz.question
+Welche ist bei class Katze(Tier) die Elternklasse?
+@ lecons.2.etapes.1.quiz.choix.0
+Tier
+@ lecons.2.etapes.1.quiz.choix.1
+Katze
+@ lecons.2.etapes.1.quiz.choix.2
+Keine
+@ lecons.2.etapes.1.quiz.explication
+Die Klasse in Klammern ist die Elternklasse: Katze erbt von Tier.
+@ lecons.2.etapes.1.quiz.aide
+Die Elternklasse steht in Klammern.
+@ lecons.2.retenir
+class Kind(Eltern): Das Kind hat alles, was die Elternklasse hat, plus seine eigenen Methoden.
+@ lecons.2.exercices.0.consigne
+Erstelle eine Klasse Hund, die von Tier erbt und deren Methode sprechen „Wuff" zurückgibt. Das Programm soll Rex sagt Wuff anzeigen.
+@ lecons.2.exercices.0.depart
+class Tier:
+    def __init__(self, name):
+        self.name = name
+
+    def sprechen(self):
+        return "..."
+
+# erstelle hier die Klasse Hund
+
+
+rex = Hund("Rex")
+print(rex.name, "sagt", rex.sprechen())
+@ lecons.2.exercices.0.attendu
+Rex sagt Wuff
+@ lecons.2.exercices.0.exige.0
+Hund(Tier)
+@ lecons.2.exercices.0.indices.0
+Schreib class Hund(Tier): und dann, eingerückt, eine Methode sprechen(self).
+@ lecons.2.exercices.0.indices.1
+Die Methode enthält nur: return "Wuff". Du brauchst kein __init__, es kommt von Tier.
+@ lecons.2.exercices.0.solution
+class Tier:
+    def __init__(self, name):
+        self.name = name
+
+    def sprechen(self):
+        return "..."
+
+class Hund(Tier):
+    def sprechen(self):
+        return "Wuff"
+
+rex = Hund("Rex")
+print(rex.name, "sagt", rex.sprechen())
+@ lecons.2.exercices.1.consigne
+Gehe die Liste tiere mit einer Schleife durch und zeige an, was jedes Tier sagt, eins pro Zeile.
+@ lecons.2.exercices.1.depart
+class Tier:
+    def sprechen(self):
+        return "..."
+
+class Katze(Tier):
+    def sprechen(self):
+        return "Miau"
+
+class Kuh(Tier):
+    def sprechen(self):
+        return "Muh"
+
+tiere = [Katze(), Kuh(), Katze()]
+@ lecons.2.exercices.1.attendu
+Miau
+Muh
+Miau
+@ lecons.2.exercices.1.indices.0
+for t in tiere: geht jedes Objekt der Liste durch.
+@ lecons.2.exercices.1.indices.1
+In der Schleife: print(t.sprechen())
+@ lecons.2.exercices.1.solution
+class Tier:
+    def sprechen(self):
+        return "..."
+
+class Katze(Tier):
+    def sprechen(self):
+        return "Miau"
+
+class Kuh(Tier):
+    def sprechen(self):
+        return "Muh"
+
+tiere = [Katze(), Kuh(), Katze()]
+for t in tiere:
+    print(t.sprechen())
+@ lecons.2.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.2.exercices.2.code
+class Fahrzeug:
+    def raeder(self):
+        return 4
+
+class Motorrad(Fahrzeug):
+    def raeder(self):
+        return 2
+
+class Auto(Fahrzeug):
+    pass
+
+print(Auto().raeder())
+@ lecons.2.exercices.2.choix.2
+Einen Fehler
+@ lecons.2.exercices.2.explication
+Auto ersetzt raeder nicht: Es benutzt die Methode von Fahrzeug, die 4 zurückgibt.

@@ -1,0 +1,413 @@
+@ titre
+Bucles
+@ sujet
+for, range, contadores, while, break
+@ lecons.0.titre
+Repetir con for
+@ lecons.0.etapes.0.texte
+Para repetir una acción se usa un **bucle**. `for i in range(3):` repite las líneas desplazadas **3 veces**.
+@ lecons.0.etapes.0.code
+for i in range(3):
+    print("¡Hola!")
+@ lecons.0.etapes.1.texte
+En cada vuelta, la variable `i` toma un valor nuevo: 0, luego 1, luego 2. `range(3)` cuenta **desde 0** y **se detiene antes de 3**.
+@ lecons.0.etapes.1.code
+for i in range(3):
+    print("Vuelta número", i)
+@ lecons.0.etapes.2.texte
+Como con `if`, la línea del `for` termina con dos puntos, y lo que se repite va desplazado. Lo que no está desplazado se ejecuta una sola vez, después del bucle.
+@ lecons.0.etapes.2.code
+for i in range(2):
+    print("dentro del bucle")
+print("después del bucle")
+@ lecons.0.etapes.2.astuce
+El nombre i es una costumbre, pero puedes elegir otro nombre: for vuelta in range(3):
+@ lecons.0.etapes.3.texte
+Comprueba.
+@ lecons.0.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.0.etapes.3.quiz.choix.0
+1 2 3 4 (uno por línea)
+@ lecons.0.etapes.3.quiz.choix.1
+0 1 2 3 (uno por línea)
+@ lecons.0.etapes.3.quiz.choix.2
+0 1 2 3 4 (uno por línea)
+@ lecons.0.etapes.3.quiz.explication
+range(4) da 0, 1, 2, 3: empieza en 0 y se detiene antes de 4.
+@ lecons.0.etapes.3.quiz.aide
+range empieza en 0 y se detiene justo antes del número dado.
+@ lecons.0.retenir
+`for i in range(n):` repite n veces, con i valiendo 0, 1, …, n - 1.
+@ lecons.0.exercices.0.consigne
+Muestra 5 veces la línea Programo en Python, con un bucle for.
+@ lecons.0.exercices.0.attendu
+Programo en Python
+Programo en Python
+Programo en Python
+Programo en Python
+Programo en Python
+@ lecons.0.exercices.0.indices.0
+for i in range(5): y luego, desplazado, el print.
+@ lecons.0.exercices.0.indices.1
+for i in range(5):
+    print("Programo en Python")
+@ lecons.0.exercices.0.solution
+for i in range(5):
+    print("Programo en Python")
+@ lecons.0.exercices.1.consigne
+Completa para mostrar los números del 0 al 4.
+@ lecons.0.exercices.2.consigne
+Ordena las líneas: se muestra Inicio, luego tres veces Tic, luego Fin.
+@ lecons.0.exercices.2.lignes.0
+print("Inicio")
+@ lecons.0.exercices.2.lignes.2
+    print("Tic")
+@ lecons.0.exercices.2.lignes.3
+print("Fin")
+@ lecons.0.exercices.3.question
+¿Cuántas veces se muestra Hola?
+@ lecons.0.exercices.3.code
+for i in range(10):
+    print("Hola")
+@ lecons.0.exercices.3.explication
+range(10) da 10 valores (del 0 al 9): el bucle da 10 vueltas.
+@ lecons.1.titre
+Elegir dónde contar
+@ lecons.1.etapes.0.texte
+`range(inicio, fin)` empieza en `inicio` (incluido) y se detiene antes de `fin`.
+@ lecons.1.etapes.1.texte
+`range(inicio, fin, paso)` avanza `paso` en cada vuelta.
+@ lecons.1.etapes.2.texte
+Con un paso **negativo**, se cuenta hacia atrás.
+@ lecons.1.etapes.2.code
+for n in range(3, 0, -1):
+    print(n)
+print("¡Despegue!")
+@ lecons.1.etapes.2.quiz.question
+¿Qué números da range(2, 10, 3)?
+@ lecons.1.etapes.2.quiz.explication
+Se empieza en 2 y se suma 3 mientras se quede por debajo de 10: 2, 5, 8.
+@ lecons.1.etapes.2.quiz.aide
+Empieza en 2 y suma 3 cada vez, sin llegar a 10.
+@ lecons.1.retenir
+`range(a, b)` va de a a b - 1. `range(a, b, paso)` avanza de paso en paso.
+@ lecons.1.exercices.0.consigne
+Muestra los números del 1 al 10, uno por línea.
+@ lecons.1.exercices.0.indices.0
+range(1, 11) va del 1 al 10.
+@ lecons.1.exercices.1.consigne
+Completa para mostrar los números pares del 2 al 10: 2, 4, 6, 8, 10.
+@ lecons.1.exercices.2.consigne
+Muestra una cuenta atrás del 5 al 1 y luego ¡Ya!
+@ lecons.1.exercices.2.attendu
+5
+4
+3
+2
+1
+¡Ya!
+@ lecons.1.exercices.2.indices.0
+Con un paso de -1: range(5, 0, -1).
+@ lecons.1.exercices.2.indices.1
+El print("¡Ya!") va después del bucle, sin desplazar.
+@ lecons.1.exercices.2.solution
+for n in range(5, 0, -1):
+    print(n)
+print("¡Ya!")
+@ lecons.2.titre
+Usar el contador del bucle
+@ lecons.2.etapes.0.texte
+La variable del bucle puede servir en un cálculo. Por ejemplo, para mostrar una tabla de multiplicar.
+@ lecons.2.etapes.1.texte
+Se puede poner un `if` **dentro** de un bucle: entonces va desplazado dos veces.
+@ lecons.2.etapes.1.code
+for n in range(1, 7):
+    if n % 2 == 0:
+        print(n, "es par")
+@ lecons.2.etapes.2.texte
+Y se puede dibujar con texto repetido.
+@ lecons.2.etapes.2.quiz.question
+¿Cuántas líneas muestra este código?
+@ lecons.2.etapes.2.quiz.explication
+Del 1 al 9, solo 3, 6 y 9 son divisibles entre 3.
+@ lecons.2.etapes.2.quiz.aide
+El print solo se hace si n % 3 vale 0.
+@ lecons.2.retenir
+Dentro del bucle, la variable cambia en cada vuelta: se puede usar en cálculos y condiciones.
+@ lecons.2.exercices.0.consigne
+Muestra la tabla del 7, desde 7 x 1 = 7 hasta 7 x 10 = 70.
+@ lecons.2.exercices.1.consigne
+Muestra los múltiplos de 5 entre 1 y 30, usando un if y %.
+@ lecons.2.exercices.1.indices.0
+Recorre range(1, 31) y comprueba n % 5 == 0.
+@ lecons.2.exercices.2.consigne
+Completa para dibujar un triángulo de 4 líneas: #, ##, ###, ####.
+@ lecons.3.titre
+Recorrer un texto
+@ lecons.3.etapes.0.texte
+Un bucle `for` puede recorrer un texto **letra por letra**: en cada vuelta, la variable contiene el carácter siguiente.
+@ lecons.3.etapes.0.code
+for letra in "Tuply":
+    print(letra)
+@ lecons.3.etapes.1.texte
+Combinado con un `if`, se pueden clasificar las letras.
+@ lecons.3.etapes.1.code
+for c in "Python 3":
+    if c in "aeiouy":
+        print(c, "es una vocal")
+@ lecons.3.etapes.1.quiz.question
+¿Cuántas vueltas da este bucle?
+@ lecons.3.etapes.1.quiz.code
+for c in "¡Hola!":
+    print(c)
+@ lecons.3.etapes.1.quiz.choix.0
+4
+@ lecons.3.etapes.1.quiz.choix.1
+5
+@ lecons.3.etapes.1.quiz.choix.2
+6
+@ lecons.3.etapes.1.quiz.explication
+¡, H, o, l, a y !: 6 caracteres, así que 6 vueltas.
+@ lecons.3.etapes.1.quiz.aide
+Los signos de puntuación también son caracteres.
+@ lecons.3.retenir
+`for letra in texto:` da una vuelta por cada carácter del texto.
+@ lecons.3.exercices.0.consigne
+Muestra cada letra de la palabra en mayúscula, una por línea, con un bucle.
+@ lecons.3.exercices.0.depart
+palabra = "code"
+@ lecons.3.exercices.0.indices.0
+for letra in palabra:
+@ lecons.3.exercices.0.indices.1
+Dentro del bucle: print(letra.upper())
+@ lecons.3.exercices.0.solution
+palabra = "code"
+for letra in palabra:
+    print(letra.upper())
+@ lecons.3.exercices.1.consigne
+Completa para mostrar solo las cifras del texto.
+@ lecons.3.exercices.1.code
+texto = "a1b2c3"
+___ c in texto:
+    if c in "0123456789":
+        print(___)
+@ lecons.4.titre
+Sumar y contar
+@ lecons.4.etapes.0.texte
+Para sumar números en un bucle, se prepara una variable a 0 **antes** del bucle y luego se le suma un número en cada vuelta.
+@ lecons.4.etapes.1.texte
+Sigámosla vuelta a vuelta: total vale 0, luego 0 + 1 = 1, luego 1 + 2 = 3, luego 3 + 3 = 6, luego 6 + 4 = 10.
+
+El `print` está **después** del bucle, sin desplazar: solo se muestra el resultado final.
+@ lecons.4.etapes.1.code
+total = 0
+for n in range(1, 5):
+    total += n
+    print("después de la vuelta", n, ": total =", total)
+@ lecons.4.etapes.2.texte
+La misma idea para **contar**: se suma 1 a un contador cada vez que pasa algo.
+@ lecons.4.etapes.2.code
+num_e = 0
+for c in "el elefante verde":
+    if c == "e":
+        num_e += 1
+print(num_e)
+@ lecons.4.etapes.2.astuce
+Si pones total = 0 dentro del bucle, vuelve a cero en cada vuelta: hay que crearlo antes.
+@ lecons.4.etapes.3.texte
+Comprueba.
+@ lecons.4.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.4.etapes.3.quiz.explication
+Tres vueltas, y se suma 10 en cada vuelta: 30.
+@ lecons.4.etapes.3.quiz.aide
+Cuenta cuántas veces se suma 10.
+@ lecons.4.retenir
+Una variable creada antes del bucle (total = 0) puede acumular un resultado vuelta tras vuelta.
+@ lecons.4.exercices.0.consigne
+Calcula la suma de los números del 1 al 100 con un bucle y luego muéstrala.
+@ lecons.4.exercices.0.indices.0
+Crea total = 0 antes del bucle y luego for n in range(1, 101):
+@ lecons.4.exercices.0.indices.1
+Dentro del bucle total += n, y luego print(total) después del bucle.
+@ lecons.4.exercices.1.consigne
+Ordena las líneas para contar las a de la palabra y luego mostrar el resultado (3).
+@ lecons.4.exercices.1.lignes.0
+cuenta = 0
+@ lecons.4.exercices.1.lignes.1
+for c in "banana":
+@ lecons.4.exercices.1.lignes.3
+        cuenta += 1
+@ lecons.4.exercices.1.lignes.4
+print(cuenta)
+@ lecons.4.exercices.2.consigne
+Corrige el error: queremos la suma 2 + 4 + 6 + 8 = 20, mostrada una sola vez.
+@ lecons.4.exercices.2.depart
+for n in range(2, 9, 2):
+    suma = 0
+    suma += n
+print(suma)
+@ lecons.4.exercices.2.indices.0
+suma vuelve a 0 en cada vuelta.
+@ lecons.4.exercices.2.indices.1
+Saca suma = 0 del bucle: ponlo antes del for, sin desplazar.
+@ lecons.4.exercices.2.solution
+suma = 0
+for n in range(2, 9, 2):
+    suma += n
+print(suma)
+@ lecons.5.titre
+Repetir con while
+@ lecons.5.etapes.0.texte
+`while` («mientras») repite **mientras una condición sea verdadera**. Se usa cuando no se sabe de antemano cuántas vueltas harán falta.
+@ lecons.5.etapes.1.texte
+Cuidado: la condición tiene que acabar siendo falsa. Si no, el bucle no se detiene nunca (se llama **bucle infinito**).
+
+Aquí `dinero` baja en cada vuelta: el bucle acaba deteniéndose.
+@ lecons.5.etapes.1.code
+dinero = 20
+meses = 0
+while dinero > 0:
+    dinero -= 6
+    meses += 1
+print("Sin dinero después de", meses, "meses")
+@ lecons.5.etapes.2.texte
+Un `for` con `range` siempre se puede escribir con `while`, pero el `for` es más sencillo cuando se conoce el número de vueltas.
+@ lecons.5.etapes.2.quiz.question
+¿Qué pasa con este código?
+@ lecons.5.etapes.2.quiz.choix.0
+Muestra 5 4 3 2 1
+@ lecons.5.etapes.2.quiz.choix.1
+No se detiene nunca
+@ lecons.5.etapes.2.quiz.choix.2
+No muestra nada
+@ lecons.5.etapes.2.quiz.explication
+x no cambia nunca: x > 0 sigue siendo verdadero para siempre. Faltaría x -= 1 dentro del bucle.
+@ lecons.5.etapes.2.quiz.aide
+¿Cambia x dentro del bucle?
+@ lecons.5.retenir
+`while condicion:` repite mientras la condición sea verdadera. Comprueba que acabe siendo falsa.
+@ lecons.5.exercices.0.consigne
+Una población de 100 conejos se duplica cada mes. Con while, cuenta cuántos meses hacen falta para pasar de 1000 conejos y muestra ese número.
+@ lecons.5.exercices.0.depart
+conejos = 100
+meses = 0
+@ lecons.5.exercices.0.indices.0
+while conejos <= 1000: y luego, dentro del bucle, conejos *= 2 y meses += 1.
+@ lecons.5.exercices.0.indices.1
+Muestra meses después del bucle.
+@ lecons.5.exercices.0.solution
+conejos = 100
+meses = 0
+while conejos <= 1000:
+    conejos *= 2
+    meses += 1
+print(meses)
+@ lecons.5.exercices.1.consigne
+Corrige el bucle infinito: el programa debe mostrar 3, 2, 1.
+@ lecons.5.exercices.1.indices.0
+n no disminuye nunca.
+@ lecons.5.exercices.1.indices.1
+Añade n -= 1 dentro del bucle, después del print.
+@ lecons.5.exercices.2.consigne
+Completa para mostrar las potencias de 2 menores que 50: 1, 2, 4, 8, 16, 32.
+@ lecons.6.titre
+Salir o saltar una vuelta
+@ lecons.6.etapes.0.texte
+`break` **detiene** el bucle inmediatamente, aunque no haya terminado.
+@ lecons.6.etapes.0.code
+for n in range(1, 100):
+    if n * n > 30:
+        break
+    print(n)
+print("Terminado")
+@ lecons.6.etapes.1.texte
+`continue` **salta** el resto de la vuelta actual y pasa directamente a la siguiente.
+@ lecons.6.etapes.2.texte
+`break` es muy útil para buscar algo: se para en cuanto se encuentra.
+@ lecons.6.etapes.2.code
+for c in "buscar la x en este texto":
+    if c == "x":
+        print("¡Encontrado!")
+        break
+@ lecons.6.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.6.etapes.2.quiz.explication
+En la vuelta en que i vale 2, break lo detiene todo antes del print: solo se muestran 0 y 1.
+@ lecons.6.etapes.2.quiz.aide
+break detiene todo el bucle, no solo la vuelta.
+@ lecons.6.retenir
+`break` detiene el bucle. `continue` pasa a la vuelta siguiente.
+@ lecons.6.exercices.0.consigne
+Muestra los números del 1 al 20, pero detente (con break) en cuanto llegues a un múltiplo de 7. El 7 no debe mostrarse.
+@ lecons.6.exercices.0.indices.0
+Dentro del bucle, comprueba if n % 7 == 0: y luego break.
+@ lecons.6.exercices.0.indices.1
+El print debe ir después del if, para no mostrar el 7.
+@ lecons.6.exercices.1.consigne
+Muestra los números del 1 al 10 excepto los múltiplos de 3, usando continue.
+@ lecons.6.exercices.1.indices.0
+if n % 3 == 0: y luego continue.
+@ lecons.6.exercices.1.indices.1
+El print va después, dentro del bucle.
+@ lecons.6.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.6.exercices.2.explication
+Para b, continue salta el print. Se muestran a y c.
+@ defis.0.question
+¿Cuántas líneas muestra este código?
+@ defis.0.explication
+Los dos print están dentro del bucle: 2 líneas por vuelta, 3 vueltas, 6 líneas.
+@ defis.1.consigne
+Corrige el error: queremos mostrar ¡Hurra! 3 veces y luego Fin una sola vez.
+@ defis.1.depart
+for i in range(3):
+    print("¡Hurra!")
+    print("Fin")
+@ defis.1.attendu
+¡Hurra!
+¡Hurra!
+¡Hurra!
+Fin
+@ defis.1.indices.0
+print("Fin") está desplazado: forma parte del bucle.
+@ defis.1.indices.1
+Quita el desplazamiento de print("Fin").
+@ defis.1.solution
+for i in range(3):
+    print("¡Hurra!")
+print("Fin")
+@ defis.2.question
+¿Cuál es el último número que se muestra?
+@ defis.2.explication
+10, 7, 4, 1: el siguiente sería -2, que está más allá de 0.
+@ defis.3.consigne
+Corrige el error: queremos de 1 x 4 = 4 hasta 5 x 4 = 20.
+@ defis.3.indices.0
+range(5) empieza en 0 y se detiene en 4.
+@ defis.3.indices.1
+Usa range(1, 6).
+@ defis.4.question
+¿Qué mostrará este código?
+@ defis.4.explication
+Hay 5 caracteres: a, espacio, b, espacio, c.
+@ defis.5.question
+¿Qué mostrará este código?
+@ defis.6.consigne
+Corrige el error: el programa solo debe mostrar el total final, 15.
+@ defis.6.indices.0
+El print está dentro del bucle: se muestra en cada vuelta.
+@ defis.6.indices.1
+Quita el desplazamiento del print.
+@ defis.7.question
+¿Qué mostrará este código?
+@ defis.7.explication
+10 → 6 → 2. 2 ya no es mayor que 3: el bucle se detiene.
+@ defis.8.question
+¿Qué mostrará este código?
+@ defis.8.choix.0
+P, y, t (una letra por línea)
+@ defis.8.choix.2
+Todas las letras de Python
+@ defis.8.explication
+Se muestran P, y, t, y el bucle se detiene al llegar a h, antes de mostrarla.

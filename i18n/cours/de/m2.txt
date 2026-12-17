@@ -1,0 +1,406 @@
+@ titre
+Texte und Typen
+@ sujet
+Zeichenketten, f-Strings, Typen, Methoden, Indizes
+@ lecons.0.titre
+Texte zusammensetzen
+@ lecons.0.etapes.0.texte
+Bei Texten **klebt** `+` zwei Texte aneinander. Achtung: Es fügt nicht von selbst ein Leerzeichen ein.
+@ lecons.0.etapes.0.code
+name = "Lina"
+print("Hallo " + name)
+print("Hallo" + name)
+@ lecons.0.etapes.1.texte
+`*` **wiederholt** einen Text eine bestimmte Anzahl von Malen.
+@ lecons.0.etapes.2.texte
+`len` gibt die **Länge** eines Textes an: die Anzahl seiner Zeichen. Leerzeichen zählen auch.
+@ lecons.0.etapes.2.code
+print(len("Python"))
+print(len("Gute Nacht"))
+@ lecons.0.etapes.3.texte
+Prüfe.
+@ lecons.0.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.0.etapes.3.quiz.explication
+Wie in Mathe kommt * vor +: "cd" * 2 ergibt "cdcd", dann wird "ab" davorgeklebt.
+@ lecons.0.etapes.3.quiz.aide
+Das Wiederholen (*) passiert vor dem Kleben (+).
+@ lecons.0.retenir
+`+` klebt Texte zusammen, `*` wiederholt sie, `len(text)` zählt die Zeichen.
+@ lecons.0.exercices.0.consigne
+Zeige mit den Variablen vorname und nachname Ada Lovelace an (mit einem Leerzeichen in der Mitte) und benutze dabei +.
+@ lecons.0.exercices.0.depart
+vorname = "Ada"
+nachname = "Lovelace"
+@ lecons.0.exercices.0.indices.0
+Klebe vorname, ein Leerzeichen " " und dann nachname zusammen.
+@ lecons.0.exercices.0.indices.1
+print(vorname + " " + nachname)
+@ lecons.0.exercices.0.solution
+vorname = "Ada"
+nachname = "Lovelace"
+print(vorname + " " + nachname)
+@ lecons.0.exercices.1.consigne
+Ergänze, damit eine Zeile mit 10 Sternen angezeigt wird: **********
+@ lecons.0.exercices.2.consigne
+Zeige die Länge des Wortes Donaudampfschifffahrt an, ohne selbst zu zählen.
+@ lecons.0.exercices.2.attendu
+21
+@ lecons.0.exercices.2.indices.0
+Die Funktion len zählt die Zeichen.
+@ lecons.0.exercices.2.indices.1
+print(len("Donaudampfschifffahrt"))
+@ lecons.0.exercices.2.solution
+print(len("Donaudampfschifffahrt"))
+@ lecons.0.exercices.3.question
+Was zeigt dieser Code an?
+@ lecons.0.exercices.3.explication
+Ein Leerzeichen ist ein Zeichen wie jedes andere: a, Leerzeichen, b ergibt 3.
+@ lecons.1.titre
+Werte in einen Text einsetzen
+@ lecons.1.etapes.0.texte
+Ein **f-String** ist ein Text mit dem Buchstaben `f` davor. Darin wird alles zwischen geschweiften Klammern `{ }` durch seinen Wert ersetzt.
+@ lecons.1.etapes.0.code
+name = "Tom"
+print(f"Hallo {name}!")
+@ lecons.1.etapes.1.texte
+Du kannst mehrere Variablen und sogar Rechnungen zwischen die Klammern setzen.
+@ lecons.1.etapes.1.code
+artikel = "Heft"
+preis = 3
+print(f"Ein {artikel} kostet {preis} €, drei kosten {preis * 3} €.")
+@ lecons.1.etapes.2.texte
+Ohne das `f` davor bleiben die Klammern, wie sie sind: ein häufiger Fehler.
+@ lecons.1.etapes.2.code
+alter = 12
+print("Ich bin {alter} Jahre alt")
+print(f"Ich bin {alter} Jahre alt")
+@ lecons.1.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.1.etapes.2.quiz.explication
+Jedes Klammerpaar wird durch den Wert seines Inhalts ersetzt.
+@ lecons.1.etapes.2.quiz.aide
+Das f vor dem Text schaltet das Ersetzen der Klammern ein.
+@ lecons.1.retenir
+`f"Hallo {name}"`: Die Klammern werden durch den Wert ihres Inhalts ersetzt.
+@ lecons.1.exercices.0.consigne
+Zeige mit einem f-String an: Lina ist 16
+@ lecons.1.exercices.0.depart
+name = "Lina"
+alter = 16
+@ lecons.1.exercices.0.attendu
+Lina ist 16
+@ lecons.1.exercices.0.indices.0
+Fang mit print(f"…") an.
+@ lecons.1.exercices.0.indices.1
+print(f"{name} ist {alter}")
+@ lecons.1.exercices.0.solution
+name = "Lina"
+alter = 16
+print(f"{name} ist {alter}")
+@ lecons.1.exercices.1.consigne
+Ergänze, damit angezeigt wird: Gesamt: 45 €
+@ lecons.1.exercices.1.code
+preis = 15
+print(___"Gesamt: {preis * ___} €")
+@ lecons.1.exercices.1.attendu
+Gesamt: 45 €
+@ lecons.1.exercices.2.consigne
+Behebe den Fehler: Dieser Code soll Punkte: 120 anzeigen.
+@ lecons.1.exercices.2.depart
+punkte = 120
+print("Punkte: {punkte}")
+@ lecons.1.exercices.2.attendu
+Punkte: 120
+@ lecons.1.exercices.2.indices.0
+Die Klammern werden nicht ersetzt: Vor dem Text fehlt etwas.
+@ lecons.1.exercices.2.indices.1
+Füge direkt vor dem ersten Anführungszeichen ein f ein.
+@ lecons.1.exercices.2.solution
+punkte = 120
+print(f"Punkte: {punkte}")
+@ lecons.2.titre
+Arten von Werten
+@ lecons.2.etapes.0.texte
+Jeder Wert hat einen **Typ**:
+• `int`: eine ganze Zahl, wie 42
+• `float`: eine Kommazahl, wie 3.5
+• `str`: ein Text, wie "hallo"
+
+`type(wert)` sagt dir, welcher.
+@ lecons.2.etapes.0.code
+print(type(42))
+print(type(3.5))
+print(type("hallo"))
+@ lecons.2.etapes.1.texte
+Achtung: `"5"` in Anführungszeichen ist ein **Text**, keine Zahl. Man kann Text und Zahl nicht addieren.
+@ lecons.2.etapes.2.texte
+Man **wandelt um** mit `int()`, `float()` und `str()`:
+• `int("5")` macht aus dem Text "5" die Zahl 5
+• `str(5)` macht aus der Zahl 5 den Text "5"
+@ lecons.2.etapes.3.texte
+Und zum Runden einer Kommazahl: `round(zahl, stellen)`.
+@ lecons.2.etapes.3.quiz.question
+Was zeigt print("2" + "2") an?
+@ lecons.2.etapes.3.quiz.choix.2
+Einen Fehler
+@ lecons.2.etapes.3.quiz.explication
+Das sind zwei Texte: + klebt sie zusammen, das ergibt "22".
+@ lecons.2.etapes.3.quiz.aide
+Schau auf die Anführungszeichen: Sind das Texte oder Zahlen?
+@ lecons.2.retenir
+`int`, `float` und `str` sind Typen. `int()`, `float()` und `str()` wandeln einen Wert von einem Typ in einen anderen um.
+@ lecons.2.exercices.0.consigne
+Behebe den Fehler: Wir wollen 15 (10 + 5) anzeigen, aber zahl enthält den Text "10".
+@ lecons.2.exercices.0.depart
+zahl = "10"
+print(zahl + 5)
+@ lecons.2.exercices.0.indices.0
+zahl ist ein Text: Er muss in eine ganze Zahl umgewandelt werden.
+@ lecons.2.exercices.0.indices.1
+print(int(zahl) + 5)
+@ lecons.2.exercices.0.solution
+zahl = "10"
+print(int(zahl) + 5)
+@ lecons.2.exercices.1.question
+Welchen Typ hat 7.0?
+@ lecons.2.exercices.1.explication
+Mit einem Punkt ist es eine Kommazahl: ein float, auch wenn der Teil nach dem Komma 0 ist.
+@ lecons.2.exercices.2.consigne
+Ergänze, damit Stufe 3 angezeigt wird, indem du einen Text und eine Zahl mit + zusammenklebst.
+@ lecons.2.exercices.2.code
+stufe = 3
+print("Stufe " + ___(stufe))
+@ lecons.2.exercices.2.attendu
+Stufe 3
+@ lecons.2.exercices.3.consigne
+Zeige 22 geteilt durch 7 an, gerundet auf 2 Nachkommastellen.
+@ lecons.2.exercices.3.indices.0
+Die Rechnung ist 22 / 7.
+@ lecons.3.titre
+Einen Text verändern
+@ lecons.3.etapes.0.texte
+Ein Text hat **Methoden**: Aktionen, die man mit einem Punkt auf ihn anwendet. `.upper()` schreibt alles groß, `.lower()` alles klein.
+@ lecons.3.etapes.0.code
+wort = "Python"
+print(wort.upper())
+print(wort.lower())
+@ lecons.3.etapes.1.texte
+`.replace(alt, neu)` ersetzt ein Stück Text durch ein anderes.
+@ lecons.3.etapes.1.code
+satz = "Ich mag Tee"
+print(satz.replace("Tee", "Schokolade"))
+@ lecons.3.etapes.2.texte
+`.strip()` entfernt Leerzeichen am Anfang und am Ende. `.count(stueck)` zählt, wie oft ein Stück vorkommt.
+@ lecons.3.etapes.2.code
+eingabe = "   hallo   "
+print(eingabe.strip())
+print("Banane".count("a"))
+@ lecons.3.etapes.2.astuce
+Diese Methoden verändern die Variable nicht: Sie geben einen neuen Text zurück. Um ihn zu behalten, speichere ihn: wort = wort.upper().
+@ lecons.3.etapes.3.texte
+Prüfe.
+@ lecons.3.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.3.etapes.3.quiz.code
+s = "Hallo"
+s.upper()
+print(s)
+@ lecons.3.etapes.3.quiz.choix.0
+HALLO
+@ lecons.3.etapes.3.quiz.choix.1
+Hallo
+@ lecons.3.etapes.3.quiz.choix.2
+Einen Fehler
+@ lecons.3.etapes.3.quiz.explication
+s.upper() erstellt einen neuen Text, aber er wird nirgends gespeichert: s hat sich nicht verändert.
+@ lecons.3.etapes.3.quiz.aide
+Lies den Tipp noch einmal: Eine Textmethode verändert die Variable nicht.
+@ lecons.3.retenir
+`text.upper()`, `.lower()`, `.replace(a, b)`, `.strip()`, `.count(x)` geben einen neuen Text (oder eine Zahl) zurück.
+@ lecons.3.exercices.0.consigne
+Zeige den Inhalt von ruf in Großbuchstaben an.
+@ lecons.3.exercices.0.depart
+ruf = "wir haben gewonnen"
+@ lecons.3.exercices.0.attendu
+WIR HABEN GEWONNEN
+@ lecons.3.exercices.0.indices.0
+Benutze die Methode .upper().
+@ lecons.3.exercices.0.indices.1
+print(ruf.upper())
+@ lecons.3.exercices.0.solution
+ruf = "wir haben gewonnen"
+print(ruf.upper())
+@ lecons.3.exercices.1.consigne
+Ergänze, damit angezeigt wird: Hallo Python
+@ lecons.3.exercices.1.code
+nachricht = "Hallo Java"
+print(nachricht.___("Java", "Python"))
+@ lecons.3.exercices.1.attendu
+Hallo Python
+@ lecons.3.exercices.2.consigne
+Zähle, wie oft der Buchstabe e im Satz vorkommt, und zeige diese Zahl an.
+@ lecons.3.exercices.2.depart
+satz = "die reise ist noch sehr lang"
+@ lecons.3.exercices.2.attendu
+4
+@ lecons.3.exercices.2.indices.0
+Die Methode .count("e") zählt die e.
+@ lecons.3.exercices.2.indices.1
+print(satz.count("e"))
+@ lecons.3.exercices.2.solution
+satz = "die reise ist noch sehr lang"
+print(satz.count("e"))
+@ lecons.4.titre
+Buchstabe für Buchstabe
+@ lecons.4.etapes.0.texte
+Jedes Zeichen eines Textes hat eine **Position**, die man **Index** nennt. Achtung: Man fängt bei **0** an zu zählen.
+
+Ein Zeichen liest man mit eckigen Klammern: `wort[0]`.
+@ lecons.4.etapes.0.code
+wort = "Python"
+print(wort[0])
+print(wort[1])
+@ lecons.4.etapes.1.texte
+Negative Indizes zählen vom Ende: `wort[-1]` ist das letzte Zeichen.
+@ lecons.4.etapes.1.code
+wort = "Python"
+print(wort[-1])
+print(wort[-2])
+@ lecons.4.etapes.2.texte
+Ein **Ausschnitt** (Slice) `wort[anfang:ende]` schneidet ein Stück heraus, vom Anfang **einschließlich** bis zum Ende **ausschließlich**. Lässt du eine Seite weg, geht es bis zum Rand.
+@ lecons.4.etapes.2.code
+wort = "Python"
+print(wort[0:3])
+print(wort[2:])
+print(wort[:2])
+@ lecons.4.etapes.3.texte
+Prüfe.
+@ lecons.4.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.4.etapes.3.quiz.code
+s = "Morgen"
+print(s[3])
+@ lecons.4.etapes.3.quiz.choix.0
+r
+@ lecons.4.etapes.3.quiz.choix.1
+g
+@ lecons.4.etapes.3.quiz.choix.2
+e
+@ lecons.4.etapes.3.quiz.explication
+M ist bei 0, o bei 1, r bei 2, g bei 3.
+@ lecons.4.etapes.3.quiz.aide
+Vergiss nicht: Das erste Zeichen hat den Index 0.
+@ lecons.4.retenir
+`text[0]` ist das erste Zeichen, `text[-1]` das letzte, `text[a:b]` das Stück von a einschließlich bis b ausschließlich.
+@ lecons.4.exercices.0.consigne
+Zeige den ersten Buchstaben von name an, dann seinen letzten Buchstaben (zwei Zeilen).
+@ lecons.4.exercices.0.depart
+name = "Camille"
+@ lecons.4.exercices.0.exige.0
+name[
+@ lecons.4.exercices.0.indices.0
+Der erste Buchstabe hat den Index 0, der letzte den Index -1.
+@ lecons.4.exercices.0.indices.1
+print(name[0]) und dann print(name[-1])
+@ lecons.4.exercices.0.solution
+name = "Camille"
+print(name[0])
+print(name[-1])
+@ lecons.4.exercices.1.consigne
+Ergänze, damit Mon angezeigt wird (die ersten 3 Buchstaben).
+@ lecons.4.exercices.1.code
+tag = "Montag"
+print(tag[___:___])
+@ lecons.4.exercices.1.attendu
+Mon
+@ lecons.4.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.4.exercices.2.code
+wort = "Sommer"
+print(wort[2:5])
+@ lecons.4.exercices.2.choix.0
+mme
+@ lecons.4.exercices.2.choix.1
+omme
+@ lecons.4.exercices.2.choix.2
+mmer
+@ lecons.4.exercices.2.explication
+Indizes 2, 3 und 4 (die 5 ist ausgeschlossen): m, m, e.
+@ lecons.4.exercices.3.consigne
+Zeige die Initialen von Grace Hopper an: den ersten Buchstaben von vorname zusammengeklebt mit dem ersten Buchstaben von nachname.
+@ lecons.4.exercices.3.depart
+vorname = "Grace"
+nachname = "Hopper"
+@ lecons.4.exercices.3.indices.0
+vorname[0] ergibt G, nachname[0] ergibt H.
+@ lecons.4.exercices.3.indices.1
+print(vorname[0] + nachname[0])
+@ lecons.4.exercices.3.solution
+vorname = "Grace"
+nachname = "Hopper"
+print(vorname[0] + nachname[0])
+@ defis.0.question
+Was zeigt dieser Code an?
+@ defis.0.choix.2
+Einen Fehler
+@ defis.0.explication
+"3" ist ein Text: * wiederholt ihn dreimal.
+@ defis.1.consigne
+Behebe den Fehler: Dieser Code soll Hallo Sam anzeigen (mit Leerzeichen).
+@ defis.1.depart
+name = "Sam"
+print("Hallo" + name)
+@ defis.1.attendu
+Hallo Sam
+@ defis.1.indices.0
++ klebt Texte zusammen, ohne ein Leerzeichen einzufügen.
+@ defis.1.indices.1
+Setze ein Leerzeichen ans Ende von "Hallo ".
+@ defis.1.solution
+name = "Sam"
+print("Hallo " + name)
+@ defis.2.question
+Was zeigt dieser Code an?
+@ defis.2.explication
+{a * 2} wird zu 6 und {a} zu 3, ohne Leerzeichen zusammengeklebt: 63.
+@ defis.3.question
+Was zeigt dieser Code an?
+@ defis.3.choix.2
+Einen Fehler
+@ defis.3.explication
+int("7") ergibt die Zahl 7, und 7 × 2 = 14.
+@ defis.4.consigne
+Behebe den Fehler: Dieser Code soll Du bist 12 Jahre alt anzeigen.
+@ defis.4.depart
+alter = 12
+print("Du bist " + alter + " Jahre alt")
+@ defis.4.attendu
+Du bist 12 Jahre alt
+@ defis.4.indices.0
+Man kann einen Text und eine Zahl nicht mit + zusammenkleben.
+@ defis.4.indices.1
+Wandle alter mit str(alter) in Text um.
+@ defis.4.solution
+alter = 12
+print("Du bist " + str(alter) + " Jahre alt")
+@ defis.5.question
+Was zeigt dieser Code an?
+@ defis.5.explication
+Das Stück "ss" kommt zweimal vor: Mi-ss-i-ss-ippi.
+@ defis.6.question
+Was zeigt dieser Code an?
+@ defis.6.explication
+-3 ist das dritte Zeichen von hinten (d), und es geht bis zum Ende.
+@ defis.7.consigne
+Behebe den Fehler: Dieser Code soll den ersten Buchstaben anzeigen, P.
+@ defis.7.indices.0
+Indizes beginnen bei 0.
+@ defis.7.indices.1
+Ersetze 1 durch 0.
+@ defis.7.depart
+wort = "Python"
+print(wort[1])
+@ defis.7.solution
+wort = "Python"
+print(wort[0])

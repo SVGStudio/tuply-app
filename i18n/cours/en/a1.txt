@@ -1,0 +1,320 @@
+@ titre
+Object-oriented programming
+@ sujet
+classes, methods, inheritance
+@ lecons.0.titre
+Creating a class
+@ lecons.0.etapes.0.texte
+A class is a template for making objects. The __init__ method runs when the object is created and stores its information in self.
+@ lecons.0.etapes.0.code
+class Cat:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+kitty = Cat("Kitty", 3)
+print(kitty.name)
+print(kitty.age)
+@ lecons.0.etapes.1.texte
+Check.
+@ lecons.0.etapes.1.quiz.question
+In kitty = Cat("Kitty", 3), what is kitty.age?
+@ lecons.0.etapes.1.quiz.choix.1
+"Kitty"
+@ lecons.0.etapes.1.quiz.choix.2
+Cat
+@ lecons.0.etapes.1.quiz.explication
+The second argument fills age in __init__.
+@ lecons.0.etapes.1.quiz.aide
+Look at the order of the parameters of __init__.
+@ lecons.0.retenir
+self means the object itself: self.name is the name of THIS cat.
+@ lecons.0.exercices.0.consigne
+Create a class Book with a title and an author. Create the book "The Little Prince" by "Saint-Exupéry", then print its title.
+@ lecons.0.exercices.0.depart
+class Book:
+    def __init__(self, title, author):
+        # store title and author in self
+
+
+book = Book("The Little Prince", "Saint-Exupéry")
+@ lecons.0.exercices.0.attendu
+The Little Prince
+@ lecons.0.exercices.0.exige.1
+self.title
+@ lecons.0.exercices.0.tests
+assert book.author == "Saint-Exupéry", "The book must also keep its author in self.author."
+@ lecons.0.exercices.0.indices.0
+In __init__, write self.title = title, then the same thing for the author.
+@ lecons.0.exercices.0.indices.1
+After creating the book, print book.title with print.
+@ lecons.0.exercices.0.solution
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+book = Book("The Little Prince", "Saint-Exupéry")
+print(book.title)
+@ lecons.0.exercices.1.consigne
+Create a class Point with x and y. Create the point p = Point(3, 4) and print x + y.
+@ lecons.0.exercices.1.tests
+assert p.x == 3 and p.y == 4, "p must have x = 3 and y = 4."
+@ lecons.0.exercices.1.indices.0
+Write class Point: then def __init__(self, x, y): with self.x = x and self.y = y.
+@ lecons.0.exercices.1.indices.1
+Then p = Point(3, 4) and print(p.x + p.y).
+@ lecons.0.exercices.2.question
+What will this code print?
+@ lecons.0.exercices.2.code
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+a = Dog("Rex")
+b = Dog("Spot")
+print(a.name)
+@ lecons.0.exercices.2.choix.1
+Spot
+@ lecons.0.exercices.2.choix.2
+Dog
+@ lecons.0.exercices.2.explication
+Each object keeps its own information: a is called Rex, b is called Spot.
+@ lecons.1.titre
+Methods
+@ lecons.1.etapes.0.texte
+A method is a function stored in a class. It always receives self first: so it can read and change the object's information.
+@ lecons.1.etapes.0.code
+class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def add(self):
+        self.value += 1
+
+c = Counter()
+c.add()
+c.add()
+print(c.value)
+@ lecons.1.etapes.1.texte
+Check.
+@ lecons.1.etapes.1.quiz.question
+How do you call the add method of the object c?
+@ lecons.1.etapes.1.quiz.choix.0
+c.add()
+@ lecons.1.etapes.1.quiz.choix.1
+add(c)
+@ lecons.1.etapes.1.quiz.choix.2
+Counter.add
+@ lecons.1.etapes.1.quiz.explication
+You call a method with a dot: object.method().
+@ lecons.1.etapes.1.quiz.aide
+Reread the "Remember" box.
+@ lecons.1.retenir
+you call a method with a dot: object.method().
+@ lecons.1.exercices.0.consigne
+Add to the Rectangle class an area method that returns width × height. The program should print 15.
+@ lecons.1.exercices.0.depart
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    # add the area method here
+
+
+r = Rectangle(5, 3)
+print(r.area())
+@ lecons.1.exercices.0.tests
+assert Rectangle(2, 4).area() == 8, "area must return width * height, with return."
+@ lecons.1.exercices.0.indices.0
+Write def area(self): at the same level as __init__.
+@ lecons.1.exercices.0.indices.1
+Inside the method: return self.width * self.height
+@ lecons.1.exercices.0.solution
+class Rectangle:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+r = Rectangle(5, 3)
+print(r.area())
+@ lecons.1.exercices.1.consigne
+Complete the PiggyBank class: deposit(amount) adds the amount to the balance. Deposit 10 then 5, and print the balance.
+@ lecons.1.exercices.1.depart
+class PiggyBank:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        pass
+
+
+p = PiggyBank()
+@ lecons.1.exercices.1.tests
+p2 = PiggyBank()
+p2.deposit(7)
+assert p2.balance == 7, "deposit must add the amount to self.balance."
+@ lecons.1.exercices.1.indices.0
+Replace pass with self.balance += amount.
+@ lecons.1.exercices.1.indices.1
+Then p.deposit(10), p.deposit(5) and print(p.balance).
+@ lecons.1.exercices.1.solution
+class PiggyBank:
+    def __init__(self):
+        self.balance = 0
+
+    def deposit(self, amount):
+        self.balance += amount
+
+p = PiggyBank()
+p.deposit(10)
+p.deposit(5)
+print(p.balance)
+@ lecons.1.exercices.2.question
+Why does this code crash?
+@ lecons.1.exercices.2.code
+class Lamp:
+    def switch_on():
+        print("Light!")
+
+Lamp().switch_on()
+@ lecons.1.exercices.2.choix.0
+self is missing in switch_on
+@ lecons.1.exercices.2.choix.1
+__init__ is missing
+@ lecons.1.exercices.2.choix.2
+print isn't allowed in a class
+@ lecons.1.exercices.2.explication
+A method always receives the object first: you need to write def switch_on(self). __init__, on the other hand, is optional.
+@ lecons.2.titre
+Inheritance
+@ lecons.2.etapes.0.texte
+A class can inherit from another one: it gets all its methods, and can replace some of them. You write the parent class between parentheses.
+@ lecons.2.etapes.0.code
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+
+felix = Cat("Felix")
+print(felix.name, "says", felix.speak())
+@ lecons.2.etapes.1.texte
+Check.
+@ lecons.2.etapes.1.quiz.question
+In class Cat(Animal), which is the parent class?
+@ lecons.2.etapes.1.quiz.choix.1
+Cat
+@ lecons.2.etapes.1.quiz.choix.2
+Neither
+@ lecons.2.etapes.1.quiz.explication
+The class between parentheses is the parent: Cat inherits from Animal.
+@ lecons.2.etapes.1.quiz.aide
+The parent is written between parentheses.
+@ lecons.2.retenir
+class Child(Parent): the child has everything the parent has, plus its own methods.
+@ lecons.2.exercices.0.consigne
+Create a class Dog that inherits from Animal and whose speak method returns "Woof". The program should print Rex says Woof.
+@ lecons.2.exercices.0.depart
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+# create the Dog class here
+
+
+rex = Dog("Rex")
+print(rex.name, "says", rex.speak())
+@ lecons.2.exercices.0.attendu
+Rex says Woof
+@ lecons.2.exercices.0.exige.0
+Dog(Animal)
+@ lecons.2.exercices.0.indices.0
+Write class Dog(Animal): then, indented, a method speak(self).
+@ lecons.2.exercices.0.indices.1
+The method only contains: return "Woof". No need for __init__, it comes from Animal.
+@ lecons.2.exercices.0.solution
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return "Woof"
+
+rex = Dog("Rex")
+print(rex.name, "says", rex.speak())
+@ lecons.2.exercices.1.consigne
+Go through the animals list with a loop and print what each animal says, one per line.
+@ lecons.2.exercices.1.depart
+class Animal:
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+
+class Cow(Animal):
+    def speak(self):
+        return "Moo"
+
+animals = [Cat(), Cow(), Cat()]
+@ lecons.2.exercices.1.attendu
+Meow
+Moo
+Meow
+@ lecons.2.exercices.1.indices.0
+for a in animals: goes through each object in the list.
+@ lecons.2.exercices.1.indices.1
+Inside the loop: print(a.speak())
+@ lecons.2.exercices.1.solution
+class Animal:
+    def speak(self):
+        return "..."
+
+class Cat(Animal):
+    def speak(self):
+        return "Meow"
+
+class Cow(Animal):
+    def speak(self):
+        return "Moo"
+
+animals = [Cat(), Cow(), Cat()]
+for a in animals:
+    print(a.speak())
+@ lecons.2.exercices.2.question
+What will this code print?
+@ lecons.2.exercices.2.code
+class Vehicle:
+    def wheels(self):
+        return 4
+
+class Motorbike(Vehicle):
+    def wheels(self):
+        return 2
+
+class Car(Vehicle):
+    pass
+
+print(Car().wheels())
+@ lecons.2.exercices.2.choix.2
+An error
+@ lecons.2.exercices.2.explication
+Car doesn't replace wheels: it uses the one from Vehicle, which returns 4.

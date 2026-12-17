@@ -1,0 +1,341 @@
+@ titre
+Errors and files
+@ sujet
+types of errors, try, writing and reading a file
+@ lecons.0.titre
+Understanding an error message
+@ lecons.0.etapes.0.texte
+You've already come across `NameError` and `SyntaxError`. Here are the other most common errors.
+
+`TypeError`: you're mixing types that don't go together.
+@ lecons.0.etapes.0.code
+print("Age: " + 15)
+@ lecons.0.etapes.1.texte
+`ValueError`: the type is right, but the value doesn't fit. Here, "twelve" can't become a number.
+@ lecons.0.etapes.1.code
+print(int("twelve"))
+@ lecons.0.etapes.2.texte
+`IndexError`: an index that's too big. `KeyError`: a key missing from the dictionary. `ZeroDivisionError`: a division by zero.
+@ lecons.0.etapes.2.code
+grades = [12, 15]
+print(grades[5])
+@ lecons.0.etapes.2.astuce
+The message also shows the line of the error. Always start by reading it: it tells you almost everything.
+@ lecons.0.etapes.3.texte
+Check.
+@ lecons.0.etapes.3.quiz.question
+Which error does print(10 / 0) cause?
+@ lecons.0.etapes.3.quiz.explication
+You can't divide by zero: it's a ZeroDivisionError.
+@ lecons.0.etapes.3.quiz.aide
+Its name says exactly what happens.
+@ lecons.0.retenir
+The type of error tells you what's wrong: TypeError, ValueError, IndexError, KeyError, ZeroDivisionError…
+@ lecons.0.exercices.0.question
+Which error does this code cause?
+@ lecons.0.exercices.0.explication
+The key "b" doesn't exist in the dictionary: KeyError.
+@ lecons.0.exercices.1.consigne
+Fix the TypeError: the program should print Score: 42.
+@ lecons.0.exercices.1.depart
+score = 42
+print("Score: " + score)
+@ lecons.0.exercices.1.attendu
+Score: 42
+@ lecons.0.exercices.1.indices.0
+You can't glue text and a number with +.
+@ lecons.0.exercices.1.indices.1
+Use str(score), or a comma, or an f-string.
+@ lecons.0.exercices.1.solution
+score = 42
+print("Score: " + str(score))
+@ lecons.0.exercices.2.consigne
+Fix the IndexError: the program should print the last item, 30.
+@ lecons.0.exercices.2.indices.0
+With 3 items, the indexes go from 0 to 2.
+@ lecons.0.exercices.2.indices.1
+The last one is l[len(l) - 1], or more simply l[-1].
+@ lecons.1.titre
+Handling errors with try
+@ lecons.1.etapes.0.texte
+Sometimes an error can happen without it being a bug: an invalid entry, a missing file… You can then **catch** it so the program keeps going.
+
+You put the risky code in `try:`, and what to do if there's an error in `except:`.
+@ lecons.1.etapes.0.code
+text = "twelve"
+try:
+    n = int(text)
+    print("Number:", n)
+except:
+    print("That's not a number")
+print("The program keeps going")
+@ lecons.1.etapes.1.texte
+It's better to say **which** error you expect. Other errors (real bugs) will still be shown.
+@ lecons.1.etapes.1.code
+def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None
+
+print(divide(10, 2))
+print(divide(10, 0))
+@ lecons.1.etapes.2.texte
+As soon as an error happens in the `try`, Python jumps straight to `except`: the rest of the `try` isn't run.
+@ lecons.1.etapes.2.quiz.question
+What will this code print?
+@ lecons.1.etapes.2.quiz.code
+try:
+    x = int("7")
+    print(x + 1)
+except ValueError:
+    print("error")
+@ lecons.1.etapes.2.quiz.choix.1
+error
+@ lecons.1.etapes.2.quiz.explication
+"7" converts just fine: no error, so except isn't run.
+@ lecons.1.etapes.2.quiz.aide
+Does int("7") cause an error?
+@ lecons.1.retenir
+`try:` the risky code, `except ErrorType:` what to do if that error happens.
+@ lecons.1.exercices.0.consigne
+Convert entry to a number with int. If that's impossible (ValueError), print Invalid entry.
+@ lecons.1.exercices.0.depart
+entry = "abc"
+@ lecons.1.exercices.0.attendu
+Invalid entry
+@ lecons.1.exercices.0.indices.0
+Put int(entry) inside a try:.
+@ lecons.1.exercices.0.indices.1
+except ValueError: then print("Invalid entry").
+@ lecons.1.exercices.0.solution
+entry = "abc"
+try:
+    n = int(entry)
+    print(n)
+except ValueError:
+    print("Invalid entry")
+@ lecons.1.exercices.1.consigne
+Fill in the blanks to print Missing key instead of crashing.
+@ lecons.1.exercices.1.code
+stock = {"apples": 3}
+___:
+    print(stock["kiwis"])
+except ___:
+    print("Missing key")
+@ lecons.1.exercices.1.attendu
+Missing key
+@ lecons.1.exercices.2.consigne
+Add up the pieces that are numbers, ignoring the others with try / except. Print the sum.
+@ lecons.1.exercices.2.depart
+pieces = ["4", "x", "10", "three", "6"]
+total = 0
+@ lecons.1.exercices.2.indices.0
+Go through the list, and for each piece try total += int(p).
+@ lecons.1.exercices.2.indices.1
+In except ValueError:, write continue to move on to the next piece.
+@ lecons.1.exercices.2.solution
+pieces = ["4", "x", "10", "three", "6"]
+total = 0
+for p in pieces:
+    try:
+        total += int(p)
+    except ValueError:
+        continue
+print(total)
+@ lecons.2.titre
+Writing to a file
+@ lecons.2.etapes.0.texte
+Variables disappear when the program stops. To keep data, you write it to a **file**.
+
+`open(name, "w")` opens a file for writing ("w" for *write*). `with … as f:` closes it properly at the end of the block.
+@ lecons.2.etapes.0.code
+with open("notes.txt", "w") as f:
+    f.write("Hello file!")
+print("File written")
+@ lecons.2.etapes.1.texte
+`.write` doesn't add a line break: you have to write `\n` (backslash + n) wherever you want a new line.
+@ lecons.2.etapes.1.code
+with open("list.txt", "w") as f:
+    f.write("bread\n")
+    f.write("milk\n")
+print("2 lines written")
+@ lecons.2.etapes.2.texte
+You often write the contents of a list with a loop.
+@ lecons.2.etapes.2.code
+shopping = ["bread", "milk", "eggs"]
+with open("shopping.txt", "w") as f:
+    for item in shopping:
+        f.write(item + "\n")
+print("List saved")
+@ lecons.2.etapes.2.astuce
+Careful: "w" wipes the file if it already existed. To add to the end without wiping it, use "a" (for append).
+@ lecons.2.etapes.2.quiz.question
+What does open("journal.txt", "w") do if the file already exists?
+@ lecons.2.etapes.2.quiz.choix.0
+It adds to the end
+@ lecons.2.etapes.2.quiz.choix.1
+It wipes its contents
+@ lecons.2.etapes.2.quiz.choix.2
+It causes an error
+@ lecons.2.etapes.2.quiz.explication
+The "w" mode starts again from an empty file. To add to the end, it's "a".
+@ lecons.2.etapes.2.quiz.aide
+Reread the tip just above.
+@ lecons.2.retenir
+`with open(name, "w") as f:` then `f.write(text)`. Add `\n` to go to a new line.
+@ lecons.2.exercices.0.consigne
+Write Python is cool to the file message.txt.
+@ lecons.2.exercices.0.tests
+assert open("message.txt").read() == "Python is cool", "message.txt must contain exactly Python is cool."
+@ lecons.2.exercices.0.indices.1
+Then, indented: f.write("Python is cool").
+@ lecons.2.exercices.0.solution
+with open("message.txt", "w") as f:
+    f.write("Python is cool")
+@ lecons.2.exercices.1.consigne
+Fill in the blanks to write each name on its own line in names.txt.
+@ lecons.2.exercices.1.code
+names = ["Ana", "Bob"]
+with open("names.txt", ___) as f:
+    for n in names:
+        f.write(n + ___)
+print("ok")
+@ lecons.3.titre
+Reading a file
+@ lecons.3.etapes.0.texte
+To read, you open the file with `"r"` (for *read*), then `.read()` gives you all its contents as text.
+@ lecons.3.etapes.0.code
+with open("hello.txt", "w") as f:
+    f.write("Hi\nHow are you?")
+
+with open("hello.txt", "r") as f:
+    content = f.read()
+print(content)
+@ lecons.3.etapes.1.texte
+You can also go through a file **line by line** with `for`. Each line keeps its `\n` at the end: `.strip()` removes it.
+@ lecons.3.etapes.1.code
+with open("fruits.txt", "w") as f:
+    f.write("apple\nkiwi\nmango\n")
+
+with open("fruits.txt", "r") as f:
+    for line in f:
+        print("-", line.strip())
+@ lecons.3.etapes.2.texte
+Opening a file that doesn't exist causes a `FileNotFoundError`. You can catch it with `try`.
+@ lecons.3.etapes.2.code
+try:
+    with open("missing.txt", "r") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("File not found")
+@ lecons.3.etapes.2.quiz.question
+Why use .strip() on each line you read?
+@ lecons.3.etapes.2.quiz.choix.0
+To remove the line break at the end
+@ lecons.3.etapes.2.quiz.choix.1
+To put it in capitals
+@ lecons.3.etapes.2.quiz.choix.2
+To close the file
+@ lecons.3.etapes.2.quiz.explication
+Each line you read ends with \n: strip removes it (along with spaces at the edges).
+@ lecons.3.etapes.2.quiz.aide
+What is at the end of each line of a file?
+@ lecons.3.retenir
+`with open(name, "r") as f:` then `f.read()`, or `for line in f:` with `line.strip()`.
+@ lecons.3.exercices.0.consigne
+The file scores.txt contains one number per line. Read it and print the sum of the numbers.
+@ lecons.3.exercices.0.depart
+with open("scores.txt", "w") as f:
+    f.write("12\n7\n20\n")
+
+# Your turn: read scores.txt and print the sum
+@ lecons.3.exercices.0.indices.0
+Open the file in "r", then for line in f: total += int(line).
+@ lecons.3.exercices.0.indices.1
+int accepts the \n at the end of the line, but you can also do int(line.strip()).
+@ lecons.3.exercices.0.solution
+with open("scores.txt", "w") as f:
+    f.write("12\n7\n20\n")
+
+total = 0
+with open("scores.txt", "r") as f:
+    for line in f:
+        total += int(line.strip())
+print(total)
+@ lecons.3.exercices.1.consigne
+Put the lines back in order: write Hey to note.txt, then read it back and print it.
+@ lecons.3.exercices.1.lignes.1
+    f.write("Hey")
+@ lecons.3.exercices.1.lignes.3
+    text = f.read()
+@ lecons.3.exercices.1.lignes.4
+print(text)
+@ lecons.3.exercices.1.attendu
+Hey
+@ lecons.3.exercices.2.consigne
+Read the file cities.txt and count how many cities it contains (one per line). Print that number.
+@ lecons.3.exercices.2.depart
+with open("cities.txt", "w") as f:
+    f.write("Paris\nLyon\nLille\nNantes\n")
+@ lecons.3.exercices.2.indices.0
+Go through the file line by line and add 1 to a counter.
+@ lecons.3.exercices.2.indices.1
+Or else: len(f.read().split()).
+@ lecons.3.exercices.2.solution
+with open("cities.txt", "w") as f:
+    f.write("Paris\nLyon\nLille\nNantes\n")
+
+n = 0
+with open("cities.txt", "r") as f:
+    for line in f:
+        n += 1
+print(n)
+@ defis.0.question
+Which error does this code cause?
+@ defis.0.explication
+len doesn't work on a number: it's a type error.
+@ defis.1.question
+What will this code print?
+@ defis.1.code
+try:
+    print("start")
+    x = [1, 2][5]
+    print("middle")
+except IndexError:
+    print("oops")
+print("end")
+@ defis.1.choix.0
+start, oops, end
+@ defis.1.choix.1
+start, middle, end
+@ defis.1.choix.2
+oops, end
+@ defis.1.explication
+start is printed, then the error jumps straight to except: middle is never printed.
+@ defis.2.consigne
+Fix the bug: the program should print Division impossible, without crashing.
+@ defis.2.indices.0
+It's not a ValueError that happens here.
+@ defis.2.indices.1
+A division by zero is a ZeroDivisionError.
+@ defis.3.consigne
+Fix the bug: we want to read the file and print Hello.
+@ defis.3.depart
+with open("hi.txt", "w") as f:
+    f.write("Hello")
+
+with open("hi.txt", "w") as f:
+    print(f.read())
+@ defis.3.attendu
+Hello
+@ defis.3.indices.0
+The second open is in write mode.
+@ defis.3.indices.1
+To read, you need "r".
+@ defis.3.solution
+with open("hi.txt", "w") as f:
+    f.write("Hello")
+
+with open("hi.txt", "r") as f:
+    print(f.read())

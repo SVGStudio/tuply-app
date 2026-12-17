@@ -1,0 +1,407 @@
+@ titre
+Loops
+@ sujet
+for, range, counters, while, break
+@ lecons.0.titre
+Repeating with for
+@ lecons.0.etapes.0.texte
+To repeat an action, you use a **loop**. `for i in range(3):` repeats the indented lines **3 times**.
+@ lecons.0.etapes.0.code
+for i in range(3):
+    print("Hello!")
+@ lecons.0.etapes.1.texte
+On each round, the variable `i` takes a new value: 0, then 1, then 2. `range(3)` counts **from 0** and **stops before 3**.
+@ lecons.0.etapes.1.code
+for i in range(3):
+    print("Round number", i)
+@ lecons.0.etapes.2.texte
+Just like `if`, the `for` line ends with a colon, and what is repeated is indented. What isn't indented runs only once, after the loop.
+@ lecons.0.etapes.2.code
+for i in range(2):
+    print("inside the loop")
+print("after the loop")
+@ lecons.0.etapes.2.astuce
+The name i is a habit, but you can pick another name: for turn in range(3):
+@ lecons.0.etapes.3.texte
+Check.
+@ lecons.0.etapes.3.quiz.question
+What will this code print?
+@ lecons.0.etapes.3.quiz.choix.0
+1 2 3 4 (one per line)
+@ lecons.0.etapes.3.quiz.choix.1
+0 1 2 3 (one per line)
+@ lecons.0.etapes.3.quiz.choix.2
+0 1 2 3 4 (one per line)
+@ lecons.0.etapes.3.quiz.explication
+range(4) gives 0, 1, 2, 3: it starts at 0 and stops before 4.
+@ lecons.0.etapes.3.quiz.aide
+range starts at 0 and stops just before the number given.
+@ lecons.0.retenir
+`for i in range(n):` repeats n times, with i being 0, 1, …, n - 1.
+@ lecons.0.exercices.0.consigne
+Print the line I code in Python 5 times, using a for loop.
+@ lecons.0.exercices.0.attendu
+I code in Python
+I code in Python
+I code in Python
+I code in Python
+I code in Python
+@ lecons.0.exercices.0.indices.0
+for i in range(5): then, indented, the print.
+@ lecons.0.exercices.0.indices.1
+for i in range(5):
+    print("I code in Python")
+@ lecons.0.exercices.0.solution
+for i in range(5):
+    print("I code in Python")
+@ lecons.0.exercices.1.consigne
+Fill in the blanks to print the numbers from 0 to 4.
+@ lecons.0.exercices.2.consigne
+Put the lines back in order: print Start, then Tick three times, then End.
+@ lecons.0.exercices.2.lignes.0
+print("Start")
+@ lecons.0.exercices.2.lignes.2
+    print("Tick")
+@ lecons.0.exercices.2.lignes.3
+print("End")
+@ lecons.0.exercices.3.question
+How many times is Hi printed?
+@ lecons.0.exercices.3.code
+for i in range(10):
+    print("Hi")
+@ lecons.0.exercices.3.explication
+range(10) gives 10 values (from 0 to 9): the loop does 10 rounds.
+@ lecons.1.titre
+Choosing where to count
+@ lecons.1.etapes.0.texte
+`range(start, end)` starts at `start` (included) and stops before `end`.
+@ lecons.1.etapes.1.texte
+`range(start, end, step)` moves forward by `step` on each round.
+@ lecons.1.etapes.2.texte
+With a **negative** step, you count down.
+@ lecons.1.etapes.2.code
+for n in range(3, 0, -1):
+    print(n)
+print("Liftoff!")
+@ lecons.1.etapes.2.quiz.question
+Which numbers does range(2, 10, 3) give?
+@ lecons.1.etapes.2.quiz.explication
+Start at 2 and add 3 as long as you stay below 10: 2, 5, 8.
+@ lecons.1.etapes.2.quiz.aide
+Start at 2 and add 3 each time, without reaching 10.
+@ lecons.1.retenir
+`range(a, b)` goes from a to b - 1. `range(a, b, step)` moves step by step.
+@ lecons.1.exercices.0.consigne
+Print the numbers from 1 to 10, one per line.
+@ lecons.1.exercices.0.indices.0
+range(1, 11) goes from 1 to 10.
+@ lecons.1.exercices.1.consigne
+Fill in the blank to print the even numbers from 2 to 10: 2, 4, 6, 8, 10.
+@ lecons.1.exercices.2.consigne
+Print a countdown from 5 to 1, then Go!
+@ lecons.1.exercices.2.attendu
+5
+4
+3
+2
+1
+Go!
+@ lecons.1.exercices.2.indices.0
+With a step of -1: range(5, 0, -1).
+@ lecons.1.exercices.2.indices.1
+The print("Go!") goes after the loop, not indented.
+@ lecons.1.exercices.2.solution
+for n in range(5, 0, -1):
+    print(n)
+print("Go!")
+@ lecons.2.titre
+Using the loop counter
+@ lecons.2.etapes.0.texte
+The loop variable can be used in a calculation. For example, to print a times table.
+@ lecons.2.etapes.1.texte
+You can put an `if` **inside** a loop: it's then indented twice.
+@ lecons.2.etapes.1.code
+for n in range(1, 7):
+    if n % 2 == 0:
+        print(n, "is even")
+@ lecons.2.etapes.2.texte
+And you can draw with repeated text.
+@ lecons.2.etapes.2.quiz.question
+How many lines does this code print?
+@ lecons.2.etapes.2.quiz.explication
+From 1 to 9, only 3, 6 and 9 are divisible by 3.
+@ lecons.2.etapes.2.quiz.aide
+The print only happens if n % 3 is 0.
+@ lecons.2.retenir
+In the loop, the variable changes on each round: you can use it in calculations and conditions.
+@ lecons.2.exercices.0.consigne
+Print the 7 times table, from 7 x 1 = 7 up to 7 x 10 = 70.
+@ lecons.2.exercices.1.consigne
+Print the multiples of 5 between 1 and 30, using an if and %.
+@ lecons.2.exercices.1.indices.0
+Go through range(1, 31) and test n % 5 == 0.
+@ lecons.2.exercices.2.consigne
+Fill in the blanks to draw a 4-line triangle: #, ##, ###, ####.
+@ lecons.3.titre
+Going through a text
+@ lecons.3.etapes.0.texte
+A `for` loop can go through a text **letter by letter**: on each round, the variable holds the next character.
+@ lecons.3.etapes.0.code
+for letter in "Tuply":
+    print(letter)
+@ lecons.3.etapes.1.texte
+Combined with an `if`, you can sort the letters.
+@ lecons.3.etapes.1.code
+for c in "Python 3":
+    if c in "aeiouy":
+        print(c, "is a vowel")
+@ lecons.3.etapes.1.quiz.question
+How many rounds does this loop do?
+@ lecons.3.etapes.1.quiz.code
+for c in "Hi you!":
+    print(c)
+@ lecons.3.etapes.1.quiz.explication
+H, i, space, y, o, u and !: 7 characters, so 7 rounds.
+@ lecons.3.etapes.1.quiz.aide
+Spaces and punctuation are characters too.
+@ lecons.3.retenir
+`for letter in text:` does one round per character of the text.
+@ lecons.3.exercices.0.consigne
+Print each letter of the word in capitals, one per line, using a loop.
+@ lecons.3.exercices.0.depart
+word = "code"
+@ lecons.3.exercices.0.indices.0
+for letter in word:
+@ lecons.3.exercices.0.indices.1
+Inside the loop: print(letter.upper())
+@ lecons.3.exercices.0.solution
+word = "code"
+for letter in word:
+    print(letter.upper())
+@ lecons.3.exercices.1.consigne
+Fill in the blanks to print only the digits of the text.
+@ lecons.3.exercices.1.code
+text = "a1b2c3"
+___ c in text:
+    if c in "0123456789":
+        print(___)
+@ lecons.4.titre
+Adding up and counting
+@ lecons.4.etapes.0.texte
+To add up numbers in a loop, you set up a variable at 0 **before** the loop, then add a number to it on each round.
+@ lecons.4.etapes.1.texte
+Let's follow it round by round: total is 0, then 0 + 1 = 1, then 1 + 2 = 3, then 3 + 3 = 6, then 6 + 4 = 10.
+
+The `print` comes **after** the loop, not indented: only the final result is printed.
+@ lecons.4.etapes.1.code
+total = 0
+for n in range(1, 5):
+    total += n
+    print("after round", n, ": total =", total)
+@ lecons.4.etapes.2.texte
+Same idea for **counting**: you add 1 to a counter every time something happens.
+@ lecons.4.etapes.2.code
+count_e = 0
+for c in "seven green trees":
+    if c == "e":
+        count_e += 1
+print(count_e)
+@ lecons.4.etapes.2.astuce
+If you put total = 0 inside the loop, it's reset to zero on every round: it must be created before.
+@ lecons.4.etapes.3.texte
+Check.
+@ lecons.4.etapes.3.quiz.question
+What will this code print?
+@ lecons.4.etapes.3.quiz.explication
+Three rounds, with 10 added each round: 30.
+@ lecons.4.etapes.3.quiz.aide
+Count how many times 10 is added.
+@ lecons.4.retenir
+A variable created before the loop (total = 0) can build up a result round after round.
+@ lecons.4.exercices.0.consigne
+Work out the sum of the numbers from 1 to 100 with a loop, then print it.
+@ lecons.4.exercices.0.indices.0
+Create total = 0 before the loop, then for n in range(1, 101):
+@ lecons.4.exercices.0.indices.1
+Inside the loop total += n, then print(total) after the loop.
+@ lecons.4.exercices.1.consigne
+Put the lines back in order to count the a's in the word, then print the result (3).
+@ lecons.4.exercices.1.lignes.0
+count = 0
+@ lecons.4.exercices.1.lignes.1
+for c in "banana":
+@ lecons.4.exercices.1.lignes.3
+        count += 1
+@ lecons.4.exercices.1.lignes.4
+print(count)
+@ lecons.4.exercices.2.consigne
+Fix the bug: we want the sum 2 + 4 + 6 + 8 = 20, printed only once.
+@ lecons.4.exercices.2.depart
+for n in range(2, 9, 2):
+    total = 0
+    total += n
+print(total)
+@ lecons.4.exercices.2.indices.0
+total is reset to 0 on every round.
+@ lecons.4.exercices.2.indices.1
+Move total = 0 out of the loop: put it before the for, not indented.
+@ lecons.4.exercices.2.solution
+total = 0
+for n in range(2, 9, 2):
+    total += n
+print(total)
+@ lecons.5.titre
+Repeating with while
+@ lecons.5.etapes.0.texte
+`while` repeats **as long as a condition is true**. You use it when you don't know in advance how many rounds you'll need.
+@ lecons.5.etapes.1.texte
+Careful: the condition must end up becoming false. Otherwise, the loop never stops (this is called an **infinite loop**).
+
+Here, `money` goes down on each round: the loop ends up stopping.
+@ lecons.5.etapes.1.code
+money = 20
+months = 0
+while money > 0:
+    money -= 6
+    months += 1
+print("Out of money after", months, "months")
+@ lecons.5.etapes.2.texte
+A `for` with `range` can always be written with `while`, but `for` is simpler when you know the number of rounds.
+@ lecons.5.etapes.2.quiz.question
+What happens with this code?
+@ lecons.5.etapes.2.quiz.choix.0
+It prints 5 4 3 2 1
+@ lecons.5.etapes.2.quiz.choix.1
+It never stops
+@ lecons.5.etapes.2.quiz.choix.2
+It prints nothing
+@ lecons.5.etapes.2.quiz.explication
+x never changes: x > 0 stays true forever. The loop is missing x -= 1.
+@ lecons.5.etapes.2.quiz.aide
+Does x change inside the loop?
+@ lecons.5.retenir
+`while condition:` repeats as long as the condition is true. Make sure it ends up becoming false.
+@ lecons.5.exercices.0.consigne
+A population of 100 rabbits doubles every month. Using while, count how many months it takes to go over 1000 rabbits, and print that number.
+@ lecons.5.exercices.0.depart
+rabbits = 100
+months = 0
+@ lecons.5.exercices.0.indices.0
+while rabbits <= 1000: then, inside the loop, rabbits *= 2 and months += 1.
+@ lecons.5.exercices.0.indices.1
+Print months after the loop.
+@ lecons.5.exercices.0.solution
+rabbits = 100
+months = 0
+while rabbits <= 1000:
+    rabbits *= 2
+    months += 1
+print(months)
+@ lecons.5.exercices.1.consigne
+Fix the infinite loop: the program should print 3, 2, 1.
+@ lecons.5.exercices.1.indices.0
+n never goes down.
+@ lecons.5.exercices.1.indices.1
+Add n -= 1 inside the loop, after the print.
+@ lecons.5.exercices.2.consigne
+Fill in the blanks to print the powers of 2 below 50: 1, 2, 4, 8, 16, 32.
+@ lecons.6.titre
+Leaving or skipping a round
+@ lecons.6.etapes.0.texte
+`break` **stops** the loop immediately, even if it hasn't finished.
+@ lecons.6.etapes.0.code
+for n in range(1, 100):
+    if n * n > 30:
+        break
+    print(n)
+print("Done")
+@ lecons.6.etapes.1.texte
+`continue` **skips** the rest of the current round and goes straight to the next one.
+@ lecons.6.etapes.2.texte
+`break` is very useful for searching: you stop as soon as you've found it.
+@ lecons.6.etapes.2.code
+for c in "looking for the x in this text":
+    if c == "x":
+        print("Found it!")
+        break
+@ lecons.6.etapes.2.quiz.question
+What will this code print?
+@ lecons.6.etapes.2.quiz.explication
+On the round where i is 2, break stops everything before the print: only 0 and 1 are printed.
+@ lecons.6.etapes.2.quiz.aide
+break stops the whole loop, not just the round.
+@ lecons.6.retenir
+`break` stops the loop. `continue` goes to the next round.
+@ lecons.6.exercices.0.consigne
+Print the numbers from 1 to 20, but stop (with break) as soon as you hit a multiple of 7. The 7 must not be printed.
+@ lecons.6.exercices.0.indices.0
+Inside the loop, test if n % 7 == 0: then break.
+@ lecons.6.exercices.0.indices.1
+The print must come after the if, so the 7 isn't printed.
+@ lecons.6.exercices.1.consigne
+Print the numbers from 1 to 10 except the multiples of 3, using continue.
+@ lecons.6.exercices.1.indices.0
+if n % 3 == 0: then continue.
+@ lecons.6.exercices.1.indices.1
+The print comes after, inside the loop.
+@ lecons.6.exercices.2.question
+What will this code print?
+@ lecons.6.exercices.2.explication
+For b, continue skips the print. a and c are printed.
+@ defis.0.question
+How many lines does this code print?
+@ defis.0.explication
+Both prints are inside the loop: 2 lines per round, 3 rounds, 6 lines.
+@ defis.1.consigne
+Fix the bug: we want to print Hooray! 3 times, then End only once.
+@ defis.1.depart
+for i in range(3):
+    print("Hooray!")
+    print("End")
+@ defis.1.attendu
+Hooray!
+Hooray!
+Hooray!
+End
+@ defis.1.indices.0
+print("End") is indented: it's part of the loop.
+@ defis.1.indices.1
+Remove the indentation from print("End").
+@ defis.1.solution
+for i in range(3):
+    print("Hooray!")
+print("End")
+@ defis.2.question
+What is the last number printed?
+@ defis.2.explication
+10, 7, 4, 1: the next one would be -2, which is past 0.
+@ defis.3.consigne
+Fix the bug: we want 1 x 4 = 4 up to 5 x 4 = 20.
+@ defis.3.indices.0
+range(5) starts at 0 and stops at 4.
+@ defis.3.indices.1
+Use range(1, 6).
+@ defis.4.question
+What will this code print?
+@ defis.4.explication
+There are 5 characters: a, space, b, space, c.
+@ defis.5.question
+What will this code print?
+@ defis.6.consigne
+Fix the bug: the program should print only the final total, 15.
+@ defis.6.indices.0
+The print is inside the loop: it's shown on every round.
+@ defis.6.indices.1
+Remove the indentation from the print.
+@ defis.7.question
+What will this code print?
+@ defis.7.explication
+10 → 6 → 2. 2 is no longer greater than 3: the loop stops.
+@ defis.8.question
+What will this code print?
+@ defis.8.choix.0
+P, y, t (one letter per line)
+@ defis.8.choix.2
+All the letters of Python
+@ defis.8.explication
+P, y, t are printed, then the loop stops when it reaches h, before printing it.

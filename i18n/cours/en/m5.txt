@@ -1,0 +1,491 @@
+@ titre
+Lists
+@ sujet
+create, change, loop through, sort, slice
+@ lecons.0.titre
+Creating a list
+@ lecons.0.etapes.0.texte
+A **list** stores several values in a single variable. You write it between **square brackets**, with commas between the items.
+@ lecons.0.etapes.0.code
+fruits = ["apple", "kiwi", "mango"]
+print(fruits)
+@ lecons.0.etapes.1.texte
+Just like with text, each item has an **index** that starts at 0. `fruits[0]` is the first one, `fruits[-1]` the last one.
+@ lecons.0.etapes.1.code
+fruits = ["apple", "kiwi", "mango"]
+print(fruits[0])
+print(fruits[-1])
+@ lecons.0.etapes.2.texte
+`len` gives the number of items. A list can contain numbers, text, or be empty: `[]`.
+@ lecons.0.etapes.2.code
+grades = [12, 15, 9, 17]
+print(len(grades))
+empty = []
+print(len(empty))
+@ lecons.0.etapes.2.astuce
+Asking for an index that doesn't exist (grades[10]) causes an IndexError.
+@ lecons.0.etapes.3.texte
+Check.
+@ lecons.0.etapes.3.quiz.question
+What will this code print?
+@ lecons.0.etapes.3.quiz.code
+days = ["mon", "tue", "wed", "thu"]
+print(days[2])
+@ lecons.0.etapes.3.quiz.choix.0
+tue
+@ lecons.0.etapes.3.quiz.choix.1
+wed
+@ lecons.0.etapes.3.quiz.choix.2
+thu
+@ lecons.0.etapes.3.quiz.explication
+Index 0: mon, 1: tue, 2: wed.
+@ lecons.0.etapes.3.quiz.aide
+The first item is at index 0.
+@ lecons.0.retenir
+`my_list = [a, b, c]`, `my_list[0]` is the first item, `len(my_list)` the number of items.
+@ lecons.0.exercices.0.consigne
+Create a list colours with red, green and blue, then print the second item.
+@ lecons.0.exercices.0.attendu
+green
+@ lecons.0.exercices.0.tests
+assert colours == ["red", "green", "blue"], "colours must contain red, green and blue, in that order."
+@ lecons.0.exercices.0.indices.0
+colours = ["red", "green", "blue"]
+@ lecons.0.exercices.0.indices.1
+The second item is at index 1: print(colours[1]).
+@ lecons.0.exercices.0.solution
+colours = ["red", "green", "blue"]
+print(colours[1])
+@ lecons.0.exercices.1.consigne
+Fill in the blanks to print the last score in the list, then the number of scores.
+@ lecons.0.exercices.2.question
+What will this code print?
+@ lecons.0.exercices.2.explication
+l[0] is 3 and l[2] is 9: 3 + 9 = 12.
+@ lecons.1.titre
+Changing a list
+@ lecons.1.etapes.0.texte
+Unlike text, a list can be **changed**. You replace an item by storing a new value at its index.
+@ lecons.1.etapes.0.code
+shopping = ["bread", "milk", "eggs"]
+shopping[1] = "butter"
+print(shopping)
+@ lecons.1.etapes.1.texte
+`.append(x)` **adds** x at the end. `.insert(i, x)` adds it at index i.
+@ lecons.1.etapes.1.code
+shopping = ["bread"]
+shopping.append("milk")
+shopping.insert(0, "coffee")
+print(shopping)
+@ lecons.1.etapes.2.texte
+`.remove(x)` **removes** the first value x. `.pop()` removes the last item and gives it back.
+@ lecons.1.etapes.2.code
+queue = ["Ana", "Bob", "Cleo"]
+queue.remove("Bob")
+print(queue)
+last = queue.pop()
+print(last, queue)
+@ lecons.1.etapes.2.astuce
+These methods change the list directly: no need to write my_list = my_list.append(x).
+@ lecons.1.etapes.3.texte
+Check.
+@ lecons.1.etapes.3.quiz.question
+What will this code print?
+@ lecons.1.etapes.3.quiz.explication
+We start with 2 items and add 2: there are 4.
+@ lecons.1.etapes.3.quiz.aide
+Each append adds one item.
+@ lecons.1.retenir
+`my_list[i] = x` replaces, `.append(x)` adds at the end, `.remove(x)` removes, `.pop()` takes off the last one.
+@ lecons.1.exercices.0.consigne
+Add Lucie to the end of the guests list with .append, then print the list.
+@ lecons.1.exercices.0.depart
+guests = ["Hugo", "Nora"]
+@ lecons.1.exercices.0.indices.0
+guests.append("Lucie")
+@ lecons.1.exercices.0.indices.1
+Then print(guests).
+@ lecons.1.exercices.0.solution
+guests = ["Hugo", "Nora"]
+guests.append("Lucie")
+print(guests)
+@ lecons.1.exercices.1.consigne
+Replace the grade 8 (at index 2) with 14, then print the list.
+@ lecons.1.exercices.1.depart
+grades = [12, 16, 8, 11]
+@ lecons.1.exercices.1.exige.0
+grades[2]
+@ lecons.1.exercices.1.indices.0
+You replace with grades[2] = …
+@ lecons.1.exercices.1.indices.1
+grades[2] = 14 then print(grades).
+@ lecons.1.exercices.1.solution
+grades = [12, 16, 8, 11]
+grades[2] = 14
+print(grades)
+@ lecons.1.exercices.2.consigne
+Fill in the blank to remove "turnip" from the list.
+@ lecons.1.exercices.2.code
+vegetables = ["carrot", "turnip", "leek"]
+vegetables.___("turnip")
+print(vegetables)
+@ lecons.1.exercices.2.attendu
+['carrot', 'leek']
+@ lecons.2.titre
+Looping through a list
+@ lecons.2.etapes.0.texte
+A `for` loop goes through a list **item by item**. It's the most common way to process a list.
+@ lecons.2.etapes.0.code
+animals = ["cat", "dog", "rabbit"]
+for animal in animals:
+    print("Look, a", animal)
+@ lecons.2.etapes.1.texte
+You can build something up along the way: a sum, a count…
+@ lecons.2.etapes.1.code
+prices = [4, 12, 7]
+total = 0
+for p in prices:
+    total += p
+print("Total:", total)
+@ lecons.2.etapes.2.texte
+`in` works with a list too: it checks whether a value is part of it.
+@ lecons.2.etapes.2.code
+registered = ["Ana", "Bob", "Cleo"]
+print("Bob" in registered)
+if "Zoe" not in registered:
+    print("Zoe is not registered")
+@ lecons.2.etapes.2.quiz.question
+What will this code print?
+@ lecons.2.etapes.2.quiz.explication
+There are two 0s in the list.
+@ lecons.2.etapes.2.quiz.aide
+We count the items equal to 0.
+@ lecons.2.retenir
+`for x in my_list:` does one round per item. `x in my_list` checks whether x is part of it.
+@ lecons.2.exercices.0.consigne
+Print each name in the list with Hello in front of it (one line per name).
+@ lecons.2.exercices.0.depart
+names = ["Ali", "Bea", "Chloe"]
+@ lecons.2.exercices.0.attendu
+Hello Ali
+Hello Bea
+Hello Chloe
+@ lecons.2.exercices.0.indices.0
+for n in names:
+@ lecons.2.exercices.0.indices.1
+Inside the loop: print("Hello", n).
+@ lecons.2.exercices.0.solution
+names = ["Ali", "Bea", "Chloe"]
+for n in names:
+    print("Hello", n)
+@ lecons.2.exercices.1.consigne
+Count the grades greater than or equal to 10, then print that number.
+@ lecons.2.exercices.1.depart
+grades = [8, 14, 10, 6, 17, 9]
+@ lecons.2.exercices.1.indices.0
+Set up n = 0 before the loop.
+@ lecons.2.exercices.1.indices.1
+Inside the loop: if grade >= 10: n += 1. Print n at the end.
+@ lecons.2.exercices.1.solution
+grades = [8, 14, 10, 6, 17, 9]
+n = 0
+for grade in grades:
+    if grade >= 10:
+        n += 1
+print(n)
+@ lecons.2.exercices.2.consigne
+Put the lines back in order to print Present if Lea is in the list.
+@ lecons.2.exercices.2.lignes.0
+pupils = ["Tom", "Lea", "Max"]
+@ lecons.2.exercices.2.lignes.1
+if "Lea" in pupils:
+@ lecons.2.exercices.2.lignes.2
+    print("Present")
+@ lecons.3.titre
+List tools
+@ lecons.3.etapes.0.texte
+Python has ready-made functions for lists of numbers: `sum` (the total), `min` (the smallest) and `max` (the biggest).
+@ lecons.3.etapes.0.code
+grades = [12, 8, 17, 14]
+print(sum(grades))
+print(min(grades), max(grades))
+@ lecons.3.etapes.1.texte
+For an **average**: the sum divided by the number of items.
+@ lecons.3.etapes.1.code
+grades = [12, 8, 17, 14]
+print(sum(grades) / len(grades))
+@ lecons.3.etapes.2.texte
+`sorted(my_list)` gives a **new** sorted list. `my_list.sort()` sorts the list itself.
+@ lecons.3.etapes.2.quiz.question
+What will print(max([3, 11, 7])) display?
+@ lecons.3.etapes.2.quiz.explication
+max gives the biggest value: 11.
+@ lecons.3.etapes.2.quiz.aide
+max looks for the biggest number.
+@ lecons.3.retenir
+`sum`, `min`, `max`, `sorted` on a list. Average: `sum(l) / len(l)`.
+@ lecons.3.exercices.0.consigne
+Print the average of the race times, rounded to 1 decimal place.
+@ lecons.3.exercices.0.depart
+times = [12.4, 11.8, 13.1, 12.0]
+@ lecons.3.exercices.0.indices.0
+The average is sum(times) / len(times).
+@ lecons.3.exercices.0.indices.1
+print(round(sum(times) / len(times), 1))
+@ lecons.3.exercices.0.solution
+times = [12.4, 11.8, 13.1, 12.0]
+print(round(sum(times) / len(times), 1))
+@ lecons.3.exercices.1.consigne
+Fill in the blanks to print the gap between the biggest and the smallest score.
+@ lecons.3.exercices.2.consigne
+Print the names sorted in alphabetical order.
+@ lecons.3.exercices.2.depart
+names = ["Zoe", "Adam", "Mia", "Leo"]
+@ lecons.3.exercices.2.attendu
+['Adam', 'Leo', 'Mia', 'Zoe']
+@ lecons.3.exercices.2.indices.0
+sorted works with text too.
+@ lecons.3.exercices.2.indices.1
+print(sorted(names))
+@ lecons.3.exercices.2.solution
+names = ["Zoe", "Adam", "Mia", "Leo"]
+print(sorted(names))
+@ lecons.3.exercices.3.consigne
+Without using max, find the biggest number in the list with a loop, then print it.
+@ lecons.3.exercices.3.depart
+numbers = [14, 3, 27, 9, 21]
+biggest = numbers[0]
+@ lecons.3.exercices.3.indices.0
+Go through the list and compare each number with biggest.
+@ lecons.3.exercices.3.indices.1
+if n > biggest: biggest = n. Print biggest after the loop.
+@ lecons.3.exercices.3.solution
+numbers = [14, 3, 27, 9, 21]
+biggest = numbers[0]
+for n in numbers:
+    if n > biggest:
+        biggest = n
+print(biggest)
+@ lecons.4.titre
+Building and slicing a list
+@ lecons.4.etapes.0.texte
+Often, you **build** a list in a loop: you start from an empty list and add items to it with `.append`.
+@ lecons.4.etapes.0.code
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)
+print(squares)
+@ lecons.4.etapes.1.texte
+With an `if`, you can **filter**: keep only some of the items.
+@ lecons.4.etapes.1.code
+grades = [8, 14, 10, 6, 17]
+passed = []
+for grade in grades:
+    if grade >= 10:
+        passed.append(grade)
+print(passed)
+@ lecons.4.etapes.2.texte
+**Slices** work just like with text: `my_list[a:b]` gives the items from a included to b excluded.
+@ lecons.4.etapes.2.code
+podium = ["Gold", "Silver", "Bronze", "4th", "5th"]
+print(podium[:3])
+print(podium[3:])
+@ lecons.4.etapes.2.quiz.question
+What will this code print?
+@ lecons.4.etapes.2.quiz.explication
+Each letter is put in capitals and added to the list, one by one.
+@ lecons.4.etapes.2.quiz.aide
+The loop adds one item per letter.
+@ lecons.4.retenir
+empty list + loop + `.append` = a new list. `my_list[a:b]` cuts out a piece of it.
+@ lecons.4.exercices.0.consigne
+Build the list of multiples of 3 from 3 to 30 with a loop and .append, then print it.
+@ lecons.4.exercices.0.indices.0
+Start with multiples = [].
+@ lecons.4.exercices.0.indices.1
+for n in range(3, 31, 3): multiples.append(n), then print(multiples).
+@ lecons.4.exercices.1.consigne
+Keep only the words longer than 4 letters in a new list long_words, then print it.
+@ lecons.4.exercices.1.depart
+words = ["cat", "elephant", "rat", "giraffe", "bear"]
+@ lecons.4.exercices.1.attendu
+['elephant', 'giraffe']
+@ lecons.4.exercices.1.indices.0
+long_words = [] before the loop.
+@ lecons.4.exercices.1.indices.1
+if len(w) > 4: long_words.append(w)
+@ lecons.4.exercices.1.solution
+words = ["cat", "elephant", "rat", "giraffe", "bear"]
+long_words = []
+for w in words:
+    if len(w) > 4:
+        long_words.append(w)
+print(long_words)
+@ lecons.4.exercices.2.consigne
+Fill in the blank to print the last 2 items: ['thu', 'fri'].
+@ lecons.4.exercices.2.code
+days = ["mon", "tue", "wed", "thu", "fri"]
+print(days[___:])
+@ lecons.4.exercices.2.attendu
+['thu', 'fri']
+@ lecons.5.titre
+From text to lists
+@ lecons.5.etapes.0.texte
+`.split()` **cuts** a text into a list of words (wherever there are spaces). You can choose the separator: `.split(",")`.
+@ lecons.5.etapes.0.code
+sentence = "Python is great"
+print(sentence.split())
+print("red,green,blue".split(","))
+@ lecons.5.etapes.1.texte
+The other way round, `separator.join(my_list)` **glues** the texts of a list together, with the separator between each one.
+@ lecons.5.etapes.1.code
+words = ["one", "two", "three"]
+print(" - ".join(words))
+print("".join(words))
+@ lecons.5.etapes.2.texte
+`list(text)` turns a text into a list of characters.
+@ lecons.5.etapes.2.quiz.question
+What does len("a b c d".split()) give?
+@ lecons.5.etapes.2.quiz.explication
+split cuts at the spaces: ["a", "b", "c", "d"], so 4 items.
+@ lecons.5.etapes.2.quiz.aide
+split gives a list of words.
+@ lecons.5.retenir
+`text.split()` gives a list of words, `" ".join(my_list)` turns it back into text.
+@ lecons.5.exercices.0.consigne
+Print the number of words in the sentence.
+@ lecons.5.exercices.0.depart
+sentence = "The little cat sleeps on the sofa"
+@ lecons.5.exercices.0.indices.0
+sentence.split() gives the list of words.
+@ lecons.5.exercices.0.indices.1
+print(len(sentence.split()))
+@ lecons.5.exercices.0.solution
+sentence = "The little cat sleeps on the sofa"
+print(len(sentence.split()))
+@ lecons.5.exercices.1.consigne
+Fill in the blank to print the words separated by dashes: quick-and-easy
+@ lecons.5.exercices.1.code
+words = ["quick", "and", "easy"]
+print("-".___(words))
+@ lecons.5.exercices.1.attendu
+quick-and-easy
+@ lecons.5.exercices.2.consigne
+The grades are in a text separated by semicolons. Print their sum (convert each piece to a number).
+@ lecons.5.exercices.2.depart
+text = "12;15;9"
+@ lecons.5.exercices.2.indices.0
+text.split(";") gives ["12", "15", "9"]: these are texts.
+@ lecons.5.exercices.2.indices.1
+Go through the list and add int(piece) to a total.
+@ lecons.5.exercices.2.solution
+text = "12;15;9"
+total = 0
+for piece in text.split(";"):
+    total += int(piece)
+print(total)
+@ lecons.6.titre
+Lists in one line
+@ lecons.6.etapes.0.texte
+Building a list with a loop and `.append` is so common that there's a short way to write it: the **list comprehension**.
+@ lecons.6.etapes.0.code
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)
+print(squares)
+
+squares = [n * n for n in range(1, 6)]
+print(squares)
+@ lecons.6.etapes.1.texte
+It reads almost like a sentence: "n × n **for** each n **in** range(1, 6)".
+
+You can add an `if` at the end to filter.
+@ lecons.6.etapes.1.code
+grades = [8, 14, 10, 6, 17]
+passed = [n for n in grades if n >= 10]
+print(passed)
+@ lecons.6.etapes.2.texte
+It works with text too.
+@ lecons.6.etapes.2.code
+words = ["cat", "dog", "mouse"]
+print([w.upper() for w in words])
+@ lecons.6.etapes.2.quiz.question
+What does [x + 1 for x in [1, 2, 3]] give?
+@ lecons.6.etapes.2.quiz.explication
+1 is added to each item.
+@ lecons.6.etapes.2.quiz.aide
+For each x in the list, x + 1 goes into the new list.
+@ lecons.6.retenir
+`[expression for x in my_list if condition]` builds a new list in one line.
+@ lecons.6.exercices.0.consigne
+Using a list comprehension, create the list of the doubles of numbers, then print it.
+@ lecons.6.exercices.0.depart
+numbers = [3, 7, 10]
+@ lecons.6.exercices.0.indices.0
+The shape is [… for n in numbers].
+@ lecons.6.exercices.0.indices.1
+doubles = [n * 2 for n in numbers] then print(doubles).
+@ lecons.6.exercices.0.solution
+numbers = [3, 7, 10]
+doubles = [n * 2 for n in numbers]
+print(doubles)
+@ lecons.6.exercices.1.consigne
+Fill in the blank to keep only the even numbers.
+@ lecons.6.exercices.1.code
+l = [1, 2, 3, 4, 5, 6]
+evens = [n for n in l ___ n % 2 == 0]
+print(evens)
+@ lecons.6.exercices.2.question
+What will this code print?
+@ lecons.6.exercices.2.explication
+The length of each word goes into the new list.
+@ defis.0.consigne
+Fix the bug: this code should print the last item, z.
+@ defis.0.depart
+letters = ["x", "y", "z"]
+print(letters[3])
+@ defis.0.indices.0
+There are 3 items, at indexes 0, 1 and 2.
+@ defis.0.indices.1
+Use letters[2] or letters[-1].
+@ defis.0.solution
+letters = ["x", "y", "z"]
+print(letters[-1])
+@ defis.1.question
+What will this code print?
+@ defis.1.explication
+pop removes the 3, then append adds 9 at the end.
+@ defis.2.question
+What will this code print?
+@ defis.2.explication
+The sum is 12, divided by 3: 4.0 (a division gives a decimal number).
+@ defis.3.question
+What will this code print?
+@ defis.3.choix.2
+An error
+@ defis.3.explication
+sorted gives a new sorted list, but doesn't change l. You'd need l.sort() to sort l.
+@ defis.4.consigne
+Fix the bug: the list squares should contain the squares from 1 to 4: [1, 4, 9, 16].
+@ defis.4.depart
+squares = []
+for n in range(1, 5):
+    squares = n * n
+print(squares)
+@ defis.4.indices.0
+squares = n * n replaces the list with a number.
+@ defis.4.indices.1
+Use squares.append(n * n).
+@ defis.4.solution
+squares = []
+for n in range(1, 5):
+    squares.append(n * n)
+print(squares)
+@ defis.5.question
+What will this code print?
+@ defis.5.explication
+join goes through the text letter by letter and puts a dash between each one.
+@ defis.6.question
+How many items does this list contain?
+@ defis.6.explication
+0, 5, 10 and 15: 4 numbers.

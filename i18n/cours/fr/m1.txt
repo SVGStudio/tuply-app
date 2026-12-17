@@ -1,0 +1,753 @@
+@ titre
+Premiers pas
+@ sujet
+print, erreurs, calculs, variables
+@ lecons.0.titre
+Dire bonjour
+@ lecons.0.etapes.0.texte
+Un **programme**, c'est une liste d'instructions que l'ordinateur suit dans l'ordre, de haut en bas.
+
+Ta première instruction : `print`. Elle affiche quelque chose à l'écran.
+@ lecons.0.etapes.0.code
+print("Bonjour !")
+@ lecons.0.etapes.1.texte
+Ce qu'on veut afficher se met **entre parenthèses**, juste après `print`.
+
+Un texte se met en plus **entre guillemets**. Les guillemets disent à Python : « ceci est du texte, recopie-le tel quel ».
+@ lecons.0.etapes.1.code
+print("J'apprends Python")
+@ lecons.0.etapes.1.astuce
+Un texte entre guillemets s'appelle une chaîne de caractères. Tu peux y mettre des espaces, des accents, des chiffres…
+@ lecons.0.etapes.2.texte
+Chaque `print` affiche **une nouvelle ligne**. Python lit ton programme ligne par ligne, dans l'ordre.
+@ lecons.0.etapes.2.code
+print("Première ligne")
+print("Deuxième ligne")
+print("Troisième ligne")
+@ lecons.0.etapes.3.texte
+À toi de vérifier que tu as compris les guillemets.
+@ lecons.0.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.0.etapes.3.quiz.code
+print("2 + 2")
+@ lecons.0.etapes.3.quiz.choix.0
+4
+@ lecons.0.etapes.3.quiz.choix.1
+2 + 2
+@ lecons.0.etapes.3.quiz.choix.2
+Une erreur
+@ lecons.0.etapes.3.quiz.explication
+Entre guillemets, c'est du texte : Python le recopie tel quel, sans calculer.
+@ lecons.0.etapes.3.quiz.aide
+Regarde bien les guillemets autour de 2 + 2.
+@ lecons.0.retenir
+`print("…")` affiche le texte entre guillemets, puis passe à la ligne.
+@ lecons.0.exercices.0.consigne
+Complète le code pour afficher J'apprends Python.
+@ lecons.0.exercices.0.code
+___("J'apprends Python")
+@ lecons.0.exercices.0.reponses.0
+print
+@ lecons.0.exercices.0.attendu
+J'apprends Python
+@ lecons.0.exercices.0.indices.0
+Quelle instruction affiche du texte à l'écran ?
+@ lecons.0.exercices.1.consigne
+Affiche exactement : Bonjour Tuply
+@ lecons.0.exercices.1.depart
+# Écris ton code ici
+
+@ lecons.0.exercices.1.attendu
+Bonjour Tuply
+@ lecons.0.exercices.1.indices.0
+Utilise print, avec le texte entre parenthèses.
+@ lecons.0.exercices.1.indices.1
+N'oublie pas les guillemets autour du texte : print("…").
+@ lecons.0.exercices.1.solution
+print("Bonjour Tuply")
+@ lecons.0.exercices.2.consigne
+Remets les lignes dans l'ordre pour afficher Un, puis Deux, puis Trois.
+@ lecons.0.exercices.2.lignes.0
+print("Un")
+@ lecons.0.exercices.2.lignes.1
+print("Deux")
+@ lecons.0.exercices.2.lignes.2
+print("Trois")
+@ lecons.0.exercices.2.indices.0
+Python exécute les lignes de haut en bas.
+@ lecons.0.exercices.3.consigne
+Affiche deux lignes : Salut sur la première, À bientôt sur la deuxième.
+@ lecons.0.exercices.3.attendu
+Salut
+À bientôt
+@ lecons.0.exercices.3.indices.0
+Il faut deux print, un par ligne.
+@ lecons.0.exercices.3.indices.1
+print("Salut") puis, en dessous, print("À bientôt").
+@ lecons.0.exercices.3.solution
+print("Salut")
+print("À bientôt")
+@ lecons.1.titre
+Les erreurs, pas de panique
+@ lecons.1.etapes.0.texte
+Tout le monde fait des erreurs en programmant, même les pros. Quand Python ne comprend pas une ligne, il s'arrête et affiche un **message d'erreur**.
+
+Ici, `Print` a une majuscule : Python ne connaît pas ce nom.
+@ lecons.1.etapes.0.code
+Print("Salut")
+@ lecons.1.etapes.1.texte
+Le message commence par le **type d'erreur** :
+• `NameError` : un nom inconnu (souvent une faute de frappe, ou des guillemets oubliés).
+• `SyntaxError` : la phrase est mal construite (une parenthèse ou un guillemet qui manque).
+@ lecons.1.etapes.1.code
+print("Salut)
+@ lecons.1.etapes.2.texte
+Un **commentaire** commence par `#`. Python l'ignore complètement : il sert à laisser des notes pour les humains.
+@ lecons.1.etapes.2.code
+# Ce programme dit bonjour
+print("Bonjour")  # on peut aussi en mettre en fin de ligne
+@ lecons.1.etapes.3.texte
+Petite vérification.
+@ lecons.1.etapes.3.quiz.question
+Quelle ligne est correcte ?
+@ lecons.1.etapes.3.quiz.choix.0
+print(Bonjour)
+@ lecons.1.etapes.3.quiz.choix.1
+print("Bonjour")
+@ lecons.1.etapes.3.quiz.choix.2
+Print("Bonjour")
+@ lecons.1.etapes.3.quiz.explication
+print en minuscules, et le texte entre guillemets.
+@ lecons.1.etapes.3.quiz.aide
+Il faut print en minuscules ET des guillemets autour du texte.
+@ lecons.1.retenir
+une erreur n'est pas grave : lis son type, regarde la ligne indiquée, et corrige.
+@ lecons.1.exercices.0.consigne
+Corrige le bug : ce code doit afficher Bonjour.
+@ lecons.1.exercices.0.depart
+print("Bonjour)
+@ lecons.1.exercices.0.attendu
+Bonjour
+@ lecons.1.exercices.0.indices.0
+Exécute le code : Python parle d'un texte qui n'est pas terminé.
+@ lecons.1.exercices.0.indices.1
+Il manque le guillemet de fin : print("Bonjour").
+@ lecons.1.exercices.0.solution
+print("Bonjour")
+@ lecons.1.exercices.1.consigne
+Corrige le bug : ce code doit afficher Tuply.
+@ lecons.1.exercices.1.depart
+Print("Tuply")
+@ lecons.1.exercices.1.attendu
+Tuply
+@ lecons.1.exercices.1.indices.0
+Python fait la différence entre majuscules et minuscules.
+@ lecons.1.exercices.1.indices.1
+Écris print avec un p minuscule.
+@ lecons.1.exercices.1.solution
+print("Tuply")
+@ lecons.1.exercices.2.question
+Que va afficher ce code ?
+@ lecons.1.exercices.2.code
+# print("A")
+print("B")
+@ lecons.1.exercices.2.choix.0
+A puis B
+@ lecons.1.exercices.2.choix.1
+B
+@ lecons.1.exercices.2.choix.2
+Une erreur
+@ lecons.1.exercices.2.explication
+La première ligne commence par # : c'est un commentaire, Python l'ignore.
+@ lecons.2.titre
+Calculer avec Python
+@ lecons.2.etapes.0.texte
+Python sait calculer. Un nombre s'écrit **sans guillemets**, et `print` affiche le résultat du calcul.
+@ lecons.2.etapes.0.code
+print(2 + 3)
+print(10 - 4)
+@ lecons.2.etapes.1.texte
+La multiplication s'écrit `*` et la division `/`.
+
+Une division donne toujours un **nombre à virgule** (Python écrit un point à la place de la virgule).
+@ lecons.2.etapes.1.code
+print(6 * 7)
+print(7 / 2)
+print(10 / 2)
+@ lecons.2.etapes.2.texte
+Comme en maths, `*` et `/` passent avant `+` et `-`. Les **parenthèses** changent l'ordre.
+@ lecons.2.etapes.2.code
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+@ lecons.2.etapes.3.texte
+Attention à la différence entre texte et nombre.
+@ lecons.2.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.2.etapes.3.quiz.code
+print(10 - 2 * 3)
+@ lecons.2.etapes.3.quiz.choix.0
+24
+@ lecons.2.etapes.3.quiz.choix.1
+4
+@ lecons.2.etapes.3.quiz.choix.2
+10 - 2 * 3
+@ lecons.2.etapes.3.quiz.explication
+2 × 3 = 6 d'abord, puis 10 - 6 = 4.
+@ lecons.2.etapes.3.quiz.aide
+La multiplication se calcule avant la soustraction.
+@ lecons.2.retenir
+`+ - * /` pour calculer. Un nombre s'écrit sans guillemets. `/` donne un nombre à virgule.
+@ lecons.2.exercices.0.consigne
+Affiche le résultat de 12 × 8 en laissant Python calculer.
+@ lecons.2.exercices.0.attendu
+96
+@ lecons.2.exercices.0.exige.0
+*
+@ lecons.2.exercices.0.indices.0
+La multiplication s'écrit *.
+@ lecons.2.exercices.0.indices.1
+print(12 * 8) — sans guillemets, sinon Python recopie le texte.
+@ lecons.2.exercices.0.solution
+print(12 * 8)
+@ lecons.2.exercices.1.consigne
+Complète pour afficher 20 : on additionne 3 et 2, puis on multiplie par 4.
+@ lecons.2.exercices.1.code
+print(___ 3 + 2 ___ * 4)
+@ lecons.2.exercices.1.reponses.0
+(
+@ lecons.2.exercices.1.reponses.1
+)
+@ lecons.2.exercices.1.attendu
+20
+@ lecons.2.exercices.1.indices.0
+Il faut que l'addition soit calculée en premier.
+@ lecons.2.exercices.1.indices.1
+Les parenthèses passent avant tout.
+@ lecons.2.exercices.2.question
+Que va afficher ce code ?
+@ lecons.2.exercices.2.code
+print(9 / 3)
+@ lecons.2.exercices.2.choix.0
+3
+@ lecons.2.exercices.2.choix.1
+3.0
+@ lecons.2.exercices.2.choix.2
+Une erreur
+@ lecons.2.exercices.2.explication
+Une division avec / donne toujours un nombre à virgule, même quand elle tombe juste.
+@ lecons.2.exercices.3.consigne
+Une place de cinéma coûte 9 €. Affiche le prix pour 4 places, plus 5 € de pop-corn.
+@ lecons.2.exercices.3.attendu
+41
+@ lecons.2.exercices.3.exige.0
+*
+@ lecons.2.exercices.3.exige.1
++
+@ lecons.2.exercices.3.indices.0
+Le prix des places, c'est 9 * 4.
+@ lecons.2.exercices.3.indices.1
+print(9 * 4 + 5)
+@ lecons.2.exercices.3.solution
+print(9 * 4 + 5)
+@ lecons.3.titre
+Quotient, reste et puissance
+@ lecons.3.etapes.0.texte
+`//` fait une **division entière** : elle garde seulement la partie entière du résultat.
+
+Avec 17 bonbons pour 5 enfants, chacun en a 3.
+@ lecons.3.etapes.0.code
+print(17 / 5)
+print(17 // 5)
+@ lecons.3.etapes.1.texte
+`%` donne le **reste** de la division. Avec 17 bonbons pour 5 enfants, il en reste 2.
+@ lecons.3.etapes.1.code
+print(17 % 5)
+@ lecons.3.etapes.1.astuce
+Un nombre est pair quand le reste de sa division par 2 vaut 0 : 10 % 2 donne 0.
+@ lecons.3.etapes.2.texte
+`**` calcule une **puissance** : `2 ** 3`, c'est 2 × 2 × 2.
+@ lecons.3.etapes.2.code
+print(2 ** 3)
+print(10 ** 2)
+@ lecons.3.etapes.3.texte
+Un exemple concret : convertir 135 minutes en heures et minutes.
+@ lecons.3.etapes.3.code
+print(135 // 60)
+print(135 % 60)
+@ lecons.3.etapes.3.quiz.question
+Que donne 20 % 6 ?
+@ lecons.3.etapes.3.quiz.choix.0
+3
+@ lecons.3.etapes.3.quiz.choix.1
+2
+@ lecons.3.etapes.3.quiz.choix.2
+3.33
+@ lecons.3.etapes.3.quiz.explication
+20 = 3 × 6 + 2 : le reste est 2.
+@ lecons.3.etapes.3.quiz.aide
+% donne le reste : combien reste-t-il quand on fait des paquets de 6 avec 20 ?
+@ lecons.3.retenir
+`//` donne le quotient entier, `%` le reste, `**` la puissance.
+@ lecons.3.exercices.0.consigne
+Un trajet dure 200 minutes. Affiche le nombre d'heures entières, puis le nombre de minutes qui restent (deux lignes).
+@ lecons.3.exercices.0.attendu
+3
+20
+@ lecons.3.exercices.0.exige.0
+//
+@ lecons.3.exercices.0.exige.1
+%
+@ lecons.3.exercices.0.indices.0
+Une heure, c'est 60 minutes : utilise // puis %.
+@ lecons.3.exercices.0.indices.1
+print(200 // 60) puis print(200 % 60)
+@ lecons.3.exercices.0.solution
+print(200 // 60)
+print(200 % 60)
+@ lecons.3.exercices.1.consigne
+Complète pour afficher 1000 (10 puissance 3).
+@ lecons.3.exercices.1.code
+print(10 ___ 3)
+@ lecons.3.exercices.1.reponses.0
+**
+@ lecons.3.exercices.1.attendu
+1000
+@ lecons.3.exercices.2.question
+Comment savoir si 47 est pair ?
+@ lecons.3.exercices.2.choix.0
+Regarder si 47 // 2 vaut 0
+@ lecons.3.exercices.2.choix.1
+Regarder si 47 % 2 vaut 0
+@ lecons.3.exercices.2.choix.2
+Regarder si 47 / 2 vaut 0
+@ lecons.3.exercices.2.explication
+Un nombre est pair si le reste de sa division par 2 vaut 0. Ici 47 % 2 vaut 1 : 47 est impair.
+@ lecons.4.titre
+Les variables
+@ lecons.4.etapes.0.texte
+Une **variable** est une boîte avec une étiquette : on y range une valeur pour la réutiliser plus tard.
+
+On la crée avec `=` : à gauche le nom, à droite la valeur.
+@ lecons.4.etapes.0.code
+age = 15
+print(age)
+@ lecons.4.etapes.1.texte
+Pour afficher le **contenu** d'une variable, on écrit son nom **sans guillemets**. Avec des guillemets, Python afficherait juste le mot.
+@ lecons.4.etapes.1.code
+prenom = "Lina"
+print(prenom)
+print("prenom")
+@ lecons.4.etapes.2.texte
+Une variable peut servir dans un calcul. Python remplace son nom par sa valeur.
+@ lecons.4.etapes.2.code
+prix = 4
+quantite = 3
+print(prix * quantite)
+@ lecons.4.etapes.3.texte
+On peut **changer** la valeur d'une variable : la nouvelle valeur remplace l'ancienne.
+@ lecons.4.etapes.3.code
+score = 10
+score = 25
+print(score)
+@ lecons.4.etapes.3.astuce
+Un nom de variable s'écrit sans espace ni accent, et ne commence pas par un chiffre : prix_total, nb2… Python fait la différence entre Prix et prix.
+@ lecons.4.etapes.4.texte
+Vérifions.
+@ lecons.4.etapes.4.quiz.question
+Que va afficher ce code ?
+@ lecons.4.etapes.4.quiz.code
+x = 5
+x = 8
+print(x)
+@ lecons.4.etapes.4.quiz.choix.0
+5
+@ lecons.4.etapes.4.quiz.choix.1
+8
+@ lecons.4.etapes.4.quiz.choix.2
+13
+@ lecons.4.etapes.4.quiz.explication
+La deuxième ligne remplace 5 par 8 dans la boîte x.
+@ lecons.4.etapes.4.quiz.aide
+Une variable ne garde qu'une seule valeur : la dernière rangée.
+@ lecons.4.retenir
+`nom = valeur` range une valeur dans une variable. Son nom, sans guillemets, donne sa valeur.
+@ lecons.4.exercices.0.consigne
+Crée une variable ville qui contient Lyon, puis affiche-la.
+@ lecons.4.exercices.0.attendu
+Lyon
+@ lecons.4.exercices.0.tests
+assert ville == "Lyon", "La variable ville doit contenir \"Lyon\"."
+@ lecons.4.exercices.0.indices.0
+ville = "Lyon" crée la variable.
+@ lecons.4.exercices.0.indices.1
+Puis print(ville), sans guillemets autour de ville.
+@ lecons.4.exercices.0.solution
+ville = "Lyon"
+print(ville)
+@ lecons.4.exercices.1.consigne
+Un rectangle mesure 7 de large et 4 de haut. Range ces valeurs dans largeur et hauteur, puis affiche l'aire (largeur × hauteur).
+@ lecons.4.exercices.1.attendu
+28
+@ lecons.4.exercices.1.tests
+assert largeur == 7 and hauteur == 4, "Il faut largeur = 7 et hauteur = 4."
+@ lecons.4.exercices.1.exige.0
+largeur * hauteur
+@ lecons.4.exercices.1.indices.0
+Crée largeur = 7 et hauteur = 4.
+@ lecons.4.exercices.1.indices.1
+Affiche print(largeur * hauteur).
+@ lecons.4.exercices.1.solution
+largeur = 7
+hauteur = 4
+print(largeur * hauteur)
+@ lecons.4.exercices.2.question
+Que va afficher ce code ?
+@ lecons.4.exercices.2.code
+a = 3
+b = a
+a = 10
+print(b)
+@ lecons.4.exercices.2.choix.0
+3
+@ lecons.4.exercices.2.choix.1
+10
+@ lecons.4.exercices.2.choix.2
+Une erreur
+@ lecons.4.exercices.2.explication
+b reçoit la valeur de a au moment où on écrit b = a, c'est-à-dire 3. Changer a ensuite ne change pas b.
+@ lecons.4.exercices.3.consigne
+Complète pour afficher le prix total (le prix d'un livre fois le nombre de livres).
+@ lecons.4.exercices.3.code
+prix = 12
+nombre = 3
+print(___ * ___)
+@ lecons.4.exercices.3.reponses.0.0
+prix
+@ lecons.4.exercices.3.reponses.0.1
+nombre
+@ lecons.4.exercices.3.reponses.1.0
+nombre
+@ lecons.4.exercices.3.reponses.1.1
+prix
+@ lecons.4.exercices.3.attendu
+36
+@ lecons.5.titre
+Afficher plusieurs choses
+@ lecons.5.etapes.0.texte
+`print` peut afficher plusieurs valeurs d'un coup : on les sépare par des **virgules**. Python met un espace entre elles.
+@ lecons.5.etapes.0.code
+print("J'ai", 15, "ans")
+@ lecons.5.etapes.1.texte
+C'est très pratique pour mélanger du texte et des variables.
+@ lecons.5.etapes.1.code
+prenom = "Tom"
+points = 42
+print(prenom, "a", points, "points")
+@ lecons.5.etapes.2.texte
+On peut aussi mettre un calcul au milieu.
+@ lecons.5.etapes.2.code
+prix = 3
+print("Total :", prix * 4, "€")
+@ lecons.5.etapes.2.quiz.question
+Que va afficher print("A", "B") ?
+@ lecons.5.etapes.2.quiz.choix.0
+AB
+@ lecons.5.etapes.2.quiz.choix.1
+A B
+@ lecons.5.etapes.2.quiz.choix.2
+A, B
+@ lecons.5.etapes.2.quiz.explication
+Les virgules séparent les valeurs, et Python met un espace entre elles à l'affichage.
+@ lecons.5.etapes.2.quiz.aide
+La virgule ne s'affiche pas : elle sépare les valeurs.
+@ lecons.5.retenir
+`print(a, b, c)` affiche les valeurs séparées par des espaces.
+@ lecons.5.exercices.0.consigne
+Avec les variables déjà écrites, affiche exactement : Lina a 16 ans
+@ lecons.5.exercices.0.depart
+prenom = "Lina"
+age = 16
+@ lecons.5.exercices.0.attendu
+Lina a 16 ans
+@ lecons.5.exercices.0.exige.0
+prenom
+@ lecons.5.exercices.0.exige.1
+age
+@ lecons.5.exercices.0.indices.0
+Sépare les morceaux par des virgules dans print.
+@ lecons.5.exercices.0.indices.1
+print(prenom, "a", age, "ans")
+@ lecons.5.exercices.0.solution
+prenom = "Lina"
+age = 16
+print(prenom, "a", age, "ans")
+@ lecons.5.exercices.1.consigne
+Complète pour afficher : Total : 15
+@ lecons.5.exercices.1.code
+total = 15
+print("Total :"___ total)
+@ lecons.5.exercices.1.reponses.0
+,
+@ lecons.5.exercices.1.attendu
+Total : 15
+@ lecons.5.exercices.2.consigne
+Un sac coûte 25 €. Affiche : Prix pour 3 sacs : 75 (en laissant Python faire le calcul).
+@ lecons.5.exercices.2.depart
+prix = 25
+@ lecons.5.exercices.2.attendu
+Prix pour 3 sacs : 75
+@ lecons.5.exercices.2.exige.0
+prix
+@ lecons.5.exercices.2.indices.0
+Le calcul, c'est prix * 3.
+@ lecons.5.exercices.2.indices.1
+print("Prix pour 3 sacs :", prix * 3)
+@ lecons.5.exercices.2.solution
+prix = 25
+print("Prix pour 3 sacs :", prix * 3)
+@ lecons.6.titre
+Faire évoluer une variable
+@ lecons.6.etapes.0.texte
+Pour ajouter 1 à une variable, on calcule sa nouvelle valeur à partir de l'ancienne : `score = score + 1`.
+
+Python calcule d'abord la droite (10 + 1), puis range le résultat dans `score`.
+@ lecons.6.etapes.0.code
+score = 10
+score = score + 1
+print(score)
+@ lecons.6.etapes.1.texte
+C'est tellement courant qu'il existe un raccourci : `score += 1` veut dire « ajoute 1 à score ».
+
+De même : `-=` pour retirer, `*=` pour multiplier.
+@ lecons.6.etapes.1.code
+vies = 3
+vies -= 1
+print(vies)
+argent = 20
+argent *= 2
+print(argent)
+@ lecons.6.etapes.2.texte
+L'ordre des lignes compte : chaque ligne part de la valeur **à ce moment-là**.
+@ lecons.6.etapes.2.code
+n = 2
+n += 3
+n *= 10
+print(n)
+@ lecons.6.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.6.etapes.2.quiz.code
+pieces = 5
+pieces += 10
+pieces -= 3
+print(pieces)
+@ lecons.6.etapes.2.quiz.choix.0
+12
+@ lecons.6.etapes.2.quiz.choix.1
+5
+@ lecons.6.etapes.2.quiz.choix.2
+18
+@ lecons.6.etapes.2.quiz.explication
+5 + 10 = 15, puis 15 - 3 = 12.
+@ lecons.6.etapes.2.quiz.aide
+Suis la valeur de pieces ligne après ligne.
+@ lecons.6.retenir
+`x += 1` ajoute 1 à x. Pareil avec `-=` et `*=`.
+@ lecons.6.exercices.0.consigne
+Tu as 50 €. Tu dépenses 18 €, puis tu reçois 10 €. Utilise -= et += sur la variable argent, puis affiche-la.
+@ lecons.6.exercices.0.depart
+argent = 50
+@ lecons.6.exercices.0.attendu
+42
+@ lecons.6.exercices.0.exige.0
+-=
+@ lecons.6.exercices.0.exige.1
++=
+@ lecons.6.exercices.0.indices.0
+argent -= 18 retire 18.
+@ lecons.6.exercices.0.indices.1
+Puis argent += 10 et print(argent).
+@ lecons.6.exercices.0.solution
+argent = 50
+argent -= 18
+argent += 10
+print(argent)
+@ lecons.6.exercices.1.consigne
+Remets les lignes dans l'ordre pour que le programme affiche 9.
+@ lecons.6.exercices.1.lignes.0
+n = 1
+@ lecons.6.exercices.1.lignes.1
+n += 2
+@ lecons.6.exercices.1.lignes.2
+n *= 3
+@ lecons.6.exercices.1.lignes.3
+print(n)
+@ lecons.6.exercices.1.attendu
+9
+@ lecons.6.exercices.1.indices.0
+On part de 1. Pour arriver à 9, il faut d'abord ajouter, puis multiplier.
+@ lecons.6.exercices.2.question
+Que va afficher ce code ?
+@ lecons.6.exercices.2.code
+x = 4
+x *= 2
+x += x
+print(x)
+@ lecons.6.exercices.2.choix.0
+8
+@ lecons.6.exercices.2.choix.1
+16
+@ lecons.6.exercices.2.choix.2
+12
+@ lecons.6.exercices.2.explication
+4 × 2 = 8, puis 8 + 8 = 16.
+@ defis.0.consigne
+Corrige le bug : ce code doit afficher Bonjour.
+@ defis.0.depart
+print(Bonjour)
+@ defis.0.attendu
+Bonjour
+@ defis.0.indices.0
+Exécute le code : Python croit que Bonjour est un nom de variable.
+@ defis.0.indices.1
+Un texte s'écrit entre guillemets : print("Bonjour").
+@ defis.0.solution
+print("Bonjour")
+@ defis.1.question
+Combien de lignes ce code affiche-t-il ?
+@ defis.1.code
+print("A")
+print("B C")
+print("D")
+@ defis.1.choix.0
+3
+@ defis.1.choix.1
+4
+@ defis.1.choix.2
+1
+@ defis.1.explication
+Un print = une ligne. « B C » est un seul texte, affiché sur une seule ligne.
+@ defis.2.consigne
+Corrige les deux bugs : ce code doit afficher Salut puis Ça va ?
+@ defis.2.depart
+print("Salut")
+Print("Ça va ?"
+@ defis.2.attendu
+Salut
+Ça va ?
+@ defis.2.indices.0
+Regarde la majuscule, puis la fin de la deuxième ligne.
+@ defis.2.indices.1
+print en minuscules, et une parenthèse fermante à la fin.
+@ defis.2.solution
+print("Salut")
+print("Ça va ?")
+@ defis.3.question
+Que va afficher ce code ?
+@ defis.3.code
+print(2 + 3 * 4)
+@ defis.3.choix.0
+20
+@ defis.3.choix.1
+14
+@ defis.3.choix.2
+24
+@ defis.3.explication
+Comme en maths, la multiplication passe avant l'addition : 3 × 4 = 12, puis 2 + 12 = 14.
+@ defis.4.consigne
+Corrige le bug : on veut la moyenne de 12 et 18, c'est-à-dire 15.0.
+@ defis.4.depart
+print(12 + 18 / 2)
+@ defis.4.attendu
+15.0
+@ defis.4.indices.0
+La division se fait avant l'addition.
+@ defis.4.indices.1
+Ajoute des parenthèses autour de 12 + 18.
+@ defis.4.solution
+print((12 + 18) / 2)
+@ defis.5.question
+Que va afficher ce code ?
+@ defis.5.code
+print(17 % 5)
+@ defis.5.choix.0
+3
+@ defis.5.choix.1
+2
+@ defis.5.choix.2
+3.4
+@ defis.5.explication
+% donne le reste de la division : 17 = 3 × 5 + 2.
+@ defis.6.question
+Que va afficher ce code ?
+@ defis.6.code
+print(2 ** 4)
+@ defis.6.choix.0
+8
+@ defis.6.choix.1
+16
+@ defis.6.choix.2
+6
+@ defis.6.explication
+2 ** 4 = 2 × 2 × 2 × 2 = 16.
+@ defis.7.consigne
+Corrige le bug : ce code doit afficher 30.
+@ defis.7.depart
+largeur = 5
+hauteur = 6
+print(Largeur * hauteur)
+@ defis.7.attendu
+30
+@ defis.7.indices.0
+Python fait la différence entre majuscules et minuscules.
+@ defis.7.indices.1
+La variable s'appelle largeur, avec un l minuscule.
+@ defis.7.solution
+largeur = 5
+hauteur = 6
+print(largeur * hauteur)
+@ defis.8.question
+Que va afficher ce code ?
+@ defis.8.code
+nom = "Sam"
+print("nom")
+@ defis.8.choix.0
+Sam
+@ defis.8.choix.1
+nom
+@ defis.8.choix.2
+Une erreur
+@ defis.8.explication
+"nom" entre guillemets est un texte : Python affiche le mot nom, pas le contenu de la variable.
+@ defis.9.question
+Que va afficher ce code ?
+@ defis.9.code
+a = 2
+print("a", a, a + 1)
+@ defis.9.choix.0
+a 2 3
+@ defis.9.choix.1
+2 2 3
+@ defis.9.choix.2
+a a a + 1
+@ defis.9.explication
+"a" est un texte, a vaut 2, et a + 1 vaut 3.
+@ defis.10.consigne
+Corrige le bug : le compteur doit valoir 3 à la fin.
+@ defis.10.depart
+compteur = 0
+compteur + 1
+compteur + 1
+compteur + 1
+print(compteur)
+@ defis.10.attendu
+3
+@ defis.10.indices.0
+compteur + 1 calcule, mais ne range rien dans compteur.
+@ defis.10.indices.1
+Remplace chaque compteur + 1 par compteur += 1.
+@ defis.10.solution
+compteur = 0
+compteur += 1
+compteur += 1
+compteur += 1
+print(compteur)

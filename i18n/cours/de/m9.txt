@@ -1,0 +1,272 @@
+@ titre
+Abschlussprojekt
+@ sujet
+ein Notenbuch, von A bis Z
+@ lecons.0.titre
+Notenbuch: der Durchschnitt
+@ lecons.0.etapes.0.texte
+Zum Schluss baust du Schritt für Schritt ein echtes kleines Programm: ein **Notenbuch**. Jede Lektion fügt einen Baustein hinzu.
+
+Die Noten jedes Schülers stehen in einem Wörterbuch: der Vorname als Schlüssel, die Liste der Noten als Wert.
+@ lecons.0.etapes.0.code
+notenbuch = {
+    "Lina": [14, 16, 12],
+    "Tom": [9, 11, 8],
+}
+print(notenbuch["Lina"])
+@ lecons.0.etapes.1.texte
+Erster Baustein: eine Funktion, die den Durchschnitt einer Notenliste berechnet, gerundet auf 1 Nachkommastelle.
+@ lecons.0.etapes.1.code
+def durchschnitt(noten):
+    return round(sum(noten) / len(noten), 1)
+
+print(durchschnitt([14, 16, 12]))
+@ lecons.0.etapes.1.quiz.question
+Was gibt durchschnitt([10, 15]) zurück?
+@ lecons.0.etapes.1.quiz.aide
+Die Summe geteilt durch die Anzahl der Noten.
+@ lecons.0.retenir
+Ein großes Programm besteht aus kleinen, einfachen Funktionen, die zusammengesetzt werden.
+@ lecons.0.exercices.0.consigne
+Schreib die Funktion durchschnitt(noten) und zeige dann den Durchschnitt jedes Schülers in der Form Lina: 14.0 an.
+@ lecons.0.exercices.0.depart
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+@ lecons.0.exercices.0.attendu
+Lina: 14.0
+Tom: 9.3
+@ lecons.0.exercices.0.tests
+assert durchschnitt([10, 15]) == 12.5, "durchschnitt([10, 15]) muss 12.5 zurückgeben."
+@ lecons.0.exercices.0.indices.0
+def durchschnitt(noten): return round(sum(noten) / len(noten), 1)
+@ lecons.0.exercices.0.indices.1
+for name, noten in notenbuch.items(): print(f"{name}: {durchschnitt(noten)}")
+@ lecons.0.exercices.0.solution
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+
+def durchschnitt(noten):
+    return round(sum(noten) / len(noten), 1)
+
+for name, noten in notenbuch.items():
+    print(f"{name}: {durchschnitt(noten)}")
+@ lecons.0.exercices.1.consigne
+Ergänze, um die Note 18 zu Toms Noten hinzuzufügen.
+@ lecons.0.exercices.1.code
+notenbuch = {"Tom": [9, 11]}
+notenbuch["Tom"].___(18)
+print(notenbuch)
+@ lecons.1.titre
+Notenbuch: die Bewertung
+@ lecons.1.etapes.0.texte
+Zweiter Baustein: eine Funktion, die aus dem Durchschnitt die **Bewertung** ermittelt. Wir benutzen wieder `if` / `elif` / `else`, in der richtigen Reihenfolge.
+@ lecons.1.etapes.0.code
+def bewertung(schnitt):
+    if schnitt >= 16:
+        return "Hervorragend"
+    elif schnitt >= 14:
+        return "Sehr gut"
+    elif schnitt >= 12:
+        return "Gut"
+    elif schnitt >= 10:
+        return "Bestanden"
+    return "Nicht bestanden"
+
+print(bewertung(14.5))
+print(bewertung(8))
+@ lecons.1.etapes.1.texte
+Die beiden Bausteine passen zusammen: Mit dem Durchschnitt wird die Bewertung berechnet.
+@ lecons.1.etapes.1.code
+def durchschnitt(noten):
+    return round(sum(noten) / len(noten), 1)
+
+def bewertung(schnitt):
+    if schnitt >= 12:
+        return "Gut oder besser"
+    return "Da geht noch was"
+
+print(bewertung(durchschnitt([13, 15])))
+@ lecons.1.etapes.1.quiz.question
+Welche Bewertung bekommt 16 mit diesem Code?
+@ lecons.1.etapes.1.quiz.code
+def bewertung(m):
+    if m >= 10:
+        return "Bestanden"
+    elif m >= 16:
+        return "Hervorragend"
+@ lecons.1.etapes.1.quiz.choix.0
+Hervorragend
+@ lecons.1.etapes.1.quiz.choix.1
+Bestanden
+@ lecons.1.etapes.1.quiz.choix.2
+Keine
+@ lecons.1.etapes.1.quiz.explication
+16 >= 10 ist zuerst wahr: Die Funktion gibt Bestanden zurück. Man muss die höchste Schwelle zuerst prüfen.
+@ lecons.1.etapes.1.quiz.aide
+Nur die erste wahre Bedingung zählt.
+@ lecons.1.retenir
+Prüfe die Schwellen immer von der höchsten zur niedrigsten.
+@ lecons.1.exercices.0.consigne
+Schreib bewertung(schnitt): ab 16 → Hervorragend, ab 12 → Gut, ab 10 → Bestanden, sonst → Nicht bestanden. Zeige bewertung(17), bewertung(13) und bewertung(4) an.
+@ lecons.1.exercices.0.attendu
+Hervorragend
+Gut
+Nicht bestanden
+@ lecons.1.exercices.0.tests
+assert bewertung(10) == "Bestanden", "bewertung(10) muss Bestanden zurückgeben."
+assert bewertung(16) == "Hervorragend", "bewertung(16) muss Hervorragend zurückgeben."
+@ lecons.1.exercices.0.indices.0
+Fang mit if schnitt >= 16: return "Hervorragend" an.
+@ lecons.1.exercices.0.indices.1
+Dann elif schnitt >= 12, elif schnitt >= 10 und ein letztes return "Nicht bestanden".
+@ lecons.1.exercices.0.solution
+def bewertung(schnitt):
+    if schnitt >= 16:
+        return "Hervorragend"
+    elif schnitt >= 12:
+        return "Gut"
+    elif schnitt >= 10:
+        return "Bestanden"
+    return "Nicht bestanden"
+
+print(bewertung(17))
+print(bewertung(13))
+print(bewertung(4))
+@ lecons.2.titre
+Notenbuch: das Zeugnis
+@ lecons.2.etapes.0.texte
+Dritter Baustein: ein **Zeugnis**, das alles zusammenfügt. Für jeden Schüler zeigen wir den Durchschnitt und die Bewertung an, dann den Klassendurchschnitt.
+@ lecons.2.etapes.0.code
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+
+def durchschnitt(noten):
+    return round(sum(noten) / len(noten), 1)
+
+schnitte = []
+for name, noten in notenbuch.items():
+    m = durchschnitt(noten)
+    schnitte.append(m)
+    print(f"{name}: {m}")
+print("Klasse:", durchschnitt(schnitte))
+@ lecons.2.etapes.1.texte
+Man kann auch den **besten Schüler** suchen: Man behält den Namen mit dem höchsten Durchschnitt.
+@ lecons.2.etapes.1.code
+notenbuch = {"Lina": [14, 16], "Tom": [9, 11], "Sam": [17, 18]}
+bester = ""
+rekord = 0
+for name, noten in notenbuch.items():
+    m = sum(noten) / len(noten)
+    if m > rekord:
+        rekord = m
+        bester = name
+print("Bester:", bester)
+@ lecons.2.etapes.1.quiz.question
+Warum beginnt rekord bei 0?
+@ lecons.2.etapes.1.quiz.choix.0
+Damit der erste Durchschnitt ihn sicher schlägt
+@ lecons.2.etapes.1.quiz.choix.1
+Weil es Pflicht ist
+@ lecons.2.etapes.1.quiz.choix.2
+Um die Schüler zu zählen
+@ lecons.2.etapes.1.quiz.explication
+Jeder Durchschnitt ist mindestens 0: Der erste Schüler wird vorläufig der Beste, dann vergleicht man die nächsten.
+@ lecons.2.etapes.1.quiz.aide
+Was passiert in der ersten Schleifenrunde?
+@ lecons.2.retenir
+Man kombiniert Schleifen, Wörterbücher und Funktionen, um ein vollständiges Ergebnis zu erzeugen.
+@ lecons.2.exercices.0.consigne
+Zeige den Namen des Schülers mit dem besten Durchschnitt an.
+@ lecons.2.exercices.0.depart
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.0.indices.0
+Merke dir einen Rekord und einen Namen und vergleiche jeden Durchschnitt.
+@ lecons.2.exercices.0.indices.1
+Wenn sum(noten) / len(noten) > rekord, aktualisiere rekord und bester.
+@ lecons.2.exercices.0.solution
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+bester = ""
+rekord = 0
+for name, noten in notenbuch.items():
+    m = sum(noten) / len(noten)
+    if m > rekord:
+        rekord = m
+        bester = name
+print(bester)
+@ lecons.2.exercices.1.consigne
+Zeige die Schüler an, die mindestens 10 als Durchschnitt haben, einen pro Zeile.
+@ lecons.2.exercices.1.depart
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.1.indices.0
+Gehe notenbuch.items() durch.
+@ lecons.2.exercices.1.indices.1
+if sum(noten) / len(noten) >= 10: print(name)
+@ lecons.2.exercices.1.solution
+notenbuch = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+for name, noten in notenbuch.items():
+    if sum(noten) / len(noten) >= 10:
+        print(name)
+@ lecons.3.titre
+Notenbuch: das Speichern
+@ lecons.3.etapes.0.texte
+Letzter Baustein: das Notenbuch in einer Datei **speichern**, um es später wiederzufinden. Eine Zeile pro Schüler: der Vorname, dann die Noten, getrennt durch Semikolons.
+@ lecons.3.etapes.0.code
+notenbuch = {"Lina": [14, 16], "Tom": [9, 11]}
+with open("notenbuch.txt", "w") as f:
+    for name, noten in notenbuch.items():
+        stuecke = [name] + [str(n) for n in noten]
+        f.write(";".join(stuecke) + "\n")
+
+with open("notenbuch.txt", "r") as f:
+    print(f.read())
+@ lecons.3.etapes.1.texte
+Und zum **Neuladen**: Man liest jede Zeile, zerlegt sie mit `split` und wandelt die Noten wieder in Zahlen um.
+@ lecons.3.etapes.1.code
+with open("notenbuch.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11\n")
+
+notenbuch = {}
+with open("notenbuch.txt", "r") as f:
+    for zeile in f:
+        stuecke = zeile.strip().split(";")
+        notenbuch[stuecke[0]] = [int(n) for n in stuecke[1:]]
+print(notenbuch)
+@ lecons.3.etapes.1.quiz.question
+Warum int(n) beim Neuladen?
+@ lecons.3.etapes.1.quiz.choix.0
+Weil eine Datei nur Text enthält
+@ lecons.3.etapes.1.quiz.choix.1
+Um die Noten zu runden
+@ lecons.3.etapes.1.quiz.choix.2
+Um die Noten zu sortieren
+@ lecons.3.etapes.1.quiz.explication
+Alles, was man aus einer Datei liest, ist Text: "14" muss wieder zur Zahl 14 werden, um damit zu rechnen.
+@ lecons.3.etapes.1.quiz.aide
+Welchen Typ hat das, was man beim Lesen einer Datei bekommt?
+@ lecons.3.retenir
+Schreiben: in Text umwandeln. Wieder lesen: mit split zerlegen und mit int zurückwandeln.
+@ lecons.3.exercices.0.consigne
+Die Datei notenbuch.txt existiert schon. Lade sie in ein Wörterbuch notenbuch und zeige dann Toms Durchschnitt an.
+@ lecons.3.exercices.0.depart
+with open("notenbuch.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+notenbuch = {}
+@ lecons.3.exercices.0.tests
+assert notenbuch == {"Lina": [14, 16], "Tom": [9, 11, 13]}, "notenbuch muss alle Noten als Zahlen enthalten."
+@ lecons.3.exercices.0.indices.0
+Für jede Zeile: stuecke = zeile.strip().split(";").
+@ lecons.3.exercices.0.indices.1
+notenbuch[stuecke[0]] = [int(n) for n in stuecke[1:]], dann der Durchschnitt von notenbuch["Tom"].
+@ lecons.3.exercices.0.solution
+with open("notenbuch.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+notenbuch = {}
+with open("notenbuch.txt", "r") as f:
+    for zeile in f:
+        stuecke = zeile.strip().split(";")
+        notenbuch[stuecke[0]] = [int(n) for n in stuecke[1:]]
+noten = notenbuch["Tom"]
+print(sum(noten) / len(noten))
+@ defis.0.question
+Was zeigt dieser Code an?
+@ defis.0.explication
+split ergibt drei Texte, und [1:] behält alles außer dem ersten. Es sind immer noch Texte.

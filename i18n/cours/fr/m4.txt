@@ -1,0 +1,792 @@
+@ titre
+Boucles
+@ sujet
+for, range, compteurs, while, break
+@ lecons.0.titre
+Répéter avec for
+@ lecons.0.etapes.0.texte
+Pour répéter une action, on utilise une **boucle**. `for i in range(3):` répète les lignes décalées **3 fois**.
+@ lecons.0.etapes.0.code
+for i in range(3):
+    print("Bonjour !")
+@ lecons.0.etapes.1.texte
+À chaque tour, la variable `i` prend une nouvelle valeur : 0, puis 1, puis 2. `range(3)` compte **à partir de 0** et **s'arrête avant 3**.
+@ lecons.0.etapes.1.code
+for i in range(3):
+    print("Tour numéro", i)
+@ lecons.0.etapes.2.texte
+Comme pour `if`, la ligne du `for` finit par deux-points, et ce qui est répété est décalé. Ce qui n'est pas décalé s'exécute une seule fois, après la boucle.
+@ lecons.0.etapes.2.code
+for i in range(2):
+    print("dans la boucle")
+print("après la boucle")
+@ lecons.0.etapes.2.astuce
+Le nom i est une habitude, mais tu peux choisir un autre nom : for tour in range(3):
+@ lecons.0.etapes.3.texte
+Vérifie.
+@ lecons.0.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.0.etapes.3.quiz.code
+for i in range(4):
+    print(i)
+@ lecons.0.etapes.3.quiz.choix.0
+1 2 3 4 (une ligne chacun)
+@ lecons.0.etapes.3.quiz.choix.1
+0 1 2 3 (une ligne chacun)
+@ lecons.0.etapes.3.quiz.choix.2
+0 1 2 3 4 (une ligne chacun)
+@ lecons.0.etapes.3.quiz.explication
+range(4) donne 0, 1, 2, 3 : on commence à 0 et on s'arrête avant 4.
+@ lecons.0.etapes.3.quiz.aide
+range commence à 0 et s'arrête juste avant le nombre donné.
+@ lecons.0.retenir
+`for i in range(n):` répète n fois, avec i qui vaut 0, 1, …, n - 1.
+@ lecons.0.exercices.0.consigne
+Affiche 5 fois la ligne Je code en Python, avec une boucle for.
+@ lecons.0.exercices.0.attendu
+Je code en Python
+Je code en Python
+Je code en Python
+Je code en Python
+Je code en Python
+@ lecons.0.exercices.0.exige.0
+for
+@ lecons.0.exercices.0.exige.1
+range
+@ lecons.0.exercices.0.indices.0
+for i in range(5): puis, décalé, le print.
+@ lecons.0.exercices.0.indices.1
+for i in range(5):
+    print("Je code en Python")
+@ lecons.0.exercices.0.solution
+for i in range(5):
+    print("Je code en Python")
+@ lecons.0.exercices.1.consigne
+Complète pour afficher les nombres de 0 à 4.
+@ lecons.0.exercices.1.code
+___ i in range(___):
+    print(i)
+@ lecons.0.exercices.1.reponses.0
+for
+@ lecons.0.exercices.1.reponses.1
+5
+@ lecons.0.exercices.1.attendu
+0
+1
+2
+3
+4
+@ lecons.0.exercices.2.consigne
+Remets les lignes dans l'ordre : on affiche Début, puis trois fois Tic, puis Fin.
+@ lecons.0.exercices.2.lignes.0
+print("Début")
+@ lecons.0.exercices.2.lignes.1
+for i in range(3):
+@ lecons.0.exercices.2.lignes.2
+    print("Tic")
+@ lecons.0.exercices.2.lignes.3
+print("Fin")
+@ lecons.0.exercices.3.question
+Combien de fois Salut est-il affiché ?
+@ lecons.0.exercices.3.code
+for i in range(10):
+    print("Salut")
+@ lecons.0.exercices.3.choix.0
+9
+@ lecons.0.exercices.3.choix.1
+10
+@ lecons.0.exercices.3.choix.2
+11
+@ lecons.0.exercices.3.explication
+range(10) donne 10 valeurs (de 0 à 9) : la boucle fait 10 tours.
+@ lecons.1.titre
+Choisir où compter
+@ lecons.1.etapes.0.texte
+`range(début, fin)` commence à `début` (inclus) et s'arrête avant `fin`.
+@ lecons.1.etapes.0.code
+for n in range(1, 6):
+    print(n)
+@ lecons.1.etapes.1.texte
+`range(début, fin, pas)` avance de `pas` à chaque tour.
+@ lecons.1.etapes.1.code
+for n in range(0, 21, 5):
+    print(n)
+@ lecons.1.etapes.2.texte
+Avec un pas **négatif**, on compte à rebours.
+@ lecons.1.etapes.2.code
+for n in range(3, 0, -1):
+    print(n)
+print("Décollage !")
+@ lecons.1.etapes.2.quiz.question
+Quels nombres donne range(2, 10, 3) ?
+@ lecons.1.etapes.2.quiz.choix.0
+2, 5, 8
+@ lecons.1.etapes.2.quiz.choix.1
+2, 5, 8, 11
+@ lecons.1.etapes.2.quiz.choix.2
+3, 6, 9
+@ lecons.1.etapes.2.quiz.explication
+On part de 2 et on ajoute 3 tant qu'on reste sous 10 : 2, 5, 8.
+@ lecons.1.etapes.2.quiz.aide
+Pars de 2 et ajoute 3 à chaque fois, sans atteindre 10.
+@ lecons.1.retenir
+`range(a, b)` va de a à b - 1. `range(a, b, pas)` avance de pas en pas.
+@ lecons.1.exercices.0.consigne
+Affiche les nombres de 1 à 10, un par ligne.
+@ lecons.1.exercices.0.attendu
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+@ lecons.1.exercices.0.exige.0
+for
+@ lecons.1.exercices.0.exige.1
+range
+@ lecons.1.exercices.0.indices.0
+range(1, 11) va de 1 à 10.
+@ lecons.1.exercices.0.indices.1
+for n in range(1, 11):
+    print(n)
+@ lecons.1.exercices.0.solution
+for n in range(1, 11):
+    print(n)
+@ lecons.1.exercices.1.consigne
+Complète pour afficher les nombres pairs de 2 à 10 : 2, 4, 6, 8, 10.
+@ lecons.1.exercices.1.code
+for n in range(2, 11, ___):
+    print(n)
+@ lecons.1.exercices.1.reponses.0
+2
+@ lecons.1.exercices.1.attendu
+2
+4
+6
+8
+10
+@ lecons.1.exercices.2.consigne
+Affiche un compte à rebours de 5 à 1, puis Partez !
+@ lecons.1.exercices.2.attendu
+5
+4
+3
+2
+1
+Partez !
+@ lecons.1.exercices.2.exige.0
+range
+@ lecons.1.exercices.2.indices.0
+Avec un pas de -1 : range(5, 0, -1).
+@ lecons.1.exercices.2.indices.1
+Le print("Partez !") va après la boucle, sans décalage.
+@ lecons.1.exercices.2.solution
+for n in range(5, 0, -1):
+    print(n)
+print("Partez !")
+@ lecons.2.titre
+Utiliser le compteur de la boucle
+@ lecons.2.etapes.0.texte
+La variable de la boucle peut servir dans un calcul. Par exemple, pour afficher une table de multiplication.
+@ lecons.2.etapes.0.code
+for i in range(1, 6):
+    print(f"3 x {i} = {3 * i}")
+@ lecons.2.etapes.1.texte
+On peut mettre un `if` **dans** une boucle : il est alors décalé deux fois.
+@ lecons.2.etapes.1.code
+for n in range(1, 7):
+    if n % 2 == 0:
+        print(n, "est pair")
+@ lecons.2.etapes.2.texte
+Et on peut dessiner avec du texte répété.
+@ lecons.2.etapes.2.code
+for i in range(1, 5):
+    print("*" * i)
+@ lecons.2.etapes.2.quiz.question
+Combien de lignes ce code affiche-t-il ?
+@ lecons.2.etapes.2.quiz.code
+for n in range(1, 10):
+    if n % 3 == 0:
+        print(n)
+@ lecons.2.etapes.2.quiz.choix.0
+3
+@ lecons.2.etapes.2.quiz.choix.1
+9
+@ lecons.2.etapes.2.quiz.choix.2
+2
+@ lecons.2.etapes.2.quiz.explication
+Parmi 1 à 9, seuls 3, 6 et 9 sont divisibles par 3.
+@ lecons.2.etapes.2.quiz.aide
+Le print n'est fait que si n % 3 vaut 0.
+@ lecons.2.retenir
+Dans la boucle, la variable change à chaque tour : on peut l'utiliser dans des calculs et des conditions.
+@ lecons.2.exercices.0.consigne
+Affiche la table de 7, de 7 x 1 = 7 jusqu'à 7 x 10 = 70.
+@ lecons.2.exercices.0.attendu
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70
+@ lecons.2.exercices.0.exige.0
+for
+@ lecons.2.exercices.0.indices.0
+for i in range(1, 11):
+@ lecons.2.exercices.0.indices.1
+print(f"7 x {i} = {7 * i}")
+@ lecons.2.exercices.0.solution
+for i in range(1, 11):
+    print(f"7 x {i} = {7 * i}")
+@ lecons.2.exercices.1.consigne
+Affiche les multiples de 5 entre 1 et 30, en utilisant un if et %.
+@ lecons.2.exercices.1.attendu
+5
+10
+15
+20
+25
+30
+@ lecons.2.exercices.1.exige.0
+if
+@ lecons.2.exercices.1.exige.1
+%
+@ lecons.2.exercices.1.indices.0
+Parcours range(1, 31) et teste n % 5 == 0.
+@ lecons.2.exercices.1.indices.1
+for n in range(1, 31):
+    if n % 5 == 0:
+        print(n)
+@ lecons.2.exercices.1.solution
+for n in range(1, 31):
+    if n % 5 == 0:
+        print(n)
+@ lecons.2.exercices.2.consigne
+Complète pour dessiner un triangle de 4 lignes : #, ##, ###, ####.
+@ lecons.2.exercices.2.code
+for i in range(1, ___):
+    print("#" * ___)
+@ lecons.2.exercices.2.reponses.0
+5
+@ lecons.2.exercices.2.reponses.1
+i
+@ lecons.2.exercices.2.attendu
+#
+##
+###
+####
+@ lecons.3.titre
+Parcourir un texte
+@ lecons.3.etapes.0.texte
+Une boucle `for` peut parcourir un texte **lettre par lettre** : à chaque tour, la variable contient le caractère suivant.
+@ lecons.3.etapes.0.code
+for lettre in "Tuply":
+    print(lettre)
+@ lecons.3.etapes.1.texte
+Combiné avec un `if`, on peut trier les lettres.
+@ lecons.3.etapes.1.code
+for c in "Python 3":
+    if c in "aeiouy":
+        print(c, "est une voyelle")
+@ lecons.3.etapes.1.quiz.question
+Combien de tours fait cette boucle ?
+@ lecons.3.etapes.1.quiz.code
+for c in "Salut !":
+    print(c)
+@ lecons.3.etapes.1.quiz.choix.0
+5
+@ lecons.3.etapes.1.quiz.choix.1
+6
+@ lecons.3.etapes.1.quiz.choix.2
+7
+@ lecons.3.etapes.1.quiz.explication
+S, a, l, u, t, espace et ! : 7 caractères, donc 7 tours.
+@ lecons.3.etapes.1.quiz.aide
+Les espaces et la ponctuation sont des caractères aussi.
+@ lecons.3.retenir
+`for lettre in texte:` fait un tour par caractère du texte.
+@ lecons.3.exercices.0.consigne
+Affiche chaque lettre du mot en majuscule, une par ligne, avec une boucle.
+@ lecons.3.exercices.0.depart
+mot = "code"
+@ lecons.3.exercices.0.attendu
+C
+O
+D
+E
+@ lecons.3.exercices.0.exige.0
+for
+@ lecons.3.exercices.0.exige.1
+.upper(
+@ lecons.3.exercices.0.indices.0
+for lettre in mot:
+@ lecons.3.exercices.0.indices.1
+Dans la boucle : print(lettre.upper())
+@ lecons.3.exercices.0.solution
+mot = "code"
+for lettre in mot:
+    print(lettre.upper())
+@ lecons.3.exercices.1.consigne
+Complète pour afficher seulement les chiffres du texte.
+@ lecons.3.exercices.1.code
+texte = "a1b2c3"
+___ c in texte:
+    if c in "0123456789":
+        print(___)
+@ lecons.3.exercices.1.reponses.0
+for
+@ lecons.3.exercices.1.reponses.1
+c
+@ lecons.3.exercices.1.attendu
+1
+2
+3
+@ lecons.4.titre
+Additionner et compter
+@ lecons.4.etapes.0.texte
+Pour additionner des nombres dans une boucle, on prépare une variable à 0 **avant** la boucle, puis on lui ajoute un nombre à chaque tour.
+@ lecons.4.etapes.0.code
+total = 0
+for n in range(1, 5):
+    total += n
+print(total)
+@ lecons.4.etapes.1.texte
+Suivons-la tour par tour : total vaut 0, puis 0 + 1 = 1, puis 1 + 2 = 3, puis 3 + 3 = 6, puis 6 + 4 = 10.
+
+Le `print` est **après** la boucle, non décalé : on affiche seulement le résultat final.
+@ lecons.4.etapes.1.code
+total = 0
+for n in range(1, 5):
+    total += n
+    print("après le tour", n, ": total =", total)
+@ lecons.4.etapes.2.texte
+Même idée pour **compter** : on ajoute 1 à un compteur chaque fois que quelque chose arrive.
+@ lecons.4.etapes.2.code
+nb_e = 0
+for c in "élève et enseignante":
+    if c == "e":
+        nb_e += 1
+print(nb_e)
+@ lecons.4.etapes.2.astuce
+Si tu mets total = 0 dans la boucle, il est remis à zéro à chaque tour : il doit être créé avant.
+@ lecons.4.etapes.3.texte
+Vérifie.
+@ lecons.4.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.4.etapes.3.quiz.code
+s = 0
+for i in range(3):
+    s += 10
+print(s)
+@ lecons.4.etapes.3.quiz.choix.0
+10
+@ lecons.4.etapes.3.quiz.choix.1
+30
+@ lecons.4.etapes.3.quiz.choix.2
+0
+@ lecons.4.etapes.3.quiz.explication
+Trois tours, et 10 ajoutés à chaque tour : 30.
+@ lecons.4.etapes.3.quiz.aide
+Compte combien de fois on ajoute 10.
+@ lecons.4.retenir
+Une variable créée avant la boucle (total = 0) peut accumuler un résultat tour après tour.
+@ lecons.4.exercices.0.consigne
+Calcule la somme des nombres de 1 à 100 avec une boucle, puis affiche-la.
+@ lecons.4.exercices.0.attendu
+5050
+@ lecons.4.exercices.0.exige.0
+for
+@ lecons.4.exercices.0.exige.1
++=
+@ lecons.4.exercices.0.indices.0
+Crée total = 0 avant la boucle, puis for n in range(1, 101):
+@ lecons.4.exercices.0.indices.1
+Dans la boucle total += n, puis print(total) après la boucle.
+@ lecons.4.exercices.0.solution
+total = 0
+for n in range(1, 101):
+    total += n
+print(total)
+@ lecons.4.exercices.1.consigne
+Remets les lignes dans l'ordre pour compter les a dans le mot, puis afficher le résultat (3).
+@ lecons.4.exercices.1.lignes.0
+compte = 0
+@ lecons.4.exercices.1.lignes.1
+for c in "ananas":
+@ lecons.4.exercices.1.lignes.2
+    if c == "a":
+@ lecons.4.exercices.1.lignes.3
+        compte += 1
+@ lecons.4.exercices.1.lignes.4
+print(compte)
+@ lecons.4.exercices.1.attendu
+3
+@ lecons.4.exercices.2.consigne
+Corrige le bug : on veut la somme 2 + 4 + 6 + 8 = 20, affichée une seule fois.
+@ lecons.4.exercices.2.depart
+for n in range(2, 9, 2):
+    somme = 0
+    somme += n
+print(somme)
+@ lecons.4.exercices.2.attendu
+20
+@ lecons.4.exercices.2.indices.0
+somme est remise à 0 à chaque tour.
+@ lecons.4.exercices.2.indices.1
+Sors somme = 0 de la boucle : mets-le avant le for, sans décalage.
+@ lecons.4.exercices.2.solution
+somme = 0
+for n in range(2, 9, 2):
+    somme += n
+print(somme)
+@ lecons.5.titre
+Répéter avec while
+@ lecons.5.etapes.0.texte
+`while` (« tant que ») répète **tant qu'une condition est vraie**. On l'utilise quand on ne sait pas à l'avance combien de tours il faudra.
+@ lecons.5.etapes.0.code
+n = 1
+while n < 100:
+    n *= 2
+print(n)
+@ lecons.5.etapes.1.texte
+Attention : la condition doit finir par devenir fausse. Sinon, la boucle ne s'arrête jamais (on parle de **boucle infinie**).
+
+Ici, `argent` diminue à chaque tour : la boucle finit par s'arrêter.
+@ lecons.5.etapes.1.code
+argent = 20
+mois = 0
+while argent > 0:
+    argent -= 6
+    mois += 1
+print("Plus d'argent après", mois, "mois")
+@ lecons.5.etapes.2.texte
+Un `for` avec `range` peut toujours s'écrire avec `while`, mais le `for` est plus simple quand on connaît le nombre de tours.
+@ lecons.5.etapes.2.code
+i = 0
+while i < 3:
+    print(i)
+    i += 1
+@ lecons.5.etapes.2.quiz.question
+Que se passe-t-il avec ce code ?
+@ lecons.5.etapes.2.quiz.code
+x = 5
+while x > 0:
+    print(x)
+@ lecons.5.etapes.2.quiz.choix.0
+Il affiche 5 4 3 2 1
+@ lecons.5.etapes.2.quiz.choix.1
+Il ne s'arrête jamais
+@ lecons.5.etapes.2.quiz.choix.2
+Il n'affiche rien
+@ lecons.5.etapes.2.quiz.explication
+x ne change jamais : x > 0 reste vrai pour toujours. Il manquerait x -= 1 dans la boucle.
+@ lecons.5.etapes.2.quiz.aide
+Est-ce que x change dans la boucle ?
+@ lecons.5.retenir
+`while condition:` répète tant que la condition est vraie. Vérifie qu'elle finit par devenir fausse.
+@ lecons.5.exercices.0.consigne
+Une population de 100 lapins double chaque mois. Avec while, compte combien de mois il faut pour dépasser 1000 lapins, et affiche ce nombre.
+@ lecons.5.exercices.0.depart
+lapins = 100
+mois = 0
+@ lecons.5.exercices.0.attendu
+4
+@ lecons.5.exercices.0.exige.0
+while
+@ lecons.5.exercices.0.indices.0
+while lapins <= 1000: puis, dans la boucle, lapins *= 2 et mois += 1.
+@ lecons.5.exercices.0.indices.1
+Affiche mois après la boucle.
+@ lecons.5.exercices.0.solution
+lapins = 100
+mois = 0
+while lapins <= 1000:
+    lapins *= 2
+    mois += 1
+print(mois)
+@ lecons.5.exercices.1.consigne
+Corrige la boucle infinie : le programme doit afficher 3, 2, 1.
+@ lecons.5.exercices.1.depart
+n = 3
+while n > 0:
+    print(n)
+@ lecons.5.exercices.1.attendu
+3
+2
+1
+@ lecons.5.exercices.1.indices.0
+n ne diminue jamais.
+@ lecons.5.exercices.1.indices.1
+Ajoute n -= 1 dans la boucle, après le print.
+@ lecons.5.exercices.1.solution
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+@ lecons.5.exercices.2.consigne
+Complète pour afficher les puissances de 2 inférieures à 50 : 1, 2, 4, 8, 16, 32.
+@ lecons.5.exercices.2.code
+p = 1
+___ p < 50:
+    print(p)
+    p ___ 2
+@ lecons.5.exercices.2.reponses.0
+while
+@ lecons.5.exercices.2.reponses.1
+*=
+@ lecons.5.exercices.2.attendu
+1
+2
+4
+8
+16
+32
+@ lecons.6.titre
+Sortir ou sauter un tour
+@ lecons.6.etapes.0.texte
+`break` **arrête** la boucle immédiatement, même si elle n'a pas fini.
+@ lecons.6.etapes.0.code
+for n in range(1, 100):
+    if n * n > 30:
+        break
+    print(n)
+print("Fini")
+@ lecons.6.etapes.1.texte
+`continue` **saute** la fin du tour actuel et passe directement au tour suivant.
+@ lecons.6.etapes.1.code
+for n in range(1, 6):
+    if n == 3:
+        continue
+    print(n)
+@ lecons.6.etapes.2.texte
+`break` est très utile pour chercher quelque chose : on s'arrête dès qu'on l'a trouvé.
+@ lecons.6.etapes.2.code
+for c in "chercher le x dans ce texte":
+    if c == "x":
+        print("Trouvé !")
+        break
+@ lecons.6.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.6.etapes.2.quiz.code
+for i in range(5):
+    if i == 2:
+        break
+    print(i)
+@ lecons.6.etapes.2.quiz.choix.0
+0 1
+@ lecons.6.etapes.2.quiz.choix.1
+0 1 2
+@ lecons.6.etapes.2.quiz.choix.2
+0 1 3 4
+@ lecons.6.etapes.2.quiz.explication
+Au tour où i vaut 2, break arrête tout avant le print : seuls 0 et 1 sont affichés.
+@ lecons.6.etapes.2.quiz.aide
+break arrête la boucle entière, pas seulement le tour.
+@ lecons.6.retenir
+`break` arrête la boucle. `continue` passe au tour suivant.
+@ lecons.6.exercices.0.consigne
+Affiche les nombres de 1 à 20, mais arrête-toi (avec break) dès que tu tombes sur un multiple de 7. Le 7 ne doit pas être affiché.
+@ lecons.6.exercices.0.attendu
+1
+2
+3
+4
+5
+6
+@ lecons.6.exercices.0.exige.0
+break
+@ lecons.6.exercices.0.indices.0
+Dans la boucle, teste if n % 7 == 0: puis break.
+@ lecons.6.exercices.0.indices.1
+Le print doit venir après le if, pour ne pas afficher le 7.
+@ lecons.6.exercices.0.solution
+for n in range(1, 21):
+    if n % 7 == 0:
+        break
+    print(n)
+@ lecons.6.exercices.1.consigne
+Affiche les nombres de 1 à 10 sauf les multiples de 3, en utilisant continue.
+@ lecons.6.exercices.1.attendu
+1
+2
+4
+5
+7
+8
+10
+@ lecons.6.exercices.1.exige.0
+continue
+@ lecons.6.exercices.1.indices.0
+if n % 3 == 0: puis continue.
+@ lecons.6.exercices.1.indices.1
+Le print vient après, dans la boucle.
+@ lecons.6.exercices.1.solution
+for n in range(1, 11):
+    if n % 3 == 0:
+        continue
+    print(n)
+@ lecons.6.exercices.2.question
+Que va afficher ce code ?
+@ lecons.6.exercices.2.code
+for c in "abc":
+    if c == "b":
+        continue
+    print(c)
+@ lecons.6.exercices.2.choix.0
+a c
+@ lecons.6.exercices.2.choix.1
+a
+@ lecons.6.exercices.2.choix.2
+a b c
+@ lecons.6.exercices.2.explication
+Pour b, continue saute le print. a et c sont affichés.
+@ defis.0.question
+Combien de lignes ce code affiche-t-il ?
+@ defis.0.code
+for i in range(3):
+    print("A")
+    print("B")
+@ defis.0.choix.0
+3
+@ defis.0.choix.1
+5
+@ defis.0.choix.2
+6
+@ defis.0.explication
+Les deux print sont dans la boucle : 2 lignes par tour, 3 tours, 6 lignes.
+@ defis.1.consigne
+Corrige le bug : on veut afficher Hourra ! 3 fois, puis Fin une seule fois.
+@ defis.1.depart
+for i in range(3):
+    print("Hourra !")
+    print("Fin")
+@ defis.1.attendu
+Hourra !
+Hourra !
+Hourra !
+Fin
+@ defis.1.indices.0
+print("Fin") est décalé : il fait partie de la boucle.
+@ defis.1.indices.1
+Retire le décalage de print("Fin").
+@ defis.1.solution
+for i in range(3):
+    print("Hourra !")
+print("Fin")
+@ defis.2.question
+Quel est le dernier nombre affiché ?
+@ defis.2.code
+for n in range(10, 0, -3):
+    print(n)
+@ defis.2.choix.0
+1
+@ defis.2.choix.1
+0
+@ defis.2.choix.2
+4
+@ defis.2.explication
+10, 7, 4, 1 : le suivant serait -2, qui est au-delà de 0.
+@ defis.3.consigne
+Corrige le bug : on veut 1 x 4 = 4 jusqu'à 5 x 4 = 20.
+@ defis.3.depart
+for i in range(5):
+    print(f"{i} x 4 = {i * 4}")
+@ defis.3.attendu
+1 x 4 = 4
+2 x 4 = 8
+3 x 4 = 12
+4 x 4 = 16
+5 x 4 = 20
+@ defis.3.indices.0
+range(5) commence à 0 et s'arrête à 4.
+@ defis.3.indices.1
+Utilise range(1, 6).
+@ defis.3.solution
+for i in range(1, 6):
+    print(f"{i} x 4 = {i * 4}")
+@ defis.4.question
+Que va afficher ce code ?
+@ defis.4.code
+n = 0
+for c in "a b c":
+    n += 1
+print(n)
+@ defis.4.choix.0
+3
+@ defis.4.choix.1
+5
+@ defis.4.choix.2
+0
+@ defis.4.explication
+Il y a 5 caractères : a, espace, b, espace, c.
+@ defis.5.question
+Que va afficher ce code ?
+@ defis.5.code
+total = 0
+for i in range(1, 4):
+    total += i * i
+print(total)
+@ defis.5.choix.0
+14
+@ defis.5.choix.1
+6
+@ defis.5.choix.2
+36
+@ defis.5.explication
+1 × 1 + 2 × 2 + 3 × 3 = 1 + 4 + 9 = 14.
+@ defis.6.consigne
+Corrige le bug : le programme doit afficher seulement le total final, 15.
+@ defis.6.depart
+total = 0
+for n in range(1, 6):
+    total += n
+    print(total)
+@ defis.6.attendu
+15
+@ defis.6.indices.0
+Le print est dans la boucle : il s'affiche à chaque tour.
+@ defis.6.indices.1
+Retire le décalage du print.
+@ defis.6.solution
+total = 0
+for n in range(1, 6):
+    total += n
+print(total)
+@ defis.7.question
+Que va afficher ce code ?
+@ defis.7.code
+n = 10
+while n > 3:
+    n -= 4
+print(n)
+@ defis.7.choix.0
+2
+@ defis.7.choix.1
+-2
+@ defis.7.choix.2
+6
+@ defis.7.explication
+10 → 6 → 2. 2 n'est plus plus grand que 3 : la boucle s'arrête.
+@ defis.8.question
+Que va afficher ce code ?
+@ defis.8.code
+for c in "Python":
+    if c == "h":
+        break
+    print(c)
+@ defis.8.choix.0
+P, y, t (une lettre par ligne)
+@ defis.8.choix.1
+P, y, t, h
+@ defis.8.choix.2
+Toutes les lettres de Python
+@ defis.8.explication
+On affiche P, y, t, puis on s'arrête en arrivant sur h, avant de l'afficher.

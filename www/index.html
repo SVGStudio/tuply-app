@@ -108,6 +108,13 @@
     <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
   </div>
   <h1 class="title">Paramètres</h1>
+  <h2 class="h2">Langue</h2>
+  <div class="card stack">
+    <div class="modes langues" id="langues" role="group" aria-label="Langue de l'application" data-notr>
+      <button type="button" data-langue="fr" lang="fr">Français</button><button type="button" data-langue="en" lang="en">English</button>
+      <button type="button" data-langue="de" lang="de">Deutsch</button><button type="button" data-langue="es" lang="es">Español</button>
+    </div>
+  </div>
   <h2 class="h2">Compte</h2>
   <div class="card stack" id="compte-card"></div>
   <h2 class="h2">Apprentissage</h2>
@@ -381,6 +388,7 @@
 </nav>
 
 <script src="config.js"></script>
+<script src="i18n.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="content/bases-python.js"></script>
 <script src="content/m1-premiers-pas.js"></script>

@@ -1,0 +1,537 @@
+@ titre
+Functions
+@ sujet
+def, parameters, return, default values
+@ lecons.0.titre
+Creating a function
+@ lecons.0.etapes.0.texte
+A **function** is a block of code with a name. You write it once, then you can use it as many times as you like.
+
+You already know some: `print`, `len`… Now you're going to create your own with `def`.
+@ lecons.0.etapes.0.code
+def greet():
+    print("Hello!")
+    print("Welcome to Tuply")
+@ lecons.0.etapes.1.texte
+Creating a function doesn't run it: you have to **call** it, by writing its name followed by parentheses.
+@ lecons.0.etapes.1.code
+def greet():
+    print("Hello!")
+    print("Welcome to Tuply")
+
+greet()
+greet()
+@ lecons.0.etapes.2.texte
+The function must be created **before** it's called: Python reads from top to bottom.
+@ lecons.0.etapes.2.code
+draw()
+
+def draw():
+    print("***")
+@ lecons.0.etapes.2.quiz.question
+What will this code print?
+@ lecons.0.etapes.2.quiz.code
+def hey():
+    print("Hey")
+@ lecons.0.etapes.2.quiz.choix.0
+Hey
+@ lecons.0.etapes.2.quiz.choix.1
+Nothing at all
+@ lecons.0.etapes.2.quiz.choix.2
+An error
+@ lecons.0.etapes.2.quiz.explication
+The function is created but never called: hey() is missing underneath.
+@ lecons.0.etapes.2.quiz.aide
+A function only runs when you call it.
+@ lecons.0.retenir
+`def name():` creates a function, `name()` runs it.
+@ lecons.0.exercices.0.consigne
+Create a function encourage that prints You can do it! then call it twice.
+@ lecons.0.exercices.0.attendu
+You can do it!
+You can do it!
+@ lecons.0.exercices.0.tests
+assert callable(encourage), "You need a function called encourage."
+@ lecons.0.exercices.0.indices.0
+Start with def encourage(): then, indented, the print.
+@ lecons.0.exercices.0.indices.1
+After the function, not indented, write encourage() twice.
+@ lecons.0.exercices.0.solution
+def encourage():
+    print("You can do it!")
+
+encourage()
+encourage()
+@ lecons.0.exercices.1.consigne
+Put the lines back in order: create the function line, then call it.
+@ lecons.0.exercices.1.lignes.0
+def line():
+@ lecons.0.exercices.1.lignes.2
+line()
+@ lecons.0.exercices.2.consigne
+Fill in the blanks to create and call the function beep.
+@ lecons.0.exercices.2.code
+___ beep():
+    print("Beep!")
+
+___()
+@ lecons.0.exercices.2.reponses.1
+beep
+@ lecons.0.exercices.2.attendu
+Beep!
+@ lecons.1.titre
+Parameters
+@ lecons.1.etapes.0.texte
+A **parameter** is a variable the function receives when it's called. It goes between the parentheses of the `def`.
+@ lecons.1.etapes.0.code
+def greet(name):
+    print(f"Hello {name}!")
+
+greet("Lina")
+greet("Tom")
+@ lecons.1.etapes.1.texte
+When calling, the value between parentheses (called the **argument**) fills the parameter. You can have several, separated by commas, in the same order.
+@ lecons.1.etapes.1.code
+def introduce(name, age):
+    print(name, "is", age, "years old")
+
+introduce("Sam", 15)
+@ lecons.1.etapes.2.texte
+That way, the same function does different things depending on what you give it.
+@ lecons.1.etapes.2.quiz.question
+What will this code print?
+@ lecons.1.etapes.2.quiz.explication
+When called, x gets 4, and the function prints 4 × 2 = 8.
+@ lecons.1.etapes.2.quiz.aide
+The parameter x takes the value given in the call.
+@ lecons.1.retenir
+`def f(a, b):` receives values on each call: `f(1, 2)`.
+@ lecons.1.exercices.0.consigne
+Create a function square(n) that prints n × n. Call it with 4, then with 7.
+@ lecons.1.exercices.0.tests
+assert callable(square), "You need a function called square."
+@ lecons.1.exercices.0.indices.0
+def square(n): then print(n * n) indented.
+@ lecons.1.exercices.0.indices.1
+Then square(4) and square(7).
+@ lecons.1.exercices.0.solution
+def square(n):
+    print(n * n)
+
+square(4)
+square(7)
+@ lecons.1.exercices.1.consigne
+Fill in the blanks to print Lina won 3 points.
+@ lecons.1.exercices.1.code
+def announce(name, points):
+    print(name, "won", points, "points")
+
+announce(___, ___)
+@ lecons.1.exercices.1.attendu
+Lina won 3 points
+@ lecons.1.exercices.2.consigne
+Create a function frame(word) that prints the word surrounded by stars: *word*. Call it with Python.
+@ lecons.1.exercices.2.indices.0
+def frame(word):
+@ lecons.1.exercices.2.indices.1
+print("*" + word + "*") then frame("Python").
+@ lecons.1.exercices.2.solution
+def frame(word):
+    print("*" + word + "*")
+
+frame("Python")
+@ lecons.2.titre
+Returning a value
+@ lecons.2.etapes.0.texte
+So far, our functions printed things. Often, we'd rather they **calculate** a result and **give** it back to us, so we can use it afterwards. That's what `return` is for.
+@ lecons.2.etapes.0.code
+def area(width, height):
+    return width * height
+
+a = area(4, 5)
+print(a)
+print(area(2, 3) + 10)
+@ lecons.2.etapes.1.texte
+**Printing is not returning.** A function without `return` returns `None` ("nothing"), even if it prints something.
+@ lecons.2.etapes.1.code
+def with_print(x):
+    print(x * 2)
+
+def with_return(x):
+    return x * 2
+
+r = with_print(5)
+print("r is", r)
+print("with return:", with_return(5))
+@ lecons.2.etapes.2.texte
+`return` **stops** the function immediately. So you can have several of them, for example inside an `if`.
+@ lecons.2.etapes.2.code
+def sign(n):
+    if n > 0:
+        return "positive"
+    if n < 0:
+        return "negative"
+    return "zero"
+
+print(sign(-4))
+print(sign(0))
+@ lecons.2.etapes.2.quiz.question
+What will this code print?
+@ lecons.2.etapes.2.quiz.code
+def f(x):
+    return x + 1
+    print("hey")
+
+print(f(1))
+@ lecons.2.etapes.2.quiz.choix.0
+hey then 2
+@ lecons.2.etapes.2.quiz.explication
+return stops the function: print("hey") is never run.
+@ lecons.2.etapes.2.quiz.aide
+What happens after a return?
+@ lecons.2.retenir
+`return value` sends back a result and stops the function. Without return, the function returns None.
+@ lecons.2.exercices.0.consigne
+Create a function average(a, b) that returns the average of a and b. Print average(12, 17).
+@ lecons.2.exercices.0.tests
+assert average(10, 20) == 15, "average(10, 20) must return 15."
+assert average(0, 1) == 0.5
+@ lecons.2.exercices.0.indices.0
+The average is (a + b) / 2.
+@ lecons.2.exercices.0.indices.1
+def average(a, b):
+    return (a + b) / 2
+@ lecons.2.exercices.0.solution
+def average(a, b):
+    return (a + b) / 2
+
+print(average(12, 17))
+@ lecons.2.exercices.1.consigne
+Create a function is_even(n) that returns True if n is even, False otherwise. Print is_even(10) then is_even(7).
+@ lecons.2.exercices.1.tests
+assert is_even(4) is True, "is_even(4) must return True."
+assert is_even(3) is False, "is_even(3) must return False."
+@ lecons.2.exercices.1.indices.0
+A number is even if n % 2 == 0.
+@ lecons.2.exercices.1.indices.1
+return n % 2 == 0 returns True or False directly.
+@ lecons.2.exercices.1.solution
+def is_even(n):
+    return n % 2 == 0
+
+print(is_even(10))
+print(is_even(7))
+@ lecons.2.exercices.2.consigne
+Fix the bug: with_tax should return the price with 20% tax, so that the program prints 120.0.
+@ lecons.2.exercices.2.depart
+def with_tax(price):
+    print(price * 1.2)
+
+total = with_tax(100)
+print(total)
+@ lecons.2.exercices.2.indices.0
+The function prints, but doesn't return anything: total is None.
+@ lecons.2.exercices.2.indices.1
+Replace print(price * 1.2) with return price * 1.2.
+@ lecons.2.exercices.2.solution
+def with_tax(price):
+    return price * 1.2
+
+total = with_tax(100)
+print(total)
+@ lecons.2.exercices.3.consigne
+Fill in the blanks so that bigger returns the bigger of the two numbers.
+@ lecons.2.exercices.3.code
+def bigger(a, b):
+    if a > b:
+        ___ a
+    return ___
+
+print(bigger(3, 8))
+@ lecons.3.titre
+Default values
+@ lecons.3.etapes.0.texte
+A parameter can have a **default value**: it's used if nothing is given in the call.
+@ lecons.3.etapes.0.code
+def greet(name, greeting="Hello"):
+    print(greeting, name)
+
+greet("Lina")
+greet("Tom", "Hi")
+@ lecons.3.etapes.1.texte
+You can also name the arguments in the call. Then the order doesn't matter any more, and the code is clearer.
+@ lecons.3.etapes.1.code
+def rectangle(width, height=1):
+    return width * height
+
+print(rectangle(5))
+print(rectangle(height=3, width=4))
+@ lecons.3.etapes.1.quiz.question
+What will this code print?
+@ lecons.3.etapes.1.quiz.code
+def power(x, n=2):
+    return x ** n
+
+print(power(3))
+@ lecons.3.etapes.1.quiz.explication
+n isn't given: it's 2 by default. 3 ** 2 = 9.
+@ lecons.3.etapes.1.quiz.aide
+What value does n take if it isn't given?
+@ lecons.3.retenir
+`def f(a, b=10):`: b is 10 if it isn't given.
+@ lecons.3.exercices.0.consigne
+Create a function final_price(price, discount=0) that returns price - discount. Print final_price(50) then final_price(50, 15).
+@ lecons.3.exercices.0.tests
+assert final_price(10) == 10 and final_price(10, 3) == 7, "final_price must return price - discount, with discount = 0 by default."
+@ lecons.3.exercices.0.indices.0
+def final_price(price, discount=0):
+@ lecons.3.exercices.0.indices.1
+return price - discount
+@ lecons.3.exercices.0.solution
+def final_price(price, discount=0):
+    return price - discount
+
+print(final_price(50))
+print(final_price(50, 15))
+@ lecons.3.exercices.1.consigne
+Fill in the blank so that repeat prints the word 3 times by default.
+@ lecons.3.exercices.1.code
+def repeat(word, times=___):
+    for i in range(times):
+        print(word)
+
+repeat("Ho")
+@ lecons.4.titre
+Functions working together
+@ lecons.4.etapes.0.texte
+A function can **call another one**. That way, you split a big problem into small, simple functions.
+@ lecons.4.etapes.0.code
+def square(x):
+    return x * x
+
+def sum_of_squares(a, b):
+    return square(a) + square(b)
+
+print(sum_of_squares(3, 4))
+@ lecons.4.etapes.1.texte
+Variables created **inside** a function are **local**: they only exist during the call, not outside it.
+@ lecons.4.etapes.1.code
+def calculate():
+    result = 42
+    return result
+
+print(calculate())
+print(result)
+@ lecons.4.etapes.2.texte
+That's why we use `return`: it's the clean way to get a result out of a function.
+@ lecons.4.etapes.2.code
+def with_tax(price):
+    return price * 1.2
+
+def invoice(price):
+    print(f"Before tax: {price} €, with tax: {with_tax(price)} €")
+
+invoice(50)
+@ lecons.4.etapes.2.quiz.question
+What will this code print?
+@ lecons.4.etapes.2.quiz.explication
+b calls a, which returns 2, then multiplies by 5.
+@ lecons.4.etapes.2.quiz.aide
+Start with what a() returns.
+@ lecons.4.retenir
+Functions can call each other. Their variables are local: you get a result out with return.
+@ lecons.4.exercices.0.consigne
+Create double(x) that returns x × 2, then quadruple(x) that uses double twice. Print quadruple(5).
+@ lecons.4.exercices.0.tests
+assert double(3) == 6, "double(3) must return 6."
+assert quadruple(3) == 12, "quadruple(3) must return 12."
+@ lecons.4.exercices.1.question
+Why does this code cause an error?
+@ lecons.4.exercices.1.code
+def prepare():
+    message = "Ready"
+
+prepare()
+print(message)
+@ lecons.4.exercices.1.choix.0
+message only exists inside the function
+@ lecons.4.exercices.1.choix.1
+Quotes are missing
+@ lecons.4.exercices.1.choix.2
+prepare isn't called
+@ lecons.4.exercices.1.explication
+message is a local variable: it disappears at the end of the call. You'd need to send it back with return.
+@ lecons.5.titre
+Functions and lists
+@ lecons.5.etapes.0.texte
+A function can receive a list, go through it and return a result.
+@ lecons.5.etapes.0.code
+def total(prices):
+    s = 0
+    for p in prices:
+        s += p
+    return s
+
+print(total([3, 8, 5]))
+@ lecons.5.etapes.1.texte
+It can also **build and return** a new list.
+@ lecons.5.etapes.1.code
+def positives(numbers):
+    return [n for n in numbers if n > 0]
+
+print(positives([3, -1, 0, 7, -5]))
+@ lecons.5.etapes.2.texte
+And return **several values** at once: they form a tuple, which you unpack in the call.
+@ lecons.5.etapes.2.code
+def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 1, 7])
+print(low, high)
+@ lecons.5.etapes.2.quiz.question
+What will this code print?
+@ lecons.5.etapes.2.quiz.code
+def count_x(l, x):
+    n = 0
+    for e in l:
+        if e == x:
+            n += 1
+    return n
+
+print(count_x([1, 2, 1, 1], 1))
+@ lecons.5.etapes.2.quiz.explication
+There are three 1s in the list.
+@ lecons.5.etapes.2.quiz.aide
+The function counts the items equal to x.
+@ lecons.5.retenir
+A function can take a list, build another one, and return several values.
+@ lecons.5.exercices.0.consigne
+Create a function average(grades) that returns the average of a list. Print average([12, 15, 18]).
+@ lecons.5.exercices.0.tests
+assert average([10, 20]) == 15, "average([10, 20]) must return 15."
+@ lecons.5.exercices.0.indices.0
+The average is sum(grades) / len(grades).
+@ lecons.5.exercices.0.indices.1
+def average(grades):
+    return sum(grades) / len(grades)
+@ lecons.5.exercices.0.solution
+def average(grades):
+    return sum(grades) / len(grades)
+
+print(average([12, 15, 18]))
+@ lecons.5.exercices.1.consigne
+Create a function long_words(words, n) that returns the list of words longer than n letters. Print long_words(["cat", "giraffe", "bear", "elephant"], 4).
+@ lecons.5.exercices.1.attendu
+['giraffe', 'elephant']
+@ lecons.5.exercices.1.tests
+assert long_words(["ab", "abc"], 2) == ["abc"], "long_words([\"ab\", \"abc\"], 2) must return [\"abc\"]."
+@ lecons.5.exercices.1.indices.0
+Keep the words w where len(w) > n.
+@ lecons.5.exercices.1.indices.1
+return [w for w in words if len(w) > n]
+@ lecons.5.exercices.1.solution
+def long_words(words, n):
+    return [w for w in words if len(w) > n]
+
+print(long_words(["cat", "giraffe", "bear", "elephant"], 4))
+@ lecons.5.exercices.2.consigne
+Create a function summary(grades) that returns two values: the lowest and the highest grade. Print them in the form 7 18.
+@ lecons.5.exercices.2.depart
+grades = [12, 7, 18, 10]
+@ lecons.5.exercices.2.tests
+assert summary([5, 1, 9]) == (1, 9), "summary([5, 1, 9]) must return (1, 9)."
+@ lecons.5.exercices.2.indices.0
+return min(grades), max(grades)
+@ lecons.5.exercices.2.indices.1
+low, high = summary(grades) then print(low, high).
+@ lecons.5.exercices.2.solution
+grades = [12, 7, 18, 10]
+
+def summary(grades):
+    return min(grades), max(grades)
+
+low, high = summary(grades)
+print(low, high)
+@ defis.0.consigne
+Fix the bug: the program should print Hi.
+@ defis.0.depart
+def say_hi():
+    print("Hi")
+
+say_hi
+@ defis.0.attendu
+Hi
+@ defis.0.indices.0
+To call a function, you need parentheses.
+@ defis.0.indices.1
+Write say_hi().
+@ defis.0.solution
+def say_hi():
+    print("Hi")
+
+say_hi()
+@ defis.1.question
+What will this code print?
+@ defis.1.choix.2
+An error
+@ defis.1.explication
+a gets 2 and b gets 10, in that order: 2 - 10 = -8.
+@ defis.2.question
+What will this code print?
+@ defis.2.choix.2
+An error
+@ defis.2.explication
+The function calculates x * 3 but doesn't return it: without return, it returns None.
+@ defis.3.consigne
+Fix the bug: is_adult(20) should return True, and is_adult(15) False.
+@ defis.3.depart
+def is_adult(age):
+    if age >= 18:
+        return True
+    return True
+
+print(is_adult(20))
+print(is_adult(15))
+@ defis.3.indices.0
+The last return is reached when the age is under 18.
+@ defis.3.indices.1
+It should return False.
+@ defis.3.solution
+def is_adult(age):
+    if age >= 18:
+        return True
+    return False
+
+print(is_adult(20))
+print(is_adult(15))
+@ defis.4.question
+What will this code print?
+@ defis.5.consigne
+Fix the bug: add_all should return the sum of the whole list, 10.
+@ defis.5.depart
+def add_all(l):
+    s = 0
+    for x in l:
+        s += x
+        return s
+
+print(add_all([1, 2, 3, 4]))
+@ defis.5.indices.0
+The return is inside the loop: the function stops on the first round.
+@ defis.5.indices.1
+Remove one level of indentation from the return.
+@ defis.5.solution
+def add_all(l):
+    s = 0
+    for x in l:
+        s += x
+    return s
+
+print(add_all([1, 2, 3, 4]))
+@ lecons.1.etapes.2.code
+def times_table(n):
+    for i in range(1, 4):
+        print(f"{n} x {i} = {n * i}")
+
+times_table(2)
+times_table(9)

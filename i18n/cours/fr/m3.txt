@@ -1,0 +1,573 @@
+@ titre
+Décisions
+@ sujet
+comparaisons, if, else, elif, and, or, not, in
+@ lecons.0.titre
+Comparer des valeurs
+@ lecons.0.etapes.0.texte
+Une **comparaison** pose une question à Python. Il répond `True` (vrai) ou `False` (faux).
+@ lecons.0.etapes.0.code
+print(5 > 3)
+print(2 > 10)
+@ lecons.0.etapes.1.texte
+Les comparaisons :
+• `==` égal (deux signes =, car un seul sert à ranger une valeur)
+• `!=` différent
+• `<` plus petit, `>` plus grand
+• `<=` plus petit ou égal, `>=` plus grand ou égal
+@ lecons.0.etapes.1.code
+age = 15
+print(age == 15)
+print(age != 15)
+print(age >= 18)
+@ lecons.0.etapes.2.texte
+On peut aussi comparer des textes. Majuscules et minuscules comptent.
+@ lecons.0.etapes.2.code
+print("chat" == "chat")
+print("Chat" == "chat")
+@ lecons.0.etapes.2.quiz.question
+Que va afficher print(10 <= 10) ?
+@ lecons.0.etapes.2.quiz.choix.0
+True
+@ lecons.0.etapes.2.quiz.choix.1
+False
+@ lecons.0.etapes.2.quiz.choix.2
+Une erreur
+@ lecons.0.etapes.2.quiz.explication
+<= veut dire « plus petit OU égal » : 10 est égal à 10.
+@ lecons.0.etapes.2.quiz.aide
+Le signe <= accepte aussi l'égalité.
+@ lecons.0.retenir
+`==` compare, `=` range. Une comparaison vaut `True` ou `False`.
+@ lecons.0.exercices.0.consigne
+Affiche si note est supérieure ou égale à 10 (le programme doit afficher True).
+@ lecons.0.exercices.0.depart
+note = 12
+@ lecons.0.exercices.0.attendu
+True
+@ lecons.0.exercices.0.exige.0
+>=
+@ lecons.0.exercices.0.indices.0
+« Supérieur ou égal » s'écrit >=.
+@ lecons.0.exercices.0.indices.1
+print(note >= 10)
+@ lecons.0.exercices.0.solution
+note = 12
+print(note >= 10)
+@ lecons.0.exercices.1.question
+Quelle ligne vérifie que mot vaut "oui" ?
+@ lecons.0.exercices.1.choix.0
+mot = "oui"
+@ lecons.0.exercices.1.choix.1
+mot == "oui"
+@ lecons.0.exercices.1.choix.2
+mot != "oui"
+@ lecons.0.exercices.1.explication
+== compare. Un seul = rangerait "oui" dans mot au lieu de comparer.
+@ lecons.0.exercices.2.consigne
+Complète pour afficher True si a est différent de b.
+@ lecons.0.exercices.2.code
+a = 4
+b = 7
+print(a ___ b)
+@ lecons.0.exercices.2.reponses.0
+!=
+@ lecons.0.exercices.2.attendu
+True
+@ lecons.1.titre
+Si… sinon
+@ lecons.1.etapes.0.texte
+`if` (« si ») exécute des lignes **seulement si** une condition est vraie.
+
+La ligne du `if` finit par **deux-points** `:`, et les lignes qui en dépendent sont **décalées** de 4 espaces.
+@ lecons.1.etapes.0.code
+temperature = 30
+if temperature > 25:
+    print("Il fait chaud !")
+print("Fin du programme")
+@ lecons.1.etapes.1.texte
+Le décalage (on dit **l'indentation**) est très important : c'est lui qui dit à Python quelles lignes sont dans le `if`.
+
+Ici la condition est fausse : la ligne décalée est sautée, mais la dernière s'exécute quand même.
+@ lecons.1.etapes.1.code
+temperature = 10
+if temperature > 25:
+    print("Il fait chaud !")
+print("Fin du programme")
+@ lecons.1.etapes.2.texte
+`else` (« sinon ») donne ce qu'il faut faire quand la condition est fausse. Il se place au même niveau que `if`, avec ses deux-points.
+@ lecons.1.etapes.2.code
+age = 14
+if age >= 18:
+    print("Tu es majeur")
+else:
+    print("Tu es mineur")
+@ lecons.1.etapes.2.astuce
+Dans l'éditeur, la touche Tab ajoute les 4 espaces du décalage.
+@ lecons.1.etapes.3.texte
+Vérifie.
+@ lecons.1.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.1.etapes.3.quiz.code
+x = 3
+if x > 5:
+    print("A")
+print("B")
+@ lecons.1.etapes.3.quiz.choix.0
+A puis B
+@ lecons.1.etapes.3.quiz.choix.1
+B
+@ lecons.1.etapes.3.quiz.choix.2
+Rien
+@ lecons.1.etapes.3.quiz.explication
+3 n'est pas plus grand que 5 : print("A") est sauté. print("B") n'est pas décalé, il s'exécute toujours.
+@ lecons.1.etapes.3.quiz.aide
+Regarde quelle ligne est décalée sous le if, et laquelle ne l'est pas.
+@ lecons.1.retenir
+`if condition:` puis des lignes décalées. `else:` pour le cas contraire.
+@ lecons.1.exercices.0.consigne
+Si points est supérieur à 100, affiche Gagné. Sinon, affiche Perdu.
+@ lecons.1.exercices.0.depart
+points = 120
+@ lecons.1.exercices.0.attendu
+Gagné
+@ lecons.1.exercices.0.exige.0
+if
+@ lecons.1.exercices.0.exige.1
+else
+@ lecons.1.exercices.0.indices.0
+if points > 100: puis, décalé, print("Gagné").
+@ lecons.1.exercices.0.indices.1
+En dessous, else: puis, décalé, print("Perdu").
+@ lecons.1.exercices.0.solution
+points = 120
+if points > 100:
+    print("Gagné")
+else:
+    print("Perdu")
+@ lecons.1.exercices.1.consigne
+Remets les lignes dans l'ordre : si le stock vaut 0, on affiche Rupture, sinon En stock.
+@ lecons.1.exercices.1.lignes.0
+stock = 0
+@ lecons.1.exercices.1.lignes.1
+if stock == 0:
+@ lecons.1.exercices.1.lignes.2
+    print("Rupture")
+@ lecons.1.exercices.1.lignes.3
+else:
+@ lecons.1.exercices.1.lignes.4
+    print("En stock")
+@ lecons.1.exercices.1.indices.0
+On crée d'abord la variable, puis le if, puis ce qu'il faut faire, puis le else.
+@ lecons.1.exercices.2.consigne
+Corrige le bug d'indentation : le programme doit afficher Bravo puis Fin.
+@ lecons.1.exercices.2.depart
+note = 15
+if note >= 10:
+print("Bravo")
+print("Fin")
+@ lecons.1.exercices.2.attendu
+Bravo
+Fin
+@ lecons.1.exercices.2.indices.0
+La ligne qui dépend du if doit être décalée.
+@ lecons.1.exercices.2.indices.1
+Ajoute 4 espaces devant print("Bravo").
+@ lecons.1.exercices.2.solution
+note = 15
+if note >= 10:
+    print("Bravo")
+print("Fin")
+@ lecons.1.exercices.3.question
+Qu'est-ce qui manque dans ce code ?
+@ lecons.1.exercices.3.code
+if age > 12
+    print("Ado")
+@ lecons.1.exercices.3.choix.0
+Les deux-points à la fin du if
+@ lecons.1.exercices.3.choix.1
+Des guillemets autour de age
+@ lecons.1.exercices.3.choix.2
+Un else
+@ lecons.1.exercices.3.explication
+La ligne du if doit finir par deux-points : if age > 12:
+@ lecons.2.titre
+Plusieurs cas avec elif
+@ lecons.2.etapes.0.texte
+Quand il y a plus de deux cas, on ajoute des `elif` (contraction de « else if », « sinon si »).
+@ lecons.2.etapes.0.code
+note = 14
+if note >= 16:
+    print("Très bien")
+elif note >= 12:
+    print("Bien")
+elif note >= 10:
+    print("Passable")
+else:
+    print("Insuffisant")
+@ lecons.2.etapes.1.texte
+Python teste les conditions **dans l'ordre**, et s'arrête à la **première** qui est vraie. Les suivantes ne sont même pas regardées.
+
+Ici, 14 >= 12 est vrai : il affiche « Bien » et ignore le reste, même si 14 >= 10 est vrai aussi.
+@ lecons.2.etapes.1.code
+n = 50
+if n > 10:
+    print("plus de 10")
+elif n > 40:
+    print("plus de 40")
+@ lecons.2.etapes.2.texte
+L'ordre des conditions compte donc beaucoup. Vérifie.
+@ lecons.2.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.2.etapes.2.quiz.code
+x = 7
+if x > 5:
+    print("A")
+elif x > 3:
+    print("B")
+else:
+    print("C")
+@ lecons.2.etapes.2.quiz.choix.0
+A
+@ lecons.2.etapes.2.quiz.choix.1
+A puis B
+@ lecons.2.etapes.2.quiz.choix.2
+B
+@ lecons.2.etapes.2.quiz.explication
+x > 5 est vrai : Python affiche A et s'arrête là.
+@ lecons.2.etapes.2.quiz.aide
+Seule la première condition vraie est exécutée.
+@ lecons.2.retenir
+`if` / `elif` / `else` : seule la première condition vraie est exécutée.
+@ lecons.2.exercices.0.consigne
+Selon temperature : au-dessus de 25, affiche Chaud. Au-dessus de 15, affiche Doux. Sinon, affiche Froid.
+@ lecons.2.exercices.0.depart
+temperature = 18
+@ lecons.2.exercices.0.attendu
+Doux
+@ lecons.2.exercices.0.exige.0
+if
+@ lecons.2.exercices.0.exige.1
+elif
+@ lecons.2.exercices.0.exige.2
+else
+@ lecons.2.exercices.0.indices.0
+Commence par le cas le plus chaud : if temperature > 25:
+@ lecons.2.exercices.0.indices.1
+Puis elif temperature > 15: et enfin else:.
+@ lecons.2.exercices.0.solution
+temperature = 18
+if temperature > 25:
+    print("Chaud")
+elif temperature > 15:
+    print("Doux")
+else:
+    print("Froid")
+@ lecons.2.exercices.1.consigne
+Corrige le bug : avec 95 points, on doit obtenir Or (au moins 90 : Or, au moins 50 : Argent, sinon : Bronze).
+@ lecons.2.exercices.1.depart
+points = 95
+if points >= 50:
+    print("Argent")
+elif points >= 90:
+    print("Or")
+else:
+    print("Bronze")
+@ lecons.2.exercices.1.attendu
+Or
+@ lecons.2.exercices.1.indices.0
+95 >= 50 est vrai, donc Python s'arrête au premier cas.
+@ lecons.2.exercices.1.indices.1
+Teste d'abord points >= 90, puis points >= 50.
+@ lecons.2.exercices.1.solution
+points = 95
+if points >= 90:
+    print("Or")
+elif points >= 50:
+    print("Argent")
+else:
+    print("Bronze")
+@ lecons.2.exercices.2.consigne
+Complète pour afficher Ado quand age vaut 14.
+@ lecons.2.exercices.2.code
+age = 14
+if age < 12:
+    print("Enfant")
+___ age < 18:
+    print("Ado")
+___:
+    print("Adulte")
+@ lecons.2.exercices.2.reponses.0
+elif
+@ lecons.2.exercices.2.reponses.1
+else
+@ lecons.2.exercices.2.attendu
+Ado
+@ lecons.3.titre
+Combiner avec and, or, not
+@ lecons.3.etapes.0.texte
+`and` (« et ») : vrai seulement si **les deux** conditions sont vraies.
+@ lecons.3.etapes.0.code
+age = 16
+billet = True
+if age >= 12 and billet:
+    print("Tu peux entrer")
+@ lecons.3.etapes.1.texte
+`or` (« ou ») : vrai si **au moins une** des conditions est vraie.
+@ lecons.3.etapes.1.code
+jour = "samedi"
+if jour == "samedi" or jour == "dimanche":
+    print("C'est le week-end")
+@ lecons.3.etapes.2.texte
+`not` (« non ») inverse : `not True` vaut `False`.
+@ lecons.3.etapes.2.code
+pluie = False
+if not pluie:
+    print("On sort !")
+@ lecons.3.etapes.2.astuce
+Avec or, il faut répéter la comparaison : jour == "samedi" or jour == "dimanche", et pas jour == "samedi" or "dimanche".
+@ lecons.3.etapes.3.texte
+Vérifie.
+@ lecons.3.etapes.3.quiz.question
+Que vaut 5 > 3 and 2 > 4 ?
+@ lecons.3.etapes.3.quiz.choix.0
+True
+@ lecons.3.etapes.3.quiz.choix.1
+False
+@ lecons.3.etapes.3.quiz.explication
+5 > 3 est vrai mais 2 > 4 est faux : avec and, il faut que les deux soient vrais.
+@ lecons.3.etapes.3.quiz.aide
+and exige que les deux côtés soient vrais.
+@ lecons.3.retenir
+`and` : les deux. `or` : au moins un. `not` : l'inverse.
+@ lecons.3.exercices.0.consigne
+Affiche Accès autorisé si age est au moins 13 ET que parent vaut True. Sinon, affiche Accès refusé.
+@ lecons.3.exercices.0.depart
+age = 14
+parent = True
+@ lecons.3.exercices.0.attendu
+Accès autorisé
+@ lecons.3.exercices.0.exige.0
+and
+@ lecons.3.exercices.0.indices.0
+if age >= 13 and parent:
+@ lecons.3.exercices.0.indices.1
+Puis else: print("Accès refusé").
+@ lecons.3.exercices.0.solution
+age = 14
+parent = True
+if age >= 13 and parent:
+    print("Accès autorisé")
+else:
+    print("Accès refusé")
+@ lecons.3.exercices.1.consigne
+Complète pour afficher Gratuit si l'âge est inférieur à 4 OU supérieur à 80.
+@ lecons.3.exercices.1.code
+age = 85
+if age < 4 ___ age > 80:
+    print("Gratuit")
+@ lecons.3.exercices.1.reponses.0
+or
+@ lecons.3.exercices.1.attendu
+Gratuit
+@ lecons.3.exercices.2.question
+Que va afficher ce code ?
+@ lecons.3.exercices.2.code
+connecte = False
+if not connecte:
+    print("Connecte-toi")
+else:
+    print("Bienvenue")
+@ lecons.3.exercices.2.choix.0
+Connecte-toi
+@ lecons.3.exercices.2.choix.1
+Bienvenue
+@ lecons.3.exercices.2.choix.2
+Rien
+@ lecons.3.exercices.2.explication
+connecte vaut False, donc not connecte vaut True : la première branche s'exécute.
+@ lecons.3.exercices.3.consigne
+Corrige le bug : avec couleur = "bleu", rien ne doit s'afficher.
+@ lecons.3.exercices.3.depart
+couleur = "bleu"
+if couleur == "rouge" or "vert":
+    print("Couleur de Noël")
+@ lecons.3.exercices.3.attendu
+
+@ lecons.3.exercices.3.indices.0
+Après or, "vert" tout seul est toujours considéré comme vrai.
+@ lecons.3.exercices.3.indices.1
+Il faut répéter la comparaison : couleur == "rouge" or couleur == "vert".
+@ lecons.3.exercices.3.solution
+couleur = "bleu"
+if couleur == "rouge" or couleur == "vert":
+    print("Couleur de Noël")
+@ lecons.4.titre
+Chercher dans un texte avec in
+@ lecons.4.etapes.0.texte
+`in` vérifie si un morceau de texte se trouve **dans** un autre. Le résultat est `True` ou `False`.
+@ lecons.4.etapes.0.code
+phrase = "J'adore Python"
+print("Python" in phrase)
+print("Java" in phrase)
+@ lecons.4.etapes.1.texte
+C'est très pratique dans un `if`. Et `not in` vérifie l'inverse.
+@ lecons.4.etapes.1.code
+email = "lina@mail.fr"
+if "@" in email:
+    print("Adresse valide")
+if " " not in email:
+    print("Pas d'espace, parfait")
+@ lecons.4.etapes.1.quiz.question
+Que vaut "a" in "Bonjour" ?
+@ lecons.4.etapes.1.quiz.choix.0
+True
+@ lecons.4.etapes.1.quiz.choix.1
+False
+@ lecons.4.etapes.1.quiz.explication
+Il n'y a pas de a dans Bonjour.
+@ lecons.4.etapes.1.quiz.aide
+Cherche la lettre a dans B-o-n-j-o-u-r.
+@ lecons.4.retenir
+`morceau in texte` vaut `True` si le morceau est dans le texte.
+@ lecons.4.exercices.0.consigne
+Si le mot secret contient la lettre z, affiche Il y a un z. Sinon, affiche Pas de z.
+@ lecons.4.exercices.0.depart
+secret = "zèbre"
+@ lecons.4.exercices.0.attendu
+Il y a un z
+@ lecons.4.exercices.0.exige.0
+in
+@ lecons.4.exercices.0.indices.0
+if "z" in secret:
+@ lecons.4.exercices.0.indices.1
+Puis else: print("Pas de z").
+@ lecons.4.exercices.0.solution
+secret = "zèbre"
+if "z" in secret:
+    print("Il y a un z")
+else:
+    print("Pas de z")
+@ lecons.4.exercices.1.consigne
+Complète pour afficher Mot de passe trop simple si le mot de passe contient 123.
+@ lecons.4.exercices.1.code
+mdp = "abc123"
+if "123" ___ mdp:
+    print("Mot de passe trop simple")
+@ lecons.4.exercices.1.reponses.0
+in
+@ lecons.4.exercices.1.attendu
+Mot de passe trop simple
+@ lecons.4.exercices.2.question
+Que va afficher ce code ?
+@ lecons.4.exercices.2.code
+print("thon" in "Python")
+@ lecons.4.exercices.2.choix.0
+True
+@ lecons.4.exercices.2.choix.1
+False
+@ lecons.4.exercices.2.explication
+« thon » est bien dans Py-thon.
+@ defis.0.question
+Que va afficher ce code ?
+@ defis.0.code
+print(3 == 3.0)
+@ defis.0.choix.0
+True
+@ defis.0.choix.1
+False
+@ defis.0.choix.2
+Une erreur
+@ defis.0.explication
+3 et 3.0 ont la même valeur : la comparaison est vraie.
+@ defis.1.question
+Que va afficher ce code ?
+@ defis.1.code
+x = 10
+if x > 5:
+    print("grand")
+else:
+    print("petit")
+print("fin")
+@ defis.1.choix.0
+grand puis fin
+@ defis.1.choix.1
+grand
+@ defis.1.choix.2
+petit puis fin
+@ defis.1.explication
+x > 5 est vrai : on affiche grand. Puis print("fin"), qui n'est pas décalé, s'exécute toujours.
+@ defis.2.consigne
+Corrige le bug : ce code doit afficher Égalité.
+@ defis.2.depart
+a = 5
+b = 5
+if a = b:
+    print("Égalité")
+@ defis.2.attendu
+Égalité
+@ defis.2.indices.0
+Pour comparer, il faut deux signes =.
+@ defis.2.indices.1
+if a == b:
+@ defis.2.solution
+a = 5
+b = 5
+if a == b:
+    print("Égalité")
+@ defis.3.question
+Que va afficher ce code ?
+@ defis.3.code
+n = 0
+if n > 0:
+    print("positif")
+elif n < 0:
+    print("négatif")
+else:
+    print("zéro")
+@ defis.3.choix.0
+positif
+@ defis.3.choix.1
+négatif
+@ defis.3.choix.2
+zéro
+@ defis.3.explication
+0 n'est ni plus grand ni plus petit que 0 : on arrive au else.
+@ defis.4.question
+Que va afficher ce code ?
+@ defis.4.code
+print(not (3 > 1 or 2 > 5))
+@ defis.4.choix.0
+True
+@ defis.4.choix.1
+False
+@ defis.4.explication
+3 > 1 est vrai, donc le or est vrai. not inverse : False.
+@ defis.5.consigne
+Corrige le bug : on veut afficher OK seulement si x est entre 1 et 10 (inclus). Avec x = 15, rien ne doit s'afficher.
+@ defis.5.depart
+x = 15
+if x >= 1 or x <= 10:
+    print("OK")
+@ defis.5.attendu
+
+@ defis.5.exige.0
+and
+@ defis.5.indices.0
+Avec or, une seule condition vraie suffit : 15 >= 1 est vrai.
+@ defis.5.indices.1
+Il faut que les deux soient vraies : remplace or par and.
+@ defis.5.solution
+x = 15
+if x >= 1 and x <= 10:
+    print("OK")
+@ defis.6.question
+Que va afficher ce code ?
+@ defis.6.code
+print("P" in "python")
+@ defis.6.choix.0
+True
+@ defis.6.choix.1
+False
+@ defis.6.explication
+Majuscules et minuscules comptent : il n'y a pas de P majuscule dans python.

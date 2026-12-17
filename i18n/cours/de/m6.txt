@@ -1,0 +1,282 @@
+@ titre
+Wörterbücher und Tupel
+@ sujet
+Schlüssel und Werte, Durchlaufen, Tupel
+@ lecons.0.titre
+Wörterbücher
+@ lecons.0.etapes.0.texte
+Ein **Wörterbuch** (Dictionary) ordnet **Schlüsseln** **Werte** zu, so wie ein echtes Wörterbuch einem Wort seine Bedeutung zuordnet.
+
+Man schreibt es in geschweifte Klammern, mit `schlüssel: wert`-Paaren, getrennt durch Kommas.
+@ lecons.0.etapes.0.code
+alter = {"Lina": 16, "Tom": 14, "Sam": 17}
+print(alter)
+@ lecons.0.etapes.1.texte
+Einen Wert liest man mit seinem Schlüssel in eckigen Klammern, wie einen Listenindex, nur mit dem Schlüssel statt der Nummer.
+@ lecons.0.etapes.1.code
+alter = {"Lina": 16, "Tom": 14}
+print(alter["Tom"])
+@ lecons.0.etapes.2.texte
+Man **fügt** einen Wert genauso **hinzu** oder **ändert** ihn: Wenn der Schlüssel existiert, wird der Wert ersetzt, sonst wird er hinzugefügt.
+@ lecons.0.etapes.2.code
+bestand = {"Äpfel": 10}
+bestand["Äpfel"] = 8
+bestand["Birnen"] = 5
+print(bestand)
+@ lecons.0.etapes.2.astuce
+Ein Schlüssel ist eindeutig: Man kann "Äpfel" nicht zweimal haben. Die Werte dagegen dürfen sich wiederholen.
+@ lecons.0.etapes.3.texte
+Prüfe.
+@ lecons.0.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.0.etapes.3.quiz.explication
+d["a"] wird durch 5 ersetzt, dann 5 + 2 = 7.
+@ lecons.0.etapes.3.quiz.aide
+Die zweite Zeile ersetzt den Wert des Schlüssels "a".
+@ lecons.0.retenir
+`d = {schlüssel: wert}`, `d[schlüssel]` liest den Wert, `d[schlüssel] = v` fügt hinzu oder ändert.
+@ lecons.0.exercices.0.consigne
+Erstelle ein Wörterbuch hauptstaedte mit Frankreich → Paris und Italien → Rom und zeige dann die Hauptstadt Italiens an.
+@ lecons.0.exercices.0.attendu
+Rom
+@ lecons.0.exercices.0.tests
+assert hauptstaedte == {"Frankreich": "Paris", "Italien": "Rom"}, "hauptstaedte muss Frankreich Paris und Italien Rom zuordnen."
+@ lecons.0.exercices.0.indices.0
+hauptstaedte = {"Frankreich": "Paris", "Italien": "Rom"}
+@ lecons.0.exercices.0.indices.1
+print(hauptstaedte["Italien"])
+@ lecons.0.exercices.0.solution
+hauptstaedte = {"Frankreich": "Paris", "Italien": "Rom"}
+print(hauptstaedte["Italien"])
+@ lecons.0.exercices.1.consigne
+Ergänze, um Spanien → Madrid hinzuzufügen, und zeige dann das Wörterbuch an.
+@ lecons.0.exercices.1.code
+hauptstaedte = {"Frankreich": "Paris"}
+hauptstaedte[___] = ___
+print(hauptstaedte)
+@ lecons.0.exercices.1.reponses.0
+"Spanien"
+@ lecons.0.exercices.1.attendu
+{'Frankreich': 'Paris', 'Spanien': 'Madrid'}
+@ lecons.0.exercices.2.consigne
+Tom hat 3 Punkte gewonnen: Addiere sie zu seinem Punktestand im Wörterbuch und zeige dann seinen neuen Punktestand an.
+@ lecons.0.exercices.2.indices.0
+scores["Tom"] += 3 addiert 3 zum Wert.
+@ lecons.0.exercices.2.indices.1
+Dann print(scores["Tom"]).
+@ lecons.1.titre
+Sicher nachschlagen
+@ lecons.1.etapes.0.texte
+Wenn man einen Schlüssel abfragt, den es nicht gibt, entsteht ein **KeyError**.
+@ lecons.1.etapes.0.code
+preise = {"Brot": 1.2}
+print(preise["Milch"])
+@ lecons.1.etapes.1.texte
+Um das zu vermeiden, prüft man zuerst mit `in`: Bei einem Wörterbuch schaut `in` auf die **Schlüssel**.
+@ lecons.1.etapes.1.code
+preise = {"Brot": 1.2}
+if "Milch" in preise:
+    print(preise["Milch"])
+else:
+    print("Keine Milch")
+@ lecons.1.etapes.2.texte
+`.get(schlüssel, standard)` gibt den Wert zurück, wenn der Schlüssel existiert, sonst den Standardwert.
+@ lecons.1.etapes.2.code
+preise = {"Brot": 1.2}
+print(preise.get("Brot", 0))
+print(preise.get("Milch", 0))
+@ lecons.1.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.1.etapes.2.quiz.choix.2
+Einen Fehler
+@ lecons.1.etapes.2.quiz.explication
+Den Schlüssel "y" gibt es nicht: get gibt den Standardwert zurück, 10.
+@ lecons.1.etapes.2.quiz.aide
+Gibt es den gesuchten Schlüssel in d?
+@ lecons.1.retenir
+`schlüssel in d` prüft, ob ein Schlüssel existiert. `d.get(schlüssel, standard)` vermeidet KeyErrors.
+@ lecons.1.exercices.0.consigne
+Zeige den Preis des gesuchten Produkts an, wenn es existiert, sonst zeige Nicht gefunden an. Benutze in.
+@ lecons.1.exercices.0.depart
+preise = {"Stift": 2, "Heft": 4}
+gesucht = "Radiergummi"
+@ lecons.1.exercices.0.attendu
+Nicht gefunden
+@ lecons.1.exercices.0.indices.0
+if gesucht in preise:
+@ lecons.1.exercices.0.indices.1
+Sonst: print("Nicht gefunden").
+@ lecons.1.exercices.0.solution
+preise = {"Stift": 2, "Heft": 4}
+gesucht = "Radiergummi"
+if gesucht in preise:
+    print(preise[gesucht])
+else:
+    print("Nicht gefunden")
+@ lecons.1.exercices.1.consigne
+Ergänze, damit 0 angezeigt wird, wenn der Spieler noch keinen Punktestand hat.
+@ lecons.2.titre
+Ein Wörterbuch durchlaufen
+@ lecons.2.etapes.0.texte
+Eine `for`-Schleife über ein Wörterbuch durchläuft seine **Schlüssel**.
+@ lecons.2.etapes.0.code
+alter = {"Lina": 16, "Tom": 14}
+for name in alter:
+    print(name, "ist", alter[name])
+@ lecons.2.etapes.1.texte
+`.items()` gibt die Paare (Schlüssel, Wert): In der Schleife bekommt man beide auf einmal.
+@ lecons.2.etapes.1.code
+alter = {"Lina": 16, "Tom": 14}
+for name, a in alter.items():
+    print(f"{name}: {a} Jahre")
+@ lecons.2.etapes.2.texte
+`.values()` gibt nur die Werte, `.keys()` nur die Schlüssel. Praktisch mit `sum` oder `max`.
+@ lecons.2.etapes.2.code
+ausgaben = {"Einkauf": 45, "Kino": 12, "Bus": 8}
+print(sum(ausgaben.values()))
+print(list(ausgaben.keys()))
+@ lecons.2.etapes.2.quiz.question
+Wie viele Runden macht diese Schleife?
+@ lecons.2.etapes.2.quiz.explication
+Eine Runde pro Schlüssel-Wert-Paar: 3 Paare.
+@ lecons.2.etapes.2.quiz.aide
+items gibt ein Paar pro Schlüssel.
+@ lecons.2.retenir
+`for k in d:` durchläuft die Schlüssel, `for k, v in d.items():` die Schlüssel und die Werte.
+@ lecons.2.exercices.0.consigne
+Zeige jede Frucht und ihren Preis in der Form frucht: preis € an, eine Zeile pro Frucht.
+@ lecons.2.exercices.0.depart
+preise = {"Apfel": 2, "Kiwi": 3}
+@ lecons.2.exercices.0.attendu
+Apfel: 2 €
+Kiwi: 3 €
+@ lecons.2.exercices.0.indices.0
+for frucht, p in preise.items():
+@ lecons.2.exercices.0.indices.1
+print(f"{frucht}: {p} €")
+@ lecons.2.exercices.0.solution
+preise = {"Apfel": 2, "Kiwi": 3}
+for frucht, p in preise.items():
+    print(f"{frucht}: {p} €")
+@ lecons.2.exercices.1.consigne
+Zeige die Gesamtzahl der Schüler in allen Klassen an.
+@ lecons.2.exercices.1.depart
+klassen = {"6A": 28, "6B": 25, "6C": 30}
+@ lecons.2.exercices.1.indices.0
+klassen.values() gibt die Klassengrößen.
+@ lecons.2.exercices.1.indices.1
+print(sum(klassen.values()))
+@ lecons.2.exercices.1.solution
+klassen = {"6A": 28, "6B": 25, "6C": 30}
+print(sum(klassen.values()))
+@ lecons.2.exercices.1.exige.0
+.values(
+@ lecons.2.exercices.2.consigne
+Zähle in einem Wörterbuch, wie oft jeder Buchstabe im Wort vorkommt, und zeige es dann an.
+@ lecons.2.exercices.2.depart
+wort = "banane"
+anzahl = {}
+@ lecons.2.exercices.2.indices.0
+Für jeden Buchstaben: Wenn er schon in anzahl ist, addiere 1, sonst setze 1.
+@ lecons.2.exercices.2.indices.1
+anzahl[c] = anzahl.get(c, 0) + 1 macht beides auf einmal.
+@ lecons.2.exercices.2.solution
+wort = "banane"
+anzahl = {}
+for c in wort:
+    anzahl[c] = anzahl.get(c, 0) + 1
+print(anzahl)
+@ lecons.3.titre
+Tupel
+@ lecons.3.etapes.0.texte
+Ein **Tupel** sieht aus wie eine Liste, wird aber in **runde Klammern** geschrieben und kann **nicht geändert** werden. Man benutzt es, um Werte zusammenzufassen, die zusammengehören, wie Koordinaten.
+@ lecons.3.etapes.1.texte
+Man kann ein Tupel **entpacken**: jeden seiner Werte in einer Zeile in einer eigenen Variable speichern.
+@ lecons.3.etapes.1.code
+punkt = (3, 7)
+x, y = punkt
+print("x =", x, "und y =", y)
+@ lecons.3.etapes.2.texte
+Genau das passiert bei `.items()`: Jedes Paar ist ein Tupel (Schlüssel, Wert), das in der Schleife entpackt wird. Eine Liste von Tupeln ist auch sehr praktisch.
+@ lecons.3.etapes.2.code
+schueler = [("Lina", 15), ("Tom", 12)]
+for name, note in schueler:
+    print(name, note)
+@ lecons.3.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.3.etapes.2.quiz.explication
+a bekommt 10 und b bekommt 20: 20 - 10 = 10.
+@ lecons.3.etapes.2.quiz.aide
+Der erste Wert kommt in a, der zweite in b.
+@ lecons.3.retenir
+Ein Tupel `(a, b)` kann man nicht ändern. `x, y = tupel` entpackt es in zwei Variablen.
+@ lecons.3.exercices.0.consigne
+Entpacke das Tupel datum in drei Variablen tag, monat, jahr und zeige dann tag/monat/jahr in der Form 14/7/1789 an.
+@ lecons.3.exercices.0.depart
+datum = (14, 7, 1789)
+@ lecons.3.exercices.0.indices.0
+tag, monat, jahr = datum
+@ lecons.3.exercices.0.indices.1
+print(f"{tag}/{monat}/{jahr}")
+@ lecons.3.exercices.0.solution
+datum = (14, 7, 1789)
+tag, monat, jahr = datum
+print(f"{tag}/{monat}/{jahr}")
+@ lecons.3.exercices.1.consigne
+Ergänze, damit jede Stadt und ihre Einwohnerzahl angezeigt werden.
+@ lecons.3.exercices.1.code
+staedte = [("Paris", 2100000), ("Lyon", 520000)]
+for ___, ___ in staedte:
+    print(name, pop)
+@ lecons.3.exercices.1.reponses.0
+name
+@ lecons.3.exercices.2.question
+Was passiert mit diesem Code?
+@ lecons.3.exercices.2.choix.0
+t wird zu (9, 2, 3)
+@ lecons.3.exercices.2.choix.1
+Ein Fehler: Ein Tupel kann man nicht ändern
+@ lecons.3.exercices.2.choix.2
+t wird zu (9,)
+@ lecons.3.exercices.2.explication
+Ein Tupel ist fest: Man kann seine Elemente nicht ändern. Dafür bräuchte man eine Liste.
+@ defis.0.consigne
+Behebe den Fehler: Dieser Code soll 3 anzeigen.
+@ defis.0.depart
+tage = {"montag": 1, "dienstag": 2, "mittwoch": 3}
+print(tage[mittwoch])
+@ defis.0.indices.0
+Der Schlüssel ist ein Text.
+@ defis.0.indices.1
+Er braucht Anführungszeichen: tage["mittwoch"].
+@ defis.0.solution
+tage = {"montag": 1, "dienstag": 2, "mittwoch": 3}
+print(tage["mittwoch"])
+@ defis.1.question
+Was zeigt dieser Code an?
+@ defis.1.explication
+Es gibt zwei Schlüssel, a und b. d["a"] zu ändern fügt keinen Schlüssel hinzu.
+@ defis.2.question
+Was zeigt dieser Code an?
+@ defis.2.code
+print(2 in {1: "eins", 2: "zwei"})
+@ defis.2.choix.2
+zwei
+@ defis.2.explication
+in prüft die Schlüssel: 2 ist wirklich ein Schlüssel.
+@ defis.3.consigne
+Behebe den Fehler: Wir wollen die Summe der Preise anzeigen, 15.
+@ defis.3.depart
+preise = {"a": 5, "b": 10}
+print(sum(preise))
+@ defis.3.indices.0
+sum(preise) versucht, die Schlüssel zu addieren, und das sind Texte.
+@ defis.3.indices.1
+Man muss die Werte addieren: sum(preise.values()).
+@ defis.3.solution
+preise = {"a": 5, "b": 10}
+print(sum(preise.values()))
+@ defis.4.question
+Was zeigt dieser Code an?
+@ defis.4.explication
+b, a bildet das Tupel (2, 1), das in a und b entpackt wird: Die beiden Werte werden vertauscht.

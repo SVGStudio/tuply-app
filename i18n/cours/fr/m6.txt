@@ -1,0 +1,393 @@
+@ titre
+Dictionnaires et tuples
+@ sujet
+clés et valeurs, parcours, tuples
+@ lecons.0.titre
+Les dictionnaires
+@ lecons.0.etapes.0.texte
+Un **dictionnaire** associe des **clés** à des **valeurs**, comme un vrai dictionnaire associe un mot à sa définition.
+
+Il s'écrit entre accolades, avec `clé: valeur` séparés par des virgules.
+@ lecons.0.etapes.0.code
+ages = {"Lina": 16, "Tom": 14, "Sam": 17}
+print(ages)
+@ lecons.0.etapes.1.texte
+On lit une valeur avec sa clé entre crochets, comme un indice de liste, mais avec la clé à la place du numéro.
+@ lecons.0.etapes.1.code
+ages = {"Lina": 16, "Tom": 14}
+print(ages["Tom"])
+@ lecons.0.etapes.2.texte
+On **ajoute** ou **modifie** une valeur de la même façon : si la clé existe, la valeur est remplacée, sinon elle est ajoutée.
+@ lecons.0.etapes.2.code
+stock = {"pommes": 10}
+stock["pommes"] = 8
+stock["poires"] = 5
+print(stock)
+@ lecons.0.etapes.2.astuce
+Une clé est unique : on ne peut pas avoir deux fois "pommes". Les valeurs, elles, peuvent se répéter.
+@ lecons.0.etapes.3.texte
+Vérifie.
+@ lecons.0.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.0.etapes.3.quiz.code
+d = {"a": 1, "b": 2}
+d["a"] = 5
+print(d["a"] + d["b"])
+@ lecons.0.etapes.3.quiz.choix.0
+3
+@ lecons.0.etapes.3.quiz.choix.1
+7
+@ lecons.0.etapes.3.quiz.choix.2
+6
+@ lecons.0.etapes.3.quiz.explication
+d["a"] est remplacé par 5, puis 5 + 2 = 7.
+@ lecons.0.etapes.3.quiz.aide
+La deuxième ligne remplace la valeur de la clé "a".
+@ lecons.0.retenir
+`d = {clé: valeur}`, `d[clé]` lit la valeur, `d[clé] = v` ajoute ou modifie.
+@ lecons.0.exercices.0.consigne
+Crée un dictionnaire capitales avec France → Paris et Italie → Rome, puis affiche la capitale de l'Italie.
+@ lecons.0.exercices.0.attendu
+Rome
+@ lecons.0.exercices.0.tests
+assert capitales == {"France": "Paris", "Italie": "Rome"}, "capitales doit associer France à Paris et Italie à Rome."
+@ lecons.0.exercices.0.indices.0
+capitales = {"France": "Paris", "Italie": "Rome"}
+@ lecons.0.exercices.0.indices.1
+print(capitales["Italie"])
+@ lecons.0.exercices.0.solution
+capitales = {"France": "Paris", "Italie": "Rome"}
+print(capitales["Italie"])
+@ lecons.0.exercices.1.consigne
+Complète pour ajouter Espagne → Madrid, puis afficher le dictionnaire.
+@ lecons.0.exercices.1.code
+capitales = {"France": "Paris"}
+capitales[___] = ___
+print(capitales)
+@ lecons.0.exercices.1.reponses.0
+"Espagne"
+@ lecons.0.exercices.1.reponses.1
+"Madrid"
+@ lecons.0.exercices.1.attendu
+{'France': 'Paris', 'Espagne': 'Madrid'}
+@ lecons.0.exercices.2.consigne
+Tom a gagné 3 points : ajoute-les à son score dans le dictionnaire, puis affiche son nouveau score.
+@ lecons.0.exercices.2.depart
+scores = {"Lina": 12, "Tom": 9}
+@ lecons.0.exercices.2.attendu
+12
+@ lecons.0.exercices.2.indices.0
+scores["Tom"] += 3 ajoute 3 à la valeur.
+@ lecons.0.exercices.2.indices.1
+Puis print(scores["Tom"]).
+@ lecons.0.exercices.2.solution
+scores = {"Lina": 12, "Tom": 9}
+scores["Tom"] += 3
+print(scores["Tom"])
+@ lecons.1.titre
+Chercher sans se tromper
+@ lecons.1.etapes.0.texte
+Demander une clé qui n'existe pas provoque une **KeyError**.
+@ lecons.1.etapes.0.code
+prix = {"pain": 1.2}
+print(prix["lait"])
+@ lecons.1.etapes.1.texte
+Pour l'éviter, on vérifie d'abord avec `in` : avec un dictionnaire, `in` regarde les **clés**.
+@ lecons.1.etapes.1.code
+prix = {"pain": 1.2}
+if "lait" in prix:
+    print(prix["lait"])
+else:
+    print("Pas de lait")
+@ lecons.1.etapes.2.texte
+`.get(clé, défaut)` donne la valeur si la clé existe, sinon la valeur par défaut.
+@ lecons.1.etapes.2.code
+prix = {"pain": 1.2}
+print(prix.get("pain", 0))
+print(prix.get("lait", 0))
+@ lecons.1.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.1.etapes.2.quiz.code
+d = {"x": 3}
+print(d.get("y", 10))
+@ lecons.1.etapes.2.quiz.choix.0
+3
+@ lecons.1.etapes.2.quiz.choix.1
+10
+@ lecons.1.etapes.2.quiz.choix.2
+Une erreur
+@ lecons.1.etapes.2.quiz.explication
+La clé "y" n'existe pas : get donne la valeur par défaut, 10.
+@ lecons.1.etapes.2.quiz.aide
+La clé demandée existe-t-elle dans d ?
+@ lecons.1.retenir
+`clé in d` vérifie qu'une clé existe. `d.get(clé, défaut)` évite les KeyError.
+@ lecons.1.exercices.0.consigne
+Affiche le prix du produit cherché s'il existe, sinon affiche Introuvable. Utilise in.
+@ lecons.1.exercices.0.depart
+prix = {"stylo": 2, "cahier": 4}
+cherche = "gomme"
+@ lecons.1.exercices.0.attendu
+Introuvable
+@ lecons.1.exercices.0.exige.0
+in
+@ lecons.1.exercices.0.exige.1
+if
+@ lecons.1.exercices.0.indices.0
+if cherche in prix:
+@ lecons.1.exercices.0.indices.1
+Sinon : print("Introuvable").
+@ lecons.1.exercices.0.solution
+prix = {"stylo": 2, "cahier": 4}
+cherche = "gomme"
+if cherche in prix:
+    print(prix[cherche])
+else:
+    print("Introuvable")
+@ lecons.1.exercices.1.consigne
+Complète pour afficher 0 si le joueur n'a pas encore de score.
+@ lecons.1.exercices.1.code
+scores = {"Ana": 7}
+print(scores.___("Bob", ___))
+@ lecons.1.exercices.1.reponses.0
+get
+@ lecons.1.exercices.1.reponses.1
+0
+@ lecons.1.exercices.1.attendu
+0
+@ lecons.2.titre
+Parcourir un dictionnaire
+@ lecons.2.etapes.0.texte
+Une boucle `for` sur un dictionnaire parcourt ses **clés**.
+@ lecons.2.etapes.0.code
+ages = {"Lina": 16, "Tom": 14}
+for nom in ages:
+    print(nom, "a", ages[nom], "ans")
+@ lecons.2.etapes.1.texte
+`.items()` donne les paires (clé, valeur) : on récupère les deux d'un coup dans la boucle.
+@ lecons.2.etapes.1.code
+ages = {"Lina": 16, "Tom": 14}
+for nom, age in ages.items():
+    print(f"{nom} : {age} ans")
+@ lecons.2.etapes.2.texte
+`.values()` donne seulement les valeurs, `.keys()` seulement les clés. Pratique avec `sum` ou `max`.
+@ lecons.2.etapes.2.code
+depenses = {"courses": 45, "cinéma": 12, "bus": 8}
+print(sum(depenses.values()))
+print(list(depenses.keys()))
+@ lecons.2.etapes.2.quiz.question
+Combien de tours fait cette boucle ?
+@ lecons.2.etapes.2.quiz.code
+d = {"a": 1, "b": 2, "c": 3}
+for k, v in d.items():
+    print(k, v)
+@ lecons.2.etapes.2.quiz.choix.0
+3
+@ lecons.2.etapes.2.quiz.choix.1
+6
+@ lecons.2.etapes.2.quiz.choix.2
+1
+@ lecons.2.etapes.2.quiz.explication
+Un tour par paire clé-valeur : 3 paires.
+@ lecons.2.etapes.2.quiz.aide
+items donne une paire par clé.
+@ lecons.2.retenir
+`for k in d:` parcourt les clés, `for k, v in d.items():` les clés et les valeurs.
+@ lecons.2.exercices.0.consigne
+Affiche chaque fruit et son prix sous la forme fruit : prix €, une ligne par fruit.
+@ lecons.2.exercices.0.depart
+prix = {"pomme": 2, "kiwi": 3}
+@ lecons.2.exercices.0.attendu
+pomme : 2 €
+kiwi : 3 €
+@ lecons.2.exercices.0.exige.0
+for
+@ lecons.2.exercices.0.exige.1
+.items(
+@ lecons.2.exercices.0.indices.0
+for fruit, p in prix.items():
+@ lecons.2.exercices.0.indices.1
+print(f"{fruit} : {p} €")
+@ lecons.2.exercices.0.solution
+prix = {"pomme": 2, "kiwi": 3}
+for fruit, p in prix.items():
+    print(f"{fruit} : {p} €")
+@ lecons.2.exercices.1.consigne
+Affiche le nombre total d'élèves dans toutes les classes.
+@ lecons.2.exercices.1.depart
+classes = {"6A": 28, "6B": 25, "6C": 30}
+@ lecons.2.exercices.1.attendu
+83
+@ lecons.2.exercices.1.exige.0
+.values(
+@ lecons.2.exercices.1.indices.0
+classes.values() donne les effectifs.
+@ lecons.2.exercices.1.indices.1
+print(sum(classes.values()))
+@ lecons.2.exercices.1.solution
+classes = {"6A": 28, "6B": 25, "6C": 30}
+print(sum(classes.values()))
+@ lecons.2.exercices.2.consigne
+Compte combien de fois chaque lettre apparaît dans le mot, dans un dictionnaire, puis affiche-le.
+@ lecons.2.exercices.2.depart
+mot = "banane"
+compte = {}
+@ lecons.2.exercices.2.attendu
+{'b': 1, 'a': 2, 'n': 2, 'e': 1}
+@ lecons.2.exercices.2.exige.0
+for
+@ lecons.2.exercices.2.indices.0
+Pour chaque lettre : si elle est déjà dans compte, ajoute 1, sinon mets 1.
+@ lecons.2.exercices.2.indices.1
+compte[c] = compte.get(c, 0) + 1 fait les deux d'un coup.
+@ lecons.2.exercices.2.solution
+mot = "banane"
+compte = {}
+for c in mot:
+    compte[c] = compte.get(c, 0) + 1
+print(compte)
+@ lecons.3.titre
+Les tuples
+@ lecons.3.etapes.0.texte
+Un **tuple** ressemble à une liste, mais s'écrit entre **parenthèses** et ne peut **pas être modifié**. On l'utilise pour regrouper des valeurs qui vont ensemble, comme des coordonnées.
+@ lecons.3.etapes.0.code
+point = (3, 7)
+print(point[0], point[1])
+@ lecons.3.etapes.1.texte
+On peut **déballer** un tuple : ranger chacune de ses valeurs dans une variable, en une seule ligne.
+@ lecons.3.etapes.1.code
+point = (3, 7)
+x, y = point
+print("x =", x, "et y =", y)
+@ lecons.3.etapes.2.texte
+C'est ce qui se passe avec `.items()` : chaque paire est un tuple (clé, valeur), déballé dans la boucle. Une liste de tuples est aussi très pratique.
+@ lecons.3.etapes.2.code
+eleves = [("Lina", 15), ("Tom", 12)]
+for nom, note in eleves:
+    print(nom, note)
+@ lecons.3.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.3.etapes.2.quiz.code
+a, b = (10, 20)
+print(b - a)
+@ lecons.3.etapes.2.quiz.choix.0
+10
+@ lecons.3.etapes.2.quiz.choix.1
+-10
+@ lecons.3.etapes.2.quiz.choix.2
+30
+@ lecons.3.etapes.2.quiz.explication
+a reçoit 10 et b reçoit 20 : 20 - 10 = 10.
+@ lecons.3.etapes.2.quiz.aide
+La première valeur va dans a, la deuxième dans b.
+@ lecons.3.retenir
+Un tuple `(a, b)` ne se modifie pas. `x, y = tuple` le déballe dans deux variables.
+@ lecons.3.exercices.0.consigne
+Déballe le tuple date dans trois variables jour, mois, annee, puis affiche jour/mois/annee sous la forme 14/7/1789.
+@ lecons.3.exercices.0.depart
+date = (14, 7, 1789)
+@ lecons.3.exercices.0.attendu
+14/7/1789
+@ lecons.3.exercices.0.indices.0
+jour, mois, annee = date
+@ lecons.3.exercices.0.indices.1
+print(f"{jour}/{mois}/{annee}")
+@ lecons.3.exercices.0.solution
+date = (14, 7, 1789)
+jour, mois, annee = date
+print(f"{jour}/{mois}/{annee}")
+@ lecons.3.exercices.1.consigne
+Complète pour afficher chaque ville et sa population.
+@ lecons.3.exercices.1.code
+villes = [("Paris", 2100000), ("Lyon", 520000)]
+for ___, ___ in villes:
+    print(nom, pop)
+@ lecons.3.exercices.1.reponses.0
+nom
+@ lecons.3.exercices.1.reponses.1
+pop
+@ lecons.3.exercices.1.attendu
+Paris 2100000
+Lyon 520000
+@ lecons.3.exercices.2.question
+Que se passe-t-il avec ce code ?
+@ lecons.3.exercices.2.code
+t = (1, 2, 3)
+t[0] = 9
+@ lecons.3.exercices.2.choix.0
+t devient (9, 2, 3)
+@ lecons.3.exercices.2.choix.1
+Une erreur : un tuple ne se modifie pas
+@ lecons.3.exercices.2.choix.2
+t devient (9,)
+@ lecons.3.exercices.2.explication
+Un tuple est fixe : on ne peut pas changer ses éléments. Il faudrait une liste.
+@ defis.0.consigne
+Corrige le bug : ce code doit afficher 3.
+@ defis.0.depart
+jours = {"lundi": 1, "mardi": 2, "mercredi": 3}
+print(jours[mercredi])
+@ defis.0.attendu
+3
+@ defis.0.indices.0
+La clé est un texte.
+@ defis.0.indices.1
+Il faut des guillemets : jours["mercredi"].
+@ defis.0.solution
+jours = {"lundi": 1, "mardi": 2, "mercredi": 3}
+print(jours["mercredi"])
+@ defis.1.question
+Que va afficher ce code ?
+@ defis.1.code
+d = {"a": 1}
+d["b"] = 2
+d["a"] = 3
+print(len(d))
+@ defis.1.choix.0
+2
+@ defis.1.choix.1
+3
+@ defis.1.choix.2
+1
+@ defis.1.explication
+Il y a deux clés, a et b. Modifier d["a"] n'ajoute pas de clé.
+@ defis.2.question
+Que va afficher ce code ?
+@ defis.2.code
+print(2 in {1: "un", 2: "deux"})
+@ defis.2.choix.0
+True
+@ defis.2.choix.1
+False
+@ defis.2.choix.2
+deux
+@ defis.2.explication
+in vérifie les clés : 2 est bien une clé.
+@ defis.3.consigne
+Corrige le bug : on veut afficher le total des prix, 15.
+@ defis.3.depart
+prix = {"a": 5, "b": 10}
+print(sum(prix))
+@ defis.3.attendu
+15
+@ defis.3.indices.0
+sum(prix) essaie d'additionner les clés, qui sont des textes.
+@ defis.3.indices.1
+Il faut additionner les valeurs : sum(prix.values()).
+@ defis.3.solution
+prix = {"a": 5, "b": 10}
+print(sum(prix.values()))
+@ defis.4.question
+Que va afficher ce code ?
+@ defis.4.code
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+@ defis.4.choix.0
+1 2
+@ defis.4.choix.1
+2 1
+@ defis.4.choix.2
+2 2
+@ defis.4.explication
+b, a forme le tuple (2, 1), déballé dans a et b : les deux valeurs sont échangées.

@@ -1,0 +1,284 @@
+@ titre
+Diccionarios y tuplas
+@ sujet
+claves y valores, recorridos, tuplas
+@ lecons.0.titre
+Los diccionarios
+@ lecons.0.etapes.0.texte
+Un **diccionario** asocia **claves** con **valores**, igual que un diccionario de verdad asocia una palabra con su definición.
+
+Se escribe entre llaves, con pares `clave: valor` separados por comas.
+@ lecons.0.etapes.0.code
+edades = {"Lina": 16, "Tom": 14, "Sam": 17}
+print(edades)
+@ lecons.0.etapes.1.texte
+Un valor se lee con su clave entre corchetes, como un índice de lista, pero con la clave en lugar del número.
+@ lecons.0.etapes.1.code
+edades = {"Lina": 16, "Tom": 14}
+print(edades["Tom"])
+@ lecons.0.etapes.2.texte
+Un valor se **añade** o se **modifica** de la misma forma: si la clave existe, el valor se sustituye; si no, se añade.
+@ lecons.0.etapes.2.code
+stock = {"manzanas": 10}
+stock["manzanas"] = 8
+stock["peras"] = 5
+print(stock)
+@ lecons.0.etapes.2.astuce
+Una clave es única: no puede haber dos veces "manzanas". Los valores, en cambio, sí pueden repetirse.
+@ lecons.0.etapes.3.texte
+Comprueba.
+@ lecons.0.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.0.etapes.3.quiz.explication
+d["a"] se sustituye por 5, y luego 5 + 2 = 7.
+@ lecons.0.etapes.3.quiz.aide
+La segunda línea sustituye el valor de la clave "a".
+@ lecons.0.retenir
+`d = {clave: valor}`, `d[clave]` lee el valor, `d[clave] = v` añade o modifica.
+@ lecons.0.exercices.0.consigne
+Crea un diccionario capitales con Francia → París e Italia → Roma, y luego muestra la capital de Italia.
+@ lecons.0.exercices.0.attendu
+Roma
+@ lecons.0.exercices.0.tests
+assert capitales == {"Francia": "París", "Italia": "Roma"}, "capitales debe asociar Francia con París e Italia con Roma."
+@ lecons.0.exercices.0.indices.0
+capitales = {"Francia": "París", "Italia": "Roma"}
+@ lecons.0.exercices.0.indices.1
+print(capitales["Italia"])
+@ lecons.0.exercices.0.solution
+capitales = {"Francia": "París", "Italia": "Roma"}
+print(capitales["Italia"])
+@ lecons.0.exercices.1.consigne
+Completa para añadir España → Madrid y luego mostrar el diccionario.
+@ lecons.0.exercices.1.code
+capitales = {"Francia": "París"}
+capitales[___] = ___
+print(capitales)
+@ lecons.0.exercices.1.reponses.0
+"España"
+@ lecons.0.exercices.1.attendu
+{'Francia': 'París', 'España': 'Madrid'}
+@ lecons.0.exercices.2.consigne
+Tom ha ganado 3 puntos: súmalos a su puntuación en el diccionario y luego muestra su nueva puntuación.
+@ lecons.0.exercices.2.indices.0
+scores["Tom"] += 3 suma 3 al valor.
+@ lecons.0.exercices.2.indices.1
+Luego print(scores["Tom"]).
+@ lecons.1.titre
+Buscar sin equivocarse
+@ lecons.1.etapes.0.texte
+Pedir una clave que no existe provoca un **KeyError**.
+@ lecons.1.etapes.0.code
+precios = {"pan": 1.2}
+print(precios["leche"])
+@ lecons.1.etapes.1.texte
+Para evitarlo, primero se comprueba con `in`: con un diccionario, `in` mira las **claves**.
+@ lecons.1.etapes.1.code
+precios = {"pan": 1.2}
+if "leche" in precios:
+    print(precios["leche"])
+else:
+    print("No hay leche")
+@ lecons.1.etapes.2.texte
+`.get(clave, por_defecto)` da el valor si la clave existe; si no, el valor por defecto.
+@ lecons.1.etapes.2.code
+precios = {"pan": 1.2}
+print(precios.get("pan", 0))
+print(precios.get("leche", 0))
+@ lecons.1.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.1.etapes.2.quiz.choix.2
+Un error
+@ lecons.1.etapes.2.quiz.explication
+La clave "y" no existe: get da el valor por defecto, 10.
+@ lecons.1.etapes.2.quiz.aide
+¿Existe en d la clave que se pide?
+@ lecons.1.retenir
+`clave in d` comprueba que una clave existe. `d.get(clave, por_defecto)` evita los KeyError.
+@ lecons.1.exercices.0.consigne
+Muestra el precio del producto buscado si existe; si no, muestra No encontrado. Usa in.
+@ lecons.1.exercices.0.depart
+precios = {"boli": 2, "cuaderno": 4}
+buscado = "goma"
+@ lecons.1.exercices.0.attendu
+No encontrado
+@ lecons.1.exercices.0.indices.0
+if buscado in precios:
+@ lecons.1.exercices.0.indices.1
+Si no: print("No encontrado").
+@ lecons.1.exercices.0.solution
+precios = {"boli": 2, "cuaderno": 4}
+buscado = "goma"
+if buscado in precios:
+    print(precios[buscado])
+else:
+    print("No encontrado")
+@ lecons.1.exercices.1.consigne
+Completa para mostrar 0 si el jugador todavía no tiene puntuación.
+@ lecons.2.titre
+Recorrer un diccionario
+@ lecons.2.etapes.0.texte
+Un bucle `for` sobre un diccionario recorre sus **claves**.
+@ lecons.2.etapes.0.code
+edades = {"Lina": 16, "Tom": 14}
+for nombre in edades:
+    print(nombre, "tiene", edades[nombre], "años")
+@ lecons.2.etapes.1.texte
+`.items()` da los pares (clave, valor): en el bucle se obtienen los dos a la vez.
+@ lecons.2.etapes.1.code
+edades = {"Lina": 16, "Tom": 14}
+for nombre, edad in edades.items():
+    print(f"{nombre}: {edad} años")
+@ lecons.2.etapes.2.texte
+`.values()` da solo los valores, `.keys()` solo las claves. Práctico con `sum` o `max`.
+@ lecons.2.etapes.2.code
+gastos = {"compra": 45, "cine": 12, "autobús": 8}
+print(sum(gastos.values()))
+print(list(gastos.keys()))
+@ lecons.2.etapes.2.quiz.question
+¿Cuántas vueltas da este bucle?
+@ lecons.2.etapes.2.quiz.explication
+Una vuelta por cada par clave-valor: 3 pares.
+@ lecons.2.etapes.2.quiz.aide
+items da un par por cada clave.
+@ lecons.2.retenir
+`for k in d:` recorre las claves, `for k, v in d.items():` las claves y los valores.
+@ lecons.2.exercices.0.consigne
+Muestra cada fruta y su precio con la forma fruta: precio €, una línea por fruta.
+@ lecons.2.exercices.0.depart
+precios = {"manzana": 2, "kiwi": 3}
+@ lecons.2.exercices.0.attendu
+manzana: 2 €
+kiwi: 3 €
+@ lecons.2.exercices.0.indices.0
+for fruta, p in precios.items():
+@ lecons.2.exercices.0.indices.1
+print(f"{fruta}: {p} €")
+@ lecons.2.exercices.0.solution
+precios = {"manzana": 2, "kiwi": 3}
+for fruta, p in precios.items():
+    print(f"{fruta}: {p} €")
+@ lecons.2.exercices.1.consigne
+Muestra el número total de alumnos de todas las clases.
+@ lecons.2.exercices.1.depart
+clases = {"6A": 28, "6B": 25, "6C": 30}
+@ lecons.2.exercices.1.indices.0
+clases.values() da el número de alumnos de cada clase.
+@ lecons.2.exercices.1.indices.1
+print(sum(clases.values()))
+@ lecons.2.exercices.1.solution
+clases = {"6A": 28, "6B": 25, "6C": 30}
+print(sum(clases.values()))
+@ lecons.2.exercices.2.consigne
+Cuenta cuántas veces aparece cada letra en la palabra, en un diccionario, y luego muéstralo.
+@ lecons.2.exercices.2.depart
+palabra = "banana"
+cuenta = {}
+@ lecons.2.exercices.2.attendu
+{'b': 1, 'a': 3, 'n': 2}
+@ lecons.2.exercices.2.indices.0
+Para cada letra: si ya está en cuenta, suma 1; si no, pon 1.
+@ lecons.2.exercices.2.indices.1
+cuenta[c] = cuenta.get(c, 0) + 1 hace las dos cosas a la vez.
+@ lecons.2.exercices.2.solution
+palabra = "banana"
+cuenta = {}
+for c in palabra:
+    cuenta[c] = cuenta.get(c, 0) + 1
+print(cuenta)
+@ lecons.3.titre
+Las tuplas
+@ lecons.3.etapes.0.texte
+Una **tupla** se parece a una lista, pero se escribe entre **paréntesis** y **no se puede modificar**. Se usa para agrupar valores que van juntos, como unas coordenadas.
+@ lecons.3.etapes.1.texte
+Una tupla se puede **desempaquetar**: guardar cada uno de sus valores en una variable, en una sola línea.
+@ lecons.3.etapes.1.code
+punto = (3, 7)
+x, y = punto
+print("x =", x, "e y =", y)
+@ lecons.3.etapes.2.texte
+Es lo que pasa con `.items()`: cada par es una tupla (clave, valor), desempaquetada en el bucle. Una lista de tuplas también es muy práctica.
+@ lecons.3.etapes.2.code
+alumnos = [("Lina", 15), ("Tom", 12)]
+for nombre, nota in alumnos:
+    print(nombre, nota)
+@ lecons.3.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.3.etapes.2.quiz.explication
+a recibe 10 y b recibe 20: 20 - 10 = 10.
+@ lecons.3.etapes.2.quiz.aide
+El primer valor va a a, el segundo a b.
+@ lecons.3.retenir
+Una tupla `(a, b)` no se modifica. `x, y = tupla` la desempaqueta en dos variables.
+@ lecons.3.exercices.0.consigne
+Desempaqueta la tupla fecha en tres variables dia, mes, anio y luego muestra dia/mes/anio con la forma 14/7/1789.
+@ lecons.3.exercices.0.depart
+fecha = (14, 7, 1789)
+@ lecons.3.exercices.0.indices.0
+dia, mes, anio = fecha
+@ lecons.3.exercices.0.indices.1
+print(f"{dia}/{mes}/{anio}")
+@ lecons.3.exercices.0.solution
+fecha = (14, 7, 1789)
+dia, mes, anio = fecha
+print(f"{dia}/{mes}/{anio}")
+@ lecons.3.exercices.1.consigne
+Completa para mostrar cada ciudad y su población.
+@ lecons.3.exercices.1.code
+ciudades = [("Paris", 2100000), ("Lyon", 520000)]
+for ___, ___ in ciudades:
+    print(nombre, pob)
+@ lecons.3.exercices.1.reponses.0
+nombre
+@ lecons.3.exercices.1.reponses.1
+pob
+@ lecons.3.exercices.2.question
+¿Qué pasa con este código?
+@ lecons.3.exercices.2.choix.0
+t pasa a ser (9, 2, 3)
+@ lecons.3.exercices.2.choix.1
+Un error: una tupla no se modifica
+@ lecons.3.exercices.2.choix.2
+t pasa a ser (9,)
+@ lecons.3.exercices.2.explication
+Una tupla es fija: no se pueden cambiar sus elementos. Haría falta una lista.
+@ defis.0.consigne
+Corrige el error: este código debe mostrar 3.
+@ defis.0.depart
+dias = {"lunes": 1, "martes": 2, "miercoles": 3}
+print(dias[miercoles])
+@ defis.0.indices.0
+La clave es un texto.
+@ defis.0.indices.1
+Hacen falta comillas: dias["miercoles"].
+@ defis.0.solution
+dias = {"lunes": 1, "martes": 2, "miercoles": 3}
+print(dias["miercoles"])
+@ defis.1.question
+¿Qué mostrará este código?
+@ defis.1.explication
+Hay dos claves, a y b. Modificar d["a"] no añade ninguna clave.
+@ defis.2.question
+¿Qué mostrará este código?
+@ defis.2.code
+print(2 in {1: "uno", 2: "dos"})
+@ defis.2.choix.2
+dos
+@ defis.2.explication
+in comprueba las claves: 2 es una clave.
+@ defis.3.consigne
+Corrige el error: queremos mostrar el total de los precios, 15.
+@ defis.3.depart
+precios = {"a": 5, "b": 10}
+print(sum(precios))
+@ defis.3.indices.0
+sum(precios) intenta sumar las claves, que son textos.
+@ defis.3.indices.1
+Hay que sumar los valores: sum(precios.values()).
+@ defis.3.solution
+precios = {"a": 5, "b": 10}
+print(sum(precios.values()))
+@ defis.4.question
+¿Qué mostrará este código?
+@ defis.4.explication
+b, a forma la tupla (2, 1), desempaquetada en a y b: los dos valores se intercambian.

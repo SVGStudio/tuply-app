@@ -1,0 +1,219 @@
+@ titre
+Guided projects
+@ sujet
+quiz, budget, number game
+@ lecons.0.titre
+Project: a quiz
+@ lecons.0.etapes.0.texte
+We put together everything we know to make a real little program: a list of questions, a loop, a score. Here the player's answers are already written in a list.
+@ lecons.0.etapes.0.code
+questions = [("2 + 2?", "4"), ("Capital of France?", "Paris")]
+answers = ["4", "Lyon"]
+score = 0
+for i in range(len(questions)):
+    q, right = questions[i]
+    if answers[i] == right:
+        score += 1
+print("Score:", score, "/", len(questions))
+@ lecons.0.etapes.1.texte
+Check.
+@ lecons.0.etapes.1.quiz.question
+In the example, which score is printed?
+@ lecons.0.etapes.1.quiz.explication
+Only the answer 4 is right: Lyon isn't the capital.
+@ lecons.0.etapes.1.quiz.aide
+Compare each answer with the right one.
+@ lecons.0.retenir
+a project is just small, familiar building blocks put end to end.
+@ lecons.0.exercices.0.consigne
+Work out the score: +1 for each answer equal to the right answer. Print Score: 2 / 3.
+@ lecons.0.exercices.0.depart
+right = ["4", "Paris", "blue"]
+answers = ["4", "Lyon", "blue"]
+score = 0
+# count the right answers
+@ lecons.0.exercices.0.attendu
+Score: 2 / 3
+@ lecons.0.exercices.0.indices.0
+for i in range(len(right)): then compare answers[i] and right[i].
+@ lecons.0.exercices.0.indices.1
+If they're equal, score += 1. At the end: print("Score:", score, "/", len(right))
+@ lecons.0.exercices.0.solution
+right = ["4", "Paris", "blue"]
+answers = ["4", "Lyon", "blue"]
+score = 0
+for i in range(len(right)):
+    if answers[i] == right[i]:
+        score += 1
+print("Score:", score, "/", len(right))
+@ lecons.0.exercices.1.consigne
+Write a function verdict(score, total) that returns "Well done" if at least half is right, otherwise "Keep going". Print verdict(2, 3) then verdict(1, 3).
+@ lecons.0.exercices.1.attendu
+Well done
+Keep going
+@ lecons.0.exercices.1.tests
+assert verdict(5, 10) == "Well done", "Exactly half is Well done."
+assert verdict(0, 4) == "Keep going"
+@ lecons.0.exercices.1.indices.0
+Compare score * 2 and total: if score * 2 >= total, it's at least half.
+@ lecons.0.exercices.1.indices.1
+if score * 2 >= total: return "Well done" then return "Keep going" underneath.
+@ lecons.0.exercices.1.solution
+def verdict(score, total):
+    if score * 2 >= total:
+        return "Well done"
+    return "Keep going"
+
+print(verdict(2, 3))
+print(verdict(1, 3))
+@ lecons.0.exercices.2.question
+To store a question with its right answer, what should you choose?
+@ lecons.0.exercices.2.choix.0
+A tuple (question, answer)
+@ lecons.0.exercices.2.choix.1
+Two prints in a row
+@ lecons.0.exercices.2.choix.2
+A while loop
+@ lecons.0.exercices.2.explication
+A tuple keeps the two together, and you get both back at once: q, right = questions[i].
+@ lecons.1.titre
+Project: a budget
+@ lecons.1.etapes.0.texte
+A dictionary is perfect for tracking spending by category. You add up, compare, and print a clear summary.
+@ lecons.1.etapes.0.code
+expenses = {"groceries": 45, "going out": 20, "transport": 15}
+total = sum(expenses.values())
+print("Total:", total, "€")
+for cat, amount in expenses.items():
+    print(cat, ":", amount)
+@ lecons.1.etapes.1.texte
+Check.
+@ lecons.1.etapes.1.quiz.question
+In the example, which total is printed?
+@ lecons.1.etapes.1.quiz.aide
+Add up the three values.
+@ lecons.1.retenir
+sum(d.values()) adds up all the values of a dictionary.
+@ lecons.1.exercices.0.consigne
+Add 12 € to the going out category, then print the total spending.
+@ lecons.1.exercices.0.depart
+expenses = {"groceries": 45, "going out": 20, "transport": 15}
+@ lecons.1.exercices.0.tests
+assert expenses["going out"] == 32, "The going out category must go up to 32."
+@ lecons.1.exercices.0.indices.0
+expenses["going out"] += 12 adds 12 to the existing value.
+@ lecons.1.exercices.0.indices.1
+Then print(sum(expenses.values()))
+@ lecons.1.exercices.0.solution
+expenses = {"groceries": 45, "going out": 20, "transport": 15}
+expenses["going out"] += 12
+print(sum(expenses.values()))
+@ lecons.1.exercices.1.consigne
+Find the category where you spend the most, and print its name.
+@ lecons.1.exercices.1.depart
+expenses = {"groceries": 45, "going out": 60, "transport": 15}
+biggest = ""
+top = 0
+@ lecons.1.exercices.1.attendu
+going out
+@ lecons.1.exercices.1.indices.0
+Loop with for cat, amount in expenses.items(): and compare amount with top.
+@ lecons.1.exercices.1.indices.1
+If amount > top: top = amount and biggest = cat. Print biggest at the end.
+@ lecons.1.exercices.1.solution
+expenses = {"groceries": 45, "going out": 60, "transport": 15}
+biggest = ""
+top = 0
+for cat, amount in expenses.items():
+    if amount > top:
+        top = amount
+        biggest = cat
+print(biggest)
+@ lecons.1.exercices.2.question
+What will this code print?
+@ lecons.1.exercices.2.code
+budget = 100
+expenses = {"a": 30, "b": 50}
+print(budget - sum(expenses.values()))
+@ lecons.1.exercices.2.explication
+The spending comes to 30 + 50 = 80, and 100 - 80 = 20 is left.
+@ lecons.2.titre
+Project: the mystery number
+@ lecons.2.etapes.0.texte
+The game: guess a number, with "higher" or "lower" after each try. The player's guesses are already in a list, and the loop stops as soon as they find it.
+@ lecons.2.etapes.0.code
+mystery = 42
+guesses = [50, 30, 42]
+for n in guesses:
+    if n < mystery:
+        print(n, ": higher")
+    elif n > mystery:
+        print(n, ": lower")
+    else:
+        print(n, ": you win!")
+        break
+@ lecons.2.etapes.1.texte
+Check.
+@ lecons.2.etapes.1.quiz.question
+In the example, how many lines are printed?
+@ lecons.2.etapes.1.quiz.explication
+50 (lower), 30 (higher), then 42: you win, and break.
+@ lecons.2.etapes.1.quiz.aide
+Follow each guess.
+@ lecons.2.retenir
+break stops the loop straight away, as soon as you've won.
+@ lecons.2.exercices.0.consigne
+For each guess, print higher, lower or won, and stop as soon as it's won.
+@ lecons.2.exercices.0.depart
+mystery = 7
+guesses = [3, 9, 7, 5]
+@ lecons.2.exercices.0.attendu
+higher
+lower
+won
+@ lecons.2.exercices.0.indices.0
+for n in guesses: then if n < mystery / elif n > mystery / else.
+@ lecons.2.exercices.0.indices.1
+In the else: print("won") then break, so the 5 isn't tested.
+@ lecons.2.exercices.0.solution
+mystery = 7
+guesses = [3, 9, 7, 5]
+for n in guesses:
+    if n < mystery:
+        print("higher")
+    elif n > mystery:
+        print("lower")
+    else:
+        print("won")
+        break
+@ lecons.2.exercices.1.consigne
+Count how many guesses the player needs to find the number, and print Found in 3 guesses.
+@ lecons.2.exercices.1.depart
+mystery = 12
+guesses = [20, 10, 12, 15]
+nb = 0
+@ lecons.2.exercices.1.attendu
+Found in 3 guesses
+@ lecons.2.exercices.1.indices.0
+Inside the loop, add 1 to nb on each guess, then break if n == mystery.
+@ lecons.2.exercices.1.indices.1
+After the loop: print("Found in", nb, "guesses")
+@ lecons.2.exercices.1.solution
+mystery = 12
+guesses = [20, 10, 12, 15]
+nb = 0
+for n in guesses:
+    nb += 1
+    if n == mystery:
+        break
+print("Found in", nb, "guesses")
+@ lecons.2.exercices.2.question
+The number is between 1 and 100. What's the best strategy?
+@ lecons.2.exercices.2.choix.0
+Start with 50, then split in half
+@ lecons.2.exercices.2.choix.1
+Try 1, 2, 3… in order
+@ lecons.2.exercices.2.choix.2
+Pick at random each time
+@ lecons.2.exercices.2.explication
+Splitting in half rules out half the numbers on each try: 7 guesses are always enough. This is called binary search.

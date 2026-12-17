@@ -1,0 +1,517 @@
+@ titre
+Primeros pasos
+@ sujet
+print, errores, cálculos, variables
+@ lecons.0.titre
+Decir hola
+@ lecons.0.etapes.0.texte
+Un **programa** es una lista de instrucciones que el ordenador sigue en orden, de arriba abajo.
+
+Tu primera instrucción: `print`. Muestra algo en la pantalla.
+@ lecons.0.etapes.0.code
+print("¡Hola!")
+@ lecons.0.etapes.1.texte
+Lo que quieres mostrar va **entre paréntesis**, justo después de `print`.
+
+Un texto va además **entre comillas**. Las comillas le dicen a Python: «esto es texto, cópialo tal cual».
+@ lecons.0.etapes.1.code
+print("Estoy aprendiendo Python")
+@ lecons.0.etapes.1.astuce
+Un texto entre comillas se llama cadena de caracteres (string). Puedes poner espacios, tildes, cifras… dentro.
+@ lecons.0.etapes.2.texte
+Cada `print` muestra **una línea nueva**. Python lee tu programa línea por línea, en orden.
+@ lecons.0.etapes.2.code
+print("Primera línea")
+print("Segunda línea")
+print("Tercera línea")
+@ lecons.0.etapes.3.texte
+Ahora comprueba que has entendido las comillas.
+@ lecons.0.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.0.etapes.3.quiz.choix.2
+Un error
+@ lecons.0.etapes.3.quiz.explication
+Entre comillas es texto: Python lo copia tal cual, sin calcular.
+@ lecons.0.etapes.3.quiz.aide
+Fíjate bien en las comillas alrededor de 2 + 2.
+@ lecons.0.retenir
+`print("…")` muestra el texto entre comillas y luego pasa a la línea siguiente.
+@ lecons.0.exercices.0.consigne
+Completa el código para mostrar Estoy aprendiendo Python.
+@ lecons.0.exercices.0.code
+___("Estoy aprendiendo Python")
+@ lecons.0.exercices.0.attendu
+Estoy aprendiendo Python
+@ lecons.0.exercices.0.indices.0
+¿Qué instrucción muestra un texto en la pantalla?
+@ lecons.0.exercices.1.consigne
+Muestra exactamente: Hola Tuply
+@ lecons.0.exercices.1.depart
+# Escribe tu código aquí
+
+@ lecons.0.exercices.1.attendu
+Hola Tuply
+@ lecons.0.exercices.1.indices.0
+Usa print, con el texto entre los paréntesis.
+@ lecons.0.exercices.1.indices.1
+No olvides las comillas alrededor del texto: print("…").
+@ lecons.0.exercices.1.solution
+print("Hola Tuply")
+@ lecons.0.exercices.2.consigne
+Ordena las líneas para mostrar Uno, luego Dos, luego Tres.
+@ lecons.0.exercices.2.lignes.0
+print("Uno")
+@ lecons.0.exercices.2.lignes.1
+print("Dos")
+@ lecons.0.exercices.2.lignes.2
+print("Tres")
+@ lecons.0.exercices.2.indices.0
+Python ejecuta las líneas de arriba abajo.
+@ lecons.0.exercices.3.consigne
+Muestra dos líneas: Hola en la primera, Hasta pronto en la segunda.
+@ lecons.0.exercices.3.attendu
+Hola
+Hasta pronto
+@ lecons.0.exercices.3.indices.0
+Necesitas dos print, uno por línea.
+@ lecons.0.exercices.3.indices.1
+print("Hola") y debajo print("Hasta pronto").
+@ lecons.0.exercices.3.solution
+print("Hola")
+print("Hasta pronto")
+@ lecons.1.titre
+Errores: sin pánico
+@ lecons.1.etapes.0.texte
+Todo el mundo se equivoca al programar, incluso los profesionales. Cuando Python no entiende una línea, se detiene y muestra un **mensaje de error**.
+
+Aquí `Print` tiene mayúscula: Python no conoce ese nombre.
+@ lecons.1.etapes.0.code
+Print("Hola")
+@ lecons.1.etapes.1.texte
+El mensaje empieza por el **tipo de error**:
+• `NameError`: un nombre desconocido (a menudo una errata o unas comillas olvidadas).
+• `SyntaxError`: la frase está mal construida (falta un paréntesis o unas comillas).
+@ lecons.1.etapes.1.code
+print("Hola)
+@ lecons.1.etapes.2.texte
+Un **comentario** empieza por `#`. Python lo ignora por completo: sirve para dejar notas a las personas.
+@ lecons.1.etapes.2.code
+# Este programa saluda
+print("Hola")  # también se puede poner uno al final de una línea
+@ lecons.1.etapes.3.texte
+Comprobación rápida.
+@ lecons.1.etapes.3.quiz.question
+¿Qué línea es correcta?
+@ lecons.1.etapes.3.quiz.choix.0
+print(Hola)
+@ lecons.1.etapes.3.quiz.choix.1
+print("Hola")
+@ lecons.1.etapes.3.quiz.choix.2
+Print("Hola")
+@ lecons.1.etapes.3.quiz.explication
+print en minúsculas, y el texto entre comillas.
+@ lecons.1.etapes.3.quiz.aide
+Hace falta print en minúsculas Y comillas alrededor del texto.
+@ lecons.1.retenir
+un error no es grave: lee su tipo, mira la línea que indica y corrígela.
+@ lecons.1.exercices.0.consigne
+Corrige el error: este código debe mostrar Hola.
+@ lecons.1.exercices.0.depart
+print("Hola)
+@ lecons.1.exercices.0.attendu
+Hola
+@ lecons.1.exercices.0.indices.0
+Ejecuta el código: Python habla de una cadena que no está terminada.
+@ lecons.1.exercices.0.indices.1
+Falta la comilla de cierre: print("Hola").
+@ lecons.1.exercices.0.solution
+print("Hola")
+@ lecons.1.exercices.1.consigne
+Corrige el error: este código debe mostrar Tuply.
+@ lecons.1.exercices.1.indices.0
+Python distingue mayúsculas y minúsculas.
+@ lecons.1.exercices.1.indices.1
+Escribe print con una p minúscula.
+@ lecons.1.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.1.exercices.2.choix.0
+A y luego B
+@ lecons.1.exercices.2.choix.2
+Un error
+@ lecons.1.exercices.2.explication
+La primera línea empieza por #: es un comentario, Python lo ignora.
+@ lecons.2.titre
+Calcular con Python
+@ lecons.2.etapes.0.texte
+Python sabe calcular. Un número se escribe **sin comillas**, y `print` muestra el resultado del cálculo.
+@ lecons.2.etapes.1.texte
+La multiplicación se escribe `*` y la división `/`.
+
+Una división siempre da un **número decimal** (Python usa un punto en lugar de una coma).
+@ lecons.2.etapes.2.texte
+Como en matemáticas, `*` y `/` van antes que `+` y `-`. Los **paréntesis** cambian el orden.
+@ lecons.2.etapes.3.texte
+Cuidado con la diferencia entre texto y número.
+@ lecons.2.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.2.etapes.3.quiz.explication
+Primero 2 × 3 = 6, luego 10 - 6 = 4.
+@ lecons.2.etapes.3.quiz.aide
+La multiplicación se calcula antes que la resta.
+@ lecons.2.retenir
+`+ - * /` para calcular. Un número se escribe sin comillas. `/` da un número decimal.
+@ lecons.2.exercices.0.consigne
+Muestra el resultado de 12 × 8 dejando que Python haga el cálculo.
+@ lecons.2.exercices.0.indices.0
+La multiplicación se escribe *.
+@ lecons.2.exercices.0.indices.1
+print(12 * 8), sin comillas, si no Python copia el texto.
+@ lecons.2.exercices.1.consigne
+Completa para mostrar 20: suma 3 y 2, y luego multiplica por 4.
+@ lecons.2.exercices.1.indices.0
+La suma tiene que calcularse primero.
+@ lecons.2.exercices.1.indices.1
+Los paréntesis van antes que todo lo demás.
+@ lecons.2.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.2.exercices.2.choix.2
+Un error
+@ lecons.2.exercices.2.explication
+Una división con / siempre da un número decimal, aunque sea exacta.
+@ lecons.2.exercices.3.consigne
+Una entrada de cine cuesta 9 €. Muestra el precio de 4 entradas, más 5 € de palomitas.
+@ lecons.2.exercices.3.indices.0
+El precio de las entradas es 9 * 4.
+@ lecons.3.titre
+Cociente, resto y potencia
+@ lecons.3.etapes.0.texte
+`//` hace una **división entera**: solo se queda con la parte entera del resultado.
+
+Con 17 caramelos para 5 niños, cada uno recibe 3.
+@ lecons.3.etapes.1.texte
+`%` da el **resto** de la división. Con 17 caramelos para 5 niños, sobran 2.
+@ lecons.3.etapes.1.astuce
+Un número es par cuando el resto de dividirlo entre 2 es 0: 10 % 2 da 0.
+@ lecons.3.etapes.2.texte
+`**` calcula una **potencia**: `2 ** 3` es 2 × 2 × 2.
+@ lecons.3.etapes.3.texte
+Un ejemplo real: convertir 135 minutos en horas y minutos.
+@ lecons.3.etapes.3.quiz.question
+¿Qué da 20 % 6?
+@ lecons.3.etapes.3.quiz.explication
+20 = 3 × 6 + 2: el resto es 2.
+@ lecons.3.etapes.3.quiz.aide
+% da el resto: ¿cuántos sobran si haces grupos de 6 con 20?
+@ lecons.3.retenir
+`//` da el cociente entero, `%` el resto, `**` la potencia.
+@ lecons.3.exercices.0.consigne
+Un viaje dura 200 minutos. Muestra el número de horas completas y luego los minutos que sobran (dos líneas).
+@ lecons.3.exercices.0.indices.0
+Una hora tiene 60 minutos: usa // y luego %.
+@ lecons.3.exercices.0.indices.1
+print(200 // 60) y luego print(200 % 60)
+@ lecons.3.exercices.1.consigne
+Completa para mostrar 1000 (10 elevado a 3).
+@ lecons.3.exercices.2.question
+¿Cómo sabes si 47 es par?
+@ lecons.3.exercices.2.choix.0
+Comprobar si 47 // 2 vale 0
+@ lecons.3.exercices.2.choix.1
+Comprobar si 47 % 2 vale 0
+@ lecons.3.exercices.2.choix.2
+Comprobar si 47 / 2 vale 0
+@ lecons.3.exercices.2.explication
+Un número es par si el resto de dividirlo entre 2 es 0. Aquí 47 % 2 vale 1: 47 es impar.
+@ lecons.4.titre
+Las variables
+@ lecons.4.etapes.0.texte
+Una **variable** es una caja con una etiqueta: guardas un valor en ella para volver a usarlo después.
+
+Se crea con `=`: el nombre a la izquierda, el valor a la derecha.
+@ lecons.4.etapes.0.code
+edad = 15
+print(edad)
+@ lecons.4.etapes.1.texte
+Para mostrar el **contenido** de una variable, se escribe su nombre **sin comillas**. Con comillas, Python solo mostraría la palabra.
+@ lecons.4.etapes.1.code
+nombre = "Lina"
+print(nombre)
+print("nombre")
+@ lecons.4.etapes.2.texte
+Una variable se puede usar en un cálculo. Python sustituye su nombre por su valor.
+@ lecons.4.etapes.2.code
+precio = 4
+cantidad = 3
+print(precio * cantidad)
+@ lecons.4.etapes.3.texte
+Puedes **cambiar** el valor de una variable: el nuevo valor sustituye al anterior.
+@ lecons.4.etapes.3.astuce
+El nombre de una variable no lleva espacios ni tildes y no empieza por una cifra: precio_total, n2… Python distingue Precio y precio.
+@ lecons.4.etapes.4.texte
+Comprobemos.
+@ lecons.4.etapes.4.quiz.question
+¿Qué mostrará este código?
+@ lecons.4.etapes.4.quiz.explication
+La segunda línea sustituye 5 por 8 en la caja x.
+@ lecons.4.etapes.4.quiz.aide
+Una variable solo guarda un valor: el último que se ha guardado.
+@ lecons.4.retenir
+`nombre = valor` guarda un valor en una variable. Su nombre, sin comillas, da su valor.
+@ lecons.4.exercices.0.consigne
+Crea una variable ciudad que contenga Lyon y luego muéstrala.
+@ lecons.4.exercices.0.tests
+assert ciudad == "Lyon", "La variable ciudad debe contener \"Lyon\"."
+@ lecons.4.exercices.0.indices.0
+ciudad = "Lyon" crea la variable.
+@ lecons.4.exercices.0.indices.1
+Luego print(ciudad), sin comillas alrededor de ciudad.
+@ lecons.4.exercices.0.solution
+ciudad = "Lyon"
+print(ciudad)
+@ lecons.4.exercices.1.consigne
+Un rectángulo mide 7 de ancho y 4 de alto. Guarda esos valores en ancho y alto y luego muestra el área (ancho × alto).
+@ lecons.4.exercices.1.tests
+assert ancho == 7 and alto == 4, "Hacen falta ancho = 7 y alto = 4."
+@ lecons.4.exercices.1.exige.0
+ancho * alto
+@ lecons.4.exercices.1.indices.0
+Crea ancho = 7 y alto = 4.
+@ lecons.4.exercices.1.indices.1
+Muestra print(ancho * alto).
+@ lecons.4.exercices.1.solution
+ancho = 7
+alto = 4
+print(ancho * alto)
+@ lecons.4.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.4.exercices.2.choix.2
+Un error
+@ lecons.4.exercices.2.explication
+b recibe el valor de a en el momento en que escribes b = a, es decir 3. Cambiar a después no cambia b.
+@ lecons.4.exercices.3.consigne
+Completa para mostrar el precio total (el precio de un libro por el número de libros).
+@ lecons.4.exercices.3.code
+precio = 12
+numero = 3
+print(___ * ___)
+@ lecons.4.exercices.3.reponses.0.0
+precio
+@ lecons.4.exercices.3.reponses.0.1
+numero
+@ lecons.4.exercices.3.reponses.1.0
+numero
+@ lecons.4.exercices.3.reponses.1.1
+precio
+@ lecons.5.titre
+Mostrar varias cosas
+@ lecons.5.etapes.0.texte
+`print` puede mostrar varios valores a la vez: se separan con **comas**. Python pone un espacio entre ellos.
+@ lecons.5.etapes.0.code
+print("Tengo", 15, "años")
+@ lecons.5.etapes.1.texte
+Es muy práctico para mezclar texto y variables.
+@ lecons.5.etapes.1.code
+nombre = "Tom"
+puntos = 42
+print(nombre, "tiene", puntos, "puntos")
+@ lecons.5.etapes.2.texte
+También se puede poner un cálculo en medio.
+@ lecons.5.etapes.2.code
+precio = 3
+print("Total:", precio * 4, "€")
+@ lecons.5.etapes.2.quiz.question
+¿Qué muestra print("A", "B")?
+@ lecons.5.etapes.2.quiz.explication
+Las comas separan los valores, y Python pone un espacio entre ellos al mostrarlos.
+@ lecons.5.etapes.2.quiz.aide
+La coma no se muestra: separa los valores.
+@ lecons.5.retenir
+`print(a, b, c)` muestra los valores separados por espacios.
+@ lecons.5.exercices.0.consigne
+Con las variables ya escritas, muestra exactamente: Lina tiene 16 años
+@ lecons.5.exercices.0.depart
+nombre = "Lina"
+edad = 16
+@ lecons.5.exercices.0.attendu
+Lina tiene 16 años
+@ lecons.5.exercices.0.exige.0
+nombre
+@ lecons.5.exercices.0.exige.1
+edad
+@ lecons.5.exercices.0.indices.0
+Separa las partes con comas dentro de print.
+@ lecons.5.exercices.0.indices.1
+print(nombre, "tiene", edad, "años")
+@ lecons.5.exercices.0.solution
+nombre = "Lina"
+edad = 16
+print(nombre, "tiene", edad, "años")
+@ lecons.5.exercices.1.consigne
+Completa para mostrar: Total: 15
+@ lecons.5.exercices.1.code
+total = 15
+print("Total:"___ total)
+@ lecons.5.exercices.1.attendu
+Total: 15
+@ lecons.5.exercices.2.consigne
+Una bolsa cuesta 25 €. Muestra: Precio de 3 bolsas: 75 (deja que Python calcule).
+@ lecons.5.exercices.2.depart
+precio = 25
+@ lecons.5.exercices.2.attendu
+Precio de 3 bolsas: 75
+@ lecons.5.exercices.2.exige.0
+precio
+@ lecons.5.exercices.2.indices.0
+El cálculo es precio * 3.
+@ lecons.5.exercices.2.indices.1
+print("Precio de 3 bolsas:", precio * 3)
+@ lecons.5.exercices.2.solution
+precio = 25
+print("Precio de 3 bolsas:", precio * 3)
+@ lecons.6.titre
+Actualizar una variable
+@ lecons.6.etapes.0.texte
+Para sumar 1 a una variable, se calcula su nuevo valor a partir del anterior: `score = score + 1`.
+
+Python calcula primero la parte derecha (10 + 1) y luego guarda el resultado en `score`.
+@ lecons.6.etapes.1.texte
+Es tan frecuente que existe un atajo: `score += 1` significa «suma 1 a score».
+
+Igual: `-=` para restar, `*=` para multiplicar.
+@ lecons.6.etapes.1.code
+vidas = 3
+vidas -= 1
+print(vidas)
+dinero = 20
+dinero *= 2
+print(dinero)
+@ lecons.6.etapes.2.texte
+El orden de las líneas importa: cada línea parte del valor **en ese momento**.
+@ lecons.6.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.6.etapes.2.quiz.code
+monedas = 5
+monedas += 10
+monedas -= 3
+print(monedas)
+@ lecons.6.etapes.2.quiz.explication
+5 + 10 = 15, luego 15 - 3 = 12.
+@ lecons.6.etapes.2.quiz.aide
+Sigue el valor de monedas línea por línea.
+@ lecons.6.retenir
+`x += 1` suma 1 a x. Igual con `-=` y `*=`.
+@ lecons.6.exercices.0.consigne
+Tienes 50 €. Gastas 18 € y luego recibes 10 €. Usa -= y += con la variable dinero y luego muéstrala.
+@ lecons.6.exercices.0.depart
+dinero = 50
+@ lecons.6.exercices.0.indices.0
+dinero -= 18 resta 18.
+@ lecons.6.exercices.0.indices.1
+Luego dinero += 10 y print(dinero).
+@ lecons.6.exercices.0.solution
+dinero = 50
+dinero -= 18
+dinero += 10
+print(dinero)
+@ lecons.6.exercices.1.consigne
+Ordena las líneas para que el programa muestre 9.
+@ lecons.6.exercices.1.indices.0
+Empiezas en 1. Para llegar a 9, primero suma y luego multiplica.
+@ lecons.6.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.6.exercices.2.explication
+4 × 2 = 8, luego 8 + 8 = 16.
+@ defis.0.consigne
+Corrige el error: este código debe mostrar Hola.
+@ defis.0.depart
+print(Hola)
+@ defis.0.attendu
+Hola
+@ defis.0.indices.0
+Ejecuta el código: Python cree que Hola es un nombre de variable.
+@ defis.0.indices.1
+Un texto se escribe entre comillas: print("Hola").
+@ defis.0.solution
+print("Hola")
+@ defis.1.question
+¿Cuántas líneas muestra este código?
+@ defis.1.explication
+Un print = una línea. "B C" es una sola cadena, mostrada en una sola línea.
+@ defis.2.consigne
+Corrige los dos errores: este código debe mostrar Hola y luego ¿Qué tal?
+@ defis.2.depart
+print("Hola")
+Print("¿Qué tal?"
+@ defis.2.attendu
+Hola
+¿Qué tal?
+@ defis.2.indices.0
+Fíjate en la mayúscula y luego en el final de la segunda línea.
+@ defis.2.indices.1
+print en minúsculas y un paréntesis de cierre al final.
+@ defis.2.solution
+print("Hola")
+print("¿Qué tal?")
+@ defis.3.question
+¿Qué mostrará este código?
+@ defis.3.explication
+Como en matemáticas, la multiplicación va antes que la suma: 3 × 4 = 12, luego 2 + 12 = 14.
+@ defis.4.consigne
+Corrige el error: queremos la media de 12 y 18, es decir 15.0.
+@ defis.4.indices.0
+La división se hace antes que la suma.
+@ defis.4.indices.1
+Pon paréntesis alrededor de 12 + 18.
+@ defis.5.question
+¿Qué mostrará este código?
+@ defis.5.explication
+% da el resto de la división: 17 = 3 × 5 + 2.
+@ defis.6.question
+¿Qué mostrará este código?
+@ defis.7.consigne
+Corrige el error: este código debe mostrar 30.
+@ defis.7.depart
+ancho = 5
+alto = 6
+print(Ancho * alto)
+@ defis.7.indices.0
+Python distingue mayúsculas y minúsculas.
+@ defis.7.indices.1
+La variable se llama ancho, con una a minúscula.
+@ defis.7.solution
+ancho = 5
+alto = 6
+print(ancho * alto)
+@ defis.8.question
+¿Qué mostrará este código?
+@ defis.8.code
+nombre = "Sam"
+print("nombre")
+@ defis.8.choix.1
+nombre
+@ defis.8.choix.2
+Un error
+@ defis.8.explication
+"nombre" entre comillas es texto: Python muestra la palabra nombre, no el contenido de la variable.
+@ defis.9.question
+¿Qué mostrará este código?
+@ defis.9.explication
+"a" es texto, a vale 2, y a + 1 vale 3.
+@ defis.10.consigne
+Corrige el error: el contador debe valer 3 al final.
+@ defis.10.depart
+contador = 0
+contador + 1
+contador + 1
+contador + 1
+print(contador)
+@ defis.10.indices.0
+contador + 1 calcula, pero no guarda nada en contador.
+@ defis.10.indices.1
+Sustituye cada contador + 1 por contador += 1.
+@ defis.10.solution
+contador = 0
+contador += 1
+contador += 1
+contador += 1
+print(contador)

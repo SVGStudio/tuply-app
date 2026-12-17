@@ -1,0 +1,558 @@
+@ titre
+Funciones
+@ sujet
+def, parámetros, return, valores por defecto
+@ lecons.0.titre
+Crear una función
+@ lecons.0.etapes.0.texte
+Una **función** es un bloque de código con nombre. Se escribe una vez y luego se puede usar tantas veces como se quiera.
+
+Ya conoces algunas: `print`, `len`… Ahora vas a crear las tuyas con `def`.
+@ lecons.0.etapes.0.code
+def saludar():
+    print("¡Hola!")
+    print("Bienvenido a Tuply")
+@ lecons.0.etapes.1.texte
+Crear una función no la ejecuta: hay que **llamarla**, escribiendo su nombre seguido de paréntesis.
+@ lecons.0.etapes.1.code
+def saludar():
+    print("¡Hola!")
+    print("Bienvenido a Tuply")
+
+saludar()
+saludar()
+@ lecons.0.etapes.2.texte
+La función tiene que crearse **antes** de llamarla: Python lee de arriba abajo.
+@ lecons.0.etapes.2.code
+dibujar()
+
+def dibujar():
+    print("***")
+@ lecons.0.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.0.etapes.2.quiz.code
+def holi():
+    print("Holi")
+@ lecons.0.etapes.2.quiz.choix.0
+Holi
+@ lecons.0.etapes.2.quiz.choix.1
+Nada de nada
+@ lecons.0.etapes.2.quiz.choix.2
+Un error
+@ lecons.0.etapes.2.quiz.explication
+La función se crea pero no se llama nunca: falta holi() debajo.
+@ lecons.0.etapes.2.quiz.aide
+Una función solo se ejecuta cuando se la llama.
+@ lecons.0.retenir
+`def nombre():` crea una función, `nombre()` la ejecuta.
+@ lecons.0.exercices.0.consigne
+Crea una función animar que muestre ¡Tú puedes! y luego llámala dos veces.
+@ lecons.0.exercices.0.attendu
+¡Tú puedes!
+¡Tú puedes!
+@ lecons.0.exercices.0.tests
+assert callable(animar), "Hace falta una función llamada animar."
+@ lecons.0.exercices.0.indices.0
+Empieza con def animar(): y luego, desplazado, el print.
+@ lecons.0.exercices.0.indices.1
+Después de la función, sin desplazar, escribe animar() dos veces.
+@ lecons.0.exercices.0.solution
+def animar():
+    print("¡Tú puedes!")
+
+animar()
+animar()
+@ lecons.0.exercices.1.consigne
+Ordena las líneas: se crea la función linea y luego se llama.
+@ lecons.0.exercices.1.lignes.0
+def linea():
+@ lecons.0.exercices.1.lignes.2
+linea()
+@ lecons.0.exercices.2.consigne
+Completa para crear y llamar a la función pitido.
+@ lecons.0.exercices.2.code
+___ pitido():
+    print("¡Pi!")
+
+___()
+@ lecons.0.exercices.2.reponses.1
+pitido
+@ lecons.0.exercices.2.attendu
+¡Pi!
+@ lecons.1.titre
+Los parámetros
+@ lecons.1.etapes.0.texte
+Un **parámetro** es una variable que la función recibe cuando se la llama. Se pone entre los paréntesis del `def`.
+@ lecons.1.etapes.0.code
+def saludar(nombre):
+    print(f"¡Hola {nombre}!")
+
+saludar("Lina")
+saludar("Tom")
+@ lecons.1.etapes.1.texte
+Al llamarla, el valor entre paréntesis (el **argumento**) rellena el parámetro. Puede haber varios, separados por comas, en el mismo orden.
+@ lecons.1.etapes.1.code
+def presentar(nombre, edad):
+    print(nombre, "tiene", edad, "años")
+
+presentar("Sam", 15)
+@ lecons.1.etapes.2.texte
+Así, la misma función hace cosas distintas según lo que se le dé.
+@ lecons.1.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.1.etapes.2.quiz.explication
+Al llamarla, x recibe 4, y la función muestra 4 × 2 = 8.
+@ lecons.1.etapes.2.quiz.aide
+El parámetro x toma el valor dado en la llamada.
+@ lecons.1.retenir
+`def f(a, b):` recibe valores en cada llamada: `f(1, 2)`.
+@ lecons.1.exercices.0.consigne
+Crea una función cuadrado(n) que muestre n × n. Llámala con 4 y luego con 7.
+@ lecons.1.exercices.0.tests
+assert callable(cuadrado), "Hace falta una función llamada cuadrado."
+@ lecons.1.exercices.0.indices.0
+def cuadrado(n): y luego print(n * n) desplazado.
+@ lecons.1.exercices.0.indices.1
+Después cuadrado(4) y cuadrado(7).
+@ lecons.1.exercices.0.solution
+def cuadrado(n):
+    print(n * n)
+
+cuadrado(4)
+cuadrado(7)
+@ lecons.1.exercices.1.consigne
+Completa para mostrar Lina ha ganado 3 puntos.
+@ lecons.1.exercices.1.code
+def anunciar(nombre, puntos):
+    print(nombre, "ha ganado", puntos, "puntos")
+
+anunciar(___, ___)
+@ lecons.1.exercices.1.attendu
+Lina ha ganado 3 puntos
+@ lecons.1.exercices.2.consigne
+Crea una función marco(palabra) que muestre la palabra rodeada de estrellas: *palabra*. Llámala con Python.
+@ lecons.1.exercices.2.indices.0
+def marco(palabra):
+@ lecons.1.exercices.2.indices.1
+print("*" + palabra + "*") y luego marco("Python").
+@ lecons.1.exercices.2.solution
+def marco(palabra):
+    print("*" + palabra + "*")
+
+marco("Python")
+@ lecons.2.titre
+Devolver un valor
+@ lecons.2.etapes.0.texte
+Hasta ahora, nuestras funciones mostraban cosas. A menudo preferimos que **calculen** un resultado y nos lo **den**, para usarlo después. Para eso sirve `return`.
+@ lecons.2.etapes.0.code
+def area(ancho, alto):
+    return ancho * alto
+
+a = area(4, 5)
+print(a)
+print(area(2, 3) + 10)
+@ lecons.2.etapes.1.texte
+**Mostrar no es devolver.** Una función sin `return` devuelve `None` («nada»), aunque muestre algo.
+@ lecons.2.etapes.1.code
+def con_print(x):
+    print(x * 2)
+
+def con_return(x):
+    return x * 2
+
+r = con_print(5)
+print("r vale", r)
+print("con return:", con_return(5))
+@ lecons.2.etapes.2.texte
+`return` **detiene** la función inmediatamente. Así que puede haber varios, por ejemplo dentro de un `if`.
+@ lecons.2.etapes.2.code
+def signo(n):
+    if n > 0:
+        return "positivo"
+    if n < 0:
+        return "negativo"
+    return "cero"
+
+print(signo(-4))
+print(signo(0))
+@ lecons.2.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.2.etapes.2.quiz.code
+def f(x):
+    return x + 1
+    print("holi")
+
+print(f(1))
+@ lecons.2.etapes.2.quiz.choix.0
+holi y luego 2
+@ lecons.2.etapes.2.quiz.explication
+return detiene la función: print("holi") no se ejecuta nunca.
+@ lecons.2.etapes.2.quiz.aide
+¿Qué pasa después de un return?
+@ lecons.2.retenir
+`return valor` devuelve un resultado y detiene la función. Sin return, la función devuelve None.
+@ lecons.2.exercices.0.consigne
+Crea una función media(a, b) que devuelva la media de a y b. Muestra media(12, 17).
+@ lecons.2.exercices.0.tests
+assert media(10, 20) == 15, "media(10, 20) debe devolver 15."
+assert media(0, 1) == 0.5
+@ lecons.2.exercices.0.indices.0
+La media es (a + b) / 2.
+@ lecons.2.exercices.0.indices.1
+def media(a, b):
+    return (a + b) / 2
+@ lecons.2.exercices.0.solution
+def media(a, b):
+    return (a + b) / 2
+
+print(media(12, 17))
+@ lecons.2.exercices.1.consigne
+Crea una función es_par(n) que devuelva True si n es par y False si no. Muestra es_par(10) y luego es_par(7).
+@ lecons.2.exercices.1.tests
+assert es_par(4) is True, "es_par(4) debe devolver True."
+assert es_par(3) is False, "es_par(3) debe devolver False."
+@ lecons.2.exercices.1.indices.0
+Un número es par si n % 2 == 0.
+@ lecons.2.exercices.1.indices.1
+return n % 2 == 0 devuelve directamente True o False.
+@ lecons.2.exercices.1.solution
+def es_par(n):
+    return n % 2 == 0
+
+print(es_par(10))
+print(es_par(7))
+@ lecons.2.exercices.2.consigne
+Corrige el error: precio_con_iva debe devolver el precio con un 20 % de impuesto, para que el programa muestre 120.0.
+@ lecons.2.exercices.2.depart
+def precio_con_iva(precio):
+    print(precio * 1.2)
+
+total = precio_con_iva(100)
+print(total)
+@ lecons.2.exercices.2.indices.0
+La función muestra, pero no devuelve nada: total vale None.
+@ lecons.2.exercices.2.indices.1
+Sustituye print(precio * 1.2) por return precio * 1.2.
+@ lecons.2.exercices.2.solution
+def precio_con_iva(precio):
+    return precio * 1.2
+
+total = precio_con_iva(100)
+print(total)
+@ lecons.2.exercices.3.consigne
+Completa para que mayor devuelva el mayor de los dos números.
+@ lecons.2.exercices.3.code
+def mayor(a, b):
+    if a > b:
+        ___ a
+    return ___
+
+print(mayor(3, 8))
+@ lecons.3.titre
+Valores por defecto
+@ lecons.3.etapes.0.texte
+Un parámetro puede tener un **valor por defecto**: se usa si no se da nada en la llamada.
+@ lecons.3.etapes.0.code
+def saludar(nombre, saludo="Hola"):
+    print(saludo, nombre)
+
+saludar("Lina")
+saludar("Tom", "Buenas")
+@ lecons.3.etapes.1.texte
+También se pueden nombrar los argumentos en la llamada. Entonces el orden ya no importa, y el código queda más claro.
+@ lecons.3.etapes.1.code
+def rectangulo(ancho, alto=1):
+    return ancho * alto
+
+print(rectangulo(5))
+print(rectangulo(alto=3, ancho=4))
+@ lecons.3.etapes.1.quiz.question
+¿Qué mostrará este código?
+@ lecons.3.etapes.1.quiz.code
+def potencia(x, n=2):
+    return x ** n
+
+print(potencia(3))
+@ lecons.3.etapes.1.quiz.explication
+n no se da: vale 2 por defecto. 3 ** 2 = 9.
+@ lecons.3.etapes.1.quiz.aide
+¿Qué valor toma n si no se da?
+@ lecons.3.retenir
+`def f(a, b=10):`: b vale 10 si no se da.
+@ lecons.3.exercices.0.consigne
+Crea una función precio_final(precio, descuento=0) que devuelva precio - descuento. Muestra precio_final(50) y luego precio_final(50, 15).
+@ lecons.3.exercices.0.tests
+assert precio_final(10) == 10 and precio_final(10, 3) == 7, "precio_final debe devolver precio - descuento, con descuento = 0 por defecto."
+@ lecons.3.exercices.0.indices.0
+def precio_final(precio, descuento=0):
+@ lecons.3.exercices.0.indices.1
+return precio - descuento
+@ lecons.3.exercices.0.solution
+def precio_final(precio, descuento=0):
+    return precio - descuento
+
+print(precio_final(50))
+print(precio_final(50, 15))
+@ lecons.3.exercices.1.consigne
+Completa para que repetir muestre la palabra 3 veces por defecto.
+@ lecons.3.exercices.1.code
+def repetir(palabra, veces=___):
+    for i in range(veces):
+        print(palabra)
+
+repetir("Jo")
+@ lecons.3.exercices.1.attendu
+Jo
+Jo
+Jo
+@ lecons.4.titre
+Funciones que trabajan juntas
+@ lecons.4.etapes.0.texte
+Una función puede **llamar a otra**. Así se divide un problema grande en funciones pequeñas y sencillas.
+@ lecons.4.etapes.0.code
+def cuadrado(x):
+    return x * x
+
+def suma_de_cuadrados(a, b):
+    return cuadrado(a) + cuadrado(b)
+
+print(suma_de_cuadrados(3, 4))
+@ lecons.4.etapes.1.texte
+Las variables creadas **dentro** de una función son **locales**: solo existen durante la llamada, no fuera.
+@ lecons.4.etapes.1.code
+def calcular():
+    resultado = 42
+    return resultado
+
+print(calcular())
+print(resultado)
+@ lecons.4.etapes.2.texte
+Por eso se usa `return`: es la forma limpia de sacar un resultado de una función.
+@ lecons.4.etapes.2.code
+def con_iva(precio):
+    return precio * 1.2
+
+def factura(precio):
+    print(f"Sin IVA: {precio} €, con IVA: {con_iva(precio)} €")
+
+factura(50)
+@ lecons.4.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.4.etapes.2.quiz.explication
+b llama a a, que devuelve 2, y luego multiplica por 5.
+@ lecons.4.etapes.2.quiz.aide
+Empieza por lo que devuelve a().
+@ lecons.4.retenir
+Las funciones pueden llamarse entre sí. Sus variables son locales: un resultado se saca con return.
+@ lecons.4.exercices.0.consigne
+Crea doble(x) que devuelva x × 2, y luego cuadruple(x) que use doble dos veces. Muestra cuadruple(5).
+@ lecons.4.exercices.0.tests
+assert doble(3) == 6, "doble(3) debe devolver 6."
+assert cuadruple(3) == 12, "cuadruple(3) debe devolver 12."
+@ lecons.4.exercices.0.indices.0
+def doble(x): return x * 2
+@ lecons.4.exercices.0.indices.1
+def cuadruple(x): return doble(doble(x))
+@ lecons.4.exercices.0.solution
+def doble(x):
+    return x * 2
+
+def cuadruple(x):
+    return doble(doble(x))
+
+print(cuadruple(5))
+@ lecons.4.exercices.1.question
+¿Por qué este código provoca un error?
+@ lecons.4.exercices.1.code
+def preparar():
+    mensaje = "Listo"
+
+preparar()
+print(mensaje)
+@ lecons.4.exercices.1.choix.0
+mensaje solo existe dentro de la función
+@ lecons.4.exercices.1.choix.1
+Faltan comillas
+@ lecons.4.exercices.1.choix.2
+preparar no se llama
+@ lecons.4.exercices.1.explication
+mensaje es una variable local: desaparece al terminar la llamada. Habría que devolverla con return.
+@ lecons.5.titre
+Funciones y listas
+@ lecons.5.etapes.0.texte
+Una función puede recibir una lista, recorrerla y devolver un resultado.
+@ lecons.5.etapes.0.code
+def total(precios):
+    s = 0
+    for p in precios:
+        s += p
+    return s
+
+print(total([3, 8, 5]))
+@ lecons.5.etapes.1.texte
+También puede **construir y devolver** una lista nueva.
+@ lecons.5.etapes.1.code
+def positivos(numeros):
+    return [n for n in numeros if n > 0]
+
+print(positivos([3, -1, 0, 7, -5]))
+@ lecons.5.etapes.2.texte
+Y devolver **varios valores** a la vez: forman una tupla, que se desempaqueta en la llamada.
+@ lecons.5.etapes.2.code
+def mini_maxi(numeros):
+    return min(numeros), max(numeros)
+
+menor, mayor = mini_maxi([4, 9, 1, 7])
+print(menor, mayor)
+@ lecons.5.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.5.etapes.2.quiz.code
+def contar(l, x):
+    n = 0
+    for e in l:
+        if e == x:
+            n += 1
+    return n
+
+print(contar([1, 2, 1, 1], 1))
+@ lecons.5.etapes.2.quiz.explication
+Hay tres 1 en la lista.
+@ lecons.5.etapes.2.quiz.aide
+La función cuenta los elementos iguales a x.
+@ lecons.5.retenir
+Una función puede recibir una lista, construir otra y devolver varios valores.
+@ lecons.5.exercices.0.consigne
+Crea una función media(notas) que devuelva la media de una lista. Muestra media([12, 15, 18]).
+@ lecons.5.exercices.0.tests
+assert media([10, 20]) == 15, "media([10, 20]) debe devolver 15."
+@ lecons.5.exercices.0.indices.0
+La media es sum(notas) / len(notas).
+@ lecons.5.exercices.0.indices.1
+def media(notas):
+    return sum(notas) / len(notas)
+@ lecons.5.exercices.0.solution
+def media(notas):
+    return sum(notas) / len(notas)
+
+print(media([12, 15, 18]))
+@ lecons.5.exercices.1.consigne
+Crea una función largas(palabras, n) que devuelva la lista de las palabras de más de n letras. Muestra largas(["gato", "jirafa", "oso", "elefante"], 4).
+@ lecons.5.exercices.1.attendu
+['jirafa', 'elefante']
+@ lecons.5.exercices.1.tests
+assert largas(["ab", "abc"], 2) == ["abc"], "largas([\"ab\", \"abc\"], 2) debe devolver [\"abc\"]."
+@ lecons.5.exercices.1.indices.0
+Quédate con las palabras p tales que len(p) > n.
+@ lecons.5.exercices.1.indices.1
+return [p for p in palabras if len(p) > n]
+@ lecons.5.exercices.1.solution
+def largas(palabras, n):
+    return [p for p in palabras if len(p) > n]
+
+print(largas(["gato", "jirafa", "oso", "elefante"], 4))
+@ lecons.5.exercices.2.consigne
+Crea una función balance(notas) que devuelva dos valores: la nota más baja y la más alta. Muéstralas con la forma 7 18.
+@ lecons.5.exercices.2.depart
+notas = [12, 7, 18, 10]
+@ lecons.5.exercices.2.tests
+assert balance([5, 1, 9]) == (1, 9), "balance([5, 1, 9]) debe devolver (1, 9)."
+@ lecons.5.exercices.2.indices.0
+return min(notas), max(notas)
+@ lecons.5.exercices.2.indices.1
+baja, alta = balance(notas) y luego print(baja, alta).
+@ lecons.5.exercices.2.solution
+notas = [12, 7, 18, 10]
+
+def balance(notas):
+    return min(notas), max(notas)
+
+baja, alta = balance(notas)
+print(baja, alta)
+@ defis.0.consigne
+Corrige el error: el programa debe mostrar Hola.
+@ defis.0.depart
+def decir_hola():
+    print("Hola")
+
+decir_hola
+@ defis.0.attendu
+Hola
+@ defis.0.indices.0
+Para llamar a una función, hacen falta paréntesis.
+@ defis.0.indices.1
+Escribe decir_hola().
+@ defis.0.solution
+def decir_hola():
+    print("Hola")
+
+decir_hola()
+@ defis.1.question
+¿Qué mostrará este código?
+@ defis.1.choix.2
+Un error
+@ defis.1.explication
+a recibe 2 y b recibe 10, en ese orden: 2 - 10 = -8.
+@ defis.2.question
+¿Qué mostrará este código?
+@ defis.2.choix.2
+Un error
+@ defis.2.explication
+La función calcula x * 3 pero no lo devuelve: sin return, devuelve None.
+@ defis.3.consigne
+Corrige el error: es_mayor(20) debe devolver True y es_mayor(15) False.
+@ defis.3.depart
+def es_mayor(edad):
+    if edad >= 18:
+        return True
+    return True
+
+print(es_mayor(20))
+print(es_mayor(15))
+@ defis.3.indices.0
+Al último return se llega cuando la edad es menor que 18.
+@ defis.3.indices.1
+Debe devolver False.
+@ defis.3.solution
+def es_mayor(edad):
+    if edad >= 18:
+        return True
+    return False
+
+print(es_mayor(20))
+print(es_mayor(15))
+@ defis.4.question
+¿Qué mostrará este código?
+@ defis.5.consigne
+Corrige el error: sumar_todo debe devolver la suma de toda la lista, 10.
+@ defis.5.depart
+def sumar_todo(l):
+    s = 0
+    for x in l:
+        s += x
+        return s
+
+print(sumar_todo([1, 2, 3, 4]))
+@ defis.5.indices.0
+El return está dentro del bucle: la función se detiene en la primera vuelta.
+@ defis.5.indices.1
+Quita un nivel de desplazamiento al return.
+@ defis.5.solution
+def sumar_todo(l):
+    s = 0
+    for x in l:
+        s += x
+    return s
+
+print(sumar_todo([1, 2, 3, 4]))
+@ lecons.1.etapes.2.code
+def tabla(n):
+    for i in range(1, 4):
+        print(f"{n} x {i} = {n * i}")
+
+tabla(2)
+tabla(9)
+@ lecons.1.etapes.2.quiz.code
+def doble(x):
+    print(x * 2)
+
+doble(4)

@@ -1,0 +1,272 @@
+@ titre
+Final mini-project
+@ sujet
+a gradebook, from A to Z
+@ lecons.0.titre
+Gradebook: the average
+@ lecons.0.etapes.0.texte
+To finish, you're going to build a real little program, step by step: a **gradebook**. Each lesson adds a building block.
+
+Each pupil's grades are stored in a dictionary: the first name as the key, the list of grades as the value.
+@ lecons.0.etapes.0.code
+gradebook = {
+    "Lina": [14, 16, 12],
+    "Tom": [9, 11, 8],
+}
+print(gradebook["Lina"])
+@ lecons.0.etapes.1.texte
+First block: a function that works out the average of a list of grades, rounded to 1 decimal place.
+@ lecons.0.etapes.1.code
+def average(grades):
+    return round(sum(grades) / len(grades), 1)
+
+print(average([14, 16, 12]))
+@ lecons.0.etapes.1.quiz.question
+What does average([10, 15]) return?
+@ lecons.0.etapes.1.quiz.aide
+The sum divided by the number of grades.
+@ lecons.0.retenir
+A big program is just small, simple functions put together.
+@ lecons.0.exercices.0.consigne
+Write the function average(grades), then print each pupil's average in the form Lina: 14.0
+@ lecons.0.exercices.0.depart
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+@ lecons.0.exercices.0.attendu
+Lina: 14.0
+Tom: 9.3
+@ lecons.0.exercices.0.tests
+assert average([10, 15]) == 12.5, "average([10, 15]) must return 12.5."
+@ lecons.0.exercices.0.indices.0
+def average(grades): return round(sum(grades) / len(grades), 1)
+@ lecons.0.exercices.0.indices.1
+for name, grades in gradebook.items(): print(f"{name}: {average(grades)}")
+@ lecons.0.exercices.0.solution
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8]}
+
+def average(grades):
+    return round(sum(grades) / len(grades), 1)
+
+for name, grades in gradebook.items():
+    print(f"{name}: {average(grades)}")
+@ lecons.0.exercices.1.consigne
+Fill in the blank to add the grade 18 to Tom's grades.
+@ lecons.0.exercices.1.code
+gradebook = {"Tom": [9, 11]}
+gradebook["Tom"].___(18)
+print(gradebook)
+@ lecons.1.titre
+Gradebook: the rating
+@ lecons.1.etapes.0.texte
+Second block: a function that gives the **rating** based on the average. We reuse `if` / `elif` / `else`, in the right order.
+@ lecons.1.etapes.0.code
+def rating(avg):
+    if avg >= 16:
+        return "Excellent"
+    elif avg >= 14:
+        return "Very good"
+    elif avg >= 12:
+        return "Good"
+    elif avg >= 10:
+        return "Pass"
+    return "Fail"
+
+print(rating(14.5))
+print(rating(8))
+@ lecons.1.etapes.1.texte
+The two blocks fit together: the average is used to work out the rating.
+@ lecons.1.etapes.1.code
+def average(grades):
+    return round(sum(grades) / len(grades), 1)
+
+def rating(avg):
+    if avg >= 12:
+        return "Good or better"
+    return "Could do better"
+
+print(rating(average([13, 15])))
+@ lecons.1.etapes.1.quiz.question
+With this code, which rating does 16 get?
+@ lecons.1.etapes.1.quiz.code
+def rating(m):
+    if m >= 10:
+        return "Pass"
+    elif m >= 16:
+        return "Excellent"
+@ lecons.1.etapes.1.quiz.choix.0
+Excellent
+@ lecons.1.etapes.1.quiz.choix.1
+Pass
+@ lecons.1.etapes.1.quiz.choix.2
+None
+@ lecons.1.etapes.1.quiz.explication
+16 >= 10 is true first: the function returns Pass. You need to test the highest threshold first.
+@ lecons.1.etapes.1.quiz.aide
+Only the first true condition counts.
+@ lecons.1.retenir
+Always test the thresholds from highest to lowest.
+@ lecons.1.exercices.0.consigne
+Write rating(avg): 16 and above → Excellent, 12 and above → Good, 10 and above → Pass, otherwise → Fail. Print rating(17), rating(13) and rating(4).
+@ lecons.1.exercices.0.attendu
+Excellent
+Good
+Fail
+@ lecons.1.exercices.0.tests
+assert rating(10) == "Pass", "rating(10) must return Pass."
+assert rating(16) == "Excellent", "rating(16) must return Excellent."
+@ lecons.1.exercices.0.indices.0
+Start with if avg >= 16: return "Excellent".
+@ lecons.1.exercices.0.indices.1
+Then elif avg >= 12, elif avg >= 10, and a final return "Fail".
+@ lecons.1.exercices.0.solution
+def rating(avg):
+    if avg >= 16:
+        return "Excellent"
+    elif avg >= 12:
+        return "Good"
+    elif avg >= 10:
+        return "Pass"
+    return "Fail"
+
+print(rating(17))
+print(rating(13))
+print(rating(4))
+@ lecons.2.titre
+Gradebook: the report card
+@ lecons.2.etapes.0.texte
+Third block: a **report card** that puts it all together. For each pupil, we print the average and the rating, then the class average.
+@ lecons.2.etapes.0.code
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+
+def average(grades):
+    return round(sum(grades) / len(grades), 1)
+
+averages = []
+for name, grades in gradebook.items():
+    m = average(grades)
+    averages.append(m)
+    print(f"{name}: {m}")
+print("Class:", average(averages))
+@ lecons.2.etapes.1.texte
+You can also look for the **best pupil**: you keep the name whose average is the highest.
+@ lecons.2.etapes.1.code
+gradebook = {"Lina": [14, 16], "Tom": [9, 11], "Sam": [17, 18]}
+best = ""
+record = 0
+for name, grades in gradebook.items():
+    m = sum(grades) / len(grades)
+    if m > record:
+        record = m
+        best = name
+print("Best:", best)
+@ lecons.2.etapes.1.quiz.question
+Why does record start at 0?
+@ lecons.2.etapes.1.quiz.choix.0
+So that the first average is sure to beat it
+@ lecons.2.etapes.1.quiz.choix.1
+Because it's required
+@ lecons.2.etapes.1.quiz.choix.2
+To count the pupils
+@ lecons.2.etapes.1.quiz.explication
+Every average is at least 0: the first pupil becomes the best for now, then the next ones are compared.
+@ lecons.2.etapes.1.quiz.aide
+What happens on the first round of the loop?
+@ lecons.2.retenir
+You combine loops, dictionaries and functions to produce a complete result.
+@ lecons.2.exercices.0.consigne
+Print the name of the pupil with the best average.
+@ lecons.2.exercices.0.depart
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.0.indices.0
+Keep a record and a name, and compare each average.
+@ lecons.2.exercices.0.indices.1
+If sum(grades) / len(grades) > record, update record and best.
+@ lecons.2.exercices.0.solution
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+best = ""
+record = 0
+for name, grades in gradebook.items():
+    m = sum(grades) / len(grades)
+    if m > record:
+        record = m
+        best = name
+print(best)
+@ lecons.2.exercices.1.consigne
+Print the pupils who have an average of at least 10, one per line.
+@ lecons.2.exercices.1.depart
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+@ lecons.2.exercices.1.indices.0
+Go through gradebook.items().
+@ lecons.2.exercices.1.indices.1
+if sum(grades) / len(grades) >= 10: print(name)
+@ lecons.2.exercices.1.solution
+gradebook = {"Lina": [14, 16, 12], "Tom": [9, 11, 8], "Sam": [17, 18, 15]}
+for name, grades in gradebook.items():
+    if sum(grades) / len(grades) >= 10:
+        print(name)
+@ lecons.3.titre
+Gradebook: saving
+@ lecons.3.etapes.0.texte
+Last block: **save** the gradebook to a file so you can find it later. One line per pupil: the first name, then the grades, separated by semicolons.
+@ lecons.3.etapes.0.code
+gradebook = {"Lina": [14, 16], "Tom": [9, 11]}
+with open("gradebook.txt", "w") as f:
+    for name, grades in gradebook.items():
+        pieces = [name] + [str(n) for n in grades]
+        f.write(";".join(pieces) + "\n")
+
+with open("gradebook.txt", "r") as f:
+    print(f.read())
+@ lecons.3.etapes.1.texte
+And to **reload** it: read each line, cut it up with `split`, and convert the grades back into numbers.
+@ lecons.3.etapes.1.code
+with open("gradebook.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11\n")
+
+gradebook = {}
+with open("gradebook.txt", "r") as f:
+    for line in f:
+        pieces = line.strip().split(";")
+        gradebook[pieces[0]] = [int(n) for n in pieces[1:]]
+print(gradebook)
+@ lecons.3.etapes.1.quiz.question
+Why int(n) when reloading?
+@ lecons.3.etapes.1.quiz.choix.0
+Because a file only contains text
+@ lecons.3.etapes.1.quiz.choix.1
+To round the grades
+@ lecons.3.etapes.1.quiz.choix.2
+To sort the grades
+@ lecons.3.etapes.1.quiz.explication
+Everything you read from a file is text: "14" has to become the number 14 again to do calculations.
+@ lecons.3.etapes.1.quiz.aide
+What is the type of what you get when reading a file?
+@ lecons.3.retenir
+Writing: turn it into text. Reading back: cut it up with split and convert back with int.
+@ lecons.3.exercices.0.consigne
+The file gradebook.txt already exists. Reload it into a dictionary gradebook, then print Tom's average.
+@ lecons.3.exercices.0.depart
+with open("gradebook.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+gradebook = {}
+@ lecons.3.exercices.0.tests
+assert gradebook == {"Lina": [14, 16], "Tom": [9, 11, 13]}, "gradebook must contain all the grades, as numbers."
+@ lecons.3.exercices.0.indices.0
+For each line: pieces = line.strip().split(";").
+@ lecons.3.exercices.0.indices.1
+gradebook[pieces[0]] = [int(n) for n in pieces[1:]], then the average of gradebook["Tom"].
+@ lecons.3.exercices.0.solution
+with open("gradebook.txt", "w") as f:
+    f.write("Lina;14;16\nTom;9;11;13\n")
+
+gradebook = {}
+with open("gradebook.txt", "r") as f:
+    for line in f:
+        pieces = line.strip().split(";")
+        gradebook[pieces[0]] = [int(n) for n in pieces[1:]]
+grades = gradebook["Tom"]
+print(sum(grades) / len(grades))
+@ defis.0.question
+What will this code print?
+@ defis.0.explication
+split gives three texts, and [1:] keeps everything except the first. They're still texts.

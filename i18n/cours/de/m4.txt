@@ -1,0 +1,427 @@
+@ titre
+Schleifen
+@ sujet
+for, range, Zähler, while, break
+@ lecons.0.titre
+Wiederholen mit for
+@ lecons.0.etapes.0.texte
+Um eine Aktion zu wiederholen, benutzt man eine **Schleife**. `for i in range(3):` wiederholt die eingerückten Zeilen **3-mal**.
+@ lecons.0.etapes.0.code
+for i in range(3):
+    print("Hallo!")
+@ lecons.0.etapes.1.texte
+In jeder Runde bekommt die Variable `i` einen neuen Wert: 0, dann 1, dann 2. `range(3)` zählt **ab 0** und **hört vor 3 auf**.
+@ lecons.0.etapes.1.code
+for i in range(3):
+    print("Runde Nummer", i)
+@ lecons.0.etapes.2.texte
+Wie bei `if` endet die `for`-Zeile mit einem Doppelpunkt, und was wiederholt wird, ist eingerückt. Was nicht eingerückt ist, läuft nur einmal, nach der Schleife.
+@ lecons.0.etapes.2.code
+for i in range(2):
+    print("in der Schleife")
+print("nach der Schleife")
+@ lecons.0.etapes.2.astuce
+Der Name i ist eine Gewohnheit, aber du kannst einen anderen Namen wählen: for runde in range(3):
+@ lecons.0.etapes.3.texte
+Prüfe.
+@ lecons.0.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.0.etapes.3.quiz.choix.0
+1 2 3 4 (eins pro Zeile)
+@ lecons.0.etapes.3.quiz.choix.1
+0 1 2 3 (eins pro Zeile)
+@ lecons.0.etapes.3.quiz.choix.2
+0 1 2 3 4 (eins pro Zeile)
+@ lecons.0.etapes.3.quiz.explication
+range(4) ergibt 0, 1, 2, 3: Es beginnt bei 0 und hört vor 4 auf.
+@ lecons.0.etapes.3.quiz.aide
+range beginnt bei 0 und hört kurz vor der angegebenen Zahl auf.
+@ lecons.0.retenir
+`for i in range(n):` wiederholt n-mal, wobei i 0, 1, …, n - 1 ist.
+@ lecons.0.exercices.0.consigne
+Zeige mit einer for-Schleife 5-mal die Zeile Ich programmiere in Python an.
+@ lecons.0.exercices.0.attendu
+Ich programmiere in Python
+Ich programmiere in Python
+Ich programmiere in Python
+Ich programmiere in Python
+Ich programmiere in Python
+@ lecons.0.exercices.0.indices.0
+for i in range(5): und dann, eingerückt, das print.
+@ lecons.0.exercices.0.indices.1
+for i in range(5):
+    print("Ich programmiere in Python")
+@ lecons.0.exercices.0.solution
+for i in range(5):
+    print("Ich programmiere in Python")
+@ lecons.0.exercices.1.consigne
+Ergänze, damit die Zahlen von 0 bis 4 angezeigt werden.
+@ lecons.0.exercices.2.consigne
+Bring die Zeilen in die richtige Reihenfolge: Zeige Start an, dann dreimal Tick, dann Ende.
+@ lecons.0.exercices.2.lignes.0
+print("Start")
+@ lecons.0.exercices.2.lignes.2
+    print("Tick")
+@ lecons.0.exercices.2.lignes.3
+print("Ende")
+@ lecons.0.exercices.3.question
+Wie oft wird Hallo angezeigt?
+@ lecons.0.exercices.3.code
+for i in range(10):
+    print("Hallo")
+@ lecons.0.exercices.3.explication
+range(10) ergibt 10 Werte (von 0 bis 9): Die Schleife macht 10 Runden.
+@ lecons.1.titre
+Wählen, wo gezählt wird
+@ lecons.1.etapes.0.texte
+`range(start, ende)` beginnt bei `start` (einschließlich) und hört vor `ende` auf.
+@ lecons.1.etapes.1.texte
+`range(start, ende, schritt)` geht in jeder Runde um `schritt` weiter.
+@ lecons.1.etapes.2.texte
+Mit einem **negativen** Schritt zählt man rückwärts.
+@ lecons.1.etapes.2.code
+for n in range(3, 0, -1):
+    print(n)
+print("Abflug!")
+@ lecons.1.etapes.2.quiz.question
+Welche Zahlen ergibt range(2, 10, 3)?
+@ lecons.1.etapes.2.quiz.explication
+Man startet bei 2 und addiert 3, solange man unter 10 bleibt: 2, 5, 8.
+@ lecons.1.etapes.2.quiz.aide
+Starte bei 2 und addiere jedes Mal 3, ohne 10 zu erreichen.
+@ lecons.1.retenir
+`range(a, b)` geht von a bis b - 1. `range(a, b, schritt)` geht in Schritten von schritt.
+@ lecons.1.exercices.0.consigne
+Zeige die Zahlen von 1 bis 10 an, eine pro Zeile.
+@ lecons.1.exercices.0.indices.0
+range(1, 11) geht von 1 bis 10.
+@ lecons.1.exercices.1.consigne
+Ergänze, damit die geraden Zahlen von 2 bis 10 angezeigt werden: 2, 4, 6, 8, 10.
+@ lecons.1.exercices.2.consigne
+Zeige einen Countdown von 5 bis 1 an, dann Los!
+@ lecons.1.exercices.2.attendu
+5
+4
+3
+2
+1
+Los!
+@ lecons.1.exercices.2.indices.0
+Mit einem Schritt von -1: range(5, 0, -1).
+@ lecons.1.exercices.2.indices.1
+Das print("Los!") kommt nach der Schleife, nicht eingerückt.
+@ lecons.1.exercices.2.solution
+for n in range(5, 0, -1):
+    print(n)
+print("Los!")
+@ lecons.2.titre
+Den Schleifenzähler benutzen
+@ lecons.2.etapes.0.texte
+Die Schleifenvariable kann in einer Rechnung benutzt werden. Zum Beispiel, um eine Malreihe anzuzeigen.
+@ lecons.2.etapes.1.texte
+Man kann ein `if` **in** eine Schleife setzen: Es ist dann zweimal eingerückt.
+@ lecons.2.etapes.1.code
+for n in range(1, 7):
+    if n % 2 == 0:
+        print(n, "ist gerade")
+@ lecons.2.etapes.2.texte
+Und man kann mit wiederholtem Text zeichnen.
+@ lecons.2.etapes.2.quiz.question
+Wie viele Zeilen zeigt dieser Code an?
+@ lecons.2.etapes.2.quiz.explication
+Von 1 bis 9 sind nur 3, 6 und 9 durch 3 teilbar.
+@ lecons.2.etapes.2.quiz.aide
+Das print passiert nur, wenn n % 3 gleich 0 ist.
+@ lecons.2.retenir
+In der Schleife ändert sich die Variable in jeder Runde: Du kannst sie in Rechnungen und Bedingungen benutzen.
+@ lecons.2.exercices.0.consigne
+Zeige die 7er-Reihe an, von 7 x 1 = 7 bis 7 x 10 = 70.
+@ lecons.2.exercices.1.consigne
+Zeige die Vielfachen von 5 zwischen 1 und 30 an, mit einem if und %.
+@ lecons.2.exercices.1.indices.0
+Gehe range(1, 31) durch und prüfe n % 5 == 0.
+@ lecons.2.exercices.2.consigne
+Ergänze, damit ein Dreieck aus 4 Zeilen gezeichnet wird: #, ##, ###, ####.
+@ lecons.3.titre
+Einen Text durchlaufen
+@ lecons.3.etapes.0.texte
+Eine `for`-Schleife kann einen Text **Buchstabe für Buchstabe** durchlaufen: In jeder Runde enthält die Variable das nächste Zeichen.
+@ lecons.3.etapes.0.code
+for buchstabe in "Tuply":
+    print(buchstabe)
+@ lecons.3.etapes.1.texte
+Zusammen mit einem `if` kann man die Buchstaben sortieren.
+@ lecons.3.etapes.1.code
+for c in "Python 3":
+    if c in "aeiouy":
+        print(c, "ist ein Vokal")
+@ lecons.3.etapes.1.quiz.question
+Wie viele Runden macht diese Schleife?
+@ lecons.3.etapes.1.quiz.code
+for c in "Hi, du!":
+    print(c)
+@ lecons.3.etapes.1.quiz.explication
+H, i, Komma, Leerzeichen, d, u und !: 7 Zeichen, also 7 Runden.
+@ lecons.3.etapes.1.quiz.aide
+Leerzeichen und Satzzeichen sind auch Zeichen.
+@ lecons.3.retenir
+`for buchstabe in text:` macht eine Runde pro Zeichen des Textes.
+@ lecons.3.exercices.0.consigne
+Zeige jeden Buchstaben des Wortes großgeschrieben an, einen pro Zeile, mit einer Schleife.
+@ lecons.3.exercices.0.depart
+wort = "code"
+@ lecons.3.exercices.0.indices.0
+for buchstabe in wort:
+@ lecons.3.exercices.0.indices.1
+In der Schleife: print(buchstabe.upper())
+@ lecons.3.exercices.0.solution
+wort = "code"
+for buchstabe in wort:
+    print(buchstabe.upper())
+@ lecons.3.exercices.1.consigne
+Ergänze, damit nur die Ziffern des Textes angezeigt werden.
+@ lecons.4.titre
+Addieren und zählen
+@ lecons.4.etapes.0.texte
+Um in einer Schleife Zahlen zu addieren, legt man **vor** der Schleife eine Variable mit 0 an und addiert in jeder Runde eine Zahl dazu.
+@ lecons.4.etapes.0.code
+summe = 0
+for n in range(1, 5):
+    summe += n
+print(summe)
+@ lecons.4.etapes.1.texte
+Verfolgen wir sie Runde für Runde: summe ist 0, dann 0 + 1 = 1, dann 1 + 2 = 3, dann 3 + 3 = 6, dann 6 + 4 = 10.
+
+Das `print` steht **nach** der Schleife, nicht eingerückt: Nur das Endergebnis wird angezeigt.
+@ lecons.4.etapes.1.code
+summe = 0
+for n in range(1, 5):
+    summe += n
+    print("nach Runde", n, ": summe =", summe)
+@ lecons.4.etapes.2.texte
+Dieselbe Idee zum **Zählen**: Man addiert 1 zu einem Zähler, jedes Mal wenn etwas passiert.
+@ lecons.4.etapes.2.code
+anzahl_e = 0
+for c in "sieben grüne Bäume":
+    if c == "e":
+        anzahl_e += 1
+print(anzahl_e)
+@ lecons.4.etapes.2.astuce
+Wenn du summe = 0 in die Schleife schreibst, wird sie in jeder Runde auf null gesetzt: Sie muss vorher erstellt werden.
+@ lecons.4.etapes.3.texte
+Prüfe.
+@ lecons.4.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.4.etapes.3.quiz.explication
+Drei Runden, und in jeder Runde kommt 10 dazu: 30.
+@ lecons.4.etapes.3.quiz.aide
+Zähle, wie oft 10 addiert wird.
+@ lecons.4.retenir
+Eine Variable, die vor der Schleife erstellt wird (summe = 0), kann Runde für Runde ein Ergebnis sammeln.
+@ lecons.4.exercices.0.consigne
+Berechne mit einer Schleife die Summe der Zahlen von 1 bis 100 und zeige sie dann an.
+@ lecons.4.exercices.0.indices.0
+Erstelle summe = 0 vor der Schleife, dann for n in range(1, 101):
+@ lecons.4.exercices.0.indices.1
+In der Schleife summe += n, dann print(summe) nach der Schleife.
+@ lecons.4.exercices.0.solution
+summe = 0
+for n in range(1, 101):
+    summe += n
+print(summe)
+@ lecons.4.exercices.1.consigne
+Bring die Zeilen in die richtige Reihenfolge, um die a im Wort zu zählen und dann das Ergebnis (3) anzuzeigen.
+@ lecons.4.exercices.1.lignes.0
+anzahl = 0
+@ lecons.4.exercices.1.lignes.1
+for c in "ananas":
+@ lecons.4.exercices.1.lignes.3
+        anzahl += 1
+@ lecons.4.exercices.1.lignes.4
+print(anzahl)
+@ lecons.4.exercices.2.consigne
+Behebe den Fehler: Wir wollen die Summe 2 + 4 + 6 + 8 = 20, nur einmal angezeigt.
+@ lecons.4.exercices.2.depart
+for n in range(2, 9, 2):
+    summe = 0
+    summe += n
+print(summe)
+@ lecons.4.exercices.2.indices.0
+summe wird in jeder Runde auf 0 zurückgesetzt.
+@ lecons.4.exercices.2.indices.1
+Hol summe = 0 aus der Schleife: Setze es vor das for, nicht eingerückt.
+@ lecons.4.exercices.2.solution
+summe = 0
+for n in range(2, 9, 2):
+    summe += n
+print(summe)
+@ lecons.5.titre
+Wiederholen mit while
+@ lecons.5.etapes.0.texte
+`while` („solange") wiederholt, **solange eine Bedingung wahr ist**. Man benutzt es, wenn man nicht im Voraus weiß, wie viele Runden nötig sind.
+@ lecons.5.etapes.1.texte
+Achtung: Die Bedingung muss irgendwann falsch werden. Sonst hört die Schleife nie auf (man spricht von einer **Endlosschleife**).
+
+Hier wird `geld` in jeder Runde weniger: Die Schleife hört irgendwann auf.
+@ lecons.5.etapes.1.code
+geld = 20
+monate = 0
+while geld > 0:
+    geld -= 6
+    monate += 1
+print("Kein Geld mehr nach", monate, "Monaten")
+@ lecons.5.etapes.2.texte
+Ein `for` mit `range` kann man immer auch mit `while` schreiben, aber `for` ist einfacher, wenn man die Anzahl der Runden kennt.
+@ lecons.5.etapes.2.quiz.question
+Was passiert mit diesem Code?
+@ lecons.5.etapes.2.quiz.choix.0
+Er zeigt 5 4 3 2 1 an
+@ lecons.5.etapes.2.quiz.choix.1
+Er hört nie auf
+@ lecons.5.etapes.2.quiz.choix.2
+Er zeigt nichts an
+@ lecons.5.etapes.2.quiz.explication
+x ändert sich nie: x > 0 bleibt für immer wahr. In der Schleife fehlt x -= 1.
+@ lecons.5.etapes.2.quiz.aide
+Ändert sich x in der Schleife?
+@ lecons.5.retenir
+`while bedingung:` wiederholt, solange die Bedingung wahr ist. Prüfe, dass sie irgendwann falsch wird.
+@ lecons.5.exercices.0.consigne
+Eine Population von 100 Kaninchen verdoppelt sich jeden Monat. Zähle mit while, wie viele Monate es dauert, bis es mehr als 1000 Kaninchen sind, und zeige diese Zahl an.
+@ lecons.5.exercices.0.depart
+kaninchen = 100
+monate = 0
+@ lecons.5.exercices.0.indices.0
+while kaninchen <= 1000: und dann in der Schleife kaninchen *= 2 und monate += 1.
+@ lecons.5.exercices.0.indices.1
+Zeige monate nach der Schleife an.
+@ lecons.5.exercices.0.solution
+kaninchen = 100
+monate = 0
+while kaninchen <= 1000:
+    kaninchen *= 2
+    monate += 1
+print(monate)
+@ lecons.5.exercices.1.consigne
+Behebe die Endlosschleife: Das Programm soll 3, 2, 1 anzeigen.
+@ lecons.5.exercices.1.indices.0
+n wird nie kleiner.
+@ lecons.5.exercices.1.indices.1
+Füge n -= 1 in die Schleife ein, nach dem print.
+@ lecons.5.exercices.2.consigne
+Ergänze, damit die Zweierpotenzen unter 50 angezeigt werden: 1, 2, 4, 8, 16, 32.
+@ lecons.6.titre
+Aussteigen oder eine Runde überspringen
+@ lecons.6.etapes.0.texte
+`break` **beendet** die Schleife sofort, auch wenn sie noch nicht fertig ist.
+@ lecons.6.etapes.0.code
+for n in range(1, 100):
+    if n * n > 30:
+        break
+    print(n)
+print("Fertig")
+@ lecons.6.etapes.1.texte
+`continue` **überspringt** den Rest der aktuellen Runde und geht direkt zur nächsten.
+@ lecons.6.etapes.2.texte
+`break` ist sehr nützlich zum Suchen: Man hört auf, sobald man es gefunden hat.
+@ lecons.6.etapes.2.code
+for c in "suche das x in diesem Text":
+    if c == "x":
+        print("Gefunden!")
+        break
+@ lecons.6.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.6.etapes.2.quiz.explication
+In der Runde, in der i gleich 2 ist, beendet break alles vor dem print: Nur 0 und 1 werden angezeigt.
+@ lecons.6.etapes.2.quiz.aide
+break beendet die ganze Schleife, nicht nur die Runde.
+@ lecons.6.retenir
+`break` beendet die Schleife. `continue` geht zur nächsten Runde.
+@ lecons.6.exercices.0.consigne
+Zeige die Zahlen von 1 bis 20 an, aber hör (mit break) auf, sobald du auf ein Vielfaches von 7 triffst. Die 7 darf nicht angezeigt werden.
+@ lecons.6.exercices.0.indices.0
+Prüfe in der Schleife if n % 7 == 0: und dann break.
+@ lecons.6.exercices.0.indices.1
+Das print muss nach dem if kommen, damit die 7 nicht angezeigt wird.
+@ lecons.6.exercices.1.consigne
+Zeige die Zahlen von 1 bis 10 an, außer den Vielfachen von 3, mit continue.
+@ lecons.6.exercices.1.indices.0
+if n % 3 == 0: und dann continue.
+@ lecons.6.exercices.1.indices.1
+Das print kommt danach, in der Schleife.
+@ lecons.6.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.6.exercices.2.explication
+Bei b überspringt continue das print. a und c werden angezeigt.
+@ defis.0.question
+Wie viele Zeilen zeigt dieser Code an?
+@ defis.0.explication
+Beide print stehen in der Schleife: 2 Zeilen pro Runde, 3 Runden, 6 Zeilen.
+@ defis.1.consigne
+Behebe den Fehler: Wir wollen 3-mal Hurra! anzeigen und dann nur einmal Ende.
+@ defis.1.depart
+for i in range(3):
+    print("Hurra!")
+    print("Ende")
+@ defis.1.attendu
+Hurra!
+Hurra!
+Hurra!
+Ende
+@ defis.1.indices.0
+print("Ende") ist eingerückt: Es gehört zur Schleife.
+@ defis.1.indices.1
+Entferne die Einrückung von print("Ende").
+@ defis.1.solution
+for i in range(3):
+    print("Hurra!")
+print("Ende")
+@ defis.2.question
+Welche Zahl wird als letzte angezeigt?
+@ defis.2.explication
+10, 7, 4, 1: Die nächste wäre -2, und die liegt jenseits von 0.
+@ defis.3.consigne
+Behebe den Fehler: Wir wollen 1 x 4 = 4 bis 5 x 4 = 20.
+@ defis.3.indices.0
+range(5) beginnt bei 0 und hört bei 4 auf.
+@ defis.3.indices.1
+Benutze range(1, 6).
+@ defis.4.question
+Was zeigt dieser Code an?
+@ defis.4.explication
+Es gibt 5 Zeichen: a, Leerzeichen, b, Leerzeichen, c.
+@ defis.5.question
+Was zeigt dieser Code an?
+@ defis.5.code
+summe = 0
+for i in range(1, 4):
+    summe += i * i
+print(summe)
+@ defis.6.consigne
+Behebe den Fehler: Das Programm soll nur die Endsumme anzeigen, 15.
+@ defis.6.depart
+summe = 0
+for n in range(1, 6):
+    summe += n
+    print(summe)
+@ defis.6.indices.0
+Das print steht in der Schleife: Es wird in jeder Runde angezeigt.
+@ defis.6.indices.1
+Entferne die Einrückung des print.
+@ defis.6.solution
+summe = 0
+for n in range(1, 6):
+    summe += n
+print(summe)
+@ defis.7.question
+Was zeigt dieser Code an?
+@ defis.7.explication
+10 → 6 → 2. 2 ist nicht mehr größer als 3: Die Schleife hört auf.
+@ defis.8.question
+Was zeigt dieser Code an?
+@ defis.8.choix.0
+P, y, t (ein Buchstabe pro Zeile)
+@ defis.8.choix.2
+Alle Buchstaben von Python
+@ defis.8.explication
+P, y, t werden angezeigt, dann hört die Schleife bei h auf, bevor es angezeigt wird.

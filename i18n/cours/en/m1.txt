@@ -1,0 +1,512 @@
+@ titre
+First steps
+@ sujet
+print, errors, maths, variables
+@ lecons.0.titre
+Say hello
+@ lecons.0.etapes.0.texte
+A **program** is a list of instructions that the computer follows in order, from top to bottom.
+
+Your first instruction: `print`. It displays something on the screen.
+@ lecons.0.etapes.0.code
+print("Hello!")
+@ lecons.0.etapes.1.texte
+What you want to display goes **inside parentheses**, right after `print`.
+
+Text also goes **inside quotes**. The quotes tell Python: "this is text, copy it exactly as it is".
+@ lecons.0.etapes.1.code
+print("I'm learning Python")
+@ lecons.0.etapes.1.astuce
+Text in quotes is called a string. You can put spaces, accents, digits… inside it.
+@ lecons.0.etapes.2.texte
+Each `print` displays **a new line**. Python reads your program line by line, in order.
+@ lecons.0.etapes.2.code
+print("First line")
+print("Second line")
+print("Third line")
+@ lecons.0.etapes.3.texte
+Your turn to check you've understood the quotes.
+@ lecons.0.etapes.3.quiz.question
+What will this code display?
+@ lecons.0.etapes.3.quiz.choix.2
+An error
+@ lecons.0.etapes.3.quiz.explication
+Inside quotes, it's text: Python copies it as it is, without calculating.
+@ lecons.0.etapes.3.quiz.aide
+Look carefully at the quotes around 2 + 2.
+@ lecons.0.retenir
+`print("…")` displays the text in quotes, then moves to a new line.
+@ lecons.0.exercices.0.consigne
+Complete the code to display I'm learning Python.
+@ lecons.0.exercices.0.code
+___("I'm learning Python")
+@ lecons.0.exercices.0.attendu
+I'm learning Python
+@ lecons.0.exercices.0.indices.0
+Which instruction displays text on the screen?
+@ lecons.0.exercices.1.consigne
+Display exactly: Hello Tuply
+@ lecons.0.exercices.1.depart
+# Write your code here
+
+@ lecons.0.exercices.1.attendu
+Hello Tuply
+@ lecons.0.exercices.1.indices.0
+Use print, with the text inside the parentheses.
+@ lecons.0.exercices.1.indices.1
+Don't forget the quotes around the text: print("…").
+@ lecons.0.exercices.1.solution
+print("Hello Tuply")
+@ lecons.0.exercices.2.consigne
+Put the lines in order to display One, then Two, then Three.
+@ lecons.0.exercices.2.lignes.0
+print("One")
+@ lecons.0.exercices.2.lignes.1
+print("Two")
+@ lecons.0.exercices.2.lignes.2
+print("Three")
+@ lecons.0.exercices.2.indices.0
+Python runs the lines from top to bottom.
+@ lecons.0.exercices.3.consigne
+Display two lines: Hi on the first, See you soon on the second.
+@ lecons.0.exercices.3.attendu
+Hi
+See you soon
+@ lecons.0.exercices.3.indices.0
+You need two prints, one per line.
+@ lecons.0.exercices.3.indices.1
+print("Hi") then, below it, print("See you soon").
+@ lecons.0.exercices.3.solution
+print("Hi")
+print("See you soon")
+@ lecons.1.titre
+Errors: don't panic
+@ lecons.1.etapes.0.texte
+Everyone makes mistakes when programming, even the pros. When Python doesn't understand a line, it stops and shows an **error message**.
+
+Here, `Print` has a capital letter: Python doesn't know that name.
+@ lecons.1.etapes.0.code
+Print("Hi")
+@ lecons.1.etapes.1.texte
+The message starts with the **error type**:
+• `NameError`: an unknown name (often a typo, or forgotten quotes).
+• `SyntaxError`: the sentence is badly built (a missing parenthesis or quote).
+@ lecons.1.etapes.1.code
+print("Hi)
+@ lecons.1.etapes.2.texte
+A **comment** starts with `#`. Python ignores it completely: it's for leaving notes for humans.
+@ lecons.1.etapes.2.code
+# This program says hello
+print("Hello")  # you can also put one at the end of a line
+@ lecons.1.etapes.3.texte
+Quick check.
+@ lecons.1.etapes.3.quiz.question
+Which line is correct?
+@ lecons.1.etapes.3.quiz.choix.0
+print(Hello)
+@ lecons.1.etapes.3.quiz.choix.1
+print("Hello")
+@ lecons.1.etapes.3.quiz.choix.2
+Print("Hello")
+@ lecons.1.etapes.3.quiz.explication
+print in lowercase, and the text in quotes.
+@ lecons.1.etapes.3.quiz.aide
+You need print in lowercase AND quotes around the text.
+@ lecons.1.retenir
+an error is no big deal: read its type, look at the line it points to, and fix it.
+@ lecons.1.exercices.0.consigne
+Fix the bug: this code should display Hello.
+@ lecons.1.exercices.0.depart
+print("Hello)
+@ lecons.1.exercices.0.attendu
+Hello
+@ lecons.1.exercices.0.indices.0
+Run the code: Python talks about a string that isn't finished.
+@ lecons.1.exercices.0.indices.1
+The closing quote is missing: print("Hello").
+@ lecons.1.exercices.0.solution
+print("Hello")
+@ lecons.1.exercices.1.consigne
+Fix the bug: this code should display Tuply.
+@ lecons.1.exercices.1.indices.0
+Python tells upper case and lower case apart.
+@ lecons.1.exercices.1.indices.1
+Write print with a lowercase p.
+@ lecons.1.exercices.2.question
+What will this code display?
+@ lecons.1.exercices.2.choix.0
+A then B
+@ lecons.1.exercices.2.choix.2
+An error
+@ lecons.1.exercices.2.explication
+The first line starts with #: it's a comment, Python ignores it.
+@ lecons.2.titre
+Maths with Python
+@ lecons.2.etapes.0.texte
+Python can do maths. A number is written **without quotes**, and `print` displays the result of the calculation.
+@ lecons.2.etapes.1.texte
+Multiplication is written `*` and division `/`.
+
+A division always gives a **decimal number** (Python uses a dot as the decimal point).
+@ lecons.2.etapes.2.texte
+Like in maths, `*` and `/` come before `+` and `-`. **Parentheses** change the order.
+@ lecons.2.etapes.3.texte
+Watch out for the difference between text and numbers.
+@ lecons.2.etapes.3.quiz.question
+What will this code display?
+@ lecons.2.etapes.3.quiz.explication
+2 × 3 = 6 first, then 10 - 6 = 4.
+@ lecons.2.etapes.3.quiz.aide
+Multiplication is calculated before subtraction.
+@ lecons.2.retenir
+`+ - * /` to calculate. A number is written without quotes. `/` gives a decimal number.
+@ lecons.2.exercices.0.consigne
+Display the result of 12 × 8, letting Python do the maths.
+@ lecons.2.exercices.0.indices.0
+Multiplication is written *.
+@ lecons.2.exercices.0.indices.1
+print(12 * 8) — without quotes, otherwise Python copies the text.
+@ lecons.2.exercices.1.consigne
+Complete to display 20: add 3 and 2, then multiply by 4.
+@ lecons.2.exercices.1.indices.0
+The addition must be calculated first.
+@ lecons.2.exercices.1.indices.1
+Parentheses come before everything else.
+@ lecons.2.exercices.2.question
+What will this code display?
+@ lecons.2.exercices.2.choix.2
+An error
+@ lecons.2.exercices.2.explication
+A division with / always gives a decimal number, even when it divides exactly.
+@ lecons.2.exercices.3.consigne
+A cinema ticket costs 9 €. Display the price for 4 tickets, plus 5 € of popcorn.
+@ lecons.2.exercices.3.indices.0
+The price of the tickets is 9 * 4.
+@ lecons.3.titre
+Quotient, remainder and power
+@ lecons.3.etapes.0.texte
+`//` does **whole-number division**: it keeps only the whole part of the result.
+
+With 17 sweets for 5 children, each one gets 3.
+@ lecons.3.etapes.1.texte
+`%` gives the **remainder** of the division. With 17 sweets for 5 children, 2 are left over.
+@ lecons.3.etapes.1.astuce
+A number is even when the remainder of dividing it by 2 is 0: 10 % 2 gives 0.
+@ lecons.3.etapes.2.texte
+`**` calculates a **power**: `2 ** 3` is 2 × 2 × 2.
+@ lecons.3.etapes.3.texte
+A real example: converting 135 minutes into hours and minutes.
+@ lecons.3.etapes.3.quiz.question
+What does 20 % 6 give?
+@ lecons.3.etapes.3.quiz.explication
+20 = 3 × 6 + 2: the remainder is 2.
+@ lecons.3.etapes.3.quiz.aide
+% gives the remainder: how many are left when you make groups of 6 out of 20?
+@ lecons.3.retenir
+`//` gives the whole quotient, `%` the remainder, `**` the power.
+@ lecons.3.exercices.0.consigne
+A trip takes 200 minutes. Display the number of whole hours, then the number of minutes left over (two lines).
+@ lecons.3.exercices.0.indices.0
+An hour is 60 minutes: use // then %.
+@ lecons.3.exercices.0.indices.1
+print(200 // 60) then print(200 % 60)
+@ lecons.3.exercices.1.consigne
+Complete to display 1000 (10 to the power of 3).
+@ lecons.3.exercices.2.question
+How can you tell if 47 is even?
+@ lecons.3.exercices.2.choix.0
+Check if 47 // 2 equals 0
+@ lecons.3.exercices.2.choix.1
+Check if 47 % 2 equals 0
+@ lecons.3.exercices.2.choix.2
+Check if 47 / 2 equals 0
+@ lecons.3.exercices.2.explication
+A number is even if the remainder of dividing it by 2 is 0. Here 47 % 2 equals 1: 47 is odd.
+@ lecons.4.titre
+Variables
+@ lecons.4.etapes.0.texte
+A **variable** is a box with a label: you store a value in it to use it again later.
+
+You create it with `=`: the name on the left, the value on the right.
+@ lecons.4.etapes.1.texte
+To display what's **inside** a variable, you write its name **without quotes**. With quotes, Python would just display the word.
+@ lecons.4.etapes.1.code
+name = "Lina"
+print(name)
+print("name")
+@ lecons.4.etapes.2.texte
+A variable can be used in a calculation. Python replaces its name with its value.
+@ lecons.4.etapes.2.code
+price = 4
+quantity = 3
+print(price * quantity)
+@ lecons.4.etapes.3.texte
+You can **change** a variable's value: the new value replaces the old one.
+@ lecons.4.etapes.3.astuce
+A variable name has no spaces or accents, and doesn't start with a digit: total_price, nb2… Python tells Price and price apart.
+@ lecons.4.etapes.4.texte
+Let's check.
+@ lecons.4.etapes.4.quiz.question
+What will this code display?
+@ lecons.4.etapes.4.quiz.explication
+The second line replaces 5 with 8 in the box x.
+@ lecons.4.etapes.4.quiz.aide
+A variable only keeps one value: the last one stored.
+@ lecons.4.retenir
+`name = value` stores a value in a variable. Its name, without quotes, gives its value.
+@ lecons.4.exercices.0.consigne
+Create a variable city that contains Lyon, then display it.
+@ lecons.4.exercices.0.tests
+assert city == "Lyon", "The variable city must contain \"Lyon\"."
+@ lecons.4.exercices.0.indices.0
+city = "Lyon" creates the variable.
+@ lecons.4.exercices.0.indices.1
+Then print(city), without quotes around city.
+@ lecons.4.exercices.0.solution
+city = "Lyon"
+print(city)
+@ lecons.4.exercices.1.consigne
+A rectangle is 7 wide and 4 high. Store these values in width and height, then display the area (width × height).
+@ lecons.4.exercices.1.tests
+assert width == 7 and height == 4, "You need width = 7 and height = 4."
+@ lecons.4.exercices.1.exige.0
+width * height
+@ lecons.4.exercices.1.indices.0
+Create width = 7 and height = 4.
+@ lecons.4.exercices.1.indices.1
+Display print(width * height).
+@ lecons.4.exercices.1.solution
+width = 7
+height = 4
+print(width * height)
+@ lecons.4.exercices.2.question
+What will this code display?
+@ lecons.4.exercices.2.choix.2
+An error
+@ lecons.4.exercices.2.explication
+b gets the value of a at the moment you write b = a, which is 3. Changing a afterwards doesn't change b.
+@ lecons.4.exercices.3.consigne
+Complete to display the total price (the price of one book times the number of books).
+@ lecons.4.exercices.3.code
+price = 12
+number = 3
+print(___ * ___)
+@ lecons.4.exercices.3.reponses.0.0
+price
+@ lecons.4.exercices.3.reponses.0.1
+number
+@ lecons.4.exercices.3.reponses.1.0
+number
+@ lecons.4.exercices.3.reponses.1.1
+price
+@ lecons.5.titre
+Displaying several things
+@ lecons.5.etapes.0.texte
+`print` can display several values at once: you separate them with **commas**. Python puts a space between them.
+@ lecons.5.etapes.0.code
+print("I am", 15, "years old")
+@ lecons.5.etapes.1.texte
+It's very handy for mixing text and variables.
+@ lecons.5.etapes.1.code
+name = "Tom"
+points = 42
+print(name, "has", points, "points")
+@ lecons.5.etapes.2.texte
+You can also put a calculation in the middle.
+@ lecons.5.etapes.2.code
+price = 3
+print("Total:", price * 4, "€")
+@ lecons.5.etapes.2.quiz.question
+What will print("A", "B") display?
+@ lecons.5.etapes.2.quiz.explication
+The commas separate the values, and Python puts a space between them when displaying.
+@ lecons.5.etapes.2.quiz.aide
+The comma isn't displayed: it separates the values.
+@ lecons.5.retenir
+`print(a, b, c)` displays the values separated by spaces.
+@ lecons.5.exercices.0.consigne
+Using the variables already written, display exactly: Lina is 16 years old
+@ lecons.5.exercices.0.depart
+name = "Lina"
+age = 16
+@ lecons.5.exercices.0.attendu
+Lina is 16 years old
+@ lecons.5.exercices.0.exige.0
+name
+@ lecons.5.exercices.0.indices.0
+Separate the pieces with commas inside print.
+@ lecons.5.exercices.0.indices.1
+print(name, "is", age, "years old")
+@ lecons.5.exercices.0.solution
+name = "Lina"
+age = 16
+print(name, "is", age, "years old")
+@ lecons.5.exercices.1.consigne
+Complete to display: Total: 15
+@ lecons.5.exercices.1.code
+total = 15
+print("Total:"___ total)
+@ lecons.5.exercices.1.attendu
+Total: 15
+@ lecons.5.exercices.2.consigne
+A bag costs 25 €. Display: Price for 3 bags: 75 (letting Python do the maths).
+@ lecons.5.exercices.2.depart
+price = 25
+@ lecons.5.exercices.2.attendu
+Price for 3 bags: 75
+@ lecons.5.exercices.2.exige.0
+price
+@ lecons.5.exercices.2.indices.0
+The calculation is price * 3.
+@ lecons.5.exercices.2.indices.1
+print("Price for 3 bags:", price * 3)
+@ lecons.5.exercices.2.solution
+price = 25
+print("Price for 3 bags:", price * 3)
+@ lecons.6.titre
+Updating a variable
+@ lecons.6.etapes.0.texte
+To add 1 to a variable, you calculate its new value from the old one: `score = score + 1`.
+
+Python first calculates the right side (10 + 1), then stores the result in `score`.
+@ lecons.6.etapes.1.texte
+It's so common that there's a shortcut: `score += 1` means "add 1 to score".
+
+Likewise: `-=` to subtract, `*=` to multiply.
+@ lecons.6.etapes.1.code
+lives = 3
+lives -= 1
+print(lives)
+money = 20
+money *= 2
+print(money)
+@ lecons.6.etapes.2.texte
+The order of the lines matters: each line starts from the value **at that moment**.
+@ lecons.6.etapes.2.quiz.question
+What will this code display?
+@ lecons.6.etapes.2.quiz.code
+coins = 5
+coins += 10
+coins -= 3
+print(coins)
+@ lecons.6.etapes.2.quiz.explication
+5 + 10 = 15, then 15 - 3 = 12.
+@ lecons.6.etapes.2.quiz.aide
+Follow the value of coins line by line.
+@ lecons.6.retenir
+`x += 1` adds 1 to x. Same with `-=` and `*=`.
+@ lecons.6.exercices.0.consigne
+You have 50 €. You spend 18 €, then you receive 10 €. Use -= and += on the variable money, then display it.
+@ lecons.6.exercices.0.depart
+money = 50
+@ lecons.6.exercices.0.indices.0
+money -= 18 takes away 18.
+@ lecons.6.exercices.0.indices.1
+Then money += 10 and print(money).
+@ lecons.6.exercices.0.solution
+money = 50
+money -= 18
+money += 10
+print(money)
+@ lecons.6.exercices.1.consigne
+Put the lines in order so the program displays 9.
+@ lecons.6.exercices.1.indices.0
+You start from 1. To get to 9, first add, then multiply.
+@ lecons.6.exercices.2.question
+What will this code display?
+@ lecons.6.exercices.2.explication
+4 × 2 = 8, then 8 + 8 = 16.
+@ defis.0.consigne
+Fix the bug: this code should display Hello.
+@ defis.0.depart
+print(Hello)
+@ defis.0.attendu
+Hello
+@ defis.0.indices.0
+Run the code: Python thinks Hello is a variable name.
+@ defis.0.indices.1
+Text is written in quotes: print("Hello").
+@ defis.0.solution
+print("Hello")
+@ defis.1.question
+How many lines does this code display?
+@ defis.1.explication
+One print = one line. "B C" is a single string, displayed on a single line.
+@ defis.2.consigne
+Fix both bugs: this code should display Hi then How are you?
+@ defis.2.depart
+print("Hi")
+Print("How are you?"
+@ defis.2.attendu
+Hi
+How are you?
+@ defis.2.indices.0
+Look at the capital letter, then at the end of the second line.
+@ defis.2.indices.1
+print in lowercase, and a closing parenthesis at the end.
+@ defis.2.solution
+print("Hi")
+print("How are you?")
+@ defis.3.question
+What will this code display?
+@ defis.3.explication
+Like in maths, multiplication comes before addition: 3 × 4 = 12, then 2 + 12 = 14.
+@ defis.4.consigne
+Fix the bug: we want the average of 12 and 18, which is 15.0.
+@ defis.4.indices.0
+The division happens before the addition.
+@ defis.4.indices.1
+Add parentheses around 12 + 18.
+@ defis.5.question
+What will this code display?
+@ defis.5.explication
+% gives the remainder of the division: 17 = 3 × 5 + 2.
+@ defis.6.question
+What will this code display?
+@ defis.7.consigne
+Fix the bug: this code should display 30.
+@ defis.7.depart
+width = 5
+height = 6
+print(Width * height)
+@ defis.7.indices.0
+Python tells upper case and lower case apart.
+@ defis.7.indices.1
+The variable is called width, with a lowercase w.
+@ defis.7.solution
+width = 5
+height = 6
+print(width * height)
+@ defis.8.question
+What will this code display?
+@ defis.8.code
+name = "Sam"
+print("name")
+@ defis.8.choix.1
+name
+@ defis.8.choix.2
+An error
+@ defis.8.explication
+"name" in quotes is text: Python displays the word name, not what's inside the variable.
+@ defis.9.question
+What will this code display?
+@ defis.9.explication
+"a" is text, a equals 2, and a + 1 equals 3.
+@ defis.10.consigne
+Fix the bug: the counter should equal 3 at the end.
+@ defis.10.depart
+counter = 0
+counter + 1
+counter + 1
+counter + 1
+print(counter)
+@ defis.10.indices.0
+counter + 1 calculates, but doesn't store anything in counter.
+@ defis.10.indices.1
+Replace each counter + 1 with counter += 1.
+@ defis.10.solution
+counter = 0
+counter += 1
+counter += 1
+counter += 1
+print(counter)

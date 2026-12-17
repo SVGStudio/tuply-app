@@ -1,0 +1,406 @@
+@ titre
+Textos y tipos
+@ sujet
+cadenas, f-strings, tipos, métodos, índices
+@ lecons.0.titre
+Unir textos
+@ lecons.0.etapes.0.texte
+Con textos, `+` **pega** dos textos uno detrás de otro. Cuidado: no añade ningún espacio por sí solo.
+@ lecons.0.etapes.0.code
+nombre = "Lina"
+print("Hola " + nombre)
+print("Hola" + nombre)
+@ lecons.0.etapes.1.texte
+`*` **repite** un texto un número de veces.
+@ lecons.0.etapes.2.texte
+`len` da la **longitud** de un texto: su número de caracteres. Los espacios también cuentan.
+@ lecons.0.etapes.2.code
+print(len("Python"))
+print(len("Buenas noches"))
+@ lecons.0.etapes.3.texte
+Comprueba.
+@ lecons.0.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.0.etapes.3.quiz.explication
+Como en matemáticas, * va antes que +: "cd" * 2 da "cdcd", y luego se pega "ab" delante.
+@ lecons.0.etapes.3.quiz.aide
+La repetición (*) se hace antes que el pegado (+).
+@ lecons.0.retenir
+`+` pega textos, `*` los repite, `len(texto)` cuenta los caracteres.
+@ lecons.0.exercices.0.consigne
+Con las variables nombre y apellido, muestra Ada Lovelace (con un espacio en medio), usando +.
+@ lecons.0.exercices.0.depart
+nombre = "Ada"
+apellido = "Lovelace"
+@ lecons.0.exercices.0.indices.0
+Pega nombre, un espacio " " y luego apellido.
+@ lecons.0.exercices.0.indices.1
+print(nombre + " " + apellido)
+@ lecons.0.exercices.0.solution
+nombre = "Ada"
+apellido = "Lovelace"
+print(nombre + " " + apellido)
+@ lecons.0.exercices.1.consigne
+Completa para mostrar una línea de 10 estrellas: **********
+@ lecons.0.exercices.2.consigne
+Muestra la longitud de la palabra electroencefalografista, sin contar tú.
+@ lecons.0.exercices.2.attendu
+23
+@ lecons.0.exercices.2.indices.0
+La función len cuenta los caracteres.
+@ lecons.0.exercices.2.indices.1
+print(len("electroencefalografista"))
+@ lecons.0.exercices.2.solution
+print(len("electroencefalografista"))
+@ lecons.0.exercices.3.question
+¿Qué mostrará este código?
+@ lecons.0.exercices.3.explication
+El espacio es un carácter como los demás: a, espacio, b, eso hace 3.
+@ lecons.1.titre
+Meter valores en un texto
+@ lecons.1.etapes.0.texte
+Una **f-string** es un texto con la letra `f` delante. Dentro, todo lo que está entre llaves `{ }` se sustituye por su valor.
+@ lecons.1.etapes.0.code
+nombre = "Tom"
+print(f"¡Hola {nombre}!")
+@ lecons.1.etapes.1.texte
+Puedes poner varias variables, e incluso cálculos, entre las llaves.
+@ lecons.1.etapes.1.code
+articulo = "cuaderno"
+precio = 3
+print(f"Un {articulo} cuesta {precio} €, tres cuestan {precio * 3} €.")
+@ lecons.1.etapes.2.texte
+Sin la `f` delante, las llaves se quedan tal cual: es un olvido frecuente.
+@ lecons.1.etapes.2.code
+edad = 12
+print("Tengo {edad} años")
+print(f"Tengo {edad} años")
+@ lecons.1.etapes.2.quiz.question
+¿Qué mostrará este código?
+@ lecons.1.etapes.2.quiz.explication
+Cada par de llaves se sustituye por el valor de lo que contiene.
+@ lecons.1.etapes.2.quiz.aide
+La f delante del texto activa la sustitución de las llaves.
+@ lecons.1.retenir
+`f"Hola {nombre}"`: las llaves se sustituyen por el valor de lo que contienen.
+@ lecons.1.exercices.0.consigne
+Con una f-string, muestra: Lina tiene 16 años
+@ lecons.1.exercices.0.depart
+nombre = "Lina"
+edad = 16
+@ lecons.1.exercices.0.attendu
+Lina tiene 16 años
+@ lecons.1.exercices.0.indices.0
+Empieza con print(f"…").
+@ lecons.1.exercices.0.indices.1
+print(f"{nombre} tiene {edad} años")
+@ lecons.1.exercices.0.solution
+nombre = "Lina"
+edad = 16
+print(f"{nombre} tiene {edad} años")
+@ lecons.1.exercices.1.consigne
+Completa para mostrar: Total: 45 €
+@ lecons.1.exercices.1.code
+precio = 15
+print(___"Total: {precio * ___} €")
+@ lecons.1.exercices.1.attendu
+Total: 45 €
+@ lecons.1.exercices.2.consigne
+Corrige el error: este código debe mostrar Puntos: 120
+@ lecons.1.exercices.2.depart
+puntos = 120
+print("Puntos: {puntos}")
+@ lecons.1.exercices.2.attendu
+Puntos: 120
+@ lecons.1.exercices.2.indices.0
+Las llaves no se sustituyen: falta algo delante del texto.
+@ lecons.1.exercices.2.indices.1
+Añade una f justo antes de las primeras comillas.
+@ lecons.1.exercices.2.solution
+puntos = 120
+print(f"Puntos: {puntos}")
+@ lecons.2.titre
+Los tipos de valores
+@ lecons.2.etapes.0.texte
+Cada valor tiene un **tipo**:
+• `int`: un número entero, como 42
+• `float`: un número decimal, como 3.5
+• `str`: un texto, como "hola"
+
+`type(valor)` te dice cuál.
+@ lecons.2.etapes.0.code
+print(type(42))
+print(type(3.5))
+print(type("hola"))
+@ lecons.2.etapes.1.texte
+Cuidado: `"5"` entre comillas es un **texto**, no un número. No se puede sumar un texto y un número.
+@ lecons.2.etapes.2.texte
+Se **convierte** con `int()`, `float()` y `str()`:
+• `int("5")` convierte el texto "5" en el número 5
+• `str(5)` convierte el número 5 en el texto "5"
+@ lecons.2.etapes.3.texte
+Y para redondear un número decimal: `round(numero, cifras)`.
+@ lecons.2.etapes.3.quiz.question
+¿Qué mostrará print("2" + "2")?
+@ lecons.2.etapes.3.quiz.choix.2
+Un error
+@ lecons.2.etapes.3.quiz.explication
+Son dos textos: + los pega, lo que da "22".
+@ lecons.2.etapes.3.quiz.aide
+Mira las comillas: ¿son textos o números?
+@ lecons.2.retenir
+`int`, `float` y `str` son tipos. `int()`, `float()` y `str()` convierten un valor de un tipo a otro.
+@ lecons.2.exercices.0.consigne
+Corrige el error: queremos mostrar 15 (10 + 5), pero numero contiene el texto "10".
+@ lecons.2.exercices.0.depart
+numero = "10"
+print(numero + 5)
+@ lecons.2.exercices.0.indices.0
+numero es un texto: hay que convertirlo en entero.
+@ lecons.2.exercices.0.indices.1
+print(int(numero) + 5)
+@ lecons.2.exercices.0.solution
+numero = "10"
+print(int(numero) + 5)
+@ lecons.2.exercices.1.question
+¿Cuál es el tipo de 7.0?
+@ lecons.2.exercices.1.explication
+Con un punto, es un número decimal: un float, aunque la parte decimal valga 0.
+@ lecons.2.exercices.2.consigne
+Completa para mostrar Nivel 3 pegando un texto y un número con +.
+@ lecons.2.exercices.2.code
+nivel = 3
+print("Nivel " + ___(nivel))
+@ lecons.2.exercices.2.attendu
+Nivel 3
+@ lecons.2.exercices.3.consigne
+Muestra 22 dividido entre 7, redondeado a 2 decimales.
+@ lecons.2.exercices.3.indices.0
+El cálculo es 22 / 7.
+@ lecons.3.titre
+Transformar un texto
+@ lecons.3.etapes.0.texte
+Un texto tiene **métodos**: acciones que se le aplican con un punto. `.upper()` lo pone todo en mayúsculas, `.lower()` todo en minúsculas.
+@ lecons.3.etapes.0.code
+palabra = "Python"
+print(palabra.upper())
+print(palabra.lower())
+@ lecons.3.etapes.1.texte
+`.replace(viejo, nuevo)` sustituye un trozo de texto por otro.
+@ lecons.3.etapes.1.code
+frase = "Me gusta el té"
+print(frase.replace("té", "chocolate"))
+@ lecons.3.etapes.2.texte
+`.strip()` quita los espacios del principio y del final. `.count(trozo)` cuenta cuántas veces aparece un trozo.
+@ lecons.3.etapes.2.code
+entrada = "   hola   "
+print(entrada.strip())
+print("banana".count("a"))
+@ lecons.3.etapes.2.astuce
+Estos métodos no modifican la variable: dan un texto nuevo. Para conservarlo, guárdalo: palabra = palabra.upper().
+@ lecons.3.etapes.3.texte
+Comprueba.
+@ lecons.3.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.3.etapes.3.quiz.code
+s = "Hola"
+s.upper()
+print(s)
+@ lecons.3.etapes.3.quiz.choix.0
+HOLA
+@ lecons.3.etapes.3.quiz.choix.1
+Hola
+@ lecons.3.etapes.3.quiz.choix.2
+Un error
+@ lecons.3.etapes.3.quiz.explication
+s.upper() crea un texto nuevo, pero no se guarda en ningún sitio: s no ha cambiado.
+@ lecons.3.etapes.3.quiz.aide
+Vuelve a leer el consejo: un método de texto no modifica la variable.
+@ lecons.3.retenir
+`texto.upper()`, `.lower()`, `.replace(a, b)`, `.strip()`, `.count(x)` dan un texto nuevo (o un número).
+@ lecons.3.exercices.0.consigne
+Muestra el contenido de grito en mayúsculas.
+@ lecons.3.exercices.0.depart
+grito = "hemos ganado"
+@ lecons.3.exercices.0.attendu
+HEMOS GANADO
+@ lecons.3.exercices.0.indices.0
+Usa el método .upper().
+@ lecons.3.exercices.0.indices.1
+print(grito.upper())
+@ lecons.3.exercices.0.solution
+grito = "hemos ganado"
+print(grito.upper())
+@ lecons.3.exercices.1.consigne
+Completa para mostrar: Hola Python
+@ lecons.3.exercices.1.code
+mensaje = "Hola Java"
+print(mensaje.___("Java", "Python"))
+@ lecons.3.exercices.1.attendu
+Hola Python
+@ lecons.3.exercices.2.consigne
+Cuenta cuántas veces aparece la letra e en la frase y muestra ese número.
+@ lecons.3.exercices.2.depart
+frase = "el viaje que tenemos por delante es largo"
+@ lecons.3.exercices.2.attendu
+8
+@ lecons.3.exercices.2.indices.0
+El método .count("e") cuenta las e.
+@ lecons.3.exercices.2.indices.1
+print(frase.count("e"))
+@ lecons.3.exercices.2.solution
+frase = "el viaje que tenemos por delante es largo"
+print(frase.count("e"))
+@ lecons.4.titre
+Letra por letra
+@ lecons.4.etapes.0.texte
+Cada carácter de un texto tiene una **posición**, que se llama **índice**. Cuidado: se empieza a contar en **0**.
+
+Un carácter se lee con corchetes: `palabra[0]`.
+@ lecons.4.etapes.0.code
+palabra = "Python"
+print(palabra[0])
+print(palabra[1])
+@ lecons.4.etapes.1.texte
+Los índices negativos empiezan por el final: `palabra[-1]` es el último carácter.
+@ lecons.4.etapes.1.code
+palabra = "Python"
+print(palabra[-1])
+print(palabra[-2])
+@ lecons.4.etapes.2.texte
+Una **porción** (slice) `palabra[inicio:fin]` recorta un trozo, del inicio **incluido** hasta el fin **excluido**. Si se omite un lado, se va hasta el borde.
+@ lecons.4.etapes.2.code
+palabra = "Python"
+print(palabra[0:3])
+print(palabra[2:])
+print(palabra[:2])
+@ lecons.4.etapes.3.texte
+Comprueba.
+@ lecons.4.etapes.3.quiz.question
+¿Qué mostrará este código?
+@ lecons.4.etapes.3.quiz.code
+s = "Bienvenido"
+print(s[3])
+@ lecons.4.etapes.3.quiz.choix.0
+e
+@ lecons.4.etapes.3.quiz.choix.1
+n
+@ lecons.4.etapes.3.quiz.choix.2
+v
+@ lecons.4.etapes.3.quiz.explication
+B está en 0, i en 1, e en 2, n en 3.
+@ lecons.4.etapes.3.quiz.aide
+No lo olvides: el primer carácter está en el índice 0.
+@ lecons.4.retenir
+`texto[0]` es el primer carácter, `texto[-1]` el último, `texto[a:b]` el trozo de a incluido a b excluido.
+@ lecons.4.exercices.0.consigne
+Muestra la primera letra de nombre y luego su última letra (dos líneas).
+@ lecons.4.exercices.0.depart
+nombre = "Camille"
+@ lecons.4.exercices.0.exige.0
+nombre[
+@ lecons.4.exercices.0.indices.0
+La primera letra está en el índice 0, la última en el índice -1.
+@ lecons.4.exercices.0.indices.1
+print(nombre[0]) y luego print(nombre[-1])
+@ lecons.4.exercices.0.solution
+nombre = "Camille"
+print(nombre[0])
+print(nombre[-1])
+@ lecons.4.exercices.1.consigne
+Completa para mostrar Lun (las 3 primeras letras).
+@ lecons.4.exercices.1.code
+dia = "Lunes"
+print(dia[___:___])
+@ lecons.4.exercices.1.attendu
+Lun
+@ lecons.4.exercices.2.question
+¿Qué mostrará este código?
+@ lecons.4.exercices.2.code
+palabra = "verano"
+print(palabra[2:5])
+@ lecons.4.exercices.2.choix.0
+ran
+@ lecons.4.exercices.2.choix.1
+eran
+@ lecons.4.exercices.2.choix.2
+rano
+@ lecons.4.exercices.2.explication
+Índices 2, 3 y 4 (el 5 está excluido): r, a, n.
+@ lecons.4.exercices.3.consigne
+Muestra las iniciales de Grace Hopper: la primera letra de nombre pegada a la primera letra de apellido.
+@ lecons.4.exercices.3.depart
+nombre = "Grace"
+apellido = "Hopper"
+@ lecons.4.exercices.3.indices.0
+nombre[0] da G, apellido[0] da H.
+@ lecons.4.exercices.3.indices.1
+print(nombre[0] + apellido[0])
+@ lecons.4.exercices.3.solution
+nombre = "Grace"
+apellido = "Hopper"
+print(nombre[0] + apellido[0])
+@ defis.0.question
+¿Qué mostrará este código?
+@ defis.0.choix.2
+Un error
+@ defis.0.explication
+"3" es un texto: * lo repite tres veces.
+@ defis.1.consigne
+Corrige el error: este código debe mostrar Hola Sam (con un espacio).
+@ defis.1.depart
+nombre = "Sam"
+print("Hola" + nombre)
+@ defis.1.attendu
+Hola Sam
+@ defis.1.indices.0
++ pega los textos sin añadir espacio.
+@ defis.1.indices.1
+Pon un espacio al final de "Hola ".
+@ defis.1.solution
+nombre = "Sam"
+print("Hola " + nombre)
+@ defis.2.question
+¿Qué mostrará este código?
+@ defis.2.explication
+{a * 2} se convierte en 6 y {a} en 3, pegados sin espacio: 63.
+@ defis.3.question
+¿Qué mostrará este código?
+@ defis.3.choix.2
+Un error
+@ defis.3.explication
+int("7") da el número 7, y 7 × 2 = 14.
+@ defis.4.consigne
+Corrige el error: este código debe mostrar Tienes 12 años
+@ defis.4.depart
+edad = 12
+print("Tienes " + edad + " años")
+@ defis.4.attendu
+Tienes 12 años
+@ defis.4.indices.0
+No se puede pegar un texto y un número con +.
+@ defis.4.indices.1
+Convierte edad en texto con str(edad).
+@ defis.4.solution
+edad = 12
+print("Tienes " + str(edad) + " años")
+@ defis.5.question
+¿Qué mostrará este código?
+@ defis.5.explication
+El trozo «ss» aparece dos veces: Mi-ss-i-ss-ippi.
+@ defis.6.question
+¿Qué mostrará este código?
+@ defis.6.explication
+-3 es el tercer carácter empezando por el final (d), y se va hasta el final.
+@ defis.7.consigne
+Corrige el error: este código debe mostrar la primera letra, P.
+@ defis.7.depart
+palabra = "Python"
+print(palabra[1])
+@ defis.7.indices.0
+Los índices empiezan en 0.
+@ defis.7.indices.1
+Sustituye 1 por 0.
+@ defis.7.solution
+palabra = "Python"
+print(palabra[0])

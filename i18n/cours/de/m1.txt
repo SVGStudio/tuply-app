@@ -1,0 +1,514 @@
+@ titre
+Erste Schritte
+@ sujet
+print, Fehler, Rechnen, Variablen
+@ lecons.0.titre
+Hallo sagen
+@ lecons.0.etapes.0.texte
+Ein **Programm** ist eine Liste von Anweisungen, die der Computer der Reihe nach ausführt, von oben nach unten.
+
+Deine erste Anweisung: `print`. Sie zeigt etwas auf dem Bildschirm an.
+@ lecons.0.etapes.0.code
+print("Hallo!")
+@ lecons.0.etapes.1.texte
+Was du anzeigen willst, kommt **in Klammern**, direkt nach `print`.
+
+Ein Text kommt außerdem **in Anführungszeichen**. Die Anführungszeichen sagen Python: „Das ist Text, kopiere ihn genau so, wie er ist."
+@ lecons.0.etapes.1.code
+print("Ich lerne Python")
+@ lecons.0.etapes.1.astuce
+Ein Text in Anführungszeichen heißt Zeichenkette (String). Du kannst Leerzeichen, Umlaute, Ziffern… hineinschreiben.
+@ lecons.0.etapes.2.texte
+Jedes `print` zeigt **eine neue Zeile** an. Python liest dein Programm Zeile für Zeile, der Reihe nach.
+@ lecons.0.etapes.2.code
+print("Erste Zeile")
+print("Zweite Zeile")
+print("Dritte Zeile")
+@ lecons.0.etapes.3.texte
+Jetzt prüfst du, ob du die Anführungszeichen verstanden hast.
+@ lecons.0.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.0.etapes.3.quiz.choix.2
+Einen Fehler
+@ lecons.0.etapes.3.quiz.explication
+In Anführungszeichen ist es Text: Python kopiert ihn so, wie er ist, ohne zu rechnen.
+@ lecons.0.etapes.3.quiz.aide
+Schau dir die Anführungszeichen um 2 + 2 genau an.
+@ lecons.0.retenir
+`print("…")` zeigt den Text in Anführungszeichen an und geht dann in eine neue Zeile.
+@ lecons.0.exercices.0.consigne
+Ergänze den Code, damit Ich lerne Python angezeigt wird.
+@ lecons.0.exercices.0.code
+___("Ich lerne Python")
+@ lecons.0.exercices.0.attendu
+Ich lerne Python
+@ lecons.0.exercices.0.indices.0
+Welche Anweisung zeigt Text auf dem Bildschirm an?
+@ lecons.0.exercices.1.consigne
+Zeige genau an: Hallo Tuply
+@ lecons.0.exercices.1.depart
+# Schreib deinen Code hier
+
+@ lecons.0.exercices.1.attendu
+Hallo Tuply
+@ lecons.0.exercices.1.indices.0
+Benutze print, mit dem Text in den Klammern.
+@ lecons.0.exercices.1.indices.1
+Vergiss die Anführungszeichen um den Text nicht: print("…").
+@ lecons.0.exercices.1.solution
+print("Hallo Tuply")
+@ lecons.0.exercices.2.consigne
+Bring die Zeilen in die richtige Reihenfolge, damit Eins, dann Zwei, dann Drei angezeigt wird.
+@ lecons.0.exercices.2.lignes.0
+print("Eins")
+@ lecons.0.exercices.2.lignes.1
+print("Zwei")
+@ lecons.0.exercices.2.lignes.2
+print("Drei")
+@ lecons.0.exercices.2.indices.0
+Python führt die Zeilen von oben nach unten aus.
+@ lecons.0.exercices.3.consigne
+Zeige zwei Zeilen an: Hallo in der ersten, Bis bald in der zweiten.
+@ lecons.0.exercices.3.attendu
+Hallo
+Bis bald
+@ lecons.0.exercices.3.indices.0
+Du brauchst zwei print, eins pro Zeile.
+@ lecons.0.exercices.3.indices.1
+print("Hallo") und darunter print("Bis bald").
+@ lecons.0.exercices.3.solution
+print("Hallo")
+print("Bis bald")
+@ lecons.1.titre
+Fehler: keine Panik
+@ lecons.1.etapes.0.texte
+Beim Programmieren macht jeder Fehler, sogar die Profis. Wenn Python eine Zeile nicht versteht, hält es an und zeigt eine **Fehlermeldung** an.
+
+Hier hat `Print` einen Großbuchstaben: Python kennt diesen Namen nicht.
+@ lecons.1.etapes.0.code
+Print("Hallo")
+@ lecons.1.etapes.1.texte
+Die Meldung beginnt mit der **Fehlerart**:
+• `NameError`: ein unbekannter Name (oft ein Tippfehler oder vergessene Anführungszeichen).
+• `SyntaxError`: der Satz ist falsch gebaut (eine Klammer oder ein Anführungszeichen fehlt).
+@ lecons.1.etapes.1.code
+print("Hallo)
+@ lecons.1.etapes.2.texte
+Ein **Kommentar** beginnt mit `#`. Python ignoriert ihn komplett: Er ist für Notizen an Menschen da.
+@ lecons.1.etapes.2.code
+# Dieses Programm sagt Hallo
+print("Hallo")  # man kann auch einen am Zeilenende schreiben
+@ lecons.1.etapes.3.texte
+Kurzer Check.
+@ lecons.1.etapes.3.quiz.question
+Welche Zeile ist richtig?
+@ lecons.1.etapes.3.quiz.choix.0
+print(Hallo)
+@ lecons.1.etapes.3.quiz.choix.1
+print("Hallo")
+@ lecons.1.etapes.3.quiz.choix.2
+Print("Hallo")
+@ lecons.1.etapes.3.quiz.explication
+print kleingeschrieben, und der Text in Anführungszeichen.
+@ lecons.1.etapes.3.quiz.aide
+Du brauchst print kleingeschrieben UND Anführungszeichen um den Text.
+@ lecons.1.retenir
+Ein Fehler ist nicht schlimm: Lies seine Art, schau dir die angegebene Zeile an und korrigiere sie.
+@ lecons.1.exercices.0.consigne
+Behebe den Fehler: Dieser Code soll Hallo anzeigen.
+@ lecons.1.exercices.0.depart
+print("Hallo)
+@ lecons.1.exercices.0.attendu
+Hallo
+@ lecons.1.exercices.0.indices.0
+Führe den Code aus: Python spricht von einer Zeichenkette, die nicht beendet ist.
+@ lecons.1.exercices.0.indices.1
+Das schließende Anführungszeichen fehlt: print("Hallo").
+@ lecons.1.exercices.0.solution
+print("Hallo")
+@ lecons.1.exercices.1.consigne
+Behebe den Fehler: Dieser Code soll Tuply anzeigen.
+@ lecons.1.exercices.1.indices.0
+Python unterscheidet Groß- und Kleinbuchstaben.
+@ lecons.1.exercices.1.indices.1
+Schreib print mit einem kleinen p.
+@ lecons.1.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.1.exercices.2.choix.0
+A, dann B
+@ lecons.1.exercices.2.choix.2
+Einen Fehler
+@ lecons.1.exercices.2.explication
+Die erste Zeile beginnt mit #: Das ist ein Kommentar, Python ignoriert ihn.
+@ lecons.2.titre
+Rechnen mit Python
+@ lecons.2.etapes.0.texte
+Python kann rechnen. Eine Zahl schreibt man **ohne Anführungszeichen**, und `print` zeigt das Ergebnis der Rechnung an.
+@ lecons.2.etapes.1.texte
+Mal wird `*` geschrieben und geteilt `/`.
+
+Eine Division ergibt immer eine **Kommazahl** (Python benutzt einen Punkt statt eines Kommas).
+@ lecons.2.etapes.2.texte
+Wie in Mathe kommen `*` und `/` vor `+` und `-`. **Klammern** ändern die Reihenfolge.
+@ lecons.2.etapes.3.texte
+Achte auf den Unterschied zwischen Text und Zahlen.
+@ lecons.2.etapes.3.quiz.question
+Was zeigt dieser Code an?
+@ lecons.2.etapes.3.quiz.explication
+Erst 2 × 3 = 6, dann 10 - 6 = 4.
+@ lecons.2.etapes.3.quiz.aide
+Mal wird vor minus gerechnet.
+@ lecons.2.retenir
+`+ - * /` zum Rechnen. Eine Zahl schreibt man ohne Anführungszeichen. `/` ergibt eine Kommazahl.
+@ lecons.2.exercices.0.consigne
+Zeige das Ergebnis von 12 × 8 an und lass Python rechnen.
+@ lecons.2.exercices.0.indices.0
+Mal wird * geschrieben.
+@ lecons.2.exercices.0.indices.1
+print(12 * 8) – ohne Anführungszeichen, sonst kopiert Python den Text.
+@ lecons.2.exercices.1.consigne
+Ergänze, damit 20 angezeigt wird: Addiere 3 und 2, dann multipliziere mit 4.
+@ lecons.2.exercices.1.indices.0
+Die Addition muss zuerst gerechnet werden.
+@ lecons.2.exercices.1.indices.1
+Klammern kommen vor allem anderen.
+@ lecons.2.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.2.exercices.2.choix.2
+Einen Fehler
+@ lecons.2.exercices.2.explication
+Eine Division mit / ergibt immer eine Kommazahl, auch wenn sie aufgeht.
+@ lecons.2.exercices.3.consigne
+Eine Kinokarte kostet 9 €. Zeige den Preis für 4 Karten an, plus 5 € Popcorn.
+@ lecons.2.exercices.3.indices.0
+Der Preis der Karten ist 9 * 4.
+@ lecons.3.titre
+Ganzzahl, Rest und Potenz
+@ lecons.3.etapes.0.texte
+`//` macht eine **ganzzahlige Division**: Es behält nur den ganzen Teil des Ergebnisses.
+
+Mit 17 Bonbons für 5 Kinder bekommt jedes 3.
+@ lecons.3.etapes.1.texte
+`%` ergibt den **Rest** der Division. Mit 17 Bonbons für 5 Kinder bleiben 2 übrig.
+@ lecons.3.etapes.1.astuce
+Eine Zahl ist gerade, wenn der Rest beim Teilen durch 2 gleich 0 ist: 10 % 2 ergibt 0.
+@ lecons.3.etapes.2.texte
+`**` berechnet eine **Potenz**: `2 ** 3` ist 2 × 2 × 2.
+@ lecons.3.etapes.3.texte
+Ein echtes Beispiel: 135 Minuten in Stunden und Minuten umrechnen.
+@ lecons.3.etapes.3.quiz.question
+Was ergibt 20 % 6?
+@ lecons.3.etapes.3.quiz.explication
+20 = 3 × 6 + 2: Der Rest ist 2.
+@ lecons.3.etapes.3.quiz.aide
+% ergibt den Rest: Wie viele bleiben übrig, wenn du aus 20 Sechsergruppen machst?
+@ lecons.3.retenir
+`//` ergibt den ganzzahligen Quotienten, `%` den Rest, `**` die Potenz.
+@ lecons.3.exercices.0.consigne
+Eine Fahrt dauert 200 Minuten. Zeige die Anzahl der ganzen Stunden an, dann die übrigen Minuten (zwei Zeilen).
+@ lecons.3.exercices.0.indices.0
+Eine Stunde hat 60 Minuten: Benutze // und dann %.
+@ lecons.3.exercices.0.indices.1
+print(200 // 60) und dann print(200 % 60)
+@ lecons.3.exercices.1.consigne
+Ergänze, damit 1000 angezeigt wird (10 hoch 3).
+@ lecons.3.exercices.2.question
+Wie findest du heraus, ob 47 gerade ist?
+@ lecons.3.exercices.2.choix.0
+Prüfen, ob 47 // 2 gleich 0 ist
+@ lecons.3.exercices.2.choix.1
+Prüfen, ob 47 % 2 gleich 0 ist
+@ lecons.3.exercices.2.choix.2
+Prüfen, ob 47 / 2 gleich 0 ist
+@ lecons.3.exercices.2.explication
+Eine Zahl ist gerade, wenn der Rest beim Teilen durch 2 gleich 0 ist. Hier ist 47 % 2 gleich 1: 47 ist ungerade.
+@ lecons.4.titre
+Variablen
+@ lecons.4.etapes.0.texte
+Eine **Variable** ist eine Kiste mit einem Etikett: Du legst einen Wert hinein, um ihn später wiederzuverwenden.
+
+Du erstellst sie mit `=`: links der Name, rechts der Wert.
+@ lecons.4.etapes.1.texte
+Um anzuzeigen, was **in** einer Variable ist, schreibst du ihren Namen **ohne Anführungszeichen**. Mit Anführungszeichen würde Python nur das Wort anzeigen.
+@ lecons.4.etapes.1.code
+name = "Lina"
+print(name)
+print("name")
+@ lecons.4.etapes.2.texte
+Eine Variable kann in einer Rechnung benutzt werden. Python ersetzt ihren Namen durch ihren Wert.
+@ lecons.4.etapes.2.code
+preis = 4
+menge = 3
+print(preis * menge)
+@ lecons.4.etapes.3.texte
+Du kannst den Wert einer Variable **ändern**: Der neue Wert ersetzt den alten.
+@ lecons.4.etapes.3.astuce
+Ein Variablenname hat keine Leerzeichen und keine Umlaute und beginnt nicht mit einer Ziffer: gesamt_preis, nr2… Python unterscheidet Preis und preis.
+@ lecons.4.etapes.4.texte
+Prüfen wir das.
+@ lecons.4.etapes.4.quiz.question
+Was zeigt dieser Code an?
+@ lecons.4.etapes.4.quiz.explication
+Die zweite Zeile ersetzt 5 durch 8 in der Kiste x.
+@ lecons.4.etapes.4.quiz.aide
+Eine Variable behält nur einen Wert: den zuletzt gespeicherten.
+@ lecons.4.retenir
+`name = wert` speichert einen Wert in einer Variable. Ihr Name ohne Anführungszeichen ergibt ihren Wert.
+@ lecons.4.exercices.0.consigne
+Erstelle eine Variable stadt, die Lyon enthält, und zeige sie dann an.
+@ lecons.4.exercices.0.tests
+assert stadt == "Lyon", "Die Variable stadt muss \"Lyon\" enthalten."
+@ lecons.4.exercices.0.indices.0
+stadt = "Lyon" erstellt die Variable.
+@ lecons.4.exercices.0.indices.1
+Dann print(stadt), ohne Anführungszeichen um stadt.
+@ lecons.4.exercices.0.solution
+stadt = "Lyon"
+print(stadt)
+@ lecons.4.exercices.1.consigne
+Ein Rechteck ist 7 breit und 4 hoch. Speichere diese Werte in breite und hoehe und zeige dann die Fläche an (breite × hoehe).
+@ lecons.4.exercices.1.tests
+assert breite == 7 and hoehe == 4, "Du brauchst breite = 7 und hoehe = 4."
+@ lecons.4.exercices.1.exige.0
+breite * hoehe
+@ lecons.4.exercices.1.indices.0
+Erstelle breite = 7 und hoehe = 4.
+@ lecons.4.exercices.1.indices.1
+Zeige print(breite * hoehe) an.
+@ lecons.4.exercices.1.solution
+breite = 7
+hoehe = 4
+print(breite * hoehe)
+@ lecons.4.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.4.exercices.2.choix.2
+Einen Fehler
+@ lecons.4.exercices.2.explication
+b bekommt den Wert von a in dem Moment, in dem du b = a schreibst, also 3. Wenn a danach geändert wird, ändert sich b nicht.
+@ lecons.4.exercices.3.consigne
+Ergänze, damit der Gesamtpreis angezeigt wird (der Preis eines Buchs mal die Anzahl der Bücher).
+@ lecons.4.exercices.3.code
+preis = 12
+anzahl = 3
+print(___ * ___)
+@ lecons.4.exercices.3.reponses.0.0
+preis
+@ lecons.4.exercices.3.reponses.0.1
+anzahl
+@ lecons.4.exercices.3.reponses.1.0
+anzahl
+@ lecons.4.exercices.3.reponses.1.1
+preis
+@ lecons.5.titre
+Mehrere Dinge anzeigen
+@ lecons.5.etapes.0.texte
+`print` kann mehrere Werte auf einmal anzeigen: Du trennst sie mit **Kommas**. Python setzt ein Leerzeichen dazwischen.
+@ lecons.5.etapes.0.code
+print("Ich bin", 15, "Jahre alt")
+@ lecons.5.etapes.1.texte
+Das ist sehr praktisch, um Text und Variablen zu mischen.
+@ lecons.5.etapes.1.code
+name = "Tom"
+punkte = 42
+print(name, "hat", punkte, "Punkte")
+@ lecons.5.etapes.2.texte
+Du kannst auch eine Rechnung in die Mitte setzen.
+@ lecons.5.etapes.2.code
+preis = 3
+print("Gesamt:", preis * 4, "€")
+@ lecons.5.etapes.2.quiz.question
+Was zeigt print("A", "B") an?
+@ lecons.5.etapes.2.quiz.explication
+Die Kommas trennen die Werte, und Python setzt beim Anzeigen ein Leerzeichen dazwischen.
+@ lecons.5.etapes.2.quiz.aide
+Das Komma wird nicht angezeigt: Es trennt die Werte.
+@ lecons.5.retenir
+`print(a, b, c)` zeigt die Werte durch Leerzeichen getrennt an.
+@ lecons.5.exercices.0.consigne
+Zeige mit den schon geschriebenen Variablen genau an: Lina ist 16 Jahre alt
+@ lecons.5.exercices.0.depart
+name = "Lina"
+alter = 16
+@ lecons.5.exercices.0.attendu
+Lina ist 16 Jahre alt
+@ lecons.5.exercices.0.exige.0
+name
+@ lecons.5.exercices.0.indices.0
+Trenne die Teile im print mit Kommas.
+@ lecons.5.exercices.0.indices.1
+print(name, "ist", alter, "Jahre alt")
+@ lecons.5.exercices.0.solution
+name = "Lina"
+alter = 16
+print(name, "ist", alter, "Jahre alt")
+@ lecons.5.exercices.1.consigne
+Ergänze, damit angezeigt wird: Gesamt: 15
+@ lecons.5.exercices.1.code
+gesamt = 15
+print("Gesamt:"___ gesamt)
+@ lecons.5.exercices.1.attendu
+Gesamt: 15
+@ lecons.5.exercices.2.consigne
+Eine Tasche kostet 25 €. Zeige an: Preis für 3 Taschen: 75 (lass Python rechnen).
+@ lecons.5.exercices.2.depart
+preis = 25
+@ lecons.5.exercices.2.attendu
+Preis für 3 Taschen: 75
+@ lecons.5.exercices.2.exige.0
+preis
+@ lecons.5.exercices.2.indices.0
+Die Rechnung ist preis * 3.
+@ lecons.5.exercices.2.indices.1
+print("Preis für 3 Taschen:", preis * 3)
+@ lecons.5.exercices.2.solution
+preis = 25
+print("Preis für 3 Taschen:", preis * 3)
+@ lecons.6.titre
+Eine Variable aktualisieren
+@ lecons.6.etapes.0.texte
+Um 1 zu einer Variable dazuzuzählen, berechnest du ihren neuen Wert aus dem alten: `score = score + 1`.
+
+Python rechnet zuerst die rechte Seite aus (10 + 1) und speichert das Ergebnis dann in `score`.
+@ lecons.6.etapes.1.texte
+Das kommt so oft vor, dass es eine Abkürzung gibt: `score += 1` heißt „zähle 1 zu score dazu".
+
+Genauso: `-=` zum Abziehen, `*=` zum Multiplizieren.
+@ lecons.6.etapes.1.code
+leben = 3
+leben -= 1
+print(leben)
+geld = 20
+geld *= 2
+print(geld)
+@ lecons.6.etapes.2.texte
+Die Reihenfolge der Zeilen ist wichtig: Jede Zeile geht vom Wert **in diesem Moment** aus.
+@ lecons.6.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.6.etapes.2.quiz.code
+muenzen = 5
+muenzen += 10
+muenzen -= 3
+print(muenzen)
+@ lecons.6.etapes.2.quiz.explication
+5 + 10 = 15, dann 15 - 3 = 12.
+@ lecons.6.etapes.2.quiz.aide
+Verfolge den Wert von muenzen Zeile für Zeile.
+@ lecons.6.retenir
+`x += 1` zählt 1 zu x dazu. Genauso mit `-=` und `*=`.
+@ lecons.6.exercices.0.consigne
+Du hast 50 €. Du gibst 18 € aus, dann bekommst du 10 €. Benutze -= und += mit der Variable geld und zeige sie dann an.
+@ lecons.6.exercices.0.depart
+geld = 50
+@ lecons.6.exercices.0.indices.0
+geld -= 18 zieht 18 ab.
+@ lecons.6.exercices.0.indices.1
+Dann geld += 10 und print(geld).
+@ lecons.6.exercices.0.solution
+geld = 50
+geld -= 18
+geld += 10
+print(geld)
+@ lecons.6.exercices.1.consigne
+Bring die Zeilen in die richtige Reihenfolge, damit das Programm 9 anzeigt.
+@ lecons.6.exercices.1.indices.0
+Du startest bei 1. Um auf 9 zu kommen, erst addieren, dann multiplizieren.
+@ lecons.6.exercices.2.question
+Was zeigt dieser Code an?
+@ lecons.6.exercices.2.explication
+4 × 2 = 8, dann 8 + 8 = 16.
+@ defis.0.consigne
+Behebe den Fehler: Dieser Code soll Hallo anzeigen.
+@ defis.0.depart
+print(Hallo)
+@ defis.0.attendu
+Hallo
+@ defis.0.indices.0
+Führe den Code aus: Python hält Hallo für einen Variablennamen.
+@ defis.0.indices.1
+Text schreibt man in Anführungszeichen: print("Hallo").
+@ defis.0.solution
+print("Hallo")
+@ defis.1.question
+Wie viele Zeilen zeigt dieser Code an?
+@ defis.1.explication
+Ein print = eine Zeile. "B C" ist eine einzige Zeichenkette, angezeigt in einer einzigen Zeile.
+@ defis.2.consigne
+Behebe beide Fehler: Dieser Code soll Hallo und dann Wie geht's? anzeigen.
+@ defis.2.depart
+print("Hallo")
+Print("Wie geht's?"
+@ defis.2.attendu
+Hallo
+Wie geht's?
+@ defis.2.indices.0
+Schau dir den Großbuchstaben an, dann das Ende der zweiten Zeile.
+@ defis.2.indices.1
+print kleingeschrieben und eine schließende Klammer am Ende.
+@ defis.2.solution
+print("Hallo")
+print("Wie geht's?")
+@ defis.3.question
+Was zeigt dieser Code an?
+@ defis.3.explication
+Wie in Mathe kommt Mal vor Plus: 3 × 4 = 12, dann 2 + 12 = 14.
+@ defis.4.consigne
+Behebe den Fehler: Wir wollen den Durchschnitt von 12 und 18, also 15.0.
+@ defis.4.indices.0
+Die Division passiert vor der Addition.
+@ defis.4.indices.1
+Setze Klammern um 12 + 18.
+@ defis.5.question
+Was zeigt dieser Code an?
+@ defis.5.explication
+% ergibt den Rest der Division: 17 = 3 × 5 + 2.
+@ defis.6.question
+Was zeigt dieser Code an?
+@ defis.7.consigne
+Behebe den Fehler: Dieser Code soll 30 anzeigen.
+@ defis.7.depart
+breite = 5
+hoehe = 6
+print(Breite * hoehe)
+@ defis.7.indices.0
+Python unterscheidet Groß- und Kleinbuchstaben.
+@ defis.7.indices.1
+Die Variable heißt breite, mit einem kleinen b.
+@ defis.7.solution
+breite = 5
+hoehe = 6
+print(breite * hoehe)
+@ defis.8.question
+Was zeigt dieser Code an?
+@ defis.8.code
+name = "Sam"
+print("name")
+@ defis.8.choix.1
+name
+@ defis.8.choix.2
+Einen Fehler
+@ defis.8.explication
+"name" in Anführungszeichen ist Text: Python zeigt das Wort name an, nicht den Inhalt der Variable.
+@ defis.9.question
+Was zeigt dieser Code an?
+@ defis.9.explication
+"a" ist Text, a ist 2, und a + 1 ist 3.
+@ defis.10.consigne
+Behebe den Fehler: Der Zähler soll am Ende 3 sein.
+@ defis.10.depart
+zaehler = 0
+zaehler + 1
+zaehler + 1
+zaehler + 1
+print(zaehler)
+@ defis.10.indices.0
+zaehler + 1 rechnet, speichert aber nichts in zaehler.
+@ defis.10.indices.1
+Ersetze jedes zaehler + 1 durch zaehler += 1.
+@ defis.10.solution
+zaehler = 0
+zaehler += 1
+zaehler += 1
+zaehler += 1
+print(zaehler)
+@ lecons.5.exercices.0.exige.1
+alter

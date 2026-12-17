@@ -1,0 +1,443 @@
+@ titre
+Decisions
+@ sujet
+comparisons, if, else, elif, and, or, not, in
+@ lecons.0.titre
+Comparing values
+@ lecons.0.etapes.0.texte
+A **comparison** asks Python a question. It answers `True` or `False`.
+@ lecons.0.etapes.1.texte
+The comparisons:
+• `==` equal (two = signs, because a single one stores a value)
+• `!=` not equal
+• `<` less than, `>` greater than
+• `<=` less than or equal, `>=` greater than or equal
+@ lecons.0.etapes.2.texte
+You can compare text too. Capital and lowercase letters matter.
+@ lecons.0.etapes.2.code
+print("cat" == "cat")
+print("Cat" == "cat")
+@ lecons.0.etapes.2.quiz.question
+What will print(10 <= 10) display?
+@ lecons.0.etapes.2.quiz.choix.2
+An error
+@ lecons.0.etapes.2.quiz.explication
+<= means "less than OR equal": 10 is equal to 10.
+@ lecons.0.etapes.2.quiz.aide
+The <= sign also accepts equality.
+@ lecons.0.retenir
+`==` compares, `=` stores. A comparison is either `True` or `False`.
+@ lecons.0.exercices.0.consigne
+Print whether grade is greater than or equal to 10 (the program should print True).
+@ lecons.0.exercices.0.depart
+grade = 12
+@ lecons.0.exercices.0.indices.0
+"Greater than or equal" is written >=.
+@ lecons.0.exercices.0.indices.1
+print(grade >= 10)
+@ lecons.0.exercices.0.solution
+grade = 12
+print(grade >= 10)
+@ lecons.0.exercices.1.question
+Which line checks that word is "yes"?
+@ lecons.0.exercices.1.choix.0
+word = "yes"
+@ lecons.0.exercices.1.choix.1
+word == "yes"
+@ lecons.0.exercices.1.choix.2
+word != "yes"
+@ lecons.0.exercices.1.explication
+== compares. A single = would store "yes" in word instead of comparing.
+@ lecons.0.exercices.2.consigne
+Fill in the blank to print True if a is different from b.
+@ lecons.1.titre
+If… else
+@ lecons.1.etapes.0.texte
+`if` runs some lines **only if** a condition is true.
+
+The `if` line ends with a **colon** `:`, and the lines that depend on it are **shifted** by 4 spaces.
+@ lecons.1.etapes.0.code
+temperature = 30
+if temperature > 25:
+    print("It's hot!")
+print("End of the program")
+@ lecons.1.etapes.1.texte
+The shift (called **indentation**) is very important: it's what tells Python which lines are inside the `if`.
+
+Here the condition is false: the shifted line is skipped, but the last one still runs.
+@ lecons.1.etapes.1.code
+temperature = 10
+if temperature > 25:
+    print("It's hot!")
+print("End of the program")
+@ lecons.1.etapes.2.texte
+`else` says what to do when the condition is false. It goes at the same level as `if`, with its own colon.
+@ lecons.1.etapes.2.code
+age = 14
+if age >= 18:
+    print("You are an adult")
+else:
+    print("You are a minor")
+@ lecons.1.etapes.2.astuce
+In the editor, the Tab key adds the 4 spaces of indentation.
+@ lecons.1.etapes.3.texte
+Check.
+@ lecons.1.etapes.3.quiz.question
+What will this code print?
+@ lecons.1.etapes.3.quiz.choix.0
+A then B
+@ lecons.1.etapes.3.quiz.choix.2
+Nothing
+@ lecons.1.etapes.3.quiz.explication
+3 is not greater than 5: print("A") is skipped. print("B") isn't indented, so it always runs.
+@ lecons.1.etapes.3.quiz.aide
+Look at which line is indented under the if, and which one isn't.
+@ lecons.1.retenir
+`if condition:` then indented lines. `else:` for the opposite case.
+@ lecons.1.exercices.0.consigne
+If points is greater than 100, print Won. Otherwise, print Lost.
+@ lecons.1.exercices.0.attendu
+Won
+@ lecons.1.exercices.0.indices.0
+if points > 100: then, indented, print("Won").
+@ lecons.1.exercices.0.indices.1
+Below it, else: then, indented, print("Lost").
+@ lecons.1.exercices.0.solution
+points = 120
+if points > 100:
+    print("Won")
+else:
+    print("Lost")
+@ lecons.1.exercices.1.consigne
+Put the lines back in order: if the stock is 0, print Sold out, otherwise In stock.
+@ lecons.1.exercices.1.lignes.2
+    print("Sold out")
+@ lecons.1.exercices.1.lignes.4
+    print("In stock")
+@ lecons.1.exercices.1.indices.0
+First create the variable, then the if, then what to do, then the else.
+@ lecons.1.exercices.2.consigne
+Fix the indentation bug: the program should print Well done then End.
+@ lecons.1.exercices.2.depart
+grade = 15
+if grade >= 10:
+print("Well done")
+print("End")
+@ lecons.1.exercices.2.attendu
+Well done
+End
+@ lecons.1.exercices.2.indices.0
+The line that depends on the if must be indented.
+@ lecons.1.exercices.2.indices.1
+Add 4 spaces in front of print("Well done").
+@ lecons.1.exercices.2.solution
+grade = 15
+if grade >= 10:
+    print("Well done")
+print("End")
+@ lecons.1.exercices.3.question
+What is missing in this code?
+@ lecons.1.exercices.3.code
+if age > 12
+    print("Teen")
+@ lecons.1.exercices.3.choix.0
+The colon at the end of the if
+@ lecons.1.exercices.3.choix.1
+Quotes around age
+@ lecons.1.exercices.3.choix.2
+An else
+@ lecons.1.exercices.3.explication
+The if line must end with a colon: if age > 12:
+@ lecons.2.titre
+Several cases with elif
+@ lecons.2.etapes.0.texte
+When there are more than two cases, you add `elif` (short for "else if").
+@ lecons.2.etapes.0.code
+grade = 14
+if grade >= 16:
+    print("Excellent")
+elif grade >= 12:
+    print("Good")
+elif grade >= 10:
+    print("Pass")
+else:
+    print("Fail")
+@ lecons.2.etapes.1.texte
+Python tests the conditions **in order**, and stops at the **first** one that is true. The next ones aren't even looked at.
+
+Above, 14 >= 12 is true: it prints "Good" and ignores the rest, even though 14 >= 10 is true too.
+@ lecons.2.etapes.1.code
+n = 50
+if n > 10:
+    print("more than 10")
+elif n > 40:
+    print("more than 40")
+@ lecons.2.etapes.2.texte
+So the order of the conditions matters a lot. Check.
+@ lecons.2.etapes.2.quiz.question
+What will this code print?
+@ lecons.2.etapes.2.quiz.choix.1
+A then B
+@ lecons.2.etapes.2.quiz.explication
+x > 5 is true: Python prints A and stops there.
+@ lecons.2.etapes.2.quiz.aide
+Only the first true condition is run.
+@ lecons.2.retenir
+`if` / `elif` / `else`: only the first true condition is run.
+@ lecons.2.exercices.0.consigne
+Depending on temperature: above 25, print Hot. Above 15, print Mild. Otherwise, print Cold.
+@ lecons.2.exercices.0.attendu
+Mild
+@ lecons.2.exercices.0.indices.0
+Start with the hottest case: if temperature > 25:
+@ lecons.2.exercices.0.indices.1
+Then elif temperature > 15: and finally else:.
+@ lecons.2.exercices.0.solution
+temperature = 18
+if temperature > 25:
+    print("Hot")
+elif temperature > 15:
+    print("Mild")
+else:
+    print("Cold")
+@ lecons.2.exercices.1.consigne
+Fix the bug: with 95 points, we should get Gold (at least 90: Gold, at least 50: Silver, otherwise: Bronze).
+@ lecons.2.exercices.1.depart
+points = 95
+if points >= 50:
+    print("Silver")
+elif points >= 90:
+    print("Gold")
+else:
+    print("Bronze")
+@ lecons.2.exercices.1.attendu
+Gold
+@ lecons.2.exercices.1.indices.0
+95 >= 50 is true, so Python stops at the first case.
+@ lecons.2.exercices.1.indices.1
+Test points >= 90 first, then points >= 50.
+@ lecons.2.exercices.1.solution
+points = 95
+if points >= 90:
+    print("Gold")
+elif points >= 50:
+    print("Silver")
+else:
+    print("Bronze")
+@ lecons.2.exercices.2.consigne
+Fill in the blanks to print Teen when age is 14.
+@ lecons.2.exercices.2.code
+age = 14
+if age < 12:
+    print("Child")
+___ age < 18:
+    print("Teen")
+___:
+    print("Adult")
+@ lecons.2.exercices.2.attendu
+Teen
+@ lecons.3.titre
+Combining with and, or, not
+@ lecons.3.etapes.0.texte
+`and`: true only if **both** conditions are true.
+@ lecons.3.etapes.0.code
+age = 16
+ticket = True
+if age >= 12 and ticket:
+    print("You can come in")
+@ lecons.3.etapes.1.texte
+`or`: true if **at least one** of the conditions is true.
+@ lecons.3.etapes.1.code
+day = "saturday"
+if day == "saturday" or day == "sunday":
+    print("It's the weekend")
+@ lecons.3.etapes.2.texte
+`not` flips it: `not True` is `False`.
+@ lecons.3.etapes.2.code
+rain = False
+if not rain:
+    print("Let's go out!")
+@ lecons.3.etapes.2.astuce
+With or, you have to repeat the comparison: day == "saturday" or day == "sunday", not day == "saturday" or "sunday".
+@ lecons.3.etapes.3.texte
+Check.
+@ lecons.3.etapes.3.quiz.question
+What is 5 > 3 and 2 > 4?
+@ lecons.3.etapes.3.quiz.explication
+5 > 3 is true but 2 > 4 is false: with and, both have to be true.
+@ lecons.3.etapes.3.quiz.aide
+and requires both sides to be true.
+@ lecons.3.retenir
+`and`: both. `or`: at least one. `not`: the opposite.
+@ lecons.3.exercices.0.consigne
+Print Access granted if age is at least 13 AND parent is True. Otherwise, print Access denied.
+@ lecons.3.exercices.0.attendu
+Access granted
+@ lecons.3.exercices.0.indices.1
+Then else: print("Access denied").
+@ lecons.3.exercices.0.solution
+age = 14
+parent = True
+if age >= 13 and parent:
+    print("Access granted")
+else:
+    print("Access denied")
+@ lecons.3.exercices.1.consigne
+Fill in the blank to print Free if the age is under 4 OR over 80.
+@ lecons.3.exercices.1.code
+age = 85
+if age < 4 ___ age > 80:
+    print("Free")
+@ lecons.3.exercices.1.attendu
+Free
+@ lecons.3.exercices.2.question
+What will this code print?
+@ lecons.3.exercices.2.code
+logged_in = False
+if not logged_in:
+    print("Please log in")
+else:
+    print("Welcome")
+@ lecons.3.exercices.2.choix.0
+Please log in
+@ lecons.3.exercices.2.choix.1
+Welcome
+@ lecons.3.exercices.2.choix.2
+Nothing
+@ lecons.3.exercices.2.explication
+logged_in is False, so not logged_in is True: the first branch runs.
+@ lecons.3.exercices.3.consigne
+Fix the bug: with colour = "blue", nothing should be printed.
+@ lecons.3.exercices.3.depart
+colour = "blue"
+if colour == "red" or "green":
+    print("Christmas colour")
+@ lecons.3.exercices.3.indices.0
+After or, "green" on its own always counts as true.
+@ lecons.3.exercices.3.indices.1
+You have to repeat the comparison: colour == "red" or colour == "green".
+@ lecons.3.exercices.3.solution
+colour = "blue"
+if colour == "red" or colour == "green":
+    print("Christmas colour")
+@ lecons.4.titre
+Searching a text with in
+@ lecons.4.etapes.0.texte
+`in` checks whether a piece of text is **inside** another one. The result is `True` or `False`.
+@ lecons.4.etapes.0.code
+sentence = "I love Python"
+print("Python" in sentence)
+print("Java" in sentence)
+@ lecons.4.etapes.1.texte
+It's very handy in an `if`. And `not in` checks the opposite.
+@ lecons.4.etapes.1.code
+email = "lina@mail.com"
+if "@" in email:
+    print("Valid address")
+if " " not in email:
+    print("No spaces, perfect")
+@ lecons.4.etapes.1.quiz.question
+What is "a" in "Hello"?
+@ lecons.4.etapes.1.quiz.explication
+There is no a in Hello.
+@ lecons.4.etapes.1.quiz.aide
+Look for the letter a in H-e-l-l-o.
+@ lecons.4.retenir
+`piece in text` is `True` if the piece is in the text.
+@ lecons.4.exercices.0.consigne
+If the secret word contains the letter z, print There is a z. Otherwise, print No z.
+@ lecons.4.exercices.0.depart
+secret = "zebra"
+@ lecons.4.exercices.0.attendu
+There is a z
+@ lecons.4.exercices.0.indices.1
+Then else: print("No z").
+@ lecons.4.exercices.0.solution
+secret = "zebra"
+if "z" in secret:
+    print("There is a z")
+else:
+    print("No z")
+@ lecons.4.exercices.1.consigne
+Fill in the blank to print Password too simple if the password contains 123.
+@ lecons.4.exercices.1.code
+password = "abc123"
+if "123" ___ password:
+    print("Password too simple")
+@ lecons.4.exercices.1.attendu
+Password too simple
+@ lecons.4.exercices.2.question
+What will this code print?
+@ lecons.4.exercices.2.explication
+"thon" really is inside Py-thon.
+@ defis.0.question
+What will this code print?
+@ defis.0.choix.2
+An error
+@ defis.0.explication
+3 and 3.0 have the same value: the comparison is true.
+@ defis.1.question
+What will this code print?
+@ defis.1.code
+x = 10
+if x > 5:
+    print("big")
+else:
+    print("small")
+print("end")
+@ defis.1.choix.0
+big then end
+@ defis.1.choix.1
+big
+@ defis.1.choix.2
+small then end
+@ defis.1.explication
+x > 5 is true: big is printed. Then print("end"), which isn't indented, always runs.
+@ defis.2.consigne
+Fix the bug: this code should print Equal.
+@ defis.2.depart
+a = 5
+b = 5
+if a = b:
+    print("Equal")
+@ defis.2.attendu
+Equal
+@ defis.2.indices.0
+To compare, you need two = signs.
+@ defis.2.solution
+a = 5
+b = 5
+if a == b:
+    print("Equal")
+@ defis.3.question
+What will this code print?
+@ defis.3.code
+n = 0
+if n > 0:
+    print("positive")
+elif n < 0:
+    print("negative")
+else:
+    print("zero")
+@ defis.3.choix.0
+positive
+@ defis.3.choix.1
+negative
+@ defis.3.choix.2
+zero
+@ defis.3.explication
+0 is neither greater nor less than 0: we reach the else.
+@ defis.4.question
+What will this code print?
+@ defis.4.explication
+3 > 1 is true, so the or is true. not flips it: False.
+@ defis.5.consigne
+Fix the bug: we want to print OK only if x is between 1 and 10 (included). With x = 15, nothing should be printed.
+@ defis.5.indices.0
+With or, a single true condition is enough: 15 >= 1 is true.
+@ defis.5.indices.1
+Both need to be true: replace or with and.
+@ defis.6.question
+What will this code print?
+@ defis.6.explication
+Capital and lowercase letters matter: there is no capital P in python.

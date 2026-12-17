@@ -1,0 +1,709 @@
+@ titre
+Listes
+@ sujet
+créer, modifier, parcourir, trier, découper
+@ lecons.0.titre
+Créer une liste
+@ lecons.0.etapes.0.texte
+Une **liste** range plusieurs valeurs dans une seule variable. On l'écrit entre **crochets**, avec des virgules entre les éléments.
+@ lecons.0.etapes.0.code
+fruits = ["pomme", "kiwi", "mangue"]
+print(fruits)
+@ lecons.0.etapes.1.texte
+Comme pour les textes, chaque élément a un **indice** qui commence à 0. `fruits[0]` est le premier, `fruits[-1]` le dernier.
+@ lecons.0.etapes.1.code
+fruits = ["pomme", "kiwi", "mangue"]
+print(fruits[0])
+print(fruits[-1])
+@ lecons.0.etapes.2.texte
+`len` donne le nombre d'éléments. Une liste peut contenir des nombres, des textes, ou être vide : `[]`.
+@ lecons.0.etapes.2.code
+notes = [12, 15, 9, 17]
+print(len(notes))
+vide = []
+print(len(vide))
+@ lecons.0.etapes.2.astuce
+Demander un indice qui n'existe pas (notes[10]) provoque une IndexError.
+@ lecons.0.etapes.3.texte
+Vérifie.
+@ lecons.0.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.0.etapes.3.quiz.code
+jours = ["lun", "mar", "mer", "jeu"]
+print(jours[2])
+@ lecons.0.etapes.3.quiz.choix.0
+mar
+@ lecons.0.etapes.3.quiz.choix.1
+mer
+@ lecons.0.etapes.3.quiz.choix.2
+jeu
+@ lecons.0.etapes.3.quiz.explication
+Indice 0 : lun, 1 : mar, 2 : mer.
+@ lecons.0.etapes.3.quiz.aide
+Le premier élément est à l'indice 0.
+@ lecons.0.retenir
+`liste = [a, b, c]`, `liste[0]` est le premier élément, `len(liste)` le nombre d'éléments.
+@ lecons.0.exercices.0.consigne
+Crée une liste couleurs avec rouge, vert et bleu, puis affiche le deuxième élément.
+@ lecons.0.exercices.0.attendu
+vert
+@ lecons.0.exercices.0.tests
+assert couleurs == ["rouge", "vert", "bleu"], "couleurs doit contenir rouge, vert et bleu, dans cet ordre."
+@ lecons.0.exercices.0.indices.0
+couleurs = ["rouge", "vert", "bleu"]
+@ lecons.0.exercices.0.indices.1
+Le deuxième élément est à l'indice 1 : print(couleurs[1]).
+@ lecons.0.exercices.0.solution
+couleurs = ["rouge", "vert", "bleu"]
+print(couleurs[1])
+@ lecons.0.exercices.1.consigne
+Complète pour afficher le dernier score de la liste, puis le nombre de scores.
+@ lecons.0.exercices.1.code
+scores = [40, 75, 62, 90]
+print(scores[___])
+print(___(scores))
+@ lecons.0.exercices.1.reponses.0.0
+-1
+@ lecons.0.exercices.1.reponses.0.1
+3
+@ lecons.0.exercices.1.reponses.1
+len
+@ lecons.0.exercices.1.attendu
+90
+4
+@ lecons.0.exercices.2.question
+Que va afficher ce code ?
+@ lecons.0.exercices.2.code
+l = [3, 6, 9]
+print(l[0] + l[2])
+@ lecons.0.exercices.2.choix.0
+12
+@ lecons.0.exercices.2.choix.1
+9
+@ lecons.0.exercices.2.choix.2
+39
+@ lecons.0.exercices.2.explication
+l[0] vaut 3 et l[2] vaut 9 : 3 + 9 = 12.
+@ lecons.1.titre
+Modifier une liste
+@ lecons.1.etapes.0.texte
+Contrairement à un texte, une liste peut être **modifiée**. On remplace un élément en rangeant une nouvelle valeur à son indice.
+@ lecons.1.etapes.0.code
+courses = ["pain", "lait", "œufs"]
+courses[1] = "beurre"
+print(courses)
+@ lecons.1.etapes.1.texte
+`.append(x)` **ajoute** x à la fin. `.insert(i, x)` l'ajoute à l'indice i.
+@ lecons.1.etapes.1.code
+courses = ["pain"]
+courses.append("lait")
+courses.insert(0, "café")
+print(courses)
+@ lecons.1.etapes.2.texte
+`.remove(x)` **retire** la première valeur x. `.pop()` retire le dernier élément et le donne.
+@ lecons.1.etapes.2.code
+file = ["Ana", "Bob", "Cléo"]
+file.remove("Bob")
+print(file)
+dernier = file.pop()
+print(dernier, file)
+@ lecons.1.etapes.2.astuce
+Ces méthodes modifient la liste directement : pas besoin d'écrire liste = liste.append(x).
+@ lecons.1.etapes.3.texte
+Vérifie.
+@ lecons.1.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.1.etapes.3.quiz.code
+l = [1, 2]
+l.append(3)
+l.append(4)
+print(len(l))
+@ lecons.1.etapes.3.quiz.choix.0
+2
+@ lecons.1.etapes.3.quiz.choix.1
+4
+@ lecons.1.etapes.3.quiz.choix.2
+3
+@ lecons.1.etapes.3.quiz.explication
+On part de 2 éléments et on en ajoute 2 : il y en a 4.
+@ lecons.1.etapes.3.quiz.aide
+Chaque append ajoute un élément.
+@ lecons.1.retenir
+`liste[i] = x` remplace, `.append(x)` ajoute à la fin, `.remove(x)` retire, `.pop()` enlève le dernier.
+@ lecons.1.exercices.0.consigne
+Ajoute Lucie à la fin de la liste invites avec .append, puis affiche la liste.
+@ lecons.1.exercices.0.depart
+invites = ["Hugo", "Nora"]
+@ lecons.1.exercices.0.attendu
+['Hugo', 'Nora', 'Lucie']
+@ lecons.1.exercices.0.exige.0
+.append(
+@ lecons.1.exercices.0.indices.0
+invites.append("Lucie")
+@ lecons.1.exercices.0.indices.1
+Puis print(invites).
+@ lecons.1.exercices.0.solution
+invites = ["Hugo", "Nora"]
+invites.append("Lucie")
+print(invites)
+@ lecons.1.exercices.1.consigne
+Remplace la note 8 (à l'indice 2) par 14, puis affiche la liste.
+@ lecons.1.exercices.1.depart
+notes = [12, 16, 8, 11]
+@ lecons.1.exercices.1.attendu
+[12, 16, 14, 11]
+@ lecons.1.exercices.1.exige.0
+notes[2]
+@ lecons.1.exercices.1.indices.0
+On remplace avec notes[2] = …
+@ lecons.1.exercices.1.indices.1
+notes[2] = 14 puis print(notes).
+@ lecons.1.exercices.1.solution
+notes = [12, 16, 8, 11]
+notes[2] = 14
+print(notes)
+@ lecons.1.exercices.2.consigne
+Complète pour retirer « navet » de la liste.
+@ lecons.1.exercices.2.code
+legumes = ["carotte", "navet", "poireau"]
+legumes.___("navet")
+print(legumes)
+@ lecons.1.exercices.2.reponses.0
+remove
+@ lecons.1.exercices.2.attendu
+['carotte', 'poireau']
+@ lecons.2.titre
+Parcourir une liste
+@ lecons.2.etapes.0.texte
+Une boucle `for` parcourt une liste **élément par élément**. C'est la façon la plus courante de traiter une liste.
+@ lecons.2.etapes.0.code
+animaux = ["chat", "chien", "lapin"]
+for animal in animaux:
+    print("J'aime le", animal)
+@ lecons.2.etapes.1.texte
+On peut accumuler pendant le parcours : une somme, un compte…
+@ lecons.2.etapes.1.code
+prix = [4, 12, 7]
+total = 0
+for p in prix:
+    total += p
+print("Total :", total)
+@ lecons.2.etapes.2.texte
+`in` marche aussi avec une liste : il vérifie si une valeur en fait partie.
+@ lecons.2.etapes.2.code
+inscrits = ["Ana", "Bob", "Cléo"]
+print("Bob" in inscrits)
+if "Zoé" not in inscrits:
+    print("Zoé n'est pas inscrite")
+@ lecons.2.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.2.etapes.2.quiz.code
+n = 0
+for x in [5, 0, 8, 0, 2]:
+    if x == 0:
+        n += 1
+print(n)
+@ lecons.2.etapes.2.quiz.choix.0
+2
+@ lecons.2.etapes.2.quiz.choix.1
+3
+@ lecons.2.etapes.2.quiz.choix.2
+5
+@ lecons.2.etapes.2.quiz.explication
+Il y a deux 0 dans la liste.
+@ lecons.2.etapes.2.quiz.aide
+On compte les éléments égaux à 0.
+@ lecons.2.retenir
+`for x in liste:` fait un tour par élément. `x in liste` vérifie si x en fait partie.
+@ lecons.2.exercices.0.consigne
+Affiche chaque prénom de la liste précédé de Bonjour (une ligne par prénom).
+@ lecons.2.exercices.0.depart
+prenoms = ["Ali", "Bea", "Chloé"]
+@ lecons.2.exercices.0.attendu
+Bonjour Ali
+Bonjour Bea
+Bonjour Chloé
+@ lecons.2.exercices.0.exige.0
+for
+@ lecons.2.exercices.0.indices.0
+for p in prenoms:
+@ lecons.2.exercices.0.indices.1
+Dans la boucle : print("Bonjour", p).
+@ lecons.2.exercices.0.solution
+prenoms = ["Ali", "Bea", "Chloé"]
+for p in prenoms:
+    print("Bonjour", p)
+@ lecons.2.exercices.1.consigne
+Compte les notes supérieures ou égales à 10, puis affiche ce nombre.
+@ lecons.2.exercices.1.depart
+notes = [8, 14, 10, 6, 17, 9]
+@ lecons.2.exercices.1.attendu
+3
+@ lecons.2.exercices.1.exige.0
+for
+@ lecons.2.exercices.1.exige.1
+if
+@ lecons.2.exercices.1.indices.0
+Prépare n = 0 avant la boucle.
+@ lecons.2.exercices.1.indices.1
+Dans la boucle : if note >= 10: n += 1. Affiche n à la fin.
+@ lecons.2.exercices.1.solution
+notes = [8, 14, 10, 6, 17, 9]
+n = 0
+for note in notes:
+    if note >= 10:
+        n += 1
+print(n)
+@ lecons.2.exercices.2.consigne
+Remets les lignes dans l'ordre pour afficher Présent si Léa est dans la liste.
+@ lecons.2.exercices.2.lignes.0
+classe = ["Tom", "Léa", "Max"]
+@ lecons.2.exercices.2.lignes.1
+if "Léa" in classe:
+@ lecons.2.exercices.2.lignes.2
+    print("Présent")
+@ lecons.3.titre
+Les outils des listes
+@ lecons.3.etapes.0.texte
+Python a des fonctions toutes prêtes pour les listes de nombres : `sum` (la somme), `min` (le plus petit) et `max` (le plus grand).
+@ lecons.3.etapes.0.code
+notes = [12, 8, 17, 14]
+print(sum(notes))
+print(min(notes), max(notes))
+@ lecons.3.etapes.1.texte
+Pour une **moyenne** : la somme divisée par le nombre d'éléments.
+@ lecons.3.etapes.1.code
+notes = [12, 8, 17, 14]
+print(sum(notes) / len(notes))
+@ lecons.3.etapes.2.texte
+`sorted(liste)` donne une **nouvelle** liste triée. `liste.sort()` trie la liste elle-même.
+@ lecons.3.etapes.2.code
+l = [5, 2, 9, 1]
+print(sorted(l))
+print(l)
+l.sort()
+print(l)
+@ lecons.3.etapes.2.quiz.question
+Que va afficher print(max([3, 11, 7])) ?
+@ lecons.3.etapes.2.quiz.choix.0
+3
+@ lecons.3.etapes.2.quiz.choix.1
+7
+@ lecons.3.etapes.2.quiz.choix.2
+11
+@ lecons.3.etapes.2.quiz.explication
+max donne la plus grande valeur : 11.
+@ lecons.3.etapes.2.quiz.aide
+max cherche le plus grand nombre.
+@ lecons.3.retenir
+`sum`, `min`, `max`, `sorted` sur une liste. Moyenne : `sum(l) / len(l)`.
+@ lecons.3.exercices.0.consigne
+Affiche la moyenne des temps de course, arrondie à 1 chiffre après la virgule.
+@ lecons.3.exercices.0.depart
+temps = [12.4, 11.8, 13.1, 12.0]
+@ lecons.3.exercices.0.attendu
+12.3
+@ lecons.3.exercices.0.exige.0
+sum
+@ lecons.3.exercices.0.exige.1
+len
+@ lecons.3.exercices.0.indices.0
+La moyenne, c'est sum(temps) / len(temps).
+@ lecons.3.exercices.0.indices.1
+print(round(sum(temps) / len(temps), 1))
+@ lecons.3.exercices.0.solution
+temps = [12.4, 11.8, 13.1, 12.0]
+print(round(sum(temps) / len(temps), 1))
+@ lecons.3.exercices.1.consigne
+Complète pour afficher l'écart entre le plus grand et le plus petit score.
+@ lecons.3.exercices.1.code
+scores = [42, 17, 88, 55]
+print(___(scores) - ___(scores))
+@ lecons.3.exercices.1.reponses.0
+max
+@ lecons.3.exercices.1.reponses.1
+min
+@ lecons.3.exercices.1.attendu
+71
+@ lecons.3.exercices.2.consigne
+Affiche les prénoms triés par ordre alphabétique.
+@ lecons.3.exercices.2.depart
+prenoms = ["Zoé", "Adam", "Mia", "Léo"]
+@ lecons.3.exercices.2.attendu
+['Adam', 'Léo', 'Mia', 'Zoé']
+@ lecons.3.exercices.2.indices.0
+sorted fonctionne aussi avec des textes.
+@ lecons.3.exercices.2.indices.1
+print(sorted(prenoms))
+@ lecons.3.exercices.2.solution
+prenoms = ["Zoé", "Adam", "Mia", "Léo"]
+print(sorted(prenoms))
+@ lecons.3.exercices.3.consigne
+Sans utiliser max, trouve le plus grand nombre de la liste avec une boucle, puis affiche-le.
+@ lecons.3.exercices.3.depart
+nombres = [14, 3, 27, 9, 21]
+plus_grand = nombres[0]
+@ lecons.3.exercices.3.attendu
+27
+@ lecons.3.exercices.3.exige.0
+for
+@ lecons.3.exercices.3.interdit.0
+max(
+@ lecons.3.exercices.3.indices.0
+Parcours la liste et compare chaque nombre à plus_grand.
+@ lecons.3.exercices.3.indices.1
+if n > plus_grand: plus_grand = n. Affiche plus_grand après la boucle.
+@ lecons.3.exercices.3.solution
+nombres = [14, 3, 27, 9, 21]
+plus_grand = nombres[0]
+for n in nombres:
+    if n > plus_grand:
+        plus_grand = n
+print(plus_grand)
+@ lecons.4.titre
+Construire et découper une liste
+@ lecons.4.etapes.0.texte
+Souvent, on **construit** une liste dans une boucle : on part d'une liste vide et on y ajoute des éléments avec `.append`.
+@ lecons.4.etapes.0.code
+carres = []
+for n in range(1, 6):
+    carres.append(n * n)
+print(carres)
+@ lecons.4.etapes.1.texte
+Avec un `if`, on peut **filtrer** : ne garder que certains éléments.
+@ lecons.4.etapes.1.code
+notes = [8, 14, 10, 6, 17]
+reussies = []
+for note in notes:
+    if note >= 10:
+        reussies.append(note)
+print(reussies)
+@ lecons.4.etapes.2.texte
+Les **tranches** marchent comme pour les textes : `liste[a:b]` donne les éléments de a inclus à b exclu.
+@ lecons.4.etapes.2.code
+podium = ["Or", "Argent", "Bronze", "4e", "5e"]
+print(podium[:3])
+print(podium[3:])
+@ lecons.4.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.4.etapes.2.quiz.code
+l = []
+for c in "abc":
+    l.append(c.upper())
+print(l)
+@ lecons.4.etapes.2.quiz.choix.0
+['A', 'B', 'C']
+@ lecons.4.etapes.2.quiz.choix.1
+['abc']
+@ lecons.4.etapes.2.quiz.choix.2
+ABC
+@ lecons.4.etapes.2.quiz.explication
+Chaque lettre est mise en majuscule et ajoutée à la liste, une par une.
+@ lecons.4.etapes.2.quiz.aide
+La boucle ajoute un élément par lettre.
+@ lecons.4.retenir
+liste vide + boucle + `.append` = une nouvelle liste. `liste[a:b]` en découpe un morceau.
+@ lecons.4.exercices.0.consigne
+Construis la liste des multiples de 3 de 3 à 30 avec une boucle et .append, puis affiche-la.
+@ lecons.4.exercices.0.attendu
+[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+@ lecons.4.exercices.0.exige.0
+.append(
+@ lecons.4.exercices.0.indices.0
+Commence par multiples = [].
+@ lecons.4.exercices.0.indices.1
+for n in range(3, 31, 3): multiples.append(n), puis print(multiples).
+@ lecons.4.exercices.0.solution
+multiples = []
+for n in range(3, 31, 3):
+    multiples.append(n)
+print(multiples)
+@ lecons.4.exercices.1.consigne
+Garde seulement les mots de plus de 4 lettres dans une nouvelle liste longs, puis affiche-la.
+@ lecons.4.exercices.1.depart
+mots = ["chat", "éléphant", "rat", "girafe", "ours"]
+@ lecons.4.exercices.1.attendu
+['éléphant', 'girafe']
+@ lecons.4.exercices.1.exige.0
+for
+@ lecons.4.exercices.1.exige.1
+if
+@ lecons.4.exercices.1.exige.2
+.append(
+@ lecons.4.exercices.1.indices.0
+longs = [] avant la boucle.
+@ lecons.4.exercices.1.indices.1
+if len(m) > 4: longs.append(m)
+@ lecons.4.exercices.1.solution
+mots = ["chat", "éléphant", "rat", "girafe", "ours"]
+longs = []
+for m in mots:
+    if len(m) > 4:
+        longs.append(m)
+print(longs)
+@ lecons.4.exercices.2.consigne
+Complète pour afficher les 2 derniers éléments : ['jeu', 'ven'].
+@ lecons.4.exercices.2.code
+jours = ["lun", "mar", "mer", "jeu", "ven"]
+print(jours[___:])
+@ lecons.4.exercices.2.reponses.0.0
+-2
+@ lecons.4.exercices.2.reponses.0.1
+3
+@ lecons.4.exercices.2.attendu
+['jeu', 'ven']
+@ lecons.5.titre
+Des textes aux listes
+@ lecons.5.etapes.0.texte
+`.split()` **découpe** un texte en liste de mots (là où il y a des espaces). On peut choisir le séparateur : `.split(",")`.
+@ lecons.5.etapes.0.code
+phrase = "Python est génial"
+print(phrase.split())
+print("rouge,vert,bleu".split(","))
+@ lecons.5.etapes.1.texte
+À l'inverse, `séparateur.join(liste)` **colle** les textes d'une liste, avec le séparateur entre chacun.
+@ lecons.5.etapes.1.code
+mots = ["un", "deux", "trois"]
+print(" - ".join(mots))
+print("".join(mots))
+@ lecons.5.etapes.2.texte
+`list(texte)` transforme un texte en liste de caractères.
+@ lecons.5.etapes.2.code
+print(list("abc"))
+@ lecons.5.etapes.2.quiz.question
+Que donne len("a b c d".split()) ?
+@ lecons.5.etapes.2.quiz.choix.0
+7
+@ lecons.5.etapes.2.quiz.choix.1
+4
+@ lecons.5.etapes.2.quiz.choix.2
+1
+@ lecons.5.etapes.2.quiz.explication
+split découpe aux espaces : ["a", "b", "c", "d"], soit 4 éléments.
+@ lecons.5.etapes.2.quiz.aide
+split donne une liste de mots.
+@ lecons.5.retenir
+`texte.split()` donne une liste de mots, `" ".join(liste)` refait un texte.
+@ lecons.5.exercices.0.consigne
+Affiche le nombre de mots de la phrase.
+@ lecons.5.exercices.0.depart
+phrase = "Le petit chat dort sur le canapé"
+@ lecons.5.exercices.0.attendu
+7
+@ lecons.5.exercices.0.exige.0
+.split(
+@ lecons.5.exercices.0.indices.0
+phrase.split() donne la liste des mots.
+@ lecons.5.exercices.0.indices.1
+print(len(phrase.split()))
+@ lecons.5.exercices.0.solution
+phrase = "Le petit chat dort sur le canapé"
+print(len(phrase.split()))
+@ lecons.5.exercices.1.consigne
+Complète pour afficher les mots séparés par des tirets : vite-et-bien
+@ lecons.5.exercices.1.code
+mots = ["vite", "et", "bien"]
+print("-".___(mots))
+@ lecons.5.exercices.1.reponses.0
+join
+@ lecons.5.exercices.1.attendu
+vite-et-bien
+@ lecons.5.exercices.2.consigne
+Les notes sont dans un texte séparé par des points-virgules. Affiche leur somme (convertis chaque morceau en nombre).
+@ lecons.5.exercices.2.depart
+texte = "12;15;9"
+@ lecons.5.exercices.2.attendu
+36
+@ lecons.5.exercices.2.exige.0
+.split(
+@ lecons.5.exercices.2.indices.0
+texte.split(";") donne ["12", "15", "9"] : ce sont des textes.
+@ lecons.5.exercices.2.indices.1
+Parcours la liste et ajoute int(morceau) à un total.
+@ lecons.5.exercices.2.solution
+texte = "12;15;9"
+total = 0
+for morceau in texte.split(";"):
+    total += int(morceau)
+print(total)
+@ lecons.6.titre
+Les listes en une ligne
+@ lecons.6.etapes.0.texte
+Construire une liste avec une boucle et `.append` est si courant qu'il existe une écriture courte : la **compréhension de liste**.
+@ lecons.6.etapes.0.code
+carres = []
+for n in range(1, 6):
+    carres.append(n * n)
+print(carres)
+
+carres = [n * n for n in range(1, 6)]
+print(carres)
+@ lecons.6.etapes.1.texte
+Elle se lit presque comme une phrase : « n × n **pour** chaque n **dans** range(1, 6) ».
+
+On peut ajouter un `if` à la fin pour filtrer.
+@ lecons.6.etapes.1.code
+notes = [8, 14, 10, 6, 17]
+reussies = [n for n in notes if n >= 10]
+print(reussies)
+@ lecons.6.etapes.2.texte
+Ça marche aussi avec des textes.
+@ lecons.6.etapes.2.code
+mots = ["chat", "chien", "souris"]
+print([m.upper() for m in mots])
+@ lecons.6.etapes.2.quiz.question
+Que donne [x + 1 for x in [1, 2, 3]] ?
+@ lecons.6.etapes.2.quiz.choix.0
+[1, 2, 3]
+@ lecons.6.etapes.2.quiz.choix.1
+[2, 3, 4]
+@ lecons.6.etapes.2.quiz.choix.2
+[1, 2, 3, 1]
+@ lecons.6.etapes.2.quiz.explication
+On ajoute 1 à chaque élément.
+@ lecons.6.etapes.2.quiz.aide
+Pour chaque x de la liste, on met x + 1 dans la nouvelle liste.
+@ lecons.6.retenir
+`[expression for x in liste if condition]` construit une nouvelle liste en une ligne.
+@ lecons.6.exercices.0.consigne
+Avec une compréhension de liste, crée la liste des doubles de nombres, puis affiche-la.
+@ lecons.6.exercices.0.depart
+nombres = [3, 7, 10]
+@ lecons.6.exercices.0.attendu
+[6, 14, 20]
+@ lecons.6.exercices.0.exige.0
+for
+@ lecons.6.exercices.0.interdit.0
+.append(
+@ lecons.6.exercices.0.indices.0
+La forme est [… for n in nombres].
+@ lecons.6.exercices.0.indices.1
+doubles = [n * 2 for n in nombres] puis print(doubles).
+@ lecons.6.exercices.0.solution
+nombres = [3, 7, 10]
+doubles = [n * 2 for n in nombres]
+print(doubles)
+@ lecons.6.exercices.1.consigne
+Complète pour garder seulement les nombres pairs.
+@ lecons.6.exercices.1.code
+l = [1, 2, 3, 4, 5, 6]
+pairs = [n for n in l ___ n % 2 == 0]
+print(pairs)
+@ lecons.6.exercices.1.reponses.0
+if
+@ lecons.6.exercices.1.attendu
+[2, 4, 6]
+@ lecons.6.exercices.2.question
+Que va afficher ce code ?
+@ lecons.6.exercices.2.code
+print([len(m) for m in ["a", "bb", "ccc"]])
+@ lecons.6.exercices.2.choix.0
+[1, 2, 3]
+@ lecons.6.exercices.2.choix.1
+3
+@ lecons.6.exercices.2.choix.2
+['a', 'bb', 'ccc']
+@ lecons.6.exercices.2.explication
+On met la longueur de chaque mot dans la nouvelle liste.
+@ defis.0.consigne
+Corrige le bug : ce code doit afficher le dernier élément, z.
+@ defis.0.depart
+lettres = ["x", "y", "z"]
+print(lettres[3])
+@ defis.0.attendu
+z
+@ defis.0.indices.0
+Il y a 3 éléments, aux indices 0, 1 et 2.
+@ defis.0.indices.1
+Utilise lettres[2] ou lettres[-1].
+@ defis.0.solution
+lettres = ["x", "y", "z"]
+print(lettres[-1])
+@ defis.1.question
+Que va afficher ce code ?
+@ defis.1.code
+l = [1, 2, 3]
+l.pop()
+l.append(9)
+print(l)
+@ defis.1.choix.0
+[1, 2, 9]
+@ defis.1.choix.1
+[1, 2, 3, 9]
+@ defis.1.choix.2
+[9, 1, 2]
+@ defis.1.explication
+pop retire le 3, puis append ajoute 9 à la fin.
+@ defis.2.question
+Que va afficher ce code ?
+@ defis.2.code
+total = 0
+for x in [2, 4, 6]:
+    total += x
+print(total / 3)
+@ defis.2.choix.0
+4.0
+@ defis.2.choix.1
+12
+@ defis.2.choix.2
+4
+@ defis.2.explication
+La somme vaut 12, divisée par 3 : 4.0 (une division donne un nombre à virgule).
+@ defis.3.question
+Que va afficher ce code ?
+@ defis.3.code
+l = [3, 1, 2]
+sorted(l)
+print(l)
+@ defis.3.choix.0
+[1, 2, 3]
+@ defis.3.choix.1
+[3, 1, 2]
+@ defis.3.choix.2
+Une erreur
+@ defis.3.explication
+sorted donne une nouvelle liste triée, mais ne change pas l. Il faudrait l.sort() pour trier l.
+@ defis.4.consigne
+Corrige le bug : la liste carres doit contenir les carrés de 1 à 4 : [1, 4, 9, 16].
+@ defis.4.depart
+carres = []
+for n in range(1, 5):
+    carres = n * n
+print(carres)
+@ defis.4.attendu
+[1, 4, 9, 16]
+@ defis.4.exige.0
+.append(
+@ defis.4.indices.0
+carres = n * n remplace la liste par un nombre.
+@ defis.4.indices.1
+Utilise carres.append(n * n).
+@ defis.4.solution
+carres = []
+for n in range(1, 5):
+    carres.append(n * n)
+print(carres)
+@ defis.5.question
+Que va afficher ce code ?
+@ defis.5.code
+print("-".join("abc"))
+@ defis.5.choix.0
+a-b-c
+@ defis.5.choix.1
+abc
+@ defis.5.choix.2
+-abc-
+@ defis.5.explication
+join parcourt le texte lettre par lettre et met un tiret entre chaque.
+@ defis.6.question
+Combien d'éléments contient cette liste ?
+@ defis.6.code
+print(len([n for n in range(20) if n % 5 == 0]))
+@ defis.6.choix.0
+4
+@ defis.6.choix.1
+5
+@ defis.6.choix.2
+20
+@ defis.6.explication
+0, 5, 10 et 15 : 4 nombres.

@@ -1,0 +1,554 @@
+@ titre
+Funktionen
+@ sujet
+def, Parameter, return, Standardwerte
+@ lecons.0.titre
+Eine Funktion erstellen
+@ lecons.0.etapes.0.texte
+Eine **Funktion** ist ein Codeblock mit einem Namen. Man schreibt sie einmal und kann sie dann so oft benutzen, wie man will.
+
+Ein paar kennst du schon: `print`, `len`… Jetzt erstellst du deine eigenen mit `def`.
+@ lecons.0.etapes.0.code
+def begruessen():
+    print("Hallo!")
+    print("Willkommen bei Tuply")
+@ lecons.0.etapes.1.texte
+Eine Funktion zu erstellen führt sie nicht aus: Man muss sie **aufrufen**, indem man ihren Namen und Klammern schreibt.
+@ lecons.0.etapes.1.code
+def begruessen():
+    print("Hallo!")
+    print("Willkommen bei Tuply")
+
+begruessen()
+begruessen()
+@ lecons.0.etapes.2.texte
+Die Funktion muss **vor** ihrem Aufruf erstellt werden: Python liest von oben nach unten.
+@ lecons.0.etapes.2.code
+zeichnen()
+
+def zeichnen():
+    print("***")
+@ lecons.0.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.0.etapes.2.quiz.code
+def huhu():
+    print("Huhu")
+@ lecons.0.etapes.2.quiz.choix.0
+Huhu
+@ lecons.0.etapes.2.quiz.choix.1
+Gar nichts
+@ lecons.0.etapes.2.quiz.choix.2
+Einen Fehler
+@ lecons.0.etapes.2.quiz.explication
+Die Funktion wird erstellt, aber nie aufgerufen: Darunter fehlt huhu().
+@ lecons.0.etapes.2.quiz.aide
+Eine Funktion läuft nur, wenn man sie aufruft.
+@ lecons.0.retenir
+`def name():` erstellt eine Funktion, `name()` führt sie aus.
+@ lecons.0.exercices.0.consigne
+Erstelle eine Funktion ermutigen, die Du schaffst das! anzeigt, und rufe sie dann zweimal auf.
+@ lecons.0.exercices.0.attendu
+Du schaffst das!
+Du schaffst das!
+@ lecons.0.exercices.0.tests
+assert callable(ermutigen), "Du brauchst eine Funktion namens ermutigen."
+@ lecons.0.exercices.0.indices.0
+Fang mit def ermutigen(): an und dann, eingerückt, das print.
+@ lecons.0.exercices.0.indices.1
+Schreib nach der Funktion, nicht eingerückt, zweimal ermutigen().
+@ lecons.0.exercices.0.solution
+def ermutigen():
+    print("Du schaffst das!")
+
+ermutigen()
+ermutigen()
+@ lecons.0.exercices.1.consigne
+Bring die Zeilen in die richtige Reihenfolge: Erstelle die Funktion linie und rufe sie dann auf.
+@ lecons.0.exercices.1.lignes.0
+def linie():
+@ lecons.0.exercices.1.lignes.2
+linie()
+@ lecons.0.exercices.2.consigne
+Ergänze, um die Funktion piep zu erstellen und aufzurufen.
+@ lecons.0.exercices.2.code
+___ piep():
+    print("Piep!")
+
+___()
+@ lecons.0.exercices.2.reponses.1
+piep
+@ lecons.0.exercices.2.attendu
+Piep!
+@ lecons.1.titre
+Parameter
+@ lecons.1.etapes.0.texte
+Ein **Parameter** ist eine Variable, die die Funktion beim Aufruf bekommt. Er steht in den Klammern des `def`.
+@ lecons.1.etapes.0.code
+def begruessen(name):
+    print(f"Hallo {name}!")
+
+begruessen("Lina")
+begruessen("Tom")
+@ lecons.1.etapes.1.texte
+Beim Aufruf füllt der Wert in den Klammern (das **Argument**) den Parameter. Man kann mehrere haben, durch Kommas getrennt, in derselben Reihenfolge.
+@ lecons.1.etapes.1.code
+def vorstellen(name, alter):
+    print(name, "ist", alter, "Jahre alt")
+
+vorstellen("Sam", 15)
+@ lecons.1.etapes.2.texte
+So macht dieselbe Funktion verschiedene Dinge, je nachdem, was man ihr gibt.
+@ lecons.1.etapes.2.code
+def reihe(n):
+    for i in range(1, 4):
+        print(f"{n} x {i} = {n * i}")
+
+reihe(2)
+reihe(9)
+@ lecons.1.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.1.etapes.2.quiz.code
+def doppelt(x):
+    print(x * 2)
+
+doppelt(4)
+@ lecons.1.etapes.2.quiz.explication
+Beim Aufruf bekommt x den Wert 4, und die Funktion zeigt 4 × 2 = 8 an.
+@ lecons.1.etapes.2.quiz.aide
+Der Parameter x bekommt den Wert, der beim Aufruf übergeben wird.
+@ lecons.1.retenir
+`def f(a, b):` bekommt bei jedem Aufruf Werte: `f(1, 2)`.
+@ lecons.1.exercices.0.consigne
+Erstelle eine Funktion quadrat(n), die n × n anzeigt. Rufe sie mit 4 und dann mit 7 auf.
+@ lecons.1.exercices.0.tests
+assert callable(quadrat), "Du brauchst eine Funktion namens quadrat."
+@ lecons.1.exercices.0.indices.0
+def quadrat(n): und dann eingerückt print(n * n).
+@ lecons.1.exercices.0.indices.1
+Danach quadrat(4) und quadrat(7).
+@ lecons.1.exercices.0.solution
+def quadrat(n):
+    print(n * n)
+
+quadrat(4)
+quadrat(7)
+@ lecons.1.exercices.1.consigne
+Ergänze, damit Lina hat 3 Punkte gewonnen angezeigt wird.
+@ lecons.1.exercices.1.code
+def melden(name, punkte):
+    print(name, "hat", punkte, "Punkte gewonnen")
+
+melden(___, ___)
+@ lecons.1.exercices.1.attendu
+Lina hat 3 Punkte gewonnen
+@ lecons.1.exercices.2.consigne
+Erstelle eine Funktion rahmen(wort), die das Wort mit Sternen umgeben anzeigt: *wort*. Rufe sie mit Python auf.
+@ lecons.1.exercices.2.indices.0
+def rahmen(wort):
+@ lecons.1.exercices.2.indices.1
+print("*" + wort + "*") und dann rahmen("Python").
+@ lecons.1.exercices.2.solution
+def rahmen(wort):
+    print("*" + wort + "*")
+
+rahmen("Python")
+@ lecons.2.titre
+Einen Wert zurückgeben
+@ lecons.2.etapes.0.texte
+Bisher haben unsere Funktionen etwas angezeigt. Oft möchte man aber, dass sie ein Ergebnis **berechnen** und es uns **zurückgeben**, damit wir es danach benutzen können. Dafür gibt es `return`.
+@ lecons.2.etapes.0.code
+def flaeche(breite, hoehe):
+    return breite * hoehe
+
+a = flaeche(4, 5)
+print(a)
+print(flaeche(2, 3) + 10)
+@ lecons.2.etapes.1.texte
+**Anzeigen ist nicht zurückgeben.** Eine Funktion ohne `return` gibt `None` („nichts") zurück, auch wenn sie etwas anzeigt.
+@ lecons.2.etapes.1.code
+def mit_print(x):
+    print(x * 2)
+
+def mit_return(x):
+    return x * 2
+
+r = mit_print(5)
+print("r ist", r)
+print("mit return:", mit_return(5))
+@ lecons.2.etapes.2.texte
+`return` **beendet** die Funktion sofort. Man kann also mehrere haben, zum Beispiel in einem `if`.
+@ lecons.2.etapes.2.code
+def vorzeichen(n):
+    if n > 0:
+        return "positiv"
+    if n < 0:
+        return "negativ"
+    return "null"
+
+print(vorzeichen(-4))
+print(vorzeichen(0))
+@ lecons.2.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.2.etapes.2.quiz.code
+def f(x):
+    return x + 1
+    print("huhu")
+
+print(f(1))
+@ lecons.2.etapes.2.quiz.choix.0
+huhu, dann 2
+@ lecons.2.etapes.2.quiz.explication
+return beendet die Funktion: print("huhu") wird nie ausgeführt.
+@ lecons.2.etapes.2.quiz.aide
+Was passiert nach einem return?
+@ lecons.2.retenir
+`return wert` gibt ein Ergebnis zurück und beendet die Funktion. Ohne return gibt die Funktion None zurück.
+@ lecons.2.exercices.0.consigne
+Erstelle eine Funktion durchschnitt(a, b), die den Durchschnitt von a und b zurückgibt. Zeige durchschnitt(12, 17) an.
+@ lecons.2.exercices.0.tests
+assert durchschnitt(10, 20) == 15, "durchschnitt(10, 20) muss 15 zurückgeben."
+assert durchschnitt(0, 1) == 0.5
+@ lecons.2.exercices.0.indices.0
+Der Durchschnitt ist (a + b) / 2.
+@ lecons.2.exercices.0.indices.1
+def durchschnitt(a, b):
+    return (a + b) / 2
+@ lecons.2.exercices.0.solution
+def durchschnitt(a, b):
+    return (a + b) / 2
+
+print(durchschnitt(12, 17))
+@ lecons.2.exercices.1.consigne
+Erstelle eine Funktion ist_gerade(n), die True zurückgibt, wenn n gerade ist, sonst False. Zeige ist_gerade(10) und dann ist_gerade(7) an.
+@ lecons.2.exercices.1.tests
+assert ist_gerade(4) is True, "ist_gerade(4) muss True zurückgeben."
+assert ist_gerade(3) is False, "ist_gerade(3) muss False zurückgeben."
+@ lecons.2.exercices.1.indices.0
+Eine Zahl ist gerade, wenn n % 2 == 0.
+@ lecons.2.exercices.1.indices.1
+return n % 2 == 0 gibt direkt True oder False zurück.
+@ lecons.2.exercices.1.solution
+def ist_gerade(n):
+    return n % 2 == 0
+
+print(ist_gerade(10))
+print(ist_gerade(7))
+@ lecons.2.exercices.2.consigne
+Behebe den Fehler: brutto soll den Preis mit 20 % Steuer zurückgeben, damit das Programm 120.0 anzeigt.
+@ lecons.2.exercices.2.depart
+def brutto(preis):
+    print(preis * 1.2)
+
+summe = brutto(100)
+print(summe)
+@ lecons.2.exercices.2.indices.0
+Die Funktion zeigt an, gibt aber nichts zurück: summe ist None.
+@ lecons.2.exercices.2.indices.1
+Ersetze print(preis * 1.2) durch return preis * 1.2.
+@ lecons.2.exercices.2.solution
+def brutto(preis):
+    return preis * 1.2
+
+summe = brutto(100)
+print(summe)
+@ lecons.2.exercices.3.consigne
+Ergänze, damit groesser die größere der beiden Zahlen zurückgibt.
+@ lecons.2.exercices.3.code
+def groesser(a, b):
+    if a > b:
+        ___ a
+    return ___
+
+print(groesser(3, 8))
+@ lecons.3.titre
+Standardwerte
+@ lecons.3.etapes.0.texte
+Ein Parameter kann einen **Standardwert** haben: Er wird benutzt, wenn man beim Aufruf nichts angibt.
+@ lecons.3.etapes.0.code
+def begruessen(name, gruss="Hallo"):
+    print(gruss, name)
+
+begruessen("Lina")
+begruessen("Tom", "Servus")
+@ lecons.3.etapes.1.texte
+Man kann die Argumente beim Aufruf auch benennen. Dann ist die Reihenfolge egal, und der Code ist klarer.
+@ lecons.3.etapes.1.code
+def rechteck(breite, hoehe=1):
+    return breite * hoehe
+
+print(rechteck(5))
+print(rechteck(hoehe=3, breite=4))
+@ lecons.3.etapes.1.quiz.question
+Was zeigt dieser Code an?
+@ lecons.3.etapes.1.quiz.code
+def potenz(x, n=2):
+    return x ** n
+
+print(potenz(3))
+@ lecons.3.etapes.1.quiz.explication
+n wird nicht angegeben: Es ist standardmäßig 2. 3 ** 2 = 9.
+@ lecons.3.etapes.1.quiz.aide
+Welchen Wert hat n, wenn man es nicht angibt?
+@ lecons.3.retenir
+`def f(a, b=10):`: b ist 10, wenn man es nicht angibt.
+@ lecons.3.exercices.0.consigne
+Erstelle eine Funktion endpreis(preis, rabatt=0), die preis - rabatt zurückgibt. Zeige endpreis(50) und dann endpreis(50, 15) an.
+@ lecons.3.exercices.0.tests
+assert endpreis(10) == 10 and endpreis(10, 3) == 7, "endpreis muss preis - rabatt zurückgeben, mit rabatt = 0 als Standard."
+@ lecons.3.exercices.0.indices.0
+def endpreis(preis, rabatt=0):
+@ lecons.3.exercices.0.indices.1
+return preis - rabatt
+@ lecons.3.exercices.0.solution
+def endpreis(preis, rabatt=0):
+    return preis - rabatt
+
+print(endpreis(50))
+print(endpreis(50, 15))
+@ lecons.3.exercices.1.consigne
+Ergänze, damit wiederholen das Wort standardmäßig 3-mal anzeigt.
+@ lecons.3.exercices.1.code
+def wiederholen(wort, mal=___):
+    for i in range(mal):
+        print(wort)
+
+wiederholen("Ho")
+@ lecons.4.titre
+Funktionen, die zusammenarbeiten
+@ lecons.4.etapes.0.texte
+Eine Funktion kann **eine andere aufrufen**. So zerlegt man ein großes Problem in kleine, einfache Funktionen.
+@ lecons.4.etapes.0.code
+def quadrat(x):
+    return x * x
+
+def quadratsumme(a, b):
+    return quadrat(a) + quadrat(b)
+
+print(quadratsumme(3, 4))
+@ lecons.4.etapes.1.texte
+Variablen, die **in** einer Funktion erstellt werden, sind **lokal**: Sie existieren nur während des Aufrufs und nicht außerhalb.
+@ lecons.4.etapes.1.code
+def berechnen():
+    ergebnis = 42
+    return ergebnis
+
+print(berechnen())
+print(ergebnis)
+@ lecons.4.etapes.2.texte
+Deshalb benutzt man `return`: Es ist der saubere Weg, ein Ergebnis aus einer Funktion herauszuholen.
+@ lecons.4.etapes.2.code
+def brutto(preis):
+    return preis * 1.2
+
+def rechnung(preis):
+    print(f"Netto: {preis} €, Brutto: {brutto(preis)} €")
+
+rechnung(50)
+@ lecons.4.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.4.etapes.2.quiz.explication
+b ruft a auf, das 2 zurückgibt, und multipliziert dann mit 5.
+@ lecons.4.etapes.2.quiz.aide
+Fang damit an, was a() zurückgibt.
+@ lecons.4.retenir
+Funktionen können sich gegenseitig aufrufen. Ihre Variablen sind lokal: Ein Ergebnis holt man mit return heraus.
+@ lecons.4.exercices.0.consigne
+Erstelle doppelt(x), das x × 2 zurückgibt, und dann vierfach(x), das doppelt zweimal benutzt. Zeige vierfach(5) an.
+@ lecons.4.exercices.0.tests
+assert doppelt(3) == 6, "doppelt(3) muss 6 zurückgeben."
+assert vierfach(3) == 12, "vierfach(3) muss 12 zurückgeben."
+@ lecons.4.exercices.0.indices.0
+def doppelt(x): return x * 2
+@ lecons.4.exercices.0.indices.1
+def vierfach(x): return doppelt(doppelt(x))
+@ lecons.4.exercices.0.solution
+def doppelt(x):
+    return x * 2
+
+def vierfach(x):
+    return doppelt(doppelt(x))
+
+print(vierfach(5))
+@ lecons.4.exercices.1.question
+Warum verursacht dieser Code einen Fehler?
+@ lecons.4.exercices.1.code
+def vorbereiten():
+    nachricht = "Bereit"
+
+vorbereiten()
+print(nachricht)
+@ lecons.4.exercices.1.choix.0
+nachricht existiert nur in der Funktion
+@ lecons.4.exercices.1.choix.1
+Es fehlen Anführungszeichen
+@ lecons.4.exercices.1.choix.2
+vorbereiten wird nicht aufgerufen
+@ lecons.4.exercices.1.explication
+nachricht ist eine lokale Variable: Sie verschwindet am Ende des Aufrufs. Man müsste sie mit return zurückgeben.
+@ lecons.5.titre
+Funktionen und Listen
+@ lecons.5.etapes.0.texte
+Eine Funktion kann eine Liste bekommen, sie durchlaufen und ein Ergebnis zurückgeben.
+@ lecons.5.etapes.0.code
+def gesamt(preise):
+    s = 0
+    for p in preise:
+        s += p
+    return s
+
+print(gesamt([3, 8, 5]))
+@ lecons.5.etapes.1.texte
+Sie kann auch eine neue Liste **bauen und zurückgeben**.
+@ lecons.5.etapes.1.code
+def positive(zahlen):
+    return [n for n in zahlen if n > 0]
+
+print(positive([3, -1, 0, 7, -5]))
+@ lecons.5.etapes.2.texte
+Und **mehrere Werte** auf einmal zurückgeben: Sie bilden ein Tupel, das man beim Aufruf entpackt.
+@ lecons.5.etapes.2.code
+def min_max(zahlen):
+    return min(zahlen), max(zahlen)
+
+klein, gross = min_max([4, 9, 1, 7])
+print(klein, gross)
+@ lecons.5.etapes.2.quiz.question
+Was zeigt dieser Code an?
+@ lecons.5.etapes.2.quiz.code
+def zaehlen(l, x):
+    n = 0
+    for e in l:
+        if e == x:
+            n += 1
+    return n
+
+print(zaehlen([1, 2, 1, 1], 1))
+@ lecons.5.etapes.2.quiz.explication
+In der Liste stehen drei Einsen.
+@ lecons.5.etapes.2.quiz.aide
+Die Funktion zählt die Elemente, die gleich x sind.
+@ lecons.5.retenir
+Eine Funktion kann eine Liste nehmen, eine andere bauen und mehrere Werte zurückgeben.
+@ lecons.5.exercices.0.consigne
+Erstelle eine Funktion durchschnitt(noten), die den Durchschnitt einer Liste zurückgibt. Zeige durchschnitt([12, 15, 18]) an.
+@ lecons.5.exercices.0.tests
+assert durchschnitt([10, 20]) == 15, "durchschnitt([10, 20]) muss 15 zurückgeben."
+@ lecons.5.exercices.0.indices.0
+Der Durchschnitt ist sum(noten) / len(noten).
+@ lecons.5.exercices.0.indices.1
+def durchschnitt(noten):
+    return sum(noten) / len(noten)
+@ lecons.5.exercices.0.solution
+def durchschnitt(noten):
+    return sum(noten) / len(noten)
+
+print(durchschnitt([12, 15, 18]))
+@ lecons.5.exercices.1.consigne
+Erstelle eine Funktion lange_woerter(woerter, n), die die Liste der Wörter mit mehr als n Buchstaben zurückgibt. Zeige lange_woerter(["Hund", "Giraffe", "Bär", "Elefant"], 4) an.
+@ lecons.5.exercices.1.attendu
+['Giraffe', 'Elefant']
+@ lecons.5.exercices.1.tests
+assert lange_woerter(["ab", "abc"], 2) == ["abc"], "lange_woerter([\"ab\", \"abc\"], 2) muss [\"abc\"] zurückgeben."
+@ lecons.5.exercices.1.indices.0
+Behalte die Wörter w, für die len(w) > n gilt.
+@ lecons.5.exercices.1.indices.1
+return [w for w in woerter if len(w) > n]
+@ lecons.5.exercices.1.solution
+def lange_woerter(woerter, n):
+    return [w for w in woerter if len(w) > n]
+
+print(lange_woerter(["Hund", "Giraffe", "Bär", "Elefant"], 4))
+@ lecons.5.exercices.2.consigne
+Erstelle eine Funktion bilanz(noten), die zwei Werte zurückgibt: die niedrigste und die höchste Note. Zeige sie in der Form 7 18 an.
+@ lecons.5.exercices.2.depart
+noten = [12, 7, 18, 10]
+@ lecons.5.exercices.2.tests
+assert bilanz([5, 1, 9]) == (1, 9), "bilanz([5, 1, 9]) muss (1, 9) zurückgeben."
+@ lecons.5.exercices.2.indices.0
+return min(noten), max(noten)
+@ lecons.5.exercices.2.indices.1
+tief, hoch = bilanz(noten) und dann print(tief, hoch).
+@ lecons.5.exercices.2.solution
+noten = [12, 7, 18, 10]
+
+def bilanz(noten):
+    return min(noten), max(noten)
+
+tief, hoch = bilanz(noten)
+print(tief, hoch)
+@ defis.0.consigne
+Behebe den Fehler: Das Programm soll Hallo anzeigen.
+@ defis.0.depart
+def hallo_sagen():
+    print("Hallo")
+
+hallo_sagen
+@ defis.0.attendu
+Hallo
+@ defis.0.indices.0
+Um eine Funktion aufzurufen, braucht man Klammern.
+@ defis.0.indices.1
+Schreib hallo_sagen().
+@ defis.0.solution
+def hallo_sagen():
+    print("Hallo")
+
+hallo_sagen()
+@ defis.1.question
+Was zeigt dieser Code an?
+@ defis.1.choix.2
+Einen Fehler
+@ defis.1.explication
+a bekommt 2 und b bekommt 10, in dieser Reihenfolge: 2 - 10 = -8.
+@ defis.2.question
+Was zeigt dieser Code an?
+@ defis.2.choix.2
+Einen Fehler
+@ defis.2.explication
+Die Funktion berechnet x * 3, gibt es aber nicht zurück: Ohne return gibt sie None zurück.
+@ defis.3.consigne
+Behebe den Fehler: ist_volljaehrig(20) soll True zurückgeben und ist_volljaehrig(15) False.
+@ defis.3.depart
+def ist_volljaehrig(alter):
+    if alter >= 18:
+        return True
+    return True
+
+print(ist_volljaehrig(20))
+print(ist_volljaehrig(15))
+@ defis.3.indices.0
+Das letzte return wird erreicht, wenn das Alter unter 18 ist.
+@ defis.3.indices.1
+Es soll False zurückgeben.
+@ defis.3.solution
+def ist_volljaehrig(alter):
+    if alter >= 18:
+        return True
+    return False
+
+print(ist_volljaehrig(20))
+print(ist_volljaehrig(15))
+@ defis.4.question
+Was zeigt dieser Code an?
+@ defis.5.consigne
+Behebe den Fehler: alles_addieren soll die Summe der ganzen Liste zurückgeben, 10.
+@ defis.5.depart
+def alles_addieren(l):
+    s = 0
+    for x in l:
+        s += x
+        return s
+
+print(alles_addieren([1, 2, 3, 4]))
+@ defis.5.indices.0
+Das return steht in der Schleife: Die Funktion hört in der ersten Runde auf.
+@ defis.5.indices.1
+Nimm beim return eine Einrückungsebene weg.
+@ defis.5.solution
+def alles_addieren(l):
+    s = 0
+    for x in l:
+        s += x
+    return s
+
+print(alles_addieren([1, 2, 3, 4]))

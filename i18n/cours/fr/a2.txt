@@ -1,0 +1,263 @@
+@ titre
+Projets guidés
+@ sujet
+quiz, budget, jeu du nombre
+@ lecons.0.titre
+Projet : un quiz
+@ lecons.0.etapes.0.texte
+On assemble tout ce qu'on sait pour faire un vrai petit programme : une liste de questions, une boucle, un score. Ici les réponses du joueur sont déjà écrites dans une liste.
+@ lecons.0.etapes.0.code
+questions = [("2 + 2 ?", "4"), ("Capitale de la France ?", "Paris")]
+reponses = ["4", "Lyon"]
+score = 0
+for i in range(len(questions)):
+    q, bonne = questions[i]
+    if reponses[i] == bonne:
+        score += 1
+print("Score :", score, "/", len(questions))
+@ lecons.0.etapes.1.texte
+Vérifie.
+@ lecons.0.etapes.1.quiz.question
+Dans l'exemple, quel score est affiché ?
+@ lecons.0.etapes.1.quiz.choix.0
+1 / 2
+@ lecons.0.etapes.1.quiz.choix.1
+2 / 2
+@ lecons.0.etapes.1.quiz.choix.2
+0 / 2
+@ lecons.0.etapes.1.quiz.explication
+Seule la réponse 4 est juste : Lyon n'est pas la capitale.
+@ lecons.0.etapes.1.quiz.aide
+Compare chaque réponse à la bonne.
+@ lecons.0.retenir
+un projet, c'est des petites briques connues mises bout à bout.
+@ lecons.0.exercices.0.consigne
+Calcule le score : +1 pour chaque réponse égale à la bonne réponse. Affiche Score : 2 / 3.
+@ lecons.0.exercices.0.depart
+bonnes = ["4", "Paris", "bleu"]
+reponses = ["4", "Lyon", "bleu"]
+score = 0
+# compte les bonnes réponses
+@ lecons.0.exercices.0.attendu
+Score : 2 / 3
+@ lecons.0.exercices.0.exige.0
+for
+@ lecons.0.exercices.0.indices.0
+for i in range(len(bonnes)): puis compare reponses[i] et bonnes[i].
+@ lecons.0.exercices.0.indices.1
+Si elles sont égales, score += 1. À la fin : print("Score :", score, "/", len(bonnes))
+@ lecons.0.exercices.0.solution
+bonnes = ["4", "Paris", "bleu"]
+reponses = ["4", "Lyon", "bleu"]
+score = 0
+for i in range(len(bonnes)):
+    if reponses[i] == bonnes[i]:
+        score += 1
+print("Score :", score, "/", len(bonnes))
+@ lecons.0.exercices.1.consigne
+Écris une fonction mention(score, total) qui renvoie « Bravo » si au moins la moitié est juste, sinon « Courage ». Affiche mention(2, 3) puis mention(1, 3).
+@ lecons.0.exercices.1.attendu
+Bravo
+Courage
+@ lecons.0.exercices.1.exige.0
+def
+@ lecons.0.exercices.1.exige.1
+return
+@ lecons.0.exercices.1.tests
+assert mention(5, 10) == "Bravo", "Pile la moitié, c'est Bravo."
+assert mention(0, 4) == "Courage"
+@ lecons.0.exercices.1.indices.0
+Compare score * 2 et total : si score * 2 >= total, c'est au moins la moitié.
+@ lecons.0.exercices.1.indices.1
+if score * 2 >= total: return "Bravo" puis return "Courage" en dessous.
+@ lecons.0.exercices.1.solution
+def mention(score, total):
+    if score * 2 >= total:
+        return "Bravo"
+    return "Courage"
+
+print(mention(2, 3))
+print(mention(1, 3))
+@ lecons.0.exercices.2.question
+Pour ranger une question avec sa bonne réponse, que choisir ?
+@ lecons.0.exercices.2.choix.0
+Un tuple (question, réponse)
+@ lecons.0.exercices.2.choix.1
+Deux print à la suite
+@ lecons.0.exercices.2.choix.2
+Une boucle while
+@ lecons.0.exercices.2.explication
+Un tuple garde les deux ensemble, et on les récupère d'un coup : q, bonne = questions[i].
+@ lecons.1.titre
+Projet : un budget
+@ lecons.1.etapes.0.texte
+Un dictionnaire est parfait pour suivre des dépenses par catégorie. On additionne, on compare, et on affiche un bilan clair.
+@ lecons.1.etapes.0.code
+depenses = {"courses": 45, "sorties": 20, "transport": 15}
+total = sum(depenses.values())
+print("Total :", total, "€")
+for cat, montant in depenses.items():
+    print(cat, ":", montant)
+@ lecons.1.etapes.1.texte
+Vérifie.
+@ lecons.1.etapes.1.quiz.question
+Dans l'exemple, quel total est affiché ?
+@ lecons.1.etapes.1.quiz.choix.0
+80 €
+@ lecons.1.etapes.1.quiz.choix.1
+45 €
+@ lecons.1.etapes.1.quiz.choix.2
+3 €
+@ lecons.1.etapes.1.quiz.explication
+45 + 20 + 15 = 80.
+@ lecons.1.etapes.1.quiz.aide
+Additionne les trois valeurs.
+@ lecons.1.retenir
+sum(d.values()) additionne toutes les valeurs d'un dictionnaire.
+@ lecons.1.exercices.0.consigne
+Ajoute 12 € à la catégorie sorties, puis affiche le total des dépenses.
+@ lecons.1.exercices.0.depart
+depenses = {"courses": 45, "sorties": 20, "transport": 15}
+@ lecons.1.exercices.0.attendu
+92
+@ lecons.1.exercices.0.tests
+assert depenses["sorties"] == 32, "La catégorie sorties doit passer à 32."
+@ lecons.1.exercices.0.indices.0
+depenses["sorties"] += 12 ajoute 12 à la valeur existante.
+@ lecons.1.exercices.0.indices.1
+Puis print(sum(depenses.values()))
+@ lecons.1.exercices.0.solution
+depenses = {"courses": 45, "sorties": 20, "transport": 15}
+depenses["sorties"] += 12
+print(sum(depenses.values()))
+@ lecons.1.exercices.1.consigne
+Trouve la catégorie où tu dépenses le plus, et affiche son nom.
+@ lecons.1.exercices.1.depart
+depenses = {"courses": 45, "sorties": 60, "transport": 15}
+plus_grosse = ""
+maxi = 0
+@ lecons.1.exercices.1.attendu
+sorties
+@ lecons.1.exercices.1.exige.0
+for
+@ lecons.1.exercices.1.interdit.0
+max(
+@ lecons.1.exercices.1.indices.0
+Parcours for cat, montant in depenses.items(): et compare montant à maxi.
+@ lecons.1.exercices.1.indices.1
+Si montant > maxi : maxi = montant et plus_grosse = cat. Affiche plus_grosse à la fin.
+@ lecons.1.exercices.1.solution
+depenses = {"courses": 45, "sorties": 60, "transport": 15}
+plus_grosse = ""
+maxi = 0
+for cat, montant in depenses.items():
+    if montant > maxi:
+        maxi = montant
+        plus_grosse = cat
+print(plus_grosse)
+@ lecons.1.exercices.2.question
+Que va afficher ce code ?
+@ lecons.1.exercices.2.code
+budget = 100
+depenses = {"a": 30, "b": 50}
+print(budget - sum(depenses.values()))
+@ lecons.1.exercices.2.choix.0
+20
+@ lecons.1.exercices.2.choix.1
+80
+@ lecons.1.exercices.2.choix.2
+100
+@ lecons.1.exercices.2.explication
+Les dépenses font 30 + 50 = 80, et il reste 100 - 80 = 20.
+@ lecons.2.titre
+Projet : le nombre mystère
+@ lecons.2.etapes.0.texte
+Le jeu : deviner un nombre, avec « plus grand » ou « plus petit » à chaque essai. Les essais du joueur sont déjà dans une liste, et la boucle s'arrête dès qu'il trouve.
+@ lecons.2.etapes.0.code
+mystere = 42
+essais = [50, 30, 42]
+for n in essais:
+    if n < mystere:
+        print(n, ": plus grand")
+    elif n > mystere:
+        print(n, ": plus petit")
+    else:
+        print(n, ": gagné !")
+        break
+@ lecons.2.etapes.1.texte
+Vérifie.
+@ lecons.2.etapes.1.quiz.question
+Dans l'exemple, combien de lignes sont affichées ?
+@ lecons.2.etapes.1.quiz.choix.0
+3
+@ lecons.2.etapes.1.quiz.choix.1
+2
+@ lecons.2.etapes.1.quiz.choix.2
+1
+@ lecons.2.etapes.1.quiz.explication
+50 (plus petit), 30 (plus grand), puis 42 : gagné, et break.
+@ lecons.2.etapes.1.quiz.aide
+Suis chaque essai.
+@ lecons.2.retenir
+break arrête la boucle tout de suite, dès que c'est gagné.
+@ lecons.2.exercices.0.consigne
+Pour chaque essai, affiche plus grand, plus petit ou gagné, et arrête-toi dès que c'est gagné.
+@ lecons.2.exercices.0.depart
+mystere = 7
+essais = [3, 9, 7, 5]
+@ lecons.2.exercices.0.attendu
+plus grand
+plus petit
+gagné
+@ lecons.2.exercices.0.exige.0
+for
+@ lecons.2.exercices.0.exige.1
+break
+@ lecons.2.exercices.0.indices.0
+for n in essais: puis if n < mystere / elif n > mystere / else.
+@ lecons.2.exercices.0.indices.1
+Dans le else : print("gagné") puis break, pour ne pas tester le 5.
+@ lecons.2.exercices.0.solution
+mystere = 7
+essais = [3, 9, 7, 5]
+for n in essais:
+    if n < mystere:
+        print("plus grand")
+    elif n > mystere:
+        print("plus petit")
+    else:
+        print("gagné")
+        break
+@ lecons.2.exercices.1.consigne
+Compte en combien d'essais le joueur trouve le nombre, et affiche Trouvé en 3 essais.
+@ lecons.2.exercices.1.depart
+mystere = 12
+essais = [20, 10, 12, 15]
+nb = 0
+@ lecons.2.exercices.1.attendu
+Trouvé en 3 essais
+@ lecons.2.exercices.1.exige.0
+for
+@ lecons.2.exercices.1.indices.0
+Dans la boucle, ajoute 1 à nb à chaque essai, puis break si n == mystere.
+@ lecons.2.exercices.1.indices.1
+Après la boucle : print("Trouvé en", nb, "essais")
+@ lecons.2.exercices.1.solution
+mystere = 12
+essais = [20, 10, 12, 15]
+nb = 0
+for n in essais:
+    nb += 1
+    if n == mystere:
+        break
+print("Trouvé en", nb, "essais")
+@ lecons.2.exercices.2.question
+Le nombre est entre 1 et 100. Quelle est la meilleure stratégie ?
+@ lecons.2.exercices.2.choix.0
+Commencer par 50, puis couper en deux
+@ lecons.2.exercices.2.choix.1
+Essayer 1, 2, 3… dans l'ordre
+@ lecons.2.exercices.2.choix.2
+Choisir au hasard à chaque fois
+@ lecons.2.exercices.2.explication
+Couper en deux élimine la moitié des nombres à chaque essai : 7 essais suffisent toujours. C'est la recherche par dichotomie.

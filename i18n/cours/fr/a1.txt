@@ -1,0 +1,350 @@
+@ titre
+Programmation objet
+@ sujet
+classes, méthodes, héritage
+@ lecons.0.titre
+Créer une classe
+@ lecons.0.etapes.0.texte
+Une classe est un modèle pour fabriquer des objets. La méthode __init__ s'exécute à la création de l'objet et range ses informations dans self.
+@ lecons.0.etapes.0.code
+class Chat:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+
+minou = Chat("Minou", 3)
+print(minou.nom)
+print(minou.age)
+@ lecons.0.etapes.1.texte
+Vérifie.
+@ lecons.0.etapes.1.quiz.question
+Dans minou = Chat("Minou", 3), que vaut minou.age ?
+@ lecons.0.etapes.1.quiz.choix.0
+3
+@ lecons.0.etapes.1.quiz.choix.1
+"Minou"
+@ lecons.0.etapes.1.quiz.choix.2
+Chat
+@ lecons.0.etapes.1.quiz.explication
+Le deuxième argument remplit age dans __init__.
+@ lecons.0.etapes.1.quiz.aide
+Regarde l'ordre des paramètres de __init__.
+@ lecons.0.retenir
+self désigne l'objet lui-même : self.nom est le nom de CE chat.
+@ lecons.0.exercices.0.consigne
+Crée une classe Livre avec un titre et un auteur. Crée le livre « Le Petit Prince » de « Saint-Exupéry », puis affiche son titre.
+@ lecons.0.exercices.0.depart
+class Livre:
+    def __init__(self, titre, auteur):
+        # range titre et auteur dans self
+
+
+livre = Livre("Le Petit Prince", "Saint-Exupéry")
+@ lecons.0.exercices.0.attendu
+Le Petit Prince
+@ lecons.0.exercices.0.exige.0
+class
+@ lecons.0.exercices.0.exige.1
+self.titre
+@ lecons.0.exercices.0.tests
+assert livre.auteur == "Saint-Exupéry", "Le livre doit aussi garder son auteur dans self.auteur."
+@ lecons.0.exercices.0.indices.0
+Dans __init__, écris self.titre = titre, puis la même chose pour l'auteur.
+@ lecons.0.exercices.0.indices.1
+Après la création du livre, affiche livre.titre avec print.
+@ lecons.0.exercices.0.solution
+class Livre:
+    def __init__(self, titre, auteur):
+        self.titre = titre
+        self.auteur = auteur
+
+livre = Livre("Le Petit Prince", "Saint-Exupéry")
+print(livre.titre)
+@ lecons.0.exercices.1.consigne
+Crée une classe Point avec x et y. Crée le point p = Point(3, 4) et affiche x + y.
+@ lecons.0.exercices.1.attendu
+7
+@ lecons.0.exercices.1.exige.0
+class
+@ lecons.0.exercices.1.tests
+assert p.x == 3 and p.y == 4, "p doit avoir x = 3 et y = 4."
+@ lecons.0.exercices.1.indices.0
+Écris class Point: puis def __init__(self, x, y): avec self.x = x et self.y = y.
+@ lecons.0.exercices.1.indices.1
+Ensuite p = Point(3, 4) et print(p.x + p.y).
+@ lecons.0.exercices.1.solution
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p = Point(3, 4)
+print(p.x + p.y)
+@ lecons.0.exercices.2.question
+Que va afficher ce code ?
+@ lecons.0.exercices.2.code
+class Chien:
+    def __init__(self, nom):
+        self.nom = nom
+
+a = Chien("Rex")
+b = Chien("Pif")
+print(a.nom)
+@ lecons.0.exercices.2.choix.0
+Rex
+@ lecons.0.exercices.2.choix.1
+Pif
+@ lecons.0.exercices.2.choix.2
+Chien
+@ lecons.0.exercices.2.explication
+Chaque objet garde ses propres informations : a s'appelle Rex, b s'appelle Pif.
+@ lecons.1.titre
+Les méthodes
+@ lecons.1.etapes.0.texte
+Une méthode est une fonction rangée dans une classe. Elle reçoit toujours self en premier : elle peut donc lire et modifier les informations de l'objet.
+@ lecons.1.etapes.0.code
+class Compteur:
+    def __init__(self):
+        self.valeur = 0
+
+    def ajouter(self):
+        self.valeur += 1
+
+c = Compteur()
+c.ajouter()
+c.ajouter()
+print(c.valeur)
+@ lecons.1.etapes.1.texte
+Vérifie.
+@ lecons.1.etapes.1.quiz.question
+Comment appelle-t-on la méthode ajouter de l'objet c ?
+@ lecons.1.etapes.1.quiz.choix.0
+c.ajouter()
+@ lecons.1.etapes.1.quiz.choix.1
+ajouter(c)
+@ lecons.1.etapes.1.quiz.choix.2
+Compteur.ajouter
+@ lecons.1.etapes.1.quiz.explication
+On appelle une méthode avec un point : objet.methode().
+@ lecons.1.etapes.1.quiz.aide
+Relis le « À retenir ».
+@ lecons.1.retenir
+on appelle une méthode avec un point : objet.methode().
+@ lecons.1.exercices.0.consigne
+Ajoute à la classe Rectangle une méthode aire qui renvoie largeur × hauteur. Le programme doit afficher 15.
+@ lecons.1.exercices.0.depart
+class Rectangle:
+    def __init__(self, largeur, hauteur):
+        self.largeur = largeur
+        self.hauteur = hauteur
+
+    # ajoute la méthode aire ici
+
+
+r = Rectangle(5, 3)
+print(r.aire())
+@ lecons.1.exercices.0.attendu
+15
+@ lecons.1.exercices.0.tests
+assert Rectangle(2, 4).aire() == 8, "aire doit renvoyer largeur * hauteur, avec return."
+@ lecons.1.exercices.0.indices.0
+Écris def aire(self): au même niveau que __init__.
+@ lecons.1.exercices.0.indices.1
+Dans la méthode : return self.largeur * self.hauteur
+@ lecons.1.exercices.0.solution
+class Rectangle:
+    def __init__(self, largeur, hauteur):
+        self.largeur = largeur
+        self.hauteur = hauteur
+
+    def aire(self):
+        return self.largeur * self.hauteur
+
+r = Rectangle(5, 3)
+print(r.aire())
+@ lecons.1.exercices.1.consigne
+Complète la classe Tirelire : deposer(montant) ajoute le montant au solde. Dépose 10 puis 5, et affiche le solde.
+@ lecons.1.exercices.1.depart
+class Tirelire:
+    def __init__(self):
+        self.solde = 0
+
+    def deposer(self, montant):
+        pass
+
+
+t = Tirelire()
+@ lecons.1.exercices.1.attendu
+15
+@ lecons.1.exercices.1.tests
+t2 = Tirelire()
+t2.deposer(7)
+assert t2.solde == 7, "deposer doit ajouter le montant à self.solde."
+@ lecons.1.exercices.1.indices.0
+Remplace pass par self.solde += montant.
+@ lecons.1.exercices.1.indices.1
+Puis t.deposer(10), t.deposer(5) et print(t.solde).
+@ lecons.1.exercices.1.solution
+class Tirelire:
+    def __init__(self):
+        self.solde = 0
+
+    def deposer(self, montant):
+        self.solde += montant
+
+t = Tirelire()
+t.deposer(10)
+t.deposer(5)
+print(t.solde)
+@ lecons.1.exercices.2.question
+Pourquoi ce code plante-t-il ?
+@ lecons.1.exercices.2.code
+class Lampe:
+    def allumer():
+        print("Lumière !")
+
+Lampe().allumer()
+@ lecons.1.exercices.2.choix.0
+Il manque self dans allumer
+@ lecons.1.exercices.2.choix.1
+Il manque __init__
+@ lecons.1.exercices.2.choix.2
+print est interdit dans une classe
+@ lecons.1.exercices.2.explication
+Une méthode reçoit toujours l'objet en premier : il faut écrire def allumer(self). __init__, lui, est facultatif.
+@ lecons.2.titre
+L'héritage
+@ lecons.2.etapes.0.texte
+Une classe peut hériter d'une autre : elle récupère toutes ses méthodes, et peut en remplacer certaines. On écrit la classe parente entre parenthèses.
+@ lecons.2.etapes.0.code
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+class Chat(Animal):
+    def parler(self):
+        return "Miaou"
+
+felix = Chat("Félix")
+print(felix.nom, "dit", felix.parler())
+@ lecons.2.etapes.1.texte
+Vérifie.
+@ lecons.2.etapes.1.quiz.question
+Dans class Chat(Animal), qui est la classe parente ?
+@ lecons.2.etapes.1.quiz.choix.0
+Animal
+@ lecons.2.etapes.1.quiz.choix.1
+Chat
+@ lecons.2.etapes.1.quiz.choix.2
+Aucune
+@ lecons.2.etapes.1.quiz.explication
+La classe entre parenthèses est le parent : Chat hérite d'Animal.
+@ lecons.2.etapes.1.quiz.aide
+Le parent est écrit entre parenthèses.
+@ lecons.2.retenir
+class Enfant(Parent) : l'enfant a tout ce qu'a le parent, en plus de ses propres méthodes.
+@ lecons.2.exercices.0.consigne
+Crée une classe Chien qui hérite d'Animal et dont la méthode parler renvoie « Wouf ». Le programme doit afficher Rex dit Wouf.
+@ lecons.2.exercices.0.depart
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+# crée la classe Chien ici
+
+
+rex = Chien("Rex")
+print(rex.nom, "dit", rex.parler())
+@ lecons.2.exercices.0.attendu
+Rex dit Wouf
+@ lecons.2.exercices.0.exige.0
+Chien(Animal)
+@ lecons.2.exercices.0.indices.0
+Écris class Chien(Animal): puis, décalée, une méthode parler(self).
+@ lecons.2.exercices.0.indices.1
+La méthode contient seulement : return "Wouf". Pas besoin de __init__, il vient d'Animal.
+@ lecons.2.exercices.0.solution
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
+
+    def parler(self):
+        return "..."
+
+class Chien(Animal):
+    def parler(self):
+        return "Wouf"
+
+rex = Chien("Rex")
+print(rex.nom, "dit", rex.parler())
+@ lecons.2.exercices.1.consigne
+Parcours la liste animaux avec une boucle et affiche ce que dit chaque animal, un par ligne.
+@ lecons.2.exercices.1.depart
+class Animal:
+    def parler(self):
+        return "..."
+
+class Chat(Animal):
+    def parler(self):
+        return "Miaou"
+
+class Vache(Animal):
+    def parler(self):
+        return "Meuh"
+
+animaux = [Chat(), Vache(), Chat()]
+@ lecons.2.exercices.1.attendu
+Miaou
+Meuh
+Miaou
+@ lecons.2.exercices.1.exige.0
+for
+@ lecons.2.exercices.1.indices.0
+for a in animaux: parcourt chaque objet de la liste.
+@ lecons.2.exercices.1.indices.1
+Dans la boucle : print(a.parler())
+@ lecons.2.exercices.1.solution
+class Animal:
+    def parler(self):
+        return "..."
+
+class Chat(Animal):
+    def parler(self):
+        return "Miaou"
+
+class Vache(Animal):
+    def parler(self):
+        return "Meuh"
+
+animaux = [Chat(), Vache(), Chat()]
+for a in animaux:
+    print(a.parler())
+@ lecons.2.exercices.2.question
+Que va afficher ce code ?
+@ lecons.2.exercices.2.code
+class Vehicule:
+    def roues(self):
+        return 4
+
+class Moto(Vehicule):
+    def roues(self):
+        return 2
+
+class Voiture(Vehicule):
+    pass
+
+print(Voiture().roues())
+@ lecons.2.exercices.2.choix.0
+2
+@ lecons.2.exercices.2.choix.1
+4
+@ lecons.2.exercices.2.choix.2
+Une erreur
+@ lecons.2.exercices.2.explication
+Voiture ne remplace pas roues : elle utilise celle de Vehicule, qui renvoie 4.

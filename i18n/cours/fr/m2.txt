@@ -1,0 +1,539 @@
+@ titre
+Textes et types
+@ sujet
+textes, f-strings, types, méthodes, indices
+@ lecons.0.titre
+Assembler des textes
+@ lecons.0.etapes.0.texte
+Avec des textes, `+` **colle** deux textes bout à bout. Attention : il n'ajoute pas d'espace tout seul.
+@ lecons.0.etapes.0.code
+prenom = "Lina"
+print("Salut " + prenom)
+print("Salut" + prenom)
+@ lecons.0.etapes.1.texte
+`*` **répète** un texte un certain nombre de fois.
+@ lecons.0.etapes.1.code
+print("ha" * 3)
+print("-" * 20)
+@ lecons.0.etapes.2.texte
+`len` donne la **longueur** d'un texte : son nombre de caractères. Les espaces comptent aussi.
+@ lecons.0.etapes.2.code
+print(len("Python"))
+print(len("Bonne nuit"))
+@ lecons.0.etapes.3.texte
+Vérifie.
+@ lecons.0.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.0.etapes.3.quiz.code
+print("ab" + "cd" * 2)
+@ lecons.0.etapes.3.quiz.choix.0
+abcdcd
+@ lecons.0.etapes.3.quiz.choix.1
+abcdabcd
+@ lecons.0.etapes.3.quiz.choix.2
+abcd2
+@ lecons.0.etapes.3.quiz.explication
+Comme en maths, * passe avant + : "cd" * 2 donne "cdcd", puis on colle "ab" devant.
+@ lecons.0.etapes.3.quiz.aide
+La répétition (*) se fait avant le collage (+).
+@ lecons.0.retenir
+`+` colle des textes, `*` les répète, `len(texte)` compte les caractères.
+@ lecons.0.exercices.0.consigne
+Avec les variables prenom et nom, affiche Ada Lovelace (avec un espace au milieu), en utilisant +.
+@ lecons.0.exercices.0.depart
+prenom = "Ada"
+nom = "Lovelace"
+@ lecons.0.exercices.0.attendu
+Ada Lovelace
+@ lecons.0.exercices.0.exige.0
++
+@ lecons.0.exercices.0.indices.0
+Colle prenom, un espace " ", puis nom.
+@ lecons.0.exercices.0.indices.1
+print(prenom + " " + nom)
+@ lecons.0.exercices.0.solution
+prenom = "Ada"
+nom = "Lovelace"
+print(prenom + " " + nom)
+@ lecons.0.exercices.1.consigne
+Complète pour afficher une ligne de 10 étoiles : **********
+@ lecons.0.exercices.1.code
+print("*" ___ 10)
+@ lecons.0.exercices.1.reponses.0
+*
+@ lecons.0.exercices.1.attendu
+**********
+@ lecons.0.exercices.2.consigne
+Affiche la longueur du mot anticonstitutionnellement, sans compter toi-même.
+@ lecons.0.exercices.2.attendu
+25
+@ lecons.0.exercices.2.exige.0
+len
+@ lecons.0.exercices.2.indices.0
+La fonction len compte les caractères.
+@ lecons.0.exercices.2.indices.1
+print(len("anticonstitutionnellement"))
+@ lecons.0.exercices.2.solution
+print(len("anticonstitutionnellement"))
+@ lecons.0.exercices.3.question
+Que va afficher ce code ?
+@ lecons.0.exercices.3.code
+print(len("a b"))
+@ lecons.0.exercices.3.choix.0
+2
+@ lecons.0.exercices.3.choix.1
+3
+@ lecons.0.exercices.3.choix.2
+a b
+@ lecons.0.exercices.3.explication
+L'espace est un caractère comme les autres : a, espace, b, ça fait 3.
+@ lecons.1.titre
+Insérer des valeurs dans un texte
+@ lecons.1.etapes.0.texte
+Une **f-string** est un texte précédé de la lettre `f`. Dedans, tout ce qui est entre accolades `{ }` est remplacé par sa valeur.
+@ lecons.1.etapes.0.code
+prenom = "Tom"
+print(f"Bonjour {prenom} !")
+@ lecons.1.etapes.1.texte
+On peut mettre plusieurs variables, et même des calculs, entre les accolades.
+@ lecons.1.etapes.1.code
+article = "cahier"
+prix = 3
+print(f"Un {article} coûte {prix} €, trois coûtent {prix * 3} €.")
+@ lecons.1.etapes.2.texte
+Sans le `f` devant, les accolades restent telles quelles : c'est un oubli fréquent.
+@ lecons.1.etapes.2.code
+age = 12
+print("J'ai {age} ans")
+print(f"J'ai {age} ans")
+@ lecons.1.etapes.2.quiz.question
+Que va afficher ce code ?
+@ lecons.1.etapes.2.quiz.code
+n = 4
+print(f"{n} + {n} = {n + n}")
+@ lecons.1.etapes.2.quiz.choix.0
+n + n = n + n
+@ lecons.1.etapes.2.quiz.choix.1
+4 + 4 = 8
+@ lecons.1.etapes.2.quiz.choix.2
+{n} + {n} = {n + n}
+@ lecons.1.etapes.2.quiz.explication
+Chaque paire d'accolades est remplacée par la valeur de ce qu'elle contient.
+@ lecons.1.etapes.2.quiz.aide
+Le f devant le texte active le remplacement des accolades.
+@ lecons.1.retenir
+`f"Bonjour {nom}"` : les accolades sont remplacées par la valeur de ce qu'elles contiennent.
+@ lecons.1.exercices.0.consigne
+Avec une f-string, affiche : Lina a 16 ans
+@ lecons.1.exercices.0.depart
+prenom = "Lina"
+age = 16
+@ lecons.1.exercices.0.attendu
+Lina a 16 ans
+@ lecons.1.exercices.0.exige.0
+f"
+@ lecons.1.exercices.0.indices.0
+Commence par print(f"…").
+@ lecons.1.exercices.0.indices.1
+print(f"{prenom} a {age} ans")
+@ lecons.1.exercices.0.solution
+prenom = "Lina"
+age = 16
+print(f"{prenom} a {age} ans")
+@ lecons.1.exercices.1.consigne
+Complète pour afficher : Total : 45 €
+@ lecons.1.exercices.1.code
+prix = 15
+print(___"Total : {prix * ___} €")
+@ lecons.1.exercices.1.reponses.0
+f
+@ lecons.1.exercices.1.reponses.1
+3
+@ lecons.1.exercices.1.attendu
+Total : 45 €
+@ lecons.1.exercices.2.consigne
+Corrige le bug : ce code doit afficher Score : 120
+@ lecons.1.exercices.2.depart
+score = 120
+print("Score : {score}")
+@ lecons.1.exercices.2.attendu
+Score : 120
+@ lecons.1.exercices.2.indices.0
+Les accolades ne sont pas remplacées : il manque quelque chose devant le texte.
+@ lecons.1.exercices.2.indices.1
+Ajoute un f juste avant le premier guillemet.
+@ lecons.1.exercices.2.solution
+score = 120
+print(f"Score : {score}")
+@ lecons.2.titre
+Les types de valeurs
+@ lecons.2.etapes.0.texte
+Chaque valeur a un **type** :
+• `int` : un nombre entier, comme 42
+• `float` : un nombre à virgule, comme 3.5
+• `str` : un texte, comme "bonjour"
+
+`type(valeur)` te dit lequel.
+@ lecons.2.etapes.0.code
+print(type(42))
+print(type(3.5))
+print(type("bonjour"))
+@ lecons.2.etapes.1.texte
+Attention : `"5"` entre guillemets est un **texte**, pas un nombre. On ne peut pas additionner un texte et un nombre.
+@ lecons.2.etapes.1.code
+print("5" + 3)
+@ lecons.2.etapes.2.texte
+On **convertit** avec `int()`, `float()` et `str()` :
+• `int("5")` transforme le texte "5" en nombre 5
+• `str(5)` transforme le nombre 5 en texte "5"
+@ lecons.2.etapes.2.code
+print(int("5") + 3)
+print("5" + str(3))
+@ lecons.2.etapes.3.texte
+Et pour arrondir un nombre à virgule : `round(nombre, chiffres)`.
+@ lecons.2.etapes.3.code
+print(round(3.14159, 2))
+print(round(7.6))
+@ lecons.2.etapes.3.quiz.question
+Que va afficher print("2" + "2") ?
+@ lecons.2.etapes.3.quiz.choix.0
+4
+@ lecons.2.etapes.3.quiz.choix.1
+22
+@ lecons.2.etapes.3.quiz.choix.2
+Une erreur
+@ lecons.2.etapes.3.quiz.explication
+Ce sont deux textes : + les colle, ce qui donne "22".
+@ lecons.2.etapes.3.quiz.aide
+Regarde les guillemets : ce sont des textes ou des nombres ?
+@ lecons.2.retenir
+`int`, `float` et `str` sont des types. `int()`, `float()` et `str()` convertissent une valeur d'un type à l'autre.
+@ lecons.2.exercices.0.consigne
+Corrige le bug : on veut afficher 15 (10 + 5) alors que nombre contient le texte "10".
+@ lecons.2.exercices.0.depart
+nombre = "10"
+print(nombre + 5)
+@ lecons.2.exercices.0.attendu
+15
+@ lecons.2.exercices.0.exige.0
+int(
+@ lecons.2.exercices.0.indices.0
+nombre est un texte : il faut le convertir en entier.
+@ lecons.2.exercices.0.indices.1
+print(int(nombre) + 5)
+@ lecons.2.exercices.0.solution
+nombre = "10"
+print(int(nombre) + 5)
+@ lecons.2.exercices.1.question
+Quel est le type de 7.0 ?
+@ lecons.2.exercices.1.choix.0
+int
+@ lecons.2.exercices.1.choix.1
+float
+@ lecons.2.exercices.1.choix.2
+str
+@ lecons.2.exercices.1.explication
+Avec un point, c'est un nombre à virgule : un float, même si la partie après la virgule vaut 0.
+@ lecons.2.exercices.2.consigne
+Complète pour afficher Niveau 3 en collant un texte et un nombre avec +.
+@ lecons.2.exercices.2.code
+niveau = 3
+print("Niveau " + ___(niveau))
+@ lecons.2.exercices.2.reponses.0
+str
+@ lecons.2.exercices.2.attendu
+Niveau 3
+@ lecons.2.exercices.3.consigne
+Affiche 22 divisé par 7, arrondi à 2 chiffres après la virgule.
+@ lecons.2.exercices.3.attendu
+3.14
+@ lecons.2.exercices.3.exige.0
+round
+@ lecons.2.exercices.3.indices.0
+Le calcul, c'est 22 / 7.
+@ lecons.2.exercices.3.indices.1
+print(round(22 / 7, 2))
+@ lecons.2.exercices.3.solution
+print(round(22 / 7, 2))
+@ lecons.3.titre
+Transformer un texte
+@ lecons.3.etapes.0.texte
+Un texte a des **méthodes** : des actions qu'on lui applique avec un point. `.upper()` met tout en majuscules, `.lower()` tout en minuscules.
+@ lecons.3.etapes.0.code
+mot = "Python"
+print(mot.upper())
+print(mot.lower())
+@ lecons.3.etapes.1.texte
+`.replace(ancien, nouveau)` remplace un morceau de texte par un autre.
+@ lecons.3.etapes.1.code
+phrase = "J'aime le thé"
+print(phrase.replace("thé", "chocolat"))
+@ lecons.3.etapes.2.texte
+`.strip()` enlève les espaces au début et à la fin. `.count(morceau)` compte combien de fois un morceau apparaît.
+@ lecons.3.etapes.2.code
+saisie = "   bonjour   "
+print(saisie.strip())
+print("banane".count("a"))
+@ lecons.3.etapes.2.astuce
+Ces méthodes ne modifient pas la variable : elles donnent un nouveau texte. Pour le garder, range-le : mot = mot.upper().
+@ lecons.3.etapes.3.texte
+Vérifie.
+@ lecons.3.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.3.etapes.3.quiz.code
+s = "Salut"
+s.upper()
+print(s)
+@ lecons.3.etapes.3.quiz.choix.0
+SALUT
+@ lecons.3.etapes.3.quiz.choix.1
+Salut
+@ lecons.3.etapes.3.quiz.choix.2
+Une erreur
+@ lecons.3.etapes.3.quiz.explication
+s.upper() crée un nouveau texte, mais on ne le range nulle part : s n'a pas changé.
+@ lecons.3.etapes.3.quiz.aide
+Relis l'astuce : une méthode de texte ne modifie pas la variable.
+@ lecons.3.retenir
+`texte.upper()`, `.lower()`, `.replace(a, b)`, `.strip()`, `.count(x)` donnent un nouveau texte (ou un nombre).
+@ lecons.3.exercices.0.consigne
+Affiche le contenu de cri en majuscules.
+@ lecons.3.exercices.0.depart
+cri = "on a gagné"
+@ lecons.3.exercices.0.attendu
+ON A GAGNÉ
+@ lecons.3.exercices.0.exige.0
+.upper(
+@ lecons.3.exercices.0.indices.0
+Utilise la méthode .upper().
+@ lecons.3.exercices.0.indices.1
+print(cri.upper())
+@ lecons.3.exercices.0.solution
+cri = "on a gagné"
+print(cri.upper())
+@ lecons.3.exercices.1.consigne
+Complète pour afficher : Bonjour Python
+@ lecons.3.exercices.1.code
+message = "Bonjour Java"
+print(message.___("Java", "Python"))
+@ lecons.3.exercices.1.reponses.0
+replace
+@ lecons.3.exercices.1.attendu
+Bonjour Python
+@ lecons.3.exercices.2.consigne
+Compte combien de fois la lettre e apparaît dans la phrase, et affiche ce nombre.
+@ lecons.3.exercices.2.depart
+phrase = "le chemin est encore long"
+@ lecons.3.exercices.2.attendu
+5
+@ lecons.3.exercices.2.exige.0
+.count(
+@ lecons.3.exercices.2.indices.0
+La méthode .count("e") compte les e.
+@ lecons.3.exercices.2.indices.1
+print(phrase.count("e"))
+@ lecons.3.exercices.2.solution
+phrase = "le chemin est encore long"
+print(phrase.count("e"))
+@ lecons.4.titre
+Lettre par lettre
+@ lecons.4.etapes.0.texte
+Chaque caractère d'un texte a une **position**, qu'on appelle un **indice**. Attention : on commence à compter à **0**.
+
+On lit un caractère avec des crochets : `mot[0]`.
+@ lecons.4.etapes.0.code
+mot = "Python"
+print(mot[0])
+print(mot[1])
+@ lecons.4.etapes.1.texte
+Les indices négatifs partent de la fin : `mot[-1]` est le dernier caractère.
+@ lecons.4.etapes.1.code
+mot = "Python"
+print(mot[-1])
+print(mot[-2])
+@ lecons.4.etapes.2.texte
+Une **tranche** `mot[début:fin]` découpe un morceau, du début **inclus** jusqu'à la fin **exclue**. Si on omet un côté, on va jusqu'au bord.
+@ lecons.4.etapes.2.code
+mot = "Python"
+print(mot[0:3])
+print(mot[2:])
+print(mot[:2])
+@ lecons.4.etapes.3.texte
+Vérifie.
+@ lecons.4.etapes.3.quiz.question
+Que va afficher ce code ?
+@ lecons.4.etapes.3.quiz.code
+s = "Bonjour"
+print(s[3])
+@ lecons.4.etapes.3.quiz.choix.0
+n
+@ lecons.4.etapes.3.quiz.choix.1
+j
+@ lecons.4.etapes.3.quiz.choix.2
+o
+@ lecons.4.etapes.3.quiz.explication
+B est en 0, o en 1, n en 2, j en 3.
+@ lecons.4.etapes.3.quiz.aide
+N'oublie pas : le premier caractère est à l'indice 0.
+@ lecons.4.retenir
+`texte[0]` est le premier caractère, `texte[-1]` le dernier, `texte[a:b]` le morceau de a inclus à b exclu.
+@ lecons.4.exercices.0.consigne
+Affiche la première lettre de prenom, puis sa dernière lettre (deux lignes).
+@ lecons.4.exercices.0.depart
+prenom = "Camille"
+@ lecons.4.exercices.0.attendu
+C
+e
+@ lecons.4.exercices.0.exige.0
+prenom[
+@ lecons.4.exercices.0.indices.0
+La première lettre est à l'indice 0, la dernière à l'indice -1.
+@ lecons.4.exercices.0.indices.1
+print(prenom[0]) puis print(prenom[-1])
+@ lecons.4.exercices.0.solution
+prenom = "Camille"
+print(prenom[0])
+print(prenom[-1])
+@ lecons.4.exercices.1.consigne
+Complète pour afficher Lun (les 3 premières lettres).
+@ lecons.4.exercices.1.code
+jour = "Lundi"
+print(jour[___:___])
+@ lecons.4.exercices.1.reponses.0
+0
+@ lecons.4.exercices.1.reponses.1
+3
+@ lecons.4.exercices.1.attendu
+Lun
+@ lecons.4.exercices.2.question
+Que va afficher ce code ?
+@ lecons.4.exercices.2.code
+mot = "soleil"
+print(mot[2:5])
+@ lecons.4.exercices.2.choix.0
+lei
+@ lecons.4.exercices.2.choix.1
+olei
+@ lecons.4.exercices.2.choix.2
+leil
+@ lecons.4.exercices.2.explication
+Indices 2, 3 et 4 (le 5 est exclu) : l, e, i.
+@ lecons.4.exercices.3.consigne
+Affiche les initiales de Grace Hopper : la première lettre de prenom collée à la première lettre de nom.
+@ lecons.4.exercices.3.depart
+prenom = "Grace"
+nom = "Hopper"
+@ lecons.4.exercices.3.attendu
+GH
+@ lecons.4.exercices.3.indices.0
+prenom[0] donne G, nom[0] donne H.
+@ lecons.4.exercices.3.indices.1
+print(prenom[0] + nom[0])
+@ lecons.4.exercices.3.solution
+prenom = "Grace"
+nom = "Hopper"
+print(prenom[0] + nom[0])
+@ defis.0.question
+Que va afficher ce code ?
+@ defis.0.code
+print("3" * 3)
+@ defis.0.choix.0
+9
+@ defis.0.choix.1
+333
+@ defis.0.choix.2
+Une erreur
+@ defis.0.explication
+"3" est un texte : * le répète trois fois.
+@ defis.1.consigne
+Corrige le bug : ce code doit afficher Bonjour Sam (avec un espace).
+@ defis.1.depart
+nom = "Sam"
+print("Bonjour" + nom)
+@ defis.1.attendu
+Bonjour Sam
+@ defis.1.indices.0
++ colle les textes sans ajouter d'espace.
+@ defis.1.indices.1
+Mets un espace à la fin de "Bonjour ".
+@ defis.1.solution
+nom = "Sam"
+print("Bonjour " + nom)
+@ defis.2.question
+Que va afficher ce code ?
+@ defis.2.code
+a = 3
+print(f"{a * 2}{a}")
+@ defis.2.choix.0
+63
+@ defis.2.choix.1
+6 3
+@ defis.2.choix.2
+a * 2a
+@ defis.2.explication
+{a * 2} devient 6 et {a} devient 3, collés sans espace : 63.
+@ defis.3.question
+Que va afficher ce code ?
+@ defis.3.code
+print(int("7") * 2)
+@ defis.3.choix.0
+77
+@ defis.3.choix.1
+14
+@ defis.3.choix.2
+Une erreur
+@ defis.3.explication
+int("7") donne le nombre 7, et 7 × 2 = 14.
+@ defis.4.consigne
+Corrige le bug : ce code doit afficher Tu as 12 ans.
+@ defis.4.depart
+age = 12
+print("Tu as " + age + " ans")
+@ defis.4.attendu
+Tu as 12 ans
+@ defis.4.indices.0
+On ne peut pas coller un texte et un nombre avec +.
+@ defis.4.indices.1
+Convertis age en texte avec str(age).
+@ defis.4.solution
+age = 12
+print("Tu as " + str(age) + " ans")
+@ defis.5.question
+Que va afficher ce code ?
+@ defis.5.code
+print("Mississippi".count("ss"))
+@ defis.5.choix.0
+2
+@ defis.5.choix.1
+4
+@ defis.5.choix.2
+1
+@ defis.5.explication
+Le morceau « ss » apparaît deux fois : Mi-ss-i-ss-ippi.
+@ defis.6.question
+Que va afficher ce code ?
+@ defis.6.code
+s = "abcdef"
+print(s[-3:])
+@ defis.6.choix.0
+def
+@ defis.6.choix.1
+abc
+@ defis.6.choix.2
+cdef
+@ defis.6.explication
+-3 est le troisième caractère en partant de la fin (d), et on va jusqu'au bout.
+@ defis.7.consigne
+Corrige le bug : ce code doit afficher la première lettre, P.
+@ defis.7.depart
+mot = "Python"
+print(mot[1])
+@ defis.7.attendu
+P
+@ defis.7.indices.0
+Les indices commencent à 0.
+@ defis.7.indices.1
+Remplace 1 par 0.
+@ defis.7.solution
+mot = "Python"
+print(mot[0])

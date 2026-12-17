@@ -474,7 +474,12 @@ function vueProfil() {
 }
 
 /* ---------- Paramètres ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-langue]");
+  if (b && b.dataset.langue !== window.TUPLY_I18N.LANG) window.choisirLangue(b.dataset.langue);
+});
 function vueParams() {
+  $$("[data-langue]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.langue === window.TUPLY_I18N.LANG ? "true" : "false"));
   montrer("params");
   $("#sons-on").checked = st.sons !== false;
   $("#anim-on").checked = st.animations !== false;
@@ -502,7 +507,7 @@ async function planifierRappel() {
     const [hour, minute] = st.rappel.heure.split(":").map(Number), s = serie();
     await Notifs.schedule({ notifications: [{
       id: 1, title: "Tuply",
-      body: s > 0 ? `Ta série de ${pluriel(s, "jour")} t'attend. 5 minutes de Python ?` : "5 minutes de Python aujourd'hui ? Ta prochaine leçon t'attend.",
+      body: window.tr(s > 0 ? `Ta série de ${pluriel(s, "jour")} t'attend. 5 minutes de Python ?` : "5 minutes de Python aujourd'hui ? Ta prochaine leçon t'attend."),
       schedule: { on: { hour, minute }, allowWhileIdle: true },
     }] });
   } catch (e) { console.warn("Rappel :", e); }
@@ -1048,7 +1053,13 @@ function majWidget() {
 }
 
 /* ---------- Écran Série ---------- */
-const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MOIS = {
+  fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  en: ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
+  de: ["januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "dezember"],
+  es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+}[window.TUPLY_I18N.LANG] || [];
+const JOURS_LETTRES = { fr: "LMMJVSD", en: "MTWTFSS", de: "MDMDFSS", es: "LMXJVSD" }[window.TUPLY_I18N.LANG] || "LMMJVSD";
 function etatJour(j, set) {
   if (st.jours.includes(j)) return "fait";
   if (st.geles.includes(j)) return "gele";
@@ -1065,7 +1076,7 @@ function vueSerie() {
   $("#s-tupi").innerHTML = tupi(hs) + `<p class="bulle">${ms}</p>`;
   // Semaine en cours, du lundi au dimanche
   const lundi = new Date(auj); lundi.setDate(auj.getDate() - ((auj.getDay() + 6) % 7));
-  $("#s-semaine").innerHTML = "LMMJVSD".split("").map((lettre, i) => {
+  $("#s-semaine").innerHTML = JOURS_LETTRES.split("").map((lettre, i) => {
     const d = new Date(lundi); d.setDate(lundi.getDate() + i);
     const e = etatJour(jour(d));
     return `<div class="jr ${e}"><span>${lettre}</span><i>${e === "fait" ? ICON_FLAMME : e === "gele" ? ICON_GEL : ""}</i></div>`;
@@ -1084,8 +1095,9 @@ function vueSerie() {
     `<div class="paliers">${PALIERS.map((p) => `<span class="${st.paliers.includes(p.n) ? "on" : ""}">${st.paliers.includes(p.n) ? ICON_CHECK : ""}${p.n}${NB}j</span>`).join("")}</div>`;
   // Calendrier du mois
   const an = auj.getFullYear(), mo = auj.getMonth(), premier = new Date(an, mo, 1), nbJ = new Date(an, mo + 1, 0).getDate();
+  $("#s-mois-t").setAttribute("data-notr", "");
   $("#s-mois-t").textContent = MOIS[mo][0].toUpperCase() + MOIS[mo].slice(1) + " " + an;
-  let cases = "LMMJVSD".split("").map((l) => `<b>${l}</b>`).join("") + "<span></span>".repeat((premier.getDay() + 6) % 7);
+  let cases = JOURS_LETTRES.split("").map((l) => `<b>${l}</b>`).join("") + "<span></span>".repeat((premier.getDay() + 6) % 7);
   for (let n = 1; n <= nbJ; n++) cases += `<span class="${etatJour(jour(new Date(an, mo, n)))}">${n}</span>`;
   $("#s-mois").innerHTML = cases;
 }
