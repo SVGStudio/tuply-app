@@ -147,6 +147,7 @@ function gagner(xp) {
   const j = jour(), avant = st.xpJours[j] || 0;
   st.xp += xp;
   st.xpJours[j] = avant + xp;
+  if (window.ligueGain) window.ligueGain(xp);
   if (avant < st.objectif && avant + xp >= st.objectif) annoncer("objectif", true);
   const cles = Object.keys(st.xpJours).sort();
   if (cles.length > 60) cles.slice(0, cles.length - 60).forEach((k) => delete st.xpJours[k]);
@@ -312,7 +313,7 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis"];
+const VUES = ["welcome", "level", "home", "module", "defis", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis"];
 const VUE_DOM = { defi: "ex", bac: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
@@ -323,7 +324,7 @@ function montrer(v) {
   VUES.forEach((x) => ($("#v-" + x).hidden = x !== v));
   // Transition d'écran (pas quand on reste sur le même écran, par exemple d'une étape à l'autre)
   if (v !== vueActuelle) { anime($("#v-" + v), "ecran-entre"); vueActuelle = v; }
-  const tab = ["home", "defis", "profil"].includes(v);
+  const tab = ["home", "defis", "ligue", "profil"].includes(v);
   $("#nav").hidden = !tab;
   $$("#nav button").forEach((b) => (b.dataset.tab === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   scrollTo(0, 0);
@@ -331,7 +332,7 @@ function montrer(v) {
 function render(r) {
   if (!r || !(VUES.includes(r.v) || VUE_DOM[r.v])) r = { v: st.niveau === null ? "welcome" : "home" };
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
-     defis: vueDefis, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
+     defis: vueDefis, ligue: vueLigue, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
      serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis })[r.v]();
 }
@@ -1091,6 +1092,75 @@ function vueBac() {
     depart: st.bac ?? 'nom = "Tuply"\nfor i in range(3):\n    print("Bonjour", nom, i)\n',
   }, { kicker: "Terrain de jeu", etape: [0, 0], libre: true });
 }
+
+
+/* ---------- Ligue de la semaine (classement calculé par Supabase) ---------- */
+const DIVISIONS = [
+  { nom: "Octet", c: "#9AA0B8" }, { nom: "Variable", c: "#5FB8A5" }, { nom: "Boucle", c: "#4C9BE8" },
+  { nom: "Fonction", c: "#5B4BFF" }, { nom: "Classe", c: "#A04BE0" }, { nom: "Module", c: "#E0558A" },
+  { nom: "Algorithme", c: "#F08A2C" }, { nom: "Légende", c: "#C6A400" },
+];
+const LIGUE = { etat: null, charge: false, erreur: null };
+function blason(d, taille = 56) {
+  const D = DIVISIONS[d - 1];
+  return `<svg width="${taille}" height="${taille}" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3l21 8v15c0 14-9 23-21 27C16 49 7 40 7 26V11z" fill="${D.c}"/>
+    <path d="M28 9l15 6v11c0 10-6 17-15 20-9-3-15-10-15-20V15z" fill="rgba(255,255,255,.18)"/>
+    <text x="28" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Space Grotesk, sans-serif">${d}</text></svg>`;
+}
+function finDans(fin) {
+  const ms = new Date(fin) - Date.now(), h = Math.max(0, Math.floor(ms / 3600000));
+  return h >= 24 ? `Fin dans ${pluriel(Math.floor(h / 24), "jour")}` : `Fin dans ${pluriel(h, "heure")}`;
+}
+async function chargerLigue() {
+  if (LIGUE.charge || !window.ligueEtat) return;
+  LIGUE.charge = true;
+  const r = await window.ligueEtat();
+  LIGUE.charge = false;
+  if (r.ok) { LIGUE.etat = r.etat; LIGUE.erreur = null; } else LIGUE.erreur = r.erreur;
+  if (history.state && history.state.v === "ligue") vueLigue(true);
+}
+function vueLigue(dejaCharge) {
+  montrer("ligue");
+  const tete = $("#ligue-tete"), corps = $("#ligue-corps");
+  if (!window.ligueEtat || !window.emailCompte || !window.emailCompte()) {
+    tete.innerHTML = "";
+    corps.innerHTML = `<div class="card stack vide-ligue">${tupi("wow", "moyen")}<b>Rejoins la ligue de la semaine</b>
+      <p class="mu">Chaque semaine, affronte jusqu'à 29 autres apprentis avec tes XP. Les 7 premiers montent de division, les 5 derniers redescendent.</p>
+      <p class="mu small">Il faut un compte pour apparaître au classement.</p>
+      <button class="btn" data-go="compte">Créer un compte ou me connecter</button></div>`;
+    return;
+  }
+  if (dejaCharge !== true) chargerLigue();
+  const E = LIGUE.etat;
+  if (!E) {
+    tete.innerHTML = "";
+    corps.innerHTML = LIGUE.erreur ? `<div class="msg ko">${LIGUE.erreur}</div>` : `<p class="mu">Chargement du classement…</p>`;
+    return;
+  }
+  const d = E.division, D = DIVISIONS[d - 1], m = E.membres, n = m.length;
+  const nbMonte = d < 8 ? 7 : 0, nbDescend = n >= 10 && d > 1 ? 5 : 0;
+  tete.innerHTML = `<div class="ligue-tete" style="--div:${D.c}">${blason(d)}<div><small>Division ${d} sur 8</small><b>Ligue ${D.nom}</b>
+    <span class="mu small">${finDans(E.fin)}</span></div></div>
+    <div class="ligue-echelle" aria-label="Les 8 divisions">${DIVISIONS.map((x, i) => `<span class="${i + 1 === d ? "ici" : i + 1 < d ? "passe" : ""}" style="--div:${x.c}" title="${x.nom}"></span>`).join("")}</div>
+    ${E.resultat ? `<div class="msg ${E.resultat === "descend" ? "info" : "ok"} ligue-res">${E.resultat === "monte" ? `Bravo, tu es monté en ligue ${D.nom} !` : E.resultat === "descend" ? `Tu es redescendu en ligue ${D.nom}. Tu peux remonter dès cette semaine.` : `Tu restes en ligue ${D.nom} cette semaine.`}</div>` : ""}`;
+  if (!n) {
+    corps.innerHTML = `<div class="card stack vide-ligue">${tupi("content", "moyen")}<b>Gagne des XP pour entrer dans la course</b>
+      <p class="mu">Termine une leçon ou un défi : tu rejoindras un groupe de ta division pour la semaine.</p>
+      <button class="btn" data-tab="home">Aller au parcours</button></div>`;
+    return;
+  }
+  let html = "";
+  m.forEach((j, i) => {
+    const rang = i + 1, zone = rang <= nbMonte ? "monte" : rang > n - nbDescend ? "descend" : "reste";
+    if (nbMonte && rang === nbMonte + 1) html += `<div class="ligue-sep monte">▲ Zone de promotion au-dessus</div>`;
+    if (nbDescend && rang === n - nbDescend + 1) html += `<div class="ligue-sep descend">▼ Zone de relégation</div>`;
+    html += `<div class="ligue-ligne ${zone}${j.moi ? " moi" : ""}"><span class="rang">${rang}</span><span class="nom">${echapper(j.pseudo)}${j.moi ? " <small>(toi)</small>" : ""}</span><span class="xp">${j.xp} XP</span></div>`;
+  });
+  corps.innerHTML = `<div class="card ligue-liste">${html}</div>
+    <p class="mu small">Les 7 premiers montent, les 5 derniers descendent (à partir de 10 joueurs), les autres restent. Le classement s'arrête dimanche à minuit.</p>`;
+  $$("#ligue-corps .ligue-ligne").forEach((x, i) => x.style.setProperty("--i", Math.min(i, 15)));
+}
+function echapper(t) { return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
 
 /* ---------- Tuply Plus (maquette : aucun paiement) ---------- */
 let offre = "an";

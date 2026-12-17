@@ -51,7 +51,7 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
@@ -242,7 +242,36 @@ function majCarteCompte() {
 /* ---------- Avis pour le développeur (table « avis ») ---------- */
 // Tout le monde peut envoyer un avis, avec ou sans compte. Personne ne peut relire les avis depuis l'appli.
 window.emailCompte = () => (Compte.user && Compte.user.email) || "";
-if (sb) window.activerPlus = async (code) => {
+/* Ligue : les XP partent vers Supabase, qui fait le classement et limite les envois. */
+let ligueEnvoi = false;
+async function envoyerLigue() {
+  if (!sb || !Compte.user || ligueEnvoi || !(st.ligueAttente > 0)) return;
+  ligueEnvoi = true;
+  try {
+    const { data, error } = await sb.rpc("ligue_ajouter_xp", { p_xp: Math.min(st.ligueAttente, 40) });
+    if (!error && data > 0) { st.ligueAttente = Math.max(0, st.ligueAttente - data); save(); }
+    if (!error && st.ligueAttente > 0) setTimeout(envoyerLigue, 21000);
+  } catch (e) { /* hors ligne : on réessaiera */ }
+  ligueEnvoi = false;
+}
+window.ligueGain = (xp) => {
+  if (!sb || !Compte.user) return;
+  st.ligueAttente = Math.min(400, (st.ligueAttente || 0) + xp);
+  setTimeout(envoyerLigue, 300);
+};
+window.ligueEtat = async () => {
+  if (!sb || !Compte.user) return { ok: false, erreur: "Connecte-toi pour voir la ligue." };
+  try {
+    await envoyerLigue();
+    const { data, error } = await sb.rpc("ligue_etat");
+    if (error) {
+      if (error.code === "PGRST202" || error.code === "42883") return { ok: false, erreur: "La ligue n'est pas encore installée sur le serveur." };
+      return { ok: false, erreur: "Impossible de charger le classement pour le moment." };
+    }
+    return { ok: true, etat: data };
+  } catch (e) { return { ok: false, erreur: "Pas de connexion : réessaie plus tard." }; }
+};
+window.activerPlus = async (code) => {
   if (!sb) return { ok: false, erreur: "Le serveur n'est pas configuré." };
   if (!Compte.user) return { ok: false, erreur: "Connecte-toi d'abord à ton compte (Profil › Paramètres)." };
   const plateforme = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? "android" : "web";
@@ -257,7 +286,7 @@ if (sb) window.activerPlus = async (code) => {
     return data ? { ok: true } : { ok: false, erreur: "Ce code n'est pas valide." };
   } catch (e) { return { ok: false, erreur: "Pas de connexion : réessaie plus tard." }; }
 };
-window.envoyerAvis = async (a) => {
+if (sb) window.envoyerAvis = async (a) => {
   const { error } = await sb.from("avis").insert({ ...a, user_id: Compte.user ? Compte.user.id : null });
   if (!error) return null;
   if (error.code === "PGRST205" || error.code === "42P01") return "L'envoi des avis n'est pas encore prêt côté serveur (table « avis » manquante). Réessaie plus tard.";

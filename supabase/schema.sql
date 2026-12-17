@@ -141,3 +141,129 @@ $$;
 
 revoke all on function public.plus_activer(text, text, text, text) from public, anon;
 grant execute on function public.plus_activer(text, text, text, text) to authenticated;
+
+
+-- ============================================================
+-- Ligues hebdomadaires
+-- Chaque semaine (du lundi au dimanche, heure de Paris), chaque joueur connecté est placé
+-- dans un groupe de 30 maximum de sa division. Les XP de la semaine décident du classement :
+-- les 7 premiers montent, les 5 derniers descendent (si le groupe a au moins 10 joueurs).
+-- Les tables ne sont pas accessibles par l'API : tout passe par les fonctions ci-dessous,
+-- qui limitent les XP envoyés (40 au plus par envoi, un envoi toutes les 20 s,
+-- 3000 XP par semaine) pour éviter la triche avec la clé publique.
+-- ============================================================
+create table if not exists public.ligue_joueurs (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  division smallint not null default 1 check (division between 1 and 8),
+  dernier_envoi timestamptz,
+  resultat text,              -- 'monte', 'reste' ou 'descend' (semaine précédente)
+  resultat_semaine date
+);
+
+create table if not exists public.ligue_groupes (
+  id bigint generated always as identity primary key,
+  semaine date not null,
+  division smallint not null
+);
+create index if not exists ligue_groupes_sem on public.ligue_groupes (semaine, division);
+
+create table if not exists public.ligue_membres (
+  groupe_id bigint not null references public.ligue_groupes (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  semaine date not null,
+  xp integer not null default 0,
+  maj timestamptz not null default now(),
+  primary key (groupe_id, user_id),
+  unique (user_id, semaine)
+);
+
+revoke all on table public.ligue_joueurs, public.ligue_groupes, public.ligue_membres from anon, authenticated;
+alter table public.ligue_joueurs enable row level security;
+alter table public.ligue_groupes enable row level security;
+alter table public.ligue_membres enable row level security;
+
+create or replace function public.ligue_semaine() returns date
+language sql stable set search_path = '' as $$
+  select date_trunc('week', (now() at time zone 'Europe/Paris'))::date
+$$;
+
+-- Applique le résultat des semaines terminées (montée, maintien ou descente).
+create or replace function public.ligue_bilan(uid uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  m record; rang int; n int; zone text; div smallint;
+begin
+  insert into public.ligue_joueurs (user_id) values (uid) on conflict do nothing;
+  select division into div from public.ligue_joueurs where user_id = uid;
+  select lm.groupe_id, lm.semaine into m from public.ligue_membres lm
+    join public.ligue_joueurs j on j.user_id = lm.user_id
+    where lm.user_id = uid and lm.semaine < public.ligue_semaine()
+      and (j.resultat_semaine is null or lm.semaine > j.resultat_semaine)
+    order by lm.semaine desc limit 1;
+  if m.groupe_id is null then return; end if;
+  select count(*) into n from public.ligue_membres where groupe_id = m.groupe_id;
+  select r into rang from (
+    select user_id, row_number() over (order by xp desc, maj asc) as r
+    from public.ligue_membres where groupe_id = m.groupe_id) t where t.user_id = uid;
+  zone := 'reste';
+  if rang <= 7 and div < 8 then zone := 'monte';
+  elsif n >= 10 and rang > n - 5 and div > 1 then zone := 'descend';
+  end if;
+  update public.ligue_joueurs set
+    division = division + case zone when 'monte' then 1 when 'descend' then -1 else 0 end,
+    resultat = zone, resultat_semaine = m.semaine
+  where user_id = uid;
+end $$;
+
+-- Ajoute des XP à la semaine en cours (appelée par l'app après une leçon ou un défi).
+create or replace function public.ligue_ajouter_xp(p_xp integer) returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid(); sem date := public.ligue_semaine(); div smallint;
+  g bigint; deja integer; ajout integer; dernier timestamptz;
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  perform public.ligue_bilan(uid);
+  select division, dernier_envoi into div, dernier from public.ligue_joueurs where user_id = uid for update;
+  if dernier is not null and dernier > now() - interval '20 seconds' then return 0; end if;
+  select xp into deja from public.ligue_membres where user_id = uid and semaine = sem;
+  if deja is null then
+    select lg.id into g from public.ligue_groupes lg
+      where lg.semaine = sem and lg.division = div
+        and (select count(*) from public.ligue_membres x where x.groupe_id = lg.id) < 30
+      order by lg.id limit 1;
+    if g is null then
+      insert into public.ligue_groupes (semaine, division) values (sem, div) returning id into g;
+    end if;
+    insert into public.ligue_membres (groupe_id, user_id, semaine) values (g, uid, sem);
+    deja := 0;
+  end if;
+  ajout := least(greatest(coalesce(p_xp, 0), 0), 40, 3000 - deja);
+  update public.ligue_membres set xp = xp + ajout, maj = now() where user_id = uid and semaine = sem;
+  update public.ligue_joueurs set dernier_envoi = now() where user_id = uid;
+  return ajout;
+end $$;
+
+-- Le classement de mon groupe cette semaine (pseudos seulement, jamais d'e-mail).
+create or replace function public.ligue_etat() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid(); sem date := public.ligue_semaine(); j record; g bigint; res jsonb;
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  perform public.ligue_bilan(uid);
+  select * into j from public.ligue_joueurs where user_id = uid;
+  select groupe_id into g from public.ligue_membres where user_id = uid and semaine = sem;
+  select coalesce(jsonb_agg(jsonb_build_object('pseudo', coalesce(p.pseudo, 'Anonyme'), 'xp', lm.xp, 'moi', lm.user_id = uid)
+           order by lm.xp desc, lm.maj asc), '[]'::jsonb)
+    into res
+    from public.ligue_membres lm left join public.progression p on p.user_id = lm.user_id
+    where lm.groupe_id = g;
+  return jsonb_build_object(
+    'division', j.division, 'semaine', sem, 'fin', (sem + 7)::timestamp at time zone 'Europe/Paris',
+    'resultat', case when j.resultat_semaine = sem - 7 then j.resultat end,
+    'membres', res);
+end $$;
+
+revoke all on function public.ligue_semaine(), public.ligue_bilan(uuid), public.ligue_ajouter_xp(integer), public.ligue_etat() from public, anon, authenticated;
+grant execute on function public.ligue_ajouter_xp(integer), public.ligue_etat() to authenticated;
