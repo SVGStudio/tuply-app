@@ -242,6 +242,30 @@ function majCarteCompte() {
 /* ---------- Avis pour le développeur (table « avis ») ---------- */
 // Tout le monde peut envoyer un avis, avec ou sans compte. Personne ne peut relire les avis depuis l'appli.
 window.emailCompte = () => (Compte.user && Compte.user.email) || "";
+/* Amis : tout passe par des fonctions Supabase qui ne renvoient que des pseudos. */
+const TEXTES_AMIS = {
+  envoye: "Demande envoyée ! Elle apparaîtra quand ton ami l'acceptera.", accepte: "Vous êtes maintenant amis !",
+  introuvable: "Aucun compte avec ce pseudo.", plusieurs: "Plusieurs comptes ont ce pseudo : demande à ton ami d'en choisir un plus original.",
+  soi: "C'est ton propre pseudo !", deja: "Vous êtes déjà amis.", trop: "Trop de demandes aujourd'hui, réessaie demain.",
+};
+async function appelAmis(fn, args) {
+  if (!sb || !Compte.user) return { ok: false, erreur: "Connecte-toi pour gérer tes amis." };
+  try {
+    const { data, error } = await sb.rpc(fn, args);
+    if (error) return { ok: false, erreur: error.code === "PGRST202" || error.code === "42883" ? "Les amis ne sont pas encore installés sur le serveur." : "Impossible de joindre le serveur pour le moment." };
+    return { ok: true, data };
+  } catch (e) { return { ok: false, erreur: "Pas de connexion : réessaie plus tard." }; }
+}
+window.amis = {
+  liste: () => appelAmis("amis_liste", {}),
+  demander: async (pseudo) => {
+    const r = await appelAmis("amis_demander", { p_pseudo: pseudo });
+    if (!r.ok) return { ok: false, texte: r.erreur };
+    return { ok: r.data === "envoye" || r.data === "accepte", texte: TEXTES_AMIS[r.data] || "Erreur inattendue." };
+  },
+  repondre: (id, oui) => appelAmis("amis_repondre", { p_de: id, p_accepter: oui }),
+  retirer: (id) => appelAmis("amis_retirer", { p_ami: id }),
+};
 /* Ligue : les XP partent vers Supabase, qui fait le classement et limite les envois. */
 let ligueEnvoi = false;
 async function envoyerLigue() {

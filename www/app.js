@@ -451,6 +451,7 @@ function verifierBadges() {
 /* ---------- Profil ---------- */
 function vueProfil() {
   montrer("profil");
+  AMIS.msg = null; dessinerAmis(); chargerAmis();
   verifierBadges();
   $("#p-xp").textContent = st.xp;
   $("#p-streak").textContent = serie();
@@ -1161,6 +1162,66 @@ function vueLigue(dejaCharge) {
   $$("#ligue-corps .ligue-ligne").forEach((x, i) => x.style.setProperty("--i", Math.min(i, 15)));
 }
 function echapper(t) { return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+
+
+/* ---------- Amis (Profil) : ajout par pseudo, géré par Supabase ---------- */
+const AMIS = { liste: null, charge: false, msg: null };
+async function chargerAmis() {
+  if (AMIS.charge || !window.amis) return;
+  AMIS.charge = true;
+  const r = await window.amis.liste();
+  AMIS.charge = false;
+  if (r.ok) AMIS.liste = r.data; else AMIS.msg = { cls: "ko", t: r.erreur };
+  dessinerAmis();
+}
+function dessinerAmis() {
+  const box = $("#p-amis");
+  if (!box) return;
+  const connecte = window.amis && window.emailCompte && window.emailCompte();
+  if (!connecte) {
+    $("#p-amis-n").textContent = "";
+    box.innerHTML = `<div class="card stack amis-vide"><p class="mu">Ajoute tes amis avec leur pseudo pour suivre leurs XP et leur ligue.</p>
+      <button class="btn alt" data-go="compte">Créer un compte ou me connecter</button></div>`;
+    return;
+  }
+  const L = AMIS.liste || { amis: [], recues: [], envoyees: [] };
+  $("#p-amis-n").textContent = L.amis.length ? `${L.amis.length}` : "";
+  const ligne = (a) => `<div class="ami"><span class="ami-av" style="--div:${DIVISIONS[(a.division || 1) - 1].c}">${echapper((a.pseudo || "?").slice(0, 1).toUpperCase())}</span>
+    <span class="ami-nom"><b>${echapper(a.pseudo)}</b><span class="s mu small">Ligue ${DIVISIONS[(a.division || 1) - 1].nom} · ${a.xp_semaine} XP cette semaine</span></span>
+    <span class="ami-xp">${a.xp} XP</span><button class="icon petit" data-ami-retirer="${a.id}" aria-label="Retirer ${echapper(a.pseudo)}">✕</button></div>`;
+  box.innerHTML = `<form class="card stack amis-ajout" id="amis-form">
+      <label for="amis-pseudo"><b>Ajouter un ami</b></label>
+      <div class="amis-champ"><input id="amis-pseudo" maxlength="30" autocomplete="off" placeholder="Son pseudo"><button class="btn" id="amis-go">Ajouter</button></div>
+      ${AMIS.msg ? `<div class="msg ${AMIS.msg.cls}">${AMIS.msg.t}</div>` : ""}
+    </form>
+    ${L.recues.length ? `<div class="card stack"><b>Demandes reçues</b>${L.recues.map((d) => `<div class="ami"><span class="ami-nom"><b>${echapper(d.pseudo)}</b><span class="s mu small">veut être ton ami</span></span>
+      <button class="btn petit" data-ami-oui="${d.id}">Accepter</button><button class="btn alt petit" data-ami-non="${d.id}">Refuser</button></div>`).join("")}</div>` : ""}
+    ${L.amis.length ? `<div class="card amis-liste">${L.amis.map(ligne).join("")}</div>`
+      : AMIS.liste ? `<p class="mu small">Pas encore d'ami. Demande-leur leur pseudo (dans Profil › Paramètres › Compte).</p>` : `<p class="mu small">Chargement…</p>`}
+    ${L.envoyees.length ? `<p class="mu small">En attente : ${L.envoyees.map((d) => `${echapper(d.pseudo)} <button class="link" data-ami-retirer="${d.id}">annuler</button>`).join(", ")}</p>` : ""}`;
+  $$("#p-amis .ami").forEach((x, i) => x.style.setProperty("--i", Math.min(i, 12)));
+  $("#amis-form").onsubmit = async (e) => {
+    e.preventDefault();
+    const v = $("#amis-pseudo").value.trim();
+    if (!v) return;
+    $("#amis-go").disabled = true;
+    const r = await window.amis.demander(v);
+    AMIS.msg = { cls: r.ok ? "ok" : "ko", t: r.texte };
+    if (r.ok) son("ok"); else son("ko");
+    await chargerAmis();
+  };
+}
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-ami-oui],[data-ami-non],[data-ami-retirer]");
+  if (!t || !window.amis) return;
+  t.disabled = true;
+  const d = t.dataset;
+  if (d.amiOui) await window.amis.repondre(d.amiOui, true);
+  else if (d.amiNon) await window.amis.repondre(d.amiNon, false);
+  else await window.amis.retirer(d.amiRetirer);
+  AMIS.msg = null;
+  chargerAmis();
+});
 
 /* ---------- Tuply Plus (maquette : aucun paiement) ---------- */
 let offre = "an";

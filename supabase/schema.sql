@@ -267,3 +267,95 @@ end $$;
 
 revoke all on function public.ligue_semaine(), public.ligue_bilan(uuid), public.ligue_ajouter_xp(integer), public.ligue_etat() from public, anon, authenticated;
 grant execute on function public.ligue_ajouter_xp(integer), public.ligue_etat() to authenticated;
+
+
+-- ============================================================
+-- Amis : on ajoute quelqu'un par son pseudo, il accepte, et on voit ses XP et sa ligue.
+-- La table n'est pas accessible par l'API : tout passe par les fonctions ci-dessous,
+-- qui ne renvoient jamais d'e-mail, seulement les pseudos.
+-- ============================================================
+create table if not exists public.amis (
+  de uuid not null references auth.users (id) on delete cascade,
+  a uuid not null references auth.users (id) on delete cascade,
+  accepte boolean not null default false,
+  cree timestamptz not null default now(),
+  primary key (de, a),
+  check (de <> a)
+);
+revoke all on table public.amis from anon, authenticated;
+alter table public.amis enable row level security;
+
+-- Envoie une demande d'ami (ou accepte directement si l'autre m'avait déjà demandé).
+create or replace function public.amis_demander(p_pseudo text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); cible uuid; n int;
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  if (select count(*) from public.amis where de = uid and not accepte and cree > now() - interval '1 day') >= 30 then
+    return 'trop';
+  end if;
+  select count(*), min(user_id::text)::uuid into n, cible from public.progression
+    where lower(trim(pseudo)) = lower(trim(p_pseudo)) and pseudo is not null;
+  if n = 0 then return 'introuvable'; end if;
+  if n > 1 then return 'plusieurs'; end if;
+  if cible = uid then return 'soi'; end if;
+  if exists (select 1 from public.amis where ((de = uid and a = cible) or (de = cible and a = uid)) and accepte) then
+    return 'deja';
+  end if;
+  if exists (select 1 from public.amis where de = cible and a = uid) then
+    update public.amis set accepte = true where de = cible and a = uid;
+    return 'accepte';
+  end if;
+  insert into public.amis (de, a) values (uid, cible) on conflict do nothing;
+  return 'envoye';
+end $$;
+
+-- Accepte ou refuse une demande reçue.
+create or replace function public.amis_repondre(p_de uuid, p_accepter boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  if p_accepter then
+    update public.amis set accepte = true where de = p_de and a = uid;
+  else
+    delete from public.amis where de = p_de and a = uid and not accepte;
+  end if;
+end $$;
+
+-- Retire un ami, ou annule une demande envoyée.
+create or replace function public.amis_retirer(p_ami uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  delete from public.amis where (de = uid and a = p_ami) or (de = p_ami and a = uid);
+end $$;
+
+-- Mes amis (pseudo, XP, ligue) et mes demandes en cours.
+create or replace function public.amis_liste() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); sem date := public.ligue_semaine();
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  return jsonb_build_object(
+    'amis', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', o.autre, 'pseudo', coalesce(p.pseudo, 'Anonyme'),
+        'xp', coalesce((p.etat->>'xp')::int, 0),
+        'division', coalesce(j.division, 1),
+        'xp_semaine', coalesce(lm.xp, 0)) order by coalesce(lm.xp, 0) desc)
+      from (select case when de = uid then a else de end as autre from public.amis
+            where accepte and (de = uid or a = uid)) o
+      left join public.progression p on p.user_id = o.autre
+      left join public.ligue_joueurs j on j.user_id = o.autre
+      left join public.ligue_membres lm on lm.user_id = o.autre and lm.semaine = sem), '[]'::jsonb),
+    'recues', coalesce((select jsonb_agg(jsonb_build_object('id', x.de, 'pseudo', coalesce(p.pseudo, 'Anonyme')))
+      from public.amis x left join public.progression p on p.user_id = x.de
+      where x.a = uid and not x.accepte), '[]'::jsonb),
+    'envoyees', coalesce((select jsonb_agg(jsonb_build_object('id', x.a, 'pseudo', coalesce(p.pseudo, 'Anonyme')))
+      from public.amis x left join public.progression p on p.user_id = x.a
+      where x.de = uid and not x.accepte), '[]'::jsonb));
+end $$;
+
+revoke all on function public.amis_demander(text), public.amis_repondre(uuid, boolean), public.amis_retirer(uuid), public.amis_liste() from public, anon;
+grant execute on function public.amis_demander(text), public.amis_repondre(uuid, boolean), public.amis_retirer(uuid), public.amis_liste() to authenticated;
