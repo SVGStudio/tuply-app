@@ -171,3 +171,17 @@ details p{color:var(--mu);padding-bottom:20px}
 .entry ul li{position:relative;padding:5px 0 5px 22px;color:var(--ink)}
 .entry ul li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--li)}
 @media (max-width:480px){.entry{padding:22px 20px}.log{padding-left:28px}.entry::before{left:-28px}.log::before{left:5px}}
+
+/* Pages légales (confidentialité, conditions, mentions, suppression de compte) */
+.legal-sec{padding-top:8px}
+.legal{background:#fff;border-radius:24px;padding:30px 32px}
+.legal .maj{color:var(--mu);font-size:14px}
+.legal h2{font-size:22px;max-width:none;margin:28px 0 8px}
+.legal p{color:var(--ink);margin-top:8px}
+.legal ul,.legal ol{margin:10px 0 0 22px}
+.legal ul{list-style:disc}.legal ol{list-style:decimal}
+.legal li{padding:3px 0}
+.legal a{color:var(--vi)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px}
+.foot-legal a{color:var(--mu)}
+@media (max-width:480px){.legal{padding:22px 20px}}
