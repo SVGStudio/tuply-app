@@ -51,7 +51,7 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
@@ -242,7 +242,22 @@ function majCarteCompte() {
 /* ---------- Avis pour le développeur (table « avis ») ---------- */
 // Tout le monde peut envoyer un avis, avec ou sans compte. Personne ne peut relire les avis depuis l'appli.
 window.emailCompte = () => (Compte.user && Compte.user.email) || "";
-if (sb) window.envoyerAvis = async (a) => {
+if (sb) window.activerPlus = async (code) => {
+  if (!sb) return { ok: false, erreur: "Le serveur n'est pas configuré." };
+  if (!Compte.user) return { ok: false, erreur: "Connecte-toi d'abord à ton compte (Profil › Paramètres)." };
+  const plateforme = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? "android" : "web";
+  const v = (document.getElementById("version") || {}).textContent || "";
+  try {
+    const { data, error } = await sb.rpc("plus_activer", { p_code: code, p_version: (v.match(/[\d.]+/) || [""])[0], p_plateforme: plateforme, p_pseudo: Compte.pseudo || null });
+    if (error) {
+      if (/trop/i.test(error.message)) return { ok: false, erreur: "Trop d'essais. Réessaie dans une heure." };
+      if (error.code === "PGRST202" || error.code === "42883") return { ok: false, erreur: "L'accès test n'est pas encore installé sur le serveur." };
+      return { ok: false, erreur: "Impossible de vérifier le code pour le moment." };
+    }
+    return data ? { ok: true } : { ok: false, erreur: "Ce code n'est pas valide." };
+  } catch (e) { return { ok: false, erreur: "Pas de connexion : réessaie plus tard." }; }
+};
+window.envoyerAvis = async (a) => {
   const { error } = await sb.from("avis").insert({ ...a, user_id: Compte.user ? Compte.user.id : null });
   if (!error) return null;
   if (error.code === "PGRST205" || error.code === "42P01") return "L'envoi des avis n'est pas encore prêt côté serveur (table « avis » manquante). Réessaie plus tard.";

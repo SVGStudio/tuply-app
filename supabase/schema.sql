@@ -70,3 +70,74 @@ drop policy if exists "envoyer un avis" on public.avis;
 create policy "envoyer un avis" on public.avis
   for insert to anon, authenticated
   with check (user_id is null or user_id = (select auth.uid()));
+
+
+-- Tuply Plus : accès test par code (en attendant le paiement).
+-- Le code n'est jamais dans l'application ni dans ce fichier : seul son empreinte (hash) est
+-- gardée dans plus_codes, à ajouter à la main (voir le message du développeur).
+-- Il faut être connecté, et chaque compte a droit à 5 essais par heure.
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.plus_codes (
+  id bigint generated always as identity primary key,
+  hash text not null,
+  actif boolean not null default true,
+  cree timestamptz not null default now()
+);
+
+create table if not exists public.plus_activations (
+  id bigint generated always as identity primary key,
+  cree timestamptz not null default now(),
+  user_id uuid references auth.users (id) on delete set null,
+  email text,
+  pseudo text,
+  version text,
+  plateforme text
+);
+
+create table if not exists public.plus_essais (
+  id bigint generated always as identity primary key,
+  cree timestamptz not null default now(),
+  user_id uuid not null,
+  reussi boolean not null
+);
+
+-- Personne n'accède à ces tables par l'API : seule la fonction ci-dessous les utilise.
+revoke all on table public.plus_codes, public.plus_activations, public.plus_essais from anon, authenticated;
+alter table public.plus_codes enable row level security;
+alter table public.plus_activations enable row level security;
+alter table public.plus_essais enable row level security;
+
+create or replace function public.plus_activer(p_code text, p_version text, p_plateforme text, p_pseudo text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  bon boolean;
+begin
+  if uid is null then
+    raise exception 'connexion requise';
+  end if;
+  if (select count(*) from public.plus_essais e
+      where e.user_id = uid and not e.reussi and e.cree > now() - interval '1 hour') >= 5 then
+    raise exception 'trop d''essais';
+  end if;
+  select exists (
+    select 1 from public.plus_codes c
+    where c.actif and c.hash = extensions.crypt(coalesce(p_code, ''), c.hash)
+  ) into bon;
+  insert into public.plus_essais (user_id, reussi) values (uid, bon);
+  if bon then
+    insert into public.plus_activations (user_id, email, pseudo, version, plateforme)
+    select uid, u.email, left(p_pseudo, 30), left(p_version, 20), left(p_plateforme, 10)
+    from auth.users u where u.id = uid;
+  end if;
+  return bon;
+end;
+$$;
+
+revoke all on function public.plus_activer(text, text, text, text) from public, anon;
+grant execute on function public.plus_activer(text, text, text, text) to authenticated;

@@ -46,7 +46,8 @@ const ETAT_VIDE = () => ({
   geles: [],         // jours sauvés par un gel
   paliers: [],       // paliers de série déjà récompensés (en jours)
   bac: null,         // code du terrain de jeu
-  plusDemo: false,   // aperçu de Tuply Plus (maquette, aucun paiement)
+  plusDemo: false,   // Tuply Plus actif (pour l'instant : accès test par code, vérifié par Supabase)
+  plusCode: false,   // vrai seulement si le code a été validé par le serveur
   animations: true,  // transitions et petits mouvements
 });
 let st = ETAT_VIDE();
@@ -473,7 +474,7 @@ function vueParams() {
   montrer("params");
   $("#sons-on").checked = st.sons !== false;
   $("#anim-on").checked = st.animations !== false;
-  $("#prm-plus").textContent = st.plusDemo ? "Aperçu actif sur cet appareil" : "Découvrir l'offre et l'aperçu";
+  $("#prm-plus").textContent = st.plusDemo ? "Accès test actif" : "Bientôt disponible";
   $$("#objectifs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.obj === st.objectif ? "true" : "false"));
   $("#rappel-bloc").hidden = !natif; // pas de rappel dans la version web
   $("#rappel-on").checked = st.rappel.actif;
@@ -1096,7 +1097,7 @@ let offre = "an";
 function vuePlus() {
   montrer("plus");
   $("#plus-tupi").innerHTML = tupi("wow", "moyen");
-  $("#plus-demo").checked = st.plusDemo;
+  $("#plus-code-box").hidden = !!st.plusCode;
   $("#plus-msg").hidden = true;
   $$("[data-offre]").forEach((b) => b.setAttribute("aria-checked", b.dataset.offre === offre ? "true" : "false"));
 }
@@ -1104,17 +1105,19 @@ document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-offre]");
   if (o) { offre = o.dataset.offre; son("tap"); vuePlus(); }
 });
-$("#plus-go").onclick = () => {
-  const m = $("#plus-msg");
-  m.className = "msg info";
-  m.innerHTML = `Ceci est une maquette : le paiement n'est pas encore branché, aucun achat n'est possible.<span class="sub">Active « Aperçu de Tuply Plus » juste en dessous pour essayer les fonctions Plus.</span>`;
-  m.hidden = false;
-};
-$("#plus-demo").onchange = (e) => {
-  st.plusDemo = e.target.checked;
-  if (!st.plusDemo) st.gels = Math.min(st.gels, GELS_MAX());
-  save();
-  if (st.plusDemo) son("badge");
+$("#plus-code-go").onclick = async () => {
+  const m = $("#plus-msg"), btn = $("#plus-code-go"), code = $("#plus-code").value.trim();
+  const dire = (cls, html) => { m.className = "msg " + cls; m.innerHTML = html; m.hidden = false; anime(m, "pop"); };
+  if (!code) return dire("info", "Entre le code d'accès.");
+  if (!window.activerPlus) return dire("ko", "L'accès test n'est pas disponible sur cette version.");
+  btn.disabled = true;
+  const r = await window.activerPlus(code);
+  btn.disabled = false;
+  if (r.ok) {
+    st.plusDemo = true; st.plusCode = true; save(); son("badge");
+    $("#plus-code").value = "";
+    dire("ok", "Tuply Plus est activé pour tes tests.");
+  } else { dire("ko", r.erreur); son("ko"); }
 };
 function statsXp30() {
   const jours = Array.from({ length: 30 }, (_, i) => plusJours(i - 29)), vals = jours.map((j) => st.xpJours[j] || 0);
@@ -1308,6 +1311,8 @@ function retour() {
 if (natif && Cap.Plugins.App) Cap.Plugins.App.addListener("backButton", retour);
 
 /* ---------- Démarrage ---------- */
+// L'ancien aperçu Plus sans code est désactivé.
+if (st.plusDemo && !st.plusCode) { st.plusDemo = false; st.gels = Math.min(st.gels, GELS_MAX()); save(); }
 majAnims();
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", majAnims);
 Python.start();
