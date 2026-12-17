@@ -337,7 +337,7 @@ button.stat{border:0;font:inherit;color:inherit}
   #v-profil{grid-template-areas:"t t" "stats stats" "plus bh" "s30 badges" "amis badges" "prm badges" ". badges";
     grid-template-rows:repeat(11,auto) 1fr}
   #v-profil>.titre-ligne{grid-area:t}#v-profil .a-prm{grid-area:prm}#v-profil .a-amis{grid-area:amis}#v-profil>.stats{grid-area:stats;grid-template-columns:repeat(6,1fr)}#plus-banner{grid-area:plus}
-  #p-stats30-box{grid-area:s30}#v-profil .a-bh{grid-area:bh}#p-badges{grid-area:badges;grid-template-columns:repeat(4,1fr)}
+  #p-stats30-box{grid-area:s30}#v-profil .a-bh{grid-area:bh}#p-badges{grid-area:badges;grid-template-columns:repeat(4,minmax(0,1fr))}
   #p-stats30-box{display:flex;flex-direction:column;gap:12px}
 
   /* Série */
