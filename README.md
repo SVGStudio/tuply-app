@@ -3,7 +3,7 @@
 <h1 align="center">Tuply</h1>
 
 <p align="center"><b>Apprends Python en codant, cinq minutes par jour.</b><br>
-Une application mobile en français, avec Tupi, la mascotte qui t'accompagne.</p>
+Une application mobile en français, anglais, allemand et espagnol, avec Tupi, la mascotte qui t'accompagne.</p>
 
 <p align="center">
   <img src="docs/accueil.png" width="200" alt="Écran d'accueil avec Tupi">
