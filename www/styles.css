@@ -690,3 +690,56 @@ body.noel .pill#streak-pill::after { content: " 🎄"; }
 /* Nouveautés d'une version (Paramètres › Mise à jour) */
 .maj-notes{background:var(--vi-soft);border-radius:14px;padding:10px 14px}
 .maj-notes ul{margin:6px 0 0;padding-left:18px}.maj-notes li{margin:3px 0}
+
+/* Mode histoire */
+.histoire{position:fixed;inset:0;z-index:95;background:rgba(20,22,43,.78);display:grid;place-items:end center;padding:16px}
+.histoire-in{width:min(440px,100%);background:#fff;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;animation:ecran .32s cubic-bezier(.2,.8,.3,1) both}
+.histoire-k{color:var(--vi);font-weight:700;margin:0}
+.histoire-scene{display:flex;align-items:flex-end;gap:10px}.histoire-scene.glitch{flex-direction:row-reverse}
+.histoire-perso{flex:none;width:84px}.histoire-perso svg{width:84px;height:auto}
+.glitch{display:grid;place-items:center;width:72px;height:72px;font-size:48px;animation:glitch 1.2s infinite}
+@keyframes glitch{0%,90%,100%{transform:none}92%{transform:translate(-3px,1px) skewX(8deg)}95%{transform:translate(3px,-1px) skewX(-8deg)}}
+.histoire-bulle{background:var(--vi-soft);border-radius:18px;padding:12px 14px;font-size:16px;line-height:1.4}
+.histoire-scene.glitch .histoire-bulle{background:#ffe4dc}
+.histoire-bulle b{display:block;font-size:13px;color:var(--mu);margin-bottom:2px}
+.histoire-pts{display:flex;gap:6px;justify-content:center}.histoire-pts i{width:8px;height:8px;border-radius:50%;background:var(--ln)}.histoire-pts i.on{background:var(--vi)}
+.histoire-revoir{margin-top:8px;align-self:center}
+
+/* Stickers */
+.sticker{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;font-size:30px;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(20,22,43,.18)}
+.brillant .sticker{background:linear-gradient(135deg,#fff 30%,#e9e4ff 50%,#fff 70%);box-shadow:0 0 0 3px var(--vi),0 3px 10px rgba(91,75,255,.4)}
+.rare .sticker{background:linear-gradient(135deg,#ffe27a,#ffb703);box-shadow:0 0 0 3px #ffb703,0 3px 12px rgba(255,183,3,.5)}
+.album-ile{margin-top:18px}
+.album-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.album-case{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border-radius:16px;padding:10px 6px}
+.album-case .small{line-height:1.2}
+.album-case.vide .sticker{background:var(--ln);color:var(--mu);box-shadow:none;font-size:22px;font-weight:700}
+.album-case.vide{color:var(--mu)}
+.sticker-annonce .sticker{width:44px;height:44px;font-size:24px;flex:none}
+
+/* Code au lit */
+.nuit-carte{background:linear-gradient(160deg,#1d1f45,#2c2470);color:#fff}
+.nuit-carte .s{color:#c9c6f5;display:block}.nuit-tete{display:flex;gap:12px;align-items:center}
+.nuit-lune{font-size:34px}
+.nuit-carte .btn.alt{background:rgba(255,255,255,.12);color:#fff}
+#nuit-box{margin-top:12px}
+body.nuit{background:#2a2b45}
+body.nuit .screen{filter:brightness(.72) saturate(.75)}
+
+/* Mini-jeux */
+.jeu-code{width:100%;min-height:150px;font-family:var(--mono,ui-monospace,monospace);font-size:15px;line-height:1.5;border:2px solid var(--ln);border-radius:14px;padding:12px;background:#14162B;color:#f4f4ff;tab-size:4;resize:vertical}
+.jeu-boutons{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.jeu-boutons .btn{width:auto;flex:1 1 auto}
+.jeu-score{text-align:center;font-weight:700;font-size:18px;margin-bottom:10px}
+.jeu-nombre{width:110px;font-size:20px;text-align:center;border:2px solid var(--ln);border-radius:14px;padding:10px}
+.jeu-duel{text-align:center;font-size:40px;margin:8px 0 0;min-height:48px}
+.jeu-sortie{min-height:40px;margin:4px 0 0}
+.jeu-verdict{border-radius:12px;padding:10px 12px;margin:0}.jeu-verdict.ok{background:#eefbd0}.jeu-verdict.ko{background:#ffe4dc}
+.jeu-fusee{height:120px;display:grid;place-items:end center;overflow:hidden}
+.fusee{font-size:56px;display:inline-block}.fusee.decolle{animation:decolle 1.6s ease-in forwards}
+@keyframes decolle{0%{transform:none}15%{transform:translateY(4px)}100%{transform:translateY(-160px) scale(.6);opacity:0}}
+.jeu-mot{text-align:center;font-family:ui-monospace,monospace;font-size:30px;letter-spacing:6px;margin:4px 0}
+.jeu-clavier{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:8px}
+.touche{border:0;border-radius:10px;background:var(--vi-soft);color:var(--vi);font-weight:700;font-size:16px;padding:9px 0}
+.touche:disabled{opacity:.35}
+body.nuit .mu,body.nuit #v-ex .small{color:#c9c8e8}

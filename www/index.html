@@ -50,6 +50,7 @@
   <div class="card objectif" id="objectif"></div>
   <div id="resume"></div>
   <button class="row bac-row" data-go="bac"><span class="dot code">&lt;/&gt;</span><span><b>Terrain de jeu</b><span class="s">Écris et teste ton propre code Python</span></span></button>
+  <button class="row bac-row" data-go="jeux"><span class="dot">🎮</span><span><b>Mini-jeux</b><span class="s">Code un vrai petit jeu, à ton niveau</span></span></button>
   <button class="row bac-row" data-go="vv"><span class="dot">🧰</span><span><b>Python dans la vraie vie</b><span class="s">Des mini-programmes utiles à modifier et lancer</span></span></button>
   <h2 class="h2" id="parcours-title"></h2>
   <div class="stack" id="modules"></div>
@@ -73,6 +74,7 @@
   <p class="mu a-intro">Chaque jour, 3 activités courtes : tes révisions d'abord, puis des défis sur les notions déjà vues.</p>
   <div class="card stack" id="defis-jour"></div>
   <div id="revision-box"></div>
+  <div id="nuit-box"></div>
   <div class="stats">
     <div class="stat"><b id="df-reussis"></b><span>défis réussis</span></div>
     <div class="stat"><b id="df-revisions"></b><span>à réviser</span></div>
@@ -89,6 +91,33 @@
   <p class="mu">Des petits programmes utiles pour tous les jours. Change les valeurs, lance-les, et regarde comment ils marchent.</p>
   <p class="small" id="vv-quota"></p>
   <div class="stack" id="vv-liste"></div>
+</section>
+
+<!-- Mini-jeux (extras.js) -->
+<section class="screen" id="v-jeux" hidden>
+  <div class="bar-top"><button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h1 class="title">Mini-jeux</h1>
+  <p class="mu">Code le cœur du jeu, puis joue avec ton programme. Les jeux se débloquent au fil des leçons.</p>
+  <p class="small" id="jeux-n"></p>
+  <div class="stack" id="jeux-liste"></div>
+</section>
+<section class="screen" id="v-jeu" hidden>
+  <div class="bar-top"><button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h1 class="title" id="jeu-t" data-notr></h1>
+  <p id="jeu-consigne" data-notr></p>
+  <p class="small mu">Variables données par le jeu : <code id="jeu-vars" data-notr></code></p>
+  <textarea class="jeu-code" id="jeu-code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Ton code" data-notr></textarea>
+  <button class="link plain small" id="jeu-reset">Remettre le code de départ</button>
+  <div class="card stack jeu-zone-c"><div id="jeu-zone"></div>
+    <div><span class="small mu">Ton programme affiche :</span><pre class="code jeu-sortie" id="jeu-sortie" data-notr></pre></div>
+    <p class="jeu-verdict small" id="jeu-verdict" hidden></p></div>
+</section>
+<!-- Album de stickers (extras.js) -->
+<section class="screen" id="v-album" hidden>
+  <div class="bar-top"><button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h1 class="title">Mon album</h1>
+  <p class="mu" id="album-n"></p>
+  <div id="album-grille"></div>
 </section>
 
 <section class="screen" id="v-vies" hidden>
@@ -121,6 +150,7 @@
     <div class="stat"><b id="p-defis"></b><span>défis</span></div>
   </div>
   <button class="btn alt" id="p-carte">Partager ma carte de profil</button>
+  <button class="row" data-go="album"><span class="dot">🌟</span><span><b>Mon album de stickers</b><span class="s">Un sticker par leçon terminée, des rares pour les boss</span></span><span class="chev">›</span></button>
   <button class="plus-banner" id="plus-banner" data-go="plus"></button>
   <div id="p-stats30-box" hidden>
     <h2 class="h2">Tes 30 derniers jours <span class="tag-plus">Plus</span></h2>
@@ -488,6 +518,7 @@
 <script src="content/m9-projet.js"></script>
 <script src="content/avances.js"></script>
 <script src="content/boss.js"></script>
+<script src="content/extras.js"></script>
 <script src="content/parcours.js"></script>
 <script src="sons.js"></script>
 <script src="mascotte.js"></script>
@@ -498,6 +529,7 @@
 <script src="pubs.js"></script>
 <script src="vraievie.js"></script>
 <script src="carte.js"></script>
+<script src="extras.js"></script>
 <script src="noel.js"></script>
 <script src="admin.js"></script>
 <script src="maj.js"></script>

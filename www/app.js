@@ -320,8 +320,8 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies", "vv"];
-const VUE_DOM = { defi: "ex", bac: "ex", vvp: "ex", boss: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
+const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies", "vv", "jeux", "jeu", "album"];
+const VUE_DOM = { defi: "ex", bac: "ex", vvp: "ex", boss: "ex", nuit: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
   render(route);
@@ -339,6 +339,8 @@ function montrer(v) {
 }
 function render(r) {
   if (!r || !(VUES.includes(r.v) || VUE_DOM[r.v])) r = { v: st.niveau === null ? "welcome" : "home" };
+  document.body.classList.toggle("nuit", r.v === "nuit" || (r.v === "done" && !!r.nuit)); // Code au lit : écran tamisé
+  if (window.EXTRAS_VUES && window.EXTRAS_VUES[r.v]) return window.EXTRAS_VUES[r.v](r);
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
      defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), boss: () => vueBoss(r.m), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
@@ -436,7 +438,8 @@ function vueModule(mi) {
     const d = fait(l), c = i === curL;
     return `<button class="row ${c ? "cur" : ""}" data-lesson="${mi}:${i}"><span class="dot ${d ? "done" : c ? "cur" : ""}">${d ? ICON_CHECK : i + 1}</span>
       <span><b>${esc(l.titre)}</b><span class="s">${l.duree} min · ${pluriel(l.exercices.length, "exercice")}</span></span></button>`;
-  }).join("") + ligneBoss(mi);
+  }).join("") + ligneBoss(mi) + (mi < NB_BASES && window.TUPLY_EXTRAS ? `<button class="link plain small histoire-revoir" data-histoire="${mi}">📖 Revoir l'histoire de l'île</button>` : "");
+  if (mi < NB_BASES && window.histoireAuto) window.histoireAuto(mi, "avant");
 }
 function ligneBoss(mi) {
   if (!aBoss(mi)) return "";
@@ -1002,6 +1005,11 @@ function vueFin(r) {
     $("#d-s").textContent = P.modules[r.boss + 1] ? `${b ? b.nom : ""} · L'île suivante est ouverte.` : `${b ? b.nom : ""} · Toutes les îles sont conquises.`;
     $("#d-ex").textContent = `${r.propres}/${r.n}`;
     if (P.modules[r.boss + 1] && modOuvert(r.boss + 1)) nx = { m: r.boss + 1, l: 0 };
+    if (r.son !== false && window.histoireAuto) setTimeout(() => window.histoireAuto(r.boss, "apres"), 1200);
+  } else if (r.nuit) {
+    $("#d-t").textContent = `Bonne nuit${NB}!`;
+    $("#d-s").textContent = "Ta révision du soir est faite. À demain !";
+    $("#d-ex").textContent = `${r.propres}/${r.n}`;
   } else if (r.defis) {
     $("#d-t").textContent = `Défis du jour terminés${NB}!`;
     $("#d-s").textContent = "Reviens demain pour de nouveaux défis.";
@@ -1022,6 +1030,7 @@ function vueFin(r) {
   if (a.palier) cartes.push(`<div class="annonce">${ICON_TROPHEE}<div><b>Palier de ${a.palier.n} jours atteint</b><br><span class="small">+${a.palier.xp} XP de bonus</span></div></div>`);
   if (a.gel) cartes.push(`<div class="annonce gel">${ICON_GEL}<div><b>Tu gagnes un gel de série</b><br><span class="small">Il protégera ta série si tu manques un jour.</span></div></div>`);
   if (a.objectif) cartes.push(`<div class="annonce">${ICON_CIBLE}<div><b>Objectif du jour atteint</b><br><span class="small">${st.objectif} XP aujourd'hui, bien joué.</span></div></div>`);
+  if (window.nouveauxStickers) window.nouveauxStickers().slice(0, 3).forEach((x) => cartes.push(window.carteSticker(x)));
   $("#d-annonces").innerHTML = cartes.join("");
   if (r.son !== false) {
     son("fin");
@@ -1038,8 +1047,8 @@ function vueFin(r) {
     .map((b) => `<div class="new-badge">${iconeBadge(b)}<div><b>Nouveau badge${NB}: ${esc(b.titre)}</b><br><span class="mu small">${esc(b.desc)}</span></div></div>`).join("");
   $("#d-next").hidden = !nx;
   if (nx) $("#d-next").onclick = () => go({ v: "lesson", m: nx.m, l: nx.l }, true);
-  $("#d-home").textContent = r.defis ? "Retour aux défis" : nx ? "Retour au parcours" : "Voir le parcours";
-  $("#d-home").onclick = () => go({ v: r.defis ? "defis" : "home" }, true);
+  $("#d-home").textContent = r.defis || r.nuit ? "Retour aux défis" : nx ? "Retour au parcours" : "Voir le parcours";
+  $("#d-home").onclick = () => go({ v: r.defis || r.nuit ? "defis" : "home" }, true);
   if (window.proposerCompte) window.proposerCompte(r);
   if (window.pubFinLecon) window.pubFinLecon(r);
 }
@@ -1102,6 +1111,7 @@ function infoRef(ref) {
 function vueDefis() {
   montrer("defis");
   const S = sessionDuJour(), box = $("#defis-jour");
+  if (window.dessinerNuit) window.dessinerNuit();
   $("#df-reussis").textContent = Object.keys(st.defisOk).length;
   $("#df-revisions").textContent = Object.keys(st.revis).length;
   $("#df-dispo").textContent = defisDispo().length;
