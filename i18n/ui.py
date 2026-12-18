@@ -625,4 +625,10 @@ UI = [
 ("Retour à l'accueil", "Back to home", "Zurück zur Startseite", "Volver al inicio"),
 ("Vies illimitées", "Unlimited lives", "Unbegrenzte Leben", "Vidas ilimitadas"),
 ("fais autant d'erreurs que tu veux, sans jamais être bloqué", "make as many mistakes as you like, without ever getting blocked", "mach so viele Fehler, wie du willst, ohne je blockiert zu sein", "equivócate tanto como quieras, sin quedarte nunca bloqueado"),
+# --- Pubs (pubs.js)
+("Publicité", "Ad", "Werbung", "Anuncio"),
+("Passer", "Skip", "Überspringen", "Saltar"),
+("Passer dans #", "Skip in #", "Überspringen in #", "Saltar en #"),
+("En savoir plus", "Learn more", "Mehr erfahren", "Más información"),
+("Pas de pub avec Tuply Plus", "No ads with Tuply Plus", "Keine Werbung mit Tuply Plus", "Sin anuncios con Tuply Plus"),
 ]

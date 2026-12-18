@@ -635,3 +635,21 @@ textarea:focus{outline:none;border-color:var(--vi)}
 .vies-vide .title{margin-top:8px}
 .vies-coeurs{display:flex;justify-content:center;gap:6px;color:#D9D6E3}
 .vies-coeurs svg{width:34px;height:34px}
+
+/* ======================================================================
+   Pubs maison en plein écran (pubs.js)
+   ====================================================================== */
+.pub{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;justify-content:space-between}
+.pub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover} /* recadre les vidéos au format de l'écran */
+.pub-haut,.pub-bas{position:relative;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px}
+.pub-haut{justify-content:space-between}
+.pub-bas{flex-direction:column;padding:16px 22px calc(env(safe-area-inset-bottom) + 22px);background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.pub-bas .btn{max-width:420px}
+.pub-tag{background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.pub-passer{background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px}
+.pub-passer:disabled{opacity:.75;cursor:default}
+.pub .pub-plus{color:#fff;font-size:14px}
+body.pub-ouverte{overflow:hidden}
+.adm-pub{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start}
+.adm-pub video{width:90px;height:160px;object-fit:cover;border-radius:12px;background:#000}
+.adm-reglages{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
