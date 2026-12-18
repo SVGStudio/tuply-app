@@ -1,26 +1,26 @@
 {
- "code": 6,
- "nom": "1.6",
+ "code": 7,
+ "nom": "1.7",
  "notes": {
   "fr": [
-   "Carte d'aventure : les modules deviennent des îles, avec un boss à battre au bout de chacune",
-   "Python dans la vraie vie : des mini-programmes utiles à modifier et lancer",
-   "Carte de profil à partager en image"
+   "Thème de Noël : neige, décorations et Tupi en tenue de fête",
+   "Paramètres › Mise à jour affiche les nouveautés de chaque version",
+   "Une notification te prévient dès qu'une nouvelle version est disponible"
   ],
   "en": [
-   "Adventure map: modules become islands, with a boss to beat at the end of each one",
-   "Python in real life: handy mini-programs to tweak and run",
-   "Profile card to share as an image"
+   "Christmas theme: snow, decorations and Tupi in festive gear",
+   "Settings › Update now shows what's new in each version",
+   "A notification tells you as soon as a new version is available"
   ],
   "de": [
-   "Abenteuerkarte: Die Module werden zu Inseln, mit einem Boss am Ende jeder Insel",
-   "Python im echten Leben: nützliche Mini-Programme zum Ändern und Starten",
-   "Profilkarte zum Teilen als Bild"
+   "Weihnachtsthema: Schnee, Deko und Tupi im Festtagslook",
+   "Einstellungen › Update zeigt die Neuheiten jeder Version",
+   "Eine Benachrichtigung sagt dir sofort, wenn eine neue Version da ist"
   ],
   "es": [
-   "Mapa de aventura: los módulos se convierten en islas, con un jefe que vencer al final de cada una",
-   "Python en la vida real: miniprogramas útiles para modificar y ejecutar",
-   "Tarjeta de perfil para compartir como imagen"
+   "Tema de Navidad: nieve, adornos y Tupi vestido de fiesta",
+   "Ajustes › Actualización muestra las novedades de cada versión",
+   "Una notificación te avisa en cuanto hay una nueva versión"
   ]
  }
 }
