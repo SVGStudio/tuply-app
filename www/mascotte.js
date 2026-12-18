@@ -38,7 +38,23 @@ window.tupi = (() => {
     wow: `<path d="M112 8v9M112 22v1" stroke="${VI}" stroke-width="3.4" stroke-linecap="round"/>`,
   };
 
-  return (humeur = "content", classe = "") => {
+  // Tenues de Tupi (Tuply Plus) : dessinées par-dessus la tête. window.TUPI_TENUE choisit la tenue par défaut.
+  const tenues = {
+    casquette: `<path d="M65 21a23 17 0 0 1 46 0z" fill="#FF8A3D"/><path d="M98 19h19a3 3 0 0 1 0 6H96z" fill="#E0661B"/>
+      <circle cx="88" cy="5.5" r="2.6" fill="#E0661B"/>`,
+    lunettes: `<rect x="70" y="23" width="18" height="14" rx="6" fill="${INK}"/><rect x="88.5" y="23" width="18" height="14" rx="6" fill="${INK}"/>
+      <path d="M86 27h5" stroke="${INK}" stroke-width="3"/><path d="M74 27l5-2M92 27l5-2" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`,
+    couronne: `<path d="M71 16l3-13 8 8 6-10 6 10 8-8 3 13z" fill="#FFC531" stroke="#E0A400" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="88" cy="10" r="2.4" fill="#FF5A7A"/><circle cx="78" cy="12" r="1.8" fill="${LI}"/><circle cx="98" cy="12" r="1.8" fill="${LI}"/>`,
+    bonnet: `<path d="M67 17Q84-6 114 4l-4 15z" fill="#E63946"/><rect x="64" y="13" width="49" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="115" cy="5" r="5.5" fill="#fff"/>`,
+    noeud: `<path d="M88 61l-13-7v14zM88 61l13-7v14z" fill="#FF5A7A"/><circle cx="88" cy="61" r="4" fill="#E0365A"/>`,
+    casque: `<path d="M63 34a25 25 0 0 1 50 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+      <rect x="58" y="28" width="11" height="17" rx="5" fill="${INK}"/><rect x="107" y="28" width="11" height="17" rx="5" fill="${INK}"/>
+      <rect x="60.5" y="31" width="6" height="11" rx="3" fill="${LI}"/><rect x="109.5" y="31" width="6" height="11" rx="3" fill="${LI}"/>`,
+  };
+
+  return (humeur = "content", classe = "", tenue = window.TUPI_TENUE) => {
     const h = yeux[humeur] ? humeur : "content";
     return `<svg class="tupi ${classe}" viewBox="0 0 124 116" role="img" aria-label="Tupi, la mascotte de Tuply">
       <path d="${corps}" fill="none" stroke="${VI}" stroke-width="20" stroke-linecap="round"/>
@@ -46,7 +62,7 @@ window.tupi = (() => {
       <circle cx="88" cy="34" r="23" fill="${VI}"/>
       <path d="M68 44q20 12 40 0" fill="none" stroke="${VI_FONCE}" stroke-width="3" opacity=".35"/>
       <ellipse cx="72" cy="41" rx="4" ry="2.6" fill="${JOUE}" opacity=".8"/><ellipse cx="104" cy="41" rx="4" ry="2.6" fill="${JOUE}" opacity=".8"/>
-      <g class="yeux">${yeux[h]}</g>${bouche[h]}${extra[h] || ""}
+      <g class="yeux">${yeux[h]}</g>${bouche[h]}${extra[h] || ""}${tenues[tenue] || ""}
     </svg>`;
   };
 })();

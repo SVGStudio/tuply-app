@@ -398,5 +398,13 @@
  "Si nous ajoutons un jour un outil de mesure d'audience ou un service externe qui dépose des traceurs, un bandeau te demandera ton accord avant, et tu pourras refuser aussi facilement qu'accepter. Cette page sera mise à jour.": "If we ever add an analytics tool or an external service that sets trackers, a banner will ask for your consent first, and you will be able to refuse as easily as accept. This page will be updated.",
  "Tout effacer": "Delete everything",
  "Dans l'appli, utilise « Tout recommencer à zéro » dans les paramètres, ou déconnecte-toi. Tu peux aussi effacer les données du site dans les réglages de ton navigateur, ou désinstaller l'appli Android.": "In the app, use “Start over from scratch” in settings, or log out. You can also clear the site data in your browser settings, or uninstall the Android app.",
- "Pour en savoir plus sur tes données, lis la <a href=\"confidentialite.html\">politique de confidentialité</a>.": "To learn more about your data, read the <a href=\"confidentialite.html\">privacy policy</a>."
+ "Pour en savoir plus sur tes données, lis la <a href=\"confidentialite.html\">politique de confidentialité</a>.": "To learn more about your data, read the <a href=\"confidentialite.html\">privacy policy</a>.",
+ "Tuply Plus : cinq nouveautés": "Tuply Plus: five new features",
+ "Tuply Plus n'est pas encore ouvert, mais son contenu s'étoffe.": "Tuply Plus isn't open yet, but it keeps getting richer.",
+ "<b>Thèmes de couleur :</b> six ambiances pour l'appli, dont Océan, Forêt et Corail.": "<b>Color themes:</b> six looks for the app, including Ocean, Forest and Coral.",
+ "<b>Tenues pour Tupi :</b> casquette, lunettes de soleil, casque audio, couronne et plus encore.": "<b>Outfits for Tupi:</b> cap, sunglasses, headphones, crown and more.",
+ "<b>Réparer ma série :</b> une fois par mois, récupère une série perdue (jusqu'à 7 jours manqués).": "<b>Repair my streak:</b> once a month, get back a lost streak (up to 7 missed days).",
+ "<b>Certificats de réussite :</b> un certificat à ton nom pour chaque module terminé, à imprimer ou enregistrer en PDF.": "<b>Certificates of achievement:</b> a certificate in your name for every finished module, to print or save as PDF.",
+ "<b>Carnet de programmes :</b> garde jusqu'à 20 programmes dans le terrain de jeu.": "<b>Program notebook:</b> keep up to 20 programs in the playground.",
+ "Les thèmes et les tenues se découvrent gratuitement en aperçu, dans Profil › Personnaliser.": "You can preview themes and outfits for free in Profile › Customize."
 }
