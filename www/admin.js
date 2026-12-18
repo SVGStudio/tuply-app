@@ -513,10 +513,20 @@ async function ongletPlus() {
       <div class="adm-tuile"><b>${data.codes_actifs}</b><span>codes actifs</span></div>
       <div class="adm-tuile"><b>${data.essais_rates_24h}</b><span>codes faux (24 h)</span></div>
     </div>
+    <h2 class="h2">Sans Tuply Plus</h2>
+    <div class="card stack">
+      <label class="adm-champ"><span>Python dans la vraie vie</span><input type="number" id="pl-vv" min="0" max="8" value="${data.vraie_vie_max_jour ?? 2}"><small class="mu">programmes différents par jour (Plus : illimité)</small></label>
+      <button class="btn" id="pl-vv-go">Enregistrer</button>
+      <div class="msg" id="pl-vv-msg" hidden></div>
+    </div>
     <h2 class="h2">Activations de l'accès test</h2>
     <div class="stack">${data.activations.map((a) => `<div class="card"><b>${esc(a.pseudo || "(sans pseudo)")}</b>
       <p class="mu small">${esc(a.email || "")} · ${fmtDate(a.cree)} · ${esc(a.plateforme || "?")} ${esc(a.version || "")}</p></div>`).join("") || `<p class="mu">Aucune activation.</p>`}</div>
     <p class="mu small">Les codes d'accès se gèrent dans Supabase (table plus_codes) : seule leur empreinte est enregistrée.</p>`;
+  $("#pl-vv-go").onclick = async () => {
+    const { err: e } = await rpcAdmin("admin_pubs_reglages", { p: { vraie_vie_max_jour: Math.round(+$("#pl-vv").value) } });
+    msgAdmin($("#pl-vv-msg"), e || "Enregistré.", e ? "ko" : "ok");
+  };
 }
 
 /* ---------- Pubs maison ---------- */

@@ -49,6 +49,7 @@
   <div class="card objectif" id="objectif"></div>
   <div id="resume"></div>
   <button class="row bac-row" data-go="bac"><span class="dot code">&lt;/&gt;</span><span><b>Terrain de jeu</b><span class="s">Écris et teste ton propre code Python</span></span></button>
+  <button class="row bac-row" data-go="vv"><span class="dot">🧰</span><span><b>Python dans la vraie vie</b><span class="s">Des mini-programmes utiles à modifier et lancer</span></span></button>
   <h2 class="h2" id="parcours-title"></h2>
   <div class="stack" id="modules"></div>
 </section>
@@ -79,6 +80,16 @@
 </section>
 
 <!-- Plus de vies -->
+<section class="screen" id="v-vv" hidden>
+  <div class="bar-top">
+    <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <h1 class="title">Python dans la vraie vie</h1>
+  <p class="mu">Des petits programmes utiles pour tous les jours. Change les valeurs, lance-les, et regarde comment ils marchent.</p>
+  <p class="small" id="vv-quota"></p>
+  <div class="stack" id="vv-liste"></div>
+</section>
+
 <section class="screen" id="v-vies" hidden>
   <div class="grow"></div>
   <div class="vies-vide centre stack">
@@ -108,6 +119,7 @@
     <div class="stat"><b id="p-propres"></b><span>sans aide</span></div>
     <div class="stat"><b id="p-defis"></b><span>défis</span></div>
   </div>
+  <button class="btn alt" id="p-carte">Partager ma carte de profil</button>
   <button class="plus-banner" id="plus-banner" data-go="plus"></button>
   <div id="p-stats30-box" hidden>
     <h2 class="h2">Tes 30 derniers jours <span class="tag-plus">Plus</span></h2>
@@ -259,6 +271,7 @@
     <div><span class="dot">🧩</span><span><b>Modules avancés</b><span class="s">programmation objet et projets guidés : 6 leçons en plus</span></span></div>
     <div><span class="dot">❤️</span><span><b>Vies illimitées <span class="tag-new">Nouveau</span></b><span class="s">fais autant d'erreurs que tu veux, sans jamais être bloqué</span></span></div>
     <div><span class="dot">🧠</span><span><b>Révision intelligente <span class="tag-new">Nouveau</span></b><span class="s">tes points faibles reproposés au bon moment, quand tu veux</span></span></div>
+    <div><span class="dot">🧰</span><span><b>Python dans la vraie vie, sans limite <span class="tag-new">Nouveau</span></b><span class="s">tous les mini-programmes utiles, autant que tu veux chaque jour</span></span></div>
     <div><span class="dot">⚡</span><span><b>Défis à volonté</b><span class="s">une nouvelle série dès que tu as fini celle du jour</span></span></div>
     <div><span class="dot">🏅</span><span><b>Certificats de réussite <span class="tag-new">Nouveau</span></b><span class="s">un certificat à ton nom pour chaque module terminé, à imprimer</span></span></div>
     <div><span class="dot">📁</span><span><b>Carnet de programmes <span class="tag-new">Nouveau</span></b><span class="s">garde jusqu'à 20 programmes dans le terrain de jeu</span></span></div>
@@ -478,6 +491,8 @@
 <script src="plus.js"></script>
 <script src="annonces.js"></script>
 <script src="pubs.js"></script>
+<script src="vraievie.js"></script>
+<script src="carte.js"></script>
 <script src="admin.js"></script>
 <script src="maj.js"></script>
 </body>

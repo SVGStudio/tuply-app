@@ -51,7 +51,7 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, vv, vvCode, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };

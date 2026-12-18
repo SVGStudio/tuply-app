@@ -315,8 +315,8 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies"];
-const VUE_DOM = { defi: "ex", bac: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
+const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies", "vv"];
+const VUE_DOM = { defi: "ex", bac: "ex", vvp: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
   render(route);
@@ -337,6 +337,7 @@ function render(r) {
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
      defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
+     vv: () => window.vueVraieVie(), vvp: () => window.vueProgrammeVV(r.id),
      vies: () => { majVies(); montrer("vies"); if (window.majViePub) window.majViePub(); }, serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
      admin: () => (window.vueAdmin ? window.vueAdmin(r) : go({ v: "params" }, true)) })[r.v]();
 }
@@ -1562,7 +1563,8 @@ function inserer(texte) {
 let saveBac = null;
 src.addEventListener("input", () => {
   majEditeur();
-  if (X && X.ctx.libre) { st.bac = src.value; clearTimeout(saveBac); saveBac = setTimeout(save, 800); }
+  if (X && X.ctx.vv) { st.vvCode = st.vvCode || {}; st.vvCode[X.ctx.vv] = src.value; clearTimeout(saveBac); saveBac = setTimeout(save, 800); }
+  else if (X && X.ctx.libre) { st.bac = src.value; clearTimeout(saveBac); saveBac = setTimeout(save, 800); }
 });
 src.addEventListener("scroll", () => (hl.style.transform = `translateX(${-src.scrollLeft}px)`));
 src.addEventListener("beforeinput", (e) => {

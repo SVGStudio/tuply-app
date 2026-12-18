@@ -1,7 +1,13 @@
 package fr.loopa.app;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.util.Base64;
+import androidx.core.content.FileProvider;
+import java.io.File;
+import java.io.FileOutputStream;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -63,5 +69,27 @@ public class TuplyWidgetPlugin extends Plugin {
         JSObject r = new JSObject();
         r.put("dernier", String.valueOf(p.getLong("dernier", 0)));
         call.resolve(r);
+    }
+
+    /** Carte de profil (carte.js) : enregistre l'image PNG et ouvre le menu de partage du téléphone. */
+    @PluginMethod
+    public void partagerImage(PluginCall call) {
+        try {
+            byte[] png = Base64.decode(call.getString("base64", ""), Base64.DEFAULT);
+            File f = new File(getContext().getCacheDir(), "tuply-profil.png");
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(png); }
+            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            i.putExtra(Intent.EXTRA_TEXT, call.getString("texte", ""));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent choix = Intent.createChooser(i, "Partager ma carte Tuply");
+            choix.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(choix);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Partage impossible : " + e.getMessage());
+        }
     }
 }
