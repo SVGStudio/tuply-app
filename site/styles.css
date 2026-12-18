@@ -201,3 +201,5 @@ details p{color:var(--mu);padding-bottom:20px}
 .lang-switch a:hover{color:var(--vi)}
 .lang-switch a[aria-current]{background:var(--vi);color:#fff}
 @media (max-width:900px){.nav{margin-left:auto}}
+.apk-meta{margin-top:14px;color:var(--mu);font-size:15px}
+video.tuto{display:block;width:100%;margin-top:20px;border-radius:24px;background:#000;aspect-ratio:16/9}

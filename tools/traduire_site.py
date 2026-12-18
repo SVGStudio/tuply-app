@@ -20,7 +20,7 @@ RACINE = Path(__file__).resolve().parent.parent / "site"
 URL = "https://svgstudio.github.io/tuply-app/"
 LANGUES = ["en", "de", "es"]
 NOMS = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español"}
-PAGES = ["index.html", "devlog.html", "confidentialite.html", "cookies.html", "conditions.html", "mentions-legales.html", "suppression-compte.html", "ateliers.html"]
+PAGES = ["index.html", "devlog.html", "confidentialite.html", "cookies.html", "conditions.html", "mentions-legales.html", "suppression-compte.html", "ateliers.html", "telecharger.html"]
 INLINE = {"b", "strong", "i", "em", "code", "a", "span", "small", "time", "br", "sup"}
 ATTRS = ["alt", "aria-label", "title"]
 CONTENEURS = {"div", "nav", "section", "header", "footer", "main", "article", "ul", "ol", "figure", "form", "body"}
@@ -88,7 +88,7 @@ def charger(l):
 def chemins(soup, l):
     """Les liens vers les fichiers communs remontent d'un dossier."""
     for el in soup.find_all(True):
-        for a in ("href", "src"):
+        for a in ("href", "src", "poster"):
             v = el.get(a)
             if not v or v.startswith(("http", "mailto:", "#", "data:")):
                 continue
