@@ -555,3 +555,69 @@ textarea:focus{outline:none;border-color:var(--vi)}
 }
 .tag-new{display:inline-block;background:var(--li);color:var(--ink);font:700 11px/1 var(--title);padding:3px 7px;border-radius:99px;vertical-align:middle;margin-left:4px}
 .pseudo-bloc summary{cursor:pointer;font-weight:600;margin:4px 0}.pseudo-bloc[open] summary{margin-bottom:8px}.pseudo-bloc .small{margin:6px 0 0}
+
+/* ======================================================================
+   Annonces de Tuply (annonces.js) : bandeau en haut de l'écran
+   ====================================================================== */
+.bandeau-annonce{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 12px);
+  width:min(456px,calc(100vw - 24px));background:#fff;border:2px solid var(--vi);border-radius:18px;padding:12px 12px 12px 16px;
+  box-shadow:0 10px 30px rgba(20,22,43,.18)}
+.bandeau-annonce.apercu{position:static;transform:none;width:auto;box-shadow:none}
+.bandeau-in{display:flex;align-items:center;gap:10px}
+.bandeau-txt{flex:1;min-width:0}
+.bandeau-txt b{display:block;font-weight:700}
+.bandeau-txt span{display:block;color:var(--mu);font-size:14px;white-space:pre-line}
+.bandeau-actions{display:flex;align-items:center;gap:4px;flex:none}
+.bandeau-actions .btn{width:auto;min-height:38px;padding:0 14px;font-size:14px;border-radius:12px;display:inline-grid;place-items:center}
+.bandeau-actions .icon{width:36px;height:36px;color:var(--mu)}
+
+/* ======================================================================
+   Tableau de bord admin (admin.js)
+   ====================================================================== */
+.admin-acces{border-color:var(--vi);background:var(--vi-soft)}
+.admin-acces .dot{color:var(--vi);font-size:20px}
+.adm-onglets{flex-wrap:wrap}
+.adm-onglets button{flex:1 1 auto;padding:0 10px;font-size:14px}
+.adm-tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.adm-tuile{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.adm-tuile b{font:700 26px/1.1 var(--title);color:var(--vi);overflow-wrap:anywhere}
+.adm-tuile span{font-weight:600;font-size:14px}
+.adm-tuile small{color:var(--mu);font-size:12px}
+.adm-outils{display:flex;gap:8px}
+.adm-outils input,.adm-outils select,.adm-ligne input,.adm-champ select,.adm-champ input,#n-cible,#n-lien{font:15px Inter,system-ui,sans-serif;
+  border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}
+.adm-outils input{flex:1}
+.adm-user{gap:12px;padding:10px 14px}
+.adm-user .ami-av{--div:var(--vi)}
+.adm-user-txt{flex:1;min-width:0}
+.adm-user-txt .s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-user-xp{text-align:right;flex:none}
+.adm-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;background:var(--vi-soft);color:#3A2EC8}
+.adm-tag.plus{background:var(--li-soft);color:#3D5200}
+.adm-tag.ko{background:var(--ko);color:var(--ko-ink)}
+.adm-retour{align-self:flex-start}
+.adm-tete{display:flex;align-items:center;gap:12px}
+.ami-av.grand{width:52px;height:52px;font-size:22px;--div:var(--vi)}
+.adm-infos{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.adm-infos span{color:var(--mu)}
+.adm-infos b{font-weight:600;overflow-wrap:anywhere}
+.adm-id{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.adm-ligne{display:flex;gap:8px}
+.adm-ligne input{flex:1}
+.adm-ligne .btn{width:auto;min-height:44px;font-size:15px;flex:none}
+.adm-champ{display:flex;flex-direction:column;gap:6px}
+.adm-champ>span{font-weight:600}
+.adm-puces{display:flex;flex-wrap:wrap;gap:8px}
+.adm-puce{border:2px solid var(--ln);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.adm-puce:hover{border-color:var(--vi)}
+.adm-puce.ko{color:var(--ko-ink)}
+.adm-puce.ok{border-color:var(--li);background:var(--li-soft)}
+.adm-danger{color:var(--ko-ink)}
+.adm-trad{display:flex;flex-direction:column;gap:10px}
+.adm-trad[open]>summary{margin-bottom:8px}
+.adm-notif{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.adm-avis-tete{display:flex;justify-content:space-between;align-items:center}
+.adm-etoiles{color:#F5A623;letter-spacing:2px}
+.adm-avis .link{align-self:flex-start}
+#v-admin .field textarea{font:16px Inter,system-ui,sans-serif}
+@media (min-width:960px){#v-admin:not([hidden]){display:flex;max-width:900px}}

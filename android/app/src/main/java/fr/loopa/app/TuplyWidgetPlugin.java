@@ -2,6 +2,7 @@ package fr.loopa.app;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -10,6 +11,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /**
  * Reçoit la série depuis l'application (app.js, fonction majWidget),
  * la garde dans les préférences du téléphone et redessine les widgets.
+ * Reçoit aussi les réglages des annonces (annonces.js) pour la vérification en arrière-plan.
  */
 @CapacitorPlugin(name = "TuplyWidget")
 public class TuplyWidgetPlugin extends Plugin {
@@ -29,5 +31,35 @@ public class TuplyWidgetPlugin extends Plugin {
         e.apply();
         WidgetSerie.toutMettreAJour(c);
         call.resolve();
+    }
+
+    /** Réglages des annonces : serveur, clé publique, jeton de l'appareil, langue, dernière annonce vue. */
+    @PluginMethod
+    public void annonces(PluginCall call) {
+        Context c = getContext();
+        SharedPreferences p = c.getSharedPreferences(AnnoncesWorker.PREFS, Context.MODE_PRIVATE);
+        boolean actif = Boolean.TRUE.equals(call.getBoolean("actif", true));
+        long vu = 0;
+        try { vu = Long.parseLong(call.getString("dernier", "0")); } catch (NumberFormatException e) { }
+        long dernier = Math.max(p.getLong("dernier", 0), vu);
+        p.edit()
+            .putString("url", call.getString("url", ""))
+            .putString("cle", call.getString("cle", ""))
+            .putString("jeton", call.getString("jeton", ""))
+            .putString("langue", call.getString("langue", "fr"))
+            .putLong("dernier", dernier)
+            .putBoolean("actif", actif)
+            .apply();
+        AnnoncesWorker.planifier(c, actif);
+        call.resolve();
+    }
+
+    /** La dernière annonce déjà vue (peut-être affichée en arrière-plan pendant que l'appli était fermée). */
+    @PluginMethod
+    public void annoncesDernier(PluginCall call) {
+        SharedPreferences p = getContext().getSharedPreferences(AnnoncesWorker.PREFS, Context.MODE_PRIVATE);
+        JSObject r = new JSObject();
+        r.put("dernier", String.valueOf(p.getLong("dernier", 0)));
+        call.resolve(r);
     }
 }

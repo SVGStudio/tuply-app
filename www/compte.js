@@ -51,23 +51,43 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, annonces, annoncesDemande, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
+// Modifs faites par l'admin (tableau de bord) : le serveur note une révision (adminRev) et, pour
+// chaque champ changé, la révision où il l'a été (adminChamps). L'appareil reprend ces champs tels quels.
+function appliquerAdmin(e) {
+  const rev = (e && e.adminRev) || 0;
+  if (rev <= (st.adminRev || 0)) return false;
+  for (const [k, r] of Object.entries(e.adminChamps || {})) {
+    if (r <= (st.adminRev || 0)) continue;
+    if (k in e && e[k] !== null) st[k] = e[k];
+    else st[k] = window.etatVide()[k];
+  }
+  st.adminRev = rev;
+  ecrireLocal();
+  return true;
+}
+const rafraichirVue = () => {
+  const v = (history.state || {}).v;
+  if (["home", "profil", "defis", "compte", "params", "serie"].includes(v)) render(history.state);
+};
 
 /* ---------- Synchronisation ---------- */
 async function envoyer() {
   if (!sb || !Compte.user) return;
   const ligne = { user_id: Compte.user.id, etat: etatPartage(), maj: new Date().toISOString() };
   if (Compte.pseudo && !Compte.pseudoPris) ligne.pseudo = Compte.pseudo;
-  let { error } = await sb.from("progression").upsert(ligne);
+  let { data, error } = await sb.from("progression").upsert(ligne).select("etat").maybeSingle();
   // Pseudo déjà pris par un autre compte : on sauvegarde quand même la progression, sans le pseudo
   if (error && error.code === "23505" && ligne.pseudo) {
     Compte.pseudoPris = true;
     delete ligne.pseudo;
-    ({ error } = await sb.from("progression").upsert(ligne));
+    ({ data, error } = await sb.from("progression").upsert(ligne).select("etat").maybeSingle());
   }
+  // Le serveur a gardé une modif de l'admin plus récente : on la reprend sur l'appareil
+  if (!error && data && appliquerAdmin(data.etat)) { verifierBadges(); rafraichirVue(); }
   Compte.erreur = error ? erreurBase(error, "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement.") : null;
   if (!error) Compte.derniere = new Date();
   majCarteCompte();
@@ -85,13 +105,13 @@ async function synchroniser() {
     for (const k of Object.keys(st)) delete st[k];
     Object.assign(st, neuf, data && data.etat ? fusionner(data.etat, neuf) : {});
   } else if (data && data.etat) Object.assign(st, fusionner(st, data.etat));
+  if (data && data.etat) appliquerAdmin(data.etat);
   st.compte = Compte.user.id;
   ecrireLocal();
   await envoyer();
   verifierBadges();
   // Rafraîchit l'écran affiché avec la progression fusionnée
-  const v = (history.state || {}).v;
-  if (["home", "profil", "defis", "compte", "params"].includes(v)) render(history.state);
+  rafraichirVue();
 }
 // Appelé par save() dans app.js : on regroupe les envois
 window.apresSauvegarde = () => {

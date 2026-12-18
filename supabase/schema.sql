@@ -476,3 +476,445 @@ revoke all on function public.reserver_pseudo() from public, anon, authenticated
 drop trigger if exists reserver_pseudo on auth.users;
 create trigger reserver_pseudo after insert on auth.users
   for each row execute function public.reserver_pseudo();
+
+
+-- ============================================================
+-- Tableau de bord admin (Paramètres › Tableau de bord admin, dans l'appli et sur le web)
+-- Seuls les comptes de la table « admins » y ont accès : chaque fonction admin_* le vérifie
+-- côté serveur, l'interface ne fait que cacher le bouton aux autres.
+-- ============================================================
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  ajoute timestamptz not null default now()
+);
+revoke all on table public.admins from anon, authenticated;
+alter table public.admins enable row level security;
+
+-- Le compte natleboss50 est admin.
+insert into public.admins (user_id)
+  select user_id from public.progression where lower(trim(pseudo)) = 'natleboss50'
+  on conflict do nothing;
+
+create or replace function public.est_admin() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+revoke all on function public.est_admin() from public;
+grant execute on function public.est_admin() to anon, authenticated;
+
+create or replace function public.admin_verifier() returns void
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.admins where user_id = auth.uid()) then
+    raise exception 'réservé à l''admin' using errcode = '42501';
+  end if;
+end $$;
+revoke all on function public.admin_verifier() from public, anon, authenticated;
+
+-- XP lisibles même si la valeur enregistrée est énorme ou bizarre
+create or replace function public.xp_de(e jsonb) returns numeric
+language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(e->'xp') = 'number' then (e->>'xp')::numeric else 0 end
+$$;
+revoke all on function public.xp_de(jsonb) from public, anon, authenticated;
+
+-- ---------- Modifications de l'admin protégées contre la synchro des appareils ----------
+-- L'appli garde la progression sur l'appareil et la renvoie en ligne. Quand l'admin change
+-- un champ (XP, gels…), il note une révision : etat.adminRev, et etat.adminChamps = {champ: révision}.
+-- Si un appareil renvoie une progression d'une révision plus ancienne, les champs changés par
+-- l'admin sont gardés. L'appareil les reprend à sa prochaine sauvegarde en ligne.
+create or replace function public.garder_modifs_admin() returns trigger
+language plpgsql set search_path = '' as $$
+declare
+  rev_old int := coalesce((old.etat->>'adminRev')::int, 0);
+  rev_new int := coalesce((new.etat->>'adminRev')::int, 0);
+  k text; v jsonb;
+begin
+  -- écriture faite par une fonction admin : on la garde telle quelle
+  if current_setting('tuply.admin', true) = '1' then return new; end if;
+  if rev_old = 0 then
+    new.etat := new.etat - 'adminRev' - 'adminChamps';
+    return new;
+  end if;
+  if rev_new < rev_old then
+    -- l'appareil n'a pas encore vu la dernière modif de l'admin : on garde les champs de l'admin
+    for k, v in select * from jsonb_each(coalesce(old.etat->'adminChamps', '{}'::jsonb)) loop
+      if v::text::int > rev_new then
+        new.etat := case when old.etat ? k then jsonb_set(new.etat, array[k], old.etat->k) else new.etat - k end;
+      end if;
+    end loop;
+  end if;
+  -- la révision et la liste des champs ne viennent jamais de l'appareil
+  new.etat := new.etat || jsonb_build_object('adminRev', rev_old, 'adminChamps', coalesce(old.etat->'adminChamps', '{}'::jsonb));
+  return new;
+end $$;
+revoke all on function public.garder_modifs_admin() from public, anon, authenticated;
+drop trigger if exists garder_modifs_admin on public.progression;
+create trigger garder_modifs_admin before update on public.progression
+  for each row execute function public.garder_modifs_admin();
+
+-- Applique des champs à la progression d'un compte, avec une nouvelle révision admin.
+create or replace function public.admin_appliquer(p_id uuid, p_champs jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+declare e jsonb; rev int; k text; champs jsonb;
+begin
+  insert into public.progression (user_id) values (p_id) on conflict do nothing;
+  select etat into e from public.progression where user_id = p_id for update;
+  rev := coalesce((e->>'adminRev')::int, 0) + 1;
+  champs := coalesce(e->'adminChamps', '{}'::jsonb);
+  for k in select jsonb_object_keys(p_champs) loop
+    champs := champs || jsonb_build_object(k, rev);
+  end loop;
+  perform set_config('tuply.admin', '1', true);
+  update public.progression
+    set etat = (e || p_champs) || jsonb_build_object('adminRev', rev, 'adminChamps', champs), maj = now()
+    where user_id = p_id;
+  perform set_config('tuply.admin', '', true);
+end $$;
+revoke all on function public.admin_appliquer(uuid, jsonb) from public, anon, authenticated;
+
+-- ---------- Lecture ----------
+create or replace function public.admin_stats() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare sem date := public.ligue_semaine();
+begin
+  perform public.admin_verifier();
+  return jsonb_build_object(
+    'comptes', (select count(*) from auth.users),
+    'nouveaux_7j', (select count(*) from auth.users where created_at > now() - interval '7 days'),
+    'actifs_24h', (select count(*) from public.progression where maj > now() - interval '1 day'),
+    'actifs_7j', (select count(*) from public.progression where maj > now() - interval '7 days'),
+    'xp_total', (select coalesce(sum(least(public.xp_de(etat), 1000000)), 0) from public.progression),
+    'lecons', (select coalesce(sum(jsonb_array_length(coalesce(etat->'faites', '[]'::jsonb))), 0) from public.progression
+               where jsonb_typeof(etat->'faites') = 'array'),
+    'ligue_semaine', (select count(*) from public.ligue_membres where semaine = sem),
+    'xp_ligue_semaine', (select coalesce(sum(xp), 0) from public.ligue_membres where semaine = sem),
+    'amitiés', (select count(*) from public.amis where accepte),
+    'avis', (select count(*) from public.avis),
+    'note_moyenne', (select round(avg(note), 1) from public.avis where note is not null),
+    'plus', (select count(distinct user_id) from public.plus_activations),
+    'appareils', (select count(*) from public.appareils),
+    'appareils_7j', (select count(*) from public.appareils where vu > now() - interval '7 days'),
+    'appareils_android', (select count(*) from public.appareils where plateforme = 'android'),
+    'appareils_web', (select count(*) from public.appareils where plateforme in ('web', 'site')),
+    'suspendus', (select count(*) from auth.users where banned_until > now()),
+    'notifs', (select count(*) from public.notifs));
+end $$;
+
+create or replace function public.admin_utilisateurs() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare sem date := public.ligue_semaine();
+begin
+  perform public.admin_verifier();
+  return coalesce((select jsonb_agg(x order by x->>'cree' desc) from (
+    select jsonb_build_object(
+      'id', u.id, 'email', u.email, 'pseudo', p.pseudo,
+      'cree', u.created_at, 'connexion', u.last_sign_in_at, 'maj', p.maj,
+      'xp', public.xp_de(p.etat),
+      'lecons', case when jsonb_typeof(p.etat->'faites') = 'array' then jsonb_array_length(p.etat->'faites') else 0 end,
+      'dernier_jour', (select max(j) from jsonb_array_elements_text(case when jsonb_typeof(p.etat->'jours') = 'array' then p.etat->'jours' else '[]'::jsonb end) j),
+      'gels', coalesce(p.etat->'gels', '0'::jsonb),
+      'division', coalesce(lj.division, 1),
+      'xp_semaine', coalesce(lm.xp, 0),
+      'plus', exists (select 1 from public.plus_activations a where a.user_id = u.id),
+      'suspendu', coalesce(u.banned_until > now(), false), 'suspendu_jusque', u.banned_until,
+      'admin', exists (select 1 from public.admins ad where ad.user_id = u.id),
+      'appareils', (select count(*) from public.appareils ap where ap.user_id = u.id)) as x
+    from auth.users u
+    left join public.progression p on p.user_id = u.id
+    left join public.ligue_joueurs lj on lj.user_id = u.id
+    left join public.ligue_membres lm on lm.user_id = u.id and lm.semaine = sem) t), '[]'::jsonb);
+end $$;
+
+create or replace function public.admin_utilisateur(p_id uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return jsonb_build_object(
+    'etat', (select etat from public.progression where user_id = p_id),
+    'amis', coalesce((select jsonb_agg(coalesce(p.pseudo, 'Anonyme')) from public.amis a
+      left join public.progression p on p.user_id = case when a.de = p_id then a.a else a.de end
+      where a.accepte and (a.de = p_id or a.a = p_id)), '[]'::jsonb),
+    'ligues', coalesce((select jsonb_agg(jsonb_build_object('semaine', semaine, 'xp', xp) order by semaine desc)
+      from public.ligue_membres where user_id = p_id), '[]'::jsonb),
+    'avis', coalesce((select jsonb_agg(jsonb_build_object('cree', cree, 'type', type, 'message', message) order by cree desc)
+      from public.avis where user_id = p_id), '[]'::jsonb),
+    'appareils', coalesce((select jsonb_agg(jsonb_build_object('plateforme', plateforme, 'vu', vu) order by vu desc)
+      from public.appareils where user_id = p_id), '[]'::jsonb));
+end $$;
+
+-- ---------- Actions sur un compte ----------
+-- Champs modifiables : xp, gels, objectif. Ou p_champs = {"reset": true} pour tout remettre à zéro.
+create or replace function public.admin_modifier(p_id uuid, p_champs jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+declare c jsonb := '{}'::jsonb;
+begin
+  perform public.admin_verifier();
+  if coalesce((p_champs->>'reset')::boolean, false) then
+    c := jsonb_build_object('faites', '[]'::jsonb, 'sautes', '[]'::jsonb, 'xp', 0, 'jours', '[]'::jsonb,
+      'exos', '{}'::jsonb, 'revis', '{}'::jsonb, 'revisOk', 0, 'defisOk', '{}'::jsonb, 'badges', '[]'::jsonb,
+      'xpJours', '{}'::jsonb, 'gels', 0, 'geles', '[]'::jsonb, 'paliers', '[]'::jsonb, 'niveau', null);
+  end if;
+  if p_champs ? 'xp' then
+    c := c || jsonb_build_object('xp', least(greatest((p_champs->>'xp')::bigint, 0), 10000000));
+  end if;
+  if p_champs ? 'gels' then
+    c := c || jsonb_build_object('gels', least(greatest((p_champs->>'gels')::int, 0), 50));
+  end if;
+  if p_champs ? 'objectif' and (p_champs->>'objectif')::int in (10, 20, 30, 50) then
+    c := c || jsonb_build_object('objectif', (p_champs->>'objectif')::int);
+  end if;
+  if c = '{}'::jsonb then raise exception 'rien à modifier'; end if;
+  perform public.admin_appliquer(p_id, c);
+end $$;
+
+-- XP de ligue de la semaine et division (gérés par le serveur, pas d'histoire de synchro)
+create or replace function public.admin_ligue(p_id uuid, p_xp_semaine integer, p_division integer) returns void
+language plpgsql security definer set search_path = '' as $$
+declare sem date := public.ligue_semaine(); div smallint; g bigint;
+begin
+  perform public.admin_verifier();
+  insert into public.ligue_joueurs (user_id) values (p_id) on conflict do nothing;
+  if p_division is not null then
+    update public.ligue_joueurs set division = least(greatest(p_division, 1), 8) where user_id = p_id;
+  end if;
+  if p_xp_semaine is not null then
+    if not exists (select 1 from public.ligue_membres where user_id = p_id and semaine = sem) then
+      select division into div from public.ligue_joueurs where user_id = p_id;
+      select lg.id into g from public.ligue_groupes lg
+        where lg.semaine = sem and lg.division = div
+          and (select count(*) from public.ligue_membres x where x.groupe_id = lg.id) < 30
+        order by lg.id limit 1;
+      if g is null then
+        insert into public.ligue_groupes (semaine, division) values (sem, div) returning id into g;
+      end if;
+      insert into public.ligue_membres (groupe_id, user_id, semaine) values (g, p_id, sem);
+    end if;
+    update public.ligue_membres set xp = least(greatest(p_xp_semaine, 0), 100000), maj = now()
+      where user_id = p_id and semaine = sem;
+  end if;
+end $$;
+
+create or replace function public.admin_pseudo(p_id uuid, p_pseudo text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare p text := trim(p_pseudo);
+begin
+  perform public.admin_verifier();
+  if p is null or char_length(p) < 2 or char_length(p) > 30 then return 'invalide'; end if;
+  if exists (select 1 from public.progression where pseudo is not null and lower(trim(pseudo)) = lower(p) and user_id <> p_id) then
+    return 'pris';
+  end if;
+  insert into public.progression (user_id, pseudo) values (p_id, p)
+    on conflict (user_id) do update set pseudo = excluded.pseudo, maj = now();
+  return 'ok';
+exception when unique_violation then return 'pris';
+end $$;
+
+-- Suspendre un compte : p_heures = nombre d'heures, 0 pour lever la suspension, null pour « sans fin ».
+create or replace function public.admin_suspendre(p_id uuid, p_heures integer) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  if exists (select 1 from public.admins where user_id = p_id) then raise exception 'impossible sur un admin'; end if;
+  update auth.users set banned_until = case
+    when p_heures = 0 then null
+    when p_heures is null then now() + interval '100 years'
+    else now() + make_interval(hours => p_heures) end
+  where id = p_id;
+  -- déconnecte tout de suite les sessions ouvertes
+  if p_heures is distinct from 0 then
+    delete from auth.sessions where user_id = p_id;
+  end if;
+end $$;
+
+create or replace function public.admin_supprimer(p_id uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  if exists (select 1 from public.admins where user_id = p_id) then raise exception 'impossible sur un admin'; end if;
+  delete from auth.users where id = p_id;
+end $$;
+
+create or replace function public.admin_avis() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'cree', a.cree, 'type', a.type, 'note', a.note,
+      'message', a.message, 'contact', a.contact, 'version', a.version, 'plateforme', a.plateforme,
+      'pseudo', p.pseudo) order by a.cree desc)
+    from (select * from public.avis order by cree desc limit 300) a
+    left join public.progression p on p.user_id = a.user_id), '[]'::jsonb);
+end $$;
+
+create or replace function public.admin_avis_supprimer(p_id bigint) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  delete from public.avis where id = p_id;
+end $$;
+
+create or replace function public.admin_plus() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return jsonb_build_object(
+    'codes_actifs', (select count(*) from public.plus_codes where actif),
+    'essais_rates_24h', (select count(*) from public.plus_essais where not reussi and cree > now() - interval '1 day'),
+    'activations', coalesce((select jsonb_agg(jsonb_build_object('cree', cree, 'pseudo', pseudo, 'email', email,
+        'version', version, 'plateforme', plateforme) order by cree desc)
+      from (select * from public.plus_activations order by cree desc limit 200) a), '[]'::jsonb));
+end $$;
+
+
+-- ============================================================
+-- Notifications envoyées par l'admin à tous les appareils qui ont Tuply
+-- (appli Android, appli web et site). Chaque appareil a un jeton au hasard, sans lien
+-- avec la personne sauf si elle est connectée à son compte (pour les messages ciblés).
+-- L'appareil demande régulièrement s'il y a du nouveau (l'appli Android aussi en arrière-plan,
+-- toutes les 15 minutes environ).
+-- ============================================================
+create table if not exists public.appareils (
+  jeton uuid primary key,
+  user_id uuid references auth.users (id) on delete set null,
+  plateforme text not null check (plateforme in ('android', 'web', 'site')),
+  langue text check (char_length(langue) <= 5),
+  cree timestamptz not null default now(),
+  vu timestamptz not null default now()
+);
+create index if not exists appareils_user on public.appareils (user_id);
+
+create table if not exists public.notifs (
+  id bigint generated always as identity primary key,
+  cree timestamptz not null default now(),
+  -- {"fr": {"titre": "...", "message": "..."}, "en": {...}, ...} : le français sert par défaut
+  textes jsonb not null,
+  cible uuid references auth.users (id) on delete cascade,     -- null : tout le monde
+  plateformes text not null default 'tous' check (plateformes in ('tous', 'android', 'web')),
+  lien text check (lien in ('home', 'defis', 'quetes', 'ligue', 'profil', 'serie', 'plus', 'avis')),
+  expire timestamptz not null default now() + interval '3 days',
+  recus integer not null default 0,
+  auteur uuid references auth.users (id) on delete set null
+);
+revoke all on table public.appareils, public.notifs from anon, authenticated;
+alter table public.appareils enable row level security;
+alter table public.notifs enable row level security;
+
+-- Appelée par chaque appareil : enregistre l'appareil et renvoie les nouvelles notifications.
+-- p_compte : vrai si quelqu'un est connecté dans l'appli, faux sinon, null si on ne sait pas
+-- (tâche de fond Android) : on garde alors le compte déjà connu.
+create or replace function public.notifs_recevoir(p_jeton uuid, p_plateforme text, p_langue text, p_depuis bigint, p_compte boolean default null)
+returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid; ap record; res jsonb; ids bigint[]; dernier bigint;
+begin
+  if p_jeton is null or p_plateforme not in ('android', 'web', 'site') then raise exception 'appareil invalide'; end if;
+  insert into public.appareils as a (jeton, user_id, plateforme, langue)
+    values (p_jeton, case when p_compte then auth.uid() end, p_plateforme, left(p_langue, 5))
+    on conflict (jeton) do update set
+      vu = now(), plateforme = excluded.plateforme, langue = coalesce(excluded.langue, a.langue),
+      user_id = case when p_compte is null then a.user_id when p_compte then auth.uid() else null end
+    returning * into ap;
+  uid := ap.user_id;
+  select coalesce(max(id), 0) into dernier from public.notifs;
+  select coalesce(jsonb_agg(jsonb_build_object('id', n.id, 'cree', n.cree, 'textes', n.textes, 'lien', n.lien) order by n.id), '[]'::jsonb),
+         array_agg(n.id)
+    into res, ids
+    from public.notifs n
+    where n.expire > now()
+      and (case when p_depuis is null or p_depuis <= 0 then n.cree > now() - interval '1 day' else n.id > p_depuis end)
+      and (n.cible is null or n.cible = uid)
+      and (n.plateformes = 'tous' or n.plateformes = case when p_plateforme = 'android' then 'android' else 'web' end);
+  if ids is not null then
+    update public.notifs set recus = recus + 1 where id = any(ids);
+  end if;
+  return jsonb_build_object('dernier', dernier, 'notifs', res);
+end $$;
+revoke all on function public.notifs_recevoir(uuid, text, text, bigint, boolean) from public;
+grant execute on function public.notifs_recevoir(uuid, text, text, bigint, boolean) to anon, authenticated;
+
+create or replace function public.admin_notif_envoyer(p_textes jsonb, p_cible uuid, p_plateformes text, p_lien text, p_heures integer)
+returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare v_id bigint; t jsonb := '{}'::jsonb; l text;
+begin
+  perform public.admin_verifier();
+  foreach l in array array['fr', 'en', 'de', 'es'] loop
+    if coalesce(trim(p_textes->l->>'titre'), '') <> '' or coalesce(trim(p_textes->l->>'message'), '') <> '' then
+      t := t || jsonb_build_object(l, jsonb_build_object(
+        'titre', left(coalesce(trim(p_textes->l->>'titre'), ''), 80),
+        'message', left(coalesce(trim(p_textes->l->>'message'), ''), 400)));
+    end if;
+  end loop;
+  if not t ? 'fr' or coalesce(t->'fr'->>'titre', '') = '' then raise exception 'titre en français requis'; end if;
+  insert into public.notifs (textes, cible, plateformes, lien, expire, auteur)
+    values (t, p_cible, coalesce(p_plateformes, 'tous'), nullif(p_lien, ''),
+            now() + make_interval(hours => least(greatest(coalesce(p_heures, 72), 1), 720)), auth.uid())
+    returning notifs.id into v_id;
+  return v_id;
+end $$;
+
+create or replace function public.admin_notifs() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'cree', n.cree, 'textes', n.textes,
+      'cible', p.pseudo, 'plateformes', n.plateformes, 'lien', n.lien, 'expire', n.expire, 'recus', n.recus) order by n.id desc)
+    from (select * from public.notifs order by id desc limit 100) n
+    left join public.progression p on p.user_id = n.cible), '[]'::jsonb);
+end $$;
+
+-- Retirer une notification : les appareils qui ne l'ont pas encore reçue ne la verront pas.
+create or replace function public.admin_notif_retirer(p_id bigint) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  update public.notifs set expire = now() where id = p_id;
+end $$;
+
+revoke all on function public.admin_stats(), public.admin_utilisateurs(), public.admin_utilisateur(uuid),
+  public.admin_modifier(uuid, jsonb), public.admin_ligue(uuid, integer, integer), public.admin_pseudo(uuid, text),
+  public.admin_suspendre(uuid, integer), public.admin_supprimer(uuid), public.admin_avis(), public.admin_avis_supprimer(bigint),
+  public.admin_plus(), public.admin_notif_envoyer(jsonb, uuid, text, text, integer), public.admin_notifs(),
+  public.admin_notif_retirer(bigint) from public, anon;
+grant execute on function public.admin_stats(), public.admin_utilisateurs(), public.admin_utilisateur(uuid),
+  public.admin_modifier(uuid, jsonb), public.admin_ligue(uuid, integer, integer), public.admin_pseudo(uuid, text),
+  public.admin_suspendre(uuid, integer), public.admin_supprimer(uuid), public.admin_avis(), public.admin_avis_supprimer(bigint),
+  public.admin_plus(), public.admin_notif_envoyer(jsonb, uuid, text, text, integer), public.admin_notifs(),
+  public.admin_notif_retirer(bigint) to authenticated;
+
+
+-- Liste d'amis : les XP sont lus sans erreur même si une valeur enregistrée est énorme.
+create or replace function public.amis_liste() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); sem date := public.ligue_semaine();
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  return jsonb_build_object(
+    'amis', coalesce((select jsonb_agg(jsonb_build_object(
+        'id', o.autre, 'pseudo', coalesce(p.pseudo, 'Anonyme'),
+        'xp', least(public.xp_de(p.etat), 2000000000)::int,
+        'division', coalesce(j.division, 1),
+        'xp_semaine', coalesce(lm.xp, 0)) order by coalesce(lm.xp, 0) desc)
+      from (select case when de = uid then a else de end as autre from public.amis
+            where accepte and (de = uid or a = uid)) o
+      left join public.progression p on p.user_id = o.autre
+      left join public.ligue_joueurs j on j.user_id = o.autre
+      left join public.ligue_membres lm on lm.user_id = o.autre and lm.semaine = sem), '[]'::jsonb),
+    'recues', coalesce((select jsonb_agg(jsonb_build_object('id', x.de, 'pseudo', coalesce(p.pseudo, 'Anonyme')))
+      from public.amis x left join public.progression p on p.user_id = x.de
+      where x.a = uid and not x.accepte), '[]'::jsonb),
+    'envoyees', coalesce((select jsonb_agg(jsonb_build_object('id', x.a, 'pseudo', coalesce(p.pseudo, 'Anonyme')))
+      from public.amis x left join public.progression p on p.user_id = x.a
+      where x.de = uid and not x.accepte), '[]'::jsonb));
+end $$;
+
+-- Site de présentation : les annonces pour tout le monde encore actives, sans identifiant d'appareil.
+create or replace function public.notifs_publiques() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', n.id, 'textes', n.textes, 'lien', n.lien) order by n.id desc), '[]'::jsonb)
+  from (select * from public.notifs
+        where cible is null and plateformes in ('tous', 'web') and expire > now()
+        order by id desc limit 3) n;
+$$;
+revoke all on function public.notifs_publiques() from public;
+grant execute on function public.notifs_publiques() to anon, authenticated;
