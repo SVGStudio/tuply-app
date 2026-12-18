@@ -918,3 +918,16 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.notifs_publiques() from public;
 grant execute on function public.notifs_publiques() to anon, authenticated;
+
+-- Annonces instantanées : à chaque nouvelle annonce, la base prévient le canal Realtime public
+-- « annonces » (sans contenu). L'appli Android connectée va alors chercher l'annonce.
+create or replace function public.notifs_signal() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform realtime.send(jsonb_build_object('id', new.id), 'annonce', 'annonces', false);
+  return new;
+exception when others then return new;
+end $$;
+revoke all on function public.notifs_signal() from public, anon, authenticated;
+drop trigger if exists notifs_signal on public.notifs;
+create trigger notifs_signal after insert on public.notifs for each row execute function public.notifs_signal();
