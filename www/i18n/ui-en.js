@@ -577,5 +577,21 @@ window.TUPLY_I18N.ui = {
 "Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.": "Allow browser notifications to get them even when the tab is in the background.",
 "Autoriser": "Allow",
 "Notifications instantanées": "Instant notifications",
-"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Get announcements right away. Android then shows a small permanent “Tuply” notification. Otherwise, they arrive within 15 minutes."
+"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Get announcements right away. Android then shows a small permanent “Tuply” notification. Otherwise, they arrive within 15 minutes.",
+"Mise à jour": "Updates",
+"Version installée": "Installed version",
+"Vérifier": "Check",
+"Mettre à jour": "Update",
+"Recharger": "Reload",
+"Télécharger l'appli Android": "Download the Android app",
+"La version web, elle, est toujours à jour": "The web version is always up to date",
+"Recherche de mise à jour…": "Checking for updates…",
+"Nouvelle version {} disponible.": "New version {} available.",
+"Une nouvelle version de Tuply est en ligne.": "A new version of Tuply is online.",
+"Tuply est à jour.": "Tuply is up to date.",
+"Impossible de vérifier pour le moment. Vérifie ta connexion internet.": "Can't check right now. Check your internet connection.",
+"Téléchargement… # %": "Downloading… # %",
+"Autorise Tuply à installer des applications dans l'écran qui vient de s'ouvrir, puis appuie à nouveau sur Mettre à jour.": "Allow Tuply to install apps on the screen that just opened, then tap Update again.",
+"Android va te demander de confirmer l'installation. Ta progression est gardée.": "Android will ask you to confirm the installation. Your progress is kept.",
+"Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.": "The download opens in your browser. Then open the file to install the new version."
 };

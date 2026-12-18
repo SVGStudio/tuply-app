@@ -152,6 +152,15 @@
       <input type="checkbox" id="annonces-instant" role="switch" checked></label>
     <p class="mu small" id="annonces-msg" hidden></p>
   </div>
+  <h2 class="h2">Mise à jour</h2>
+  <div class="card stack" id="maj-card">
+    <div class="maj-tete"><span><b>Version installée</b><span class="s mu small maj-version" id="maj-version" data-notr>…</span></span>
+      <button class="btn alt petit" id="maj-verif">Vérifier</button></div>
+    <p class="small maj-msg" id="maj-msg" hidden></p>
+    <div class="jauge" id="maj-jauge" hidden><i style="width:0%"></i></div>
+    <button class="btn" id="maj-go" hidden>Mettre à jour</button>
+    <a class="row plat" id="maj-web" href="https://svgstudio.github.io/tuply-app/telecharger.html" target="_blank" rel="noopener" hidden><span><b>Télécharger l'appli Android</b><span class="s">La version web, elle, est toujours à jour</span></span><span class="chev">›</span></a>
+  </div>
   <h2 class="h2">Aide et avis</h2>
   <div class="card stack">
     <button class="row plat" data-go="avis"><span><b>Donner mon avis</b><span class="s">Un bug, une idée, une leçon pas claire : écris au développeur</span></span><span class="chev">›</span></button>
@@ -445,5 +454,6 @@
 <script src="plus.js"></script>
 <script src="annonces.js"></script>
 <script src="admin.js"></script>
+<script src="maj.js"></script>
 </body>
 </html>

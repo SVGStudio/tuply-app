@@ -39,7 +39,27 @@ jobs:
           # recharge les nouveaux fichiers au lieu de garder d'anciens en cache.
           V=${GITHUB_SHA::7}
           sed -i -E "s#(src|href)=\"((content/|vendor/)?[A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2?v=$V\"#g" _site/app/index.html
+          # Numéro de publication : la version web compare le sien à celui en ligne pour proposer de recharger
+          sed -i "s#<head>#<head>\n<meta name=\"tuply-build\" content=\"$V\">#" _site/app/index.html
+          echo "$V" > _site/app/build.txt
           touch _site/.nojekyll
+      - name: Fichier de version de l'APK publié (pour « Mettre à jour » dans l'appli)
+        run: |
+          # On lit le numéro de version directement dans l'APK mis en ligne : version.json dit toujours la vérité.
+          APK=site/apk/tuply.apk
+          OUTIL=$(ls -d "$ANDROID_HOME"/build-tools/*/ 2>/dev/null | sort -V | tail -1)aapt2
+          if [ -f "$APK" ] && [ -x "$OUTIL" ]; then
+            INFO=$("$OUTIL" dump badging "$APK" | head -1)
+            CODE=$(echo "$INFO" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")
+            NOM=$(echo "$INFO" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+            TAILLE=$(stat -c %s "$APK")
+            if [ -n "$CODE" ]; then
+              printf '{ "code": %s, "nom": "%s", "apk": "https://svgstudio.github.io/tuply-app/apk/tuply.apk", "taille": %s }\n' "$CODE" "$NOM" "$TAILLE" > _site/version.json
+              cat _site/version.json
+            fi
+          else
+            echo "APK ou aapt2 introuvable : pas de version.json"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -577,5 +577,21 @@ window.TUPLY_I18N.ui = {
 "Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.": "Erlaube Browser-Benachrichtigungen, um sie auch bei einem Tab im Hintergrund zu erhalten.",
 "Autoriser": "Erlauben",
 "Notifications instantanées": "Sofortige Benachrichtigungen",
-"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Erhalte Ankündigungen sofort. Android zeigt dann eine kleine dauerhafte „Tuply“-Benachrichtigung. Sonst kommen sie innerhalb von 15 Minuten."
+"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Erhalte Ankündigungen sofort. Android zeigt dann eine kleine dauerhafte „Tuply“-Benachrichtigung. Sonst kommen sie innerhalb von 15 Minuten.",
+"Mise à jour": "Aktualisierung",
+"Version installée": "Installierte Version",
+"Vérifier": "Prüfen",
+"Mettre à jour": "Aktualisieren",
+"Recharger": "Neu laden",
+"Télécharger l'appli Android": "Android-App herunterladen",
+"La version web, elle, est toujours à jour": "Die Web-Version ist immer aktuell",
+"Recherche de mise à jour…": "Suche nach Updates…",
+"Nouvelle version {} disponible.": "Neue Version {} verfügbar.",
+"Une nouvelle version de Tuply est en ligne.": "Eine neue Version von Tuply ist online.",
+"Tuply est à jour.": "Tuply ist auf dem neuesten Stand.",
+"Impossible de vérifier pour le moment. Vérifie ta connexion internet.": "Prüfen gerade nicht möglich. Überprüf deine Internetverbindung.",
+"Téléchargement… # %": "Wird heruntergeladen… # %",
+"Autorise Tuply à installer des applications dans l'écran qui vient de s'ouvrir, puis appuie à nouveau sur Mettre à jour.": "Erlaube Tuply auf dem gerade geöffneten Bildschirm, Apps zu installieren, und tipp dann nochmal auf Aktualisieren.",
+"Android va te demander de confirmer l'installation. Ta progression est gardée.": "Android fragt dich gleich, ob du die Installation bestätigst. Dein Fortschritt bleibt erhalten.",
+"Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.": "Der Download öffnet sich in deinem Browser. Öffne danach die Datei, um die neue Version zu installieren."
 };

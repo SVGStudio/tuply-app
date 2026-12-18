@@ -621,3 +621,6 @@ textarea:focus{outline:none;border-color:var(--vi)}
 .adm-avis .link{align-self:flex-start}
 #v-admin .field textarea{font:16px Inter,system-ui,sans-serif}
 @media (min-width:960px){#v-admin:not([hidden]){display:flex;max-width:900px}}
+.maj-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}.maj-tete .btn{width:auto;flex:none}
+.maj-version{display:block;font-variant-numeric:tabular-nums}
+.maj-msg{margin:0}.maj-msg.ok{color:var(--ok-ink,#3a7d0a)}.maj-msg.ko{color:var(--ko-ink)}

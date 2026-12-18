@@ -577,5 +577,21 @@ window.TUPLY_I18N.ui = {
 "Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.": "Permite las notificaciones del navegador para recibirlas también cuando la pestaña está en segundo plano.",
 "Autoriser": "Permitir",
 "Notifications instantanées": "Notificaciones instantáneas",
-"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Recibe los anuncios al instante. Android muestra entonces una pequeña notificación «Tuply» permanente. Si no, llegan en menos de 15 minutos."
+"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Recibe los anuncios al instante. Android muestra entonces una pequeña notificación «Tuply» permanente. Si no, llegan en menos de 15 minutos.",
+"Mise à jour": "Actualización",
+"Version installée": "Versión instalada",
+"Vérifier": "Comprobar",
+"Mettre à jour": "Actualizar",
+"Recharger": "Recargar",
+"Télécharger l'appli Android": "Descargar la app de Android",
+"La version web, elle, est toujours à jour": "La versión web siempre está al día",
+"Recherche de mise à jour…": "Buscando actualizaciones…",
+"Nouvelle version {} disponible.": "Nueva versión {} disponible.",
+"Une nouvelle version de Tuply est en ligne.": "Hay una nueva versión de Tuply en línea.",
+"Tuply est à jour.": "Tuply está actualizada.",
+"Impossible de vérifier pour le moment. Vérifie ta connexion internet.": "No se puede comprobar ahora. Revisa tu conexión a internet.",
+"Téléchargement… # %": "Descargando… # %",
+"Autorise Tuply à installer des applications dans l'écran qui vient de s'ouvrir, puis appuie à nouveau sur Mettre à jour.": "Permite a Tuply instalar aplicaciones en la pantalla que se acaba de abrir y luego vuelve a pulsar Actualizar.",
+"Android va te demander de confirmer l'installation. Ta progression est gardée.": "Android te pedirá que confirmes la instalación. Tu progreso se conserva.",
+"Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.": "La descarga se abre en tu navegador. Luego abre el archivo para instalar la nueva versión."
 };

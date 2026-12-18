@@ -488,6 +488,7 @@ function vueParams() {
   $("#prm-plus").textContent = st.plusDemo ? "Accès test actif" : "Bientôt disponible";
   $$("#objectifs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.obj === st.objectif ? "true" : "false"));
   $("#rappel-bloc").hidden = !natif; // pas de rappel dans la version web
+  if (window.majParams) window.majParams(); // version installée et mise à jour (maj.js)
   $("#rappel-on").checked = st.rappel.actif;
   $("#rappel-heure").value = st.rappel.heure;
   $("#rappel-heure-l").hidden = !st.rappel.actif;
