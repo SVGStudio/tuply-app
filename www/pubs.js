@@ -23,6 +23,7 @@ async function chargerPubs() {
     if (error || !data) return;
     PUBS.config = data;
     localStorage.setItem(PUBS.cle, JSON.stringify(data));
+    if (window.majNoel) majNoel();
   } catch (e) { /* hors ligne : on garde la dernière config */ }
 }
 const statPub = (id, quoi) => { if (sb) sb.rpc("pub_stat", { p_id: id, p_quoi: quoi }).then(() => {}, () => {}); };

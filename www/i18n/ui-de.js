@@ -663,5 +663,8 @@ window.TUPLY_I18N.ui = {
 "{} · Toutes les îles sont conquises.": "{} · Alle Inseln sind erobert.",
 "Fin de l'île": "Ende der Insel",
 "Bats-le pour débloquer l'île suivante · +# XP": "Besiege ihn, um die nächste Insel freizuschalten · +# XP",
-"Affronter le boss": "Boss herausfordern"
+"Affronter le boss": "Boss herausfordern",
+"Neige de Noël": "Weihnachtsschnee",
+"Des flocons qui tombent sur l'écran pendant les fêtes.": "Schneeflocken, die während der Feiertage über den Bildschirm fallen.",
+"🎄 Joyeux Noël ! Tupi a sorti son bonnet.": "🎄 Frohe Weihnachten! Tupi hat seine Mütze ausgepackt."
 };

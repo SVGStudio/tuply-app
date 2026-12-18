@@ -44,6 +44,7 @@
     <button class="pill" id="streak-pill" data-go="serie" aria-label="Voir ma série"></button></span>
   </div>
   <h1 class="title" id="home-title">Prêt à boucler la boucle ?</h1>
+  <div class="noel-banniere" id="noel-banniere">🎄 Joyeux Noël ! Tupi a sorti son bonnet.</div>
   <div class="tupi-bulle" id="home-tupi"></div>
   <div class="alerte" id="streak-alert" hidden></div>
   <div class="card objectif" id="objectif"></div>
@@ -166,6 +167,8 @@
       <input type="checkbox" id="sons-on" role="switch"></label>
     <label class="switch"><span><b>Animations</b><span class="s mu small">Transitions, confettis et petits mouvements de Tupi.</span></span>
       <input type="checkbox" id="anim-on" role="switch"></label>
+    <label class="switch" id="neige-bloc" hidden><span><b>Neige de Noël</b><span class="s mu small">Des flocons qui tombent sur l'écran pendant les fêtes.</span></span>
+      <input type="checkbox" id="neige-on" role="switch"></label>
   </div>
   <div id="rappel-bloc">
   <h2 class="h2">Rappel</h2>
@@ -494,6 +497,7 @@
 <script src="pubs.js"></script>
 <script src="vraievie.js"></script>
 <script src="carte.js"></script>
+<script src="noel.js"></script>
 <script src="admin.js"></script>
 <script src="maj.js"></script>
 </body>

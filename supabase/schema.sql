@@ -1112,3 +1112,22 @@ begin
         'version', version, 'plateforme', plateforme) order by cree desc)
       from (select * from public.plus_activations order by cree desc limit 200) a), '[]'::jsonb));
 end $$;
+
+-- Thème Noël : auto (1er déc. au 6 janv.), on ou off. Réglé dans l'admin, onglet Pubs.
+alter table public.pubs_reglages add column if not exists noel_mode text not null default 'auto' check (noel_mode in ('auto','on','off'));
+create or replace function public.admin_pubs_reglages(p jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  update public.pubs_reglages set
+    actif = coalesce((p->>'actif')::boolean, actif),
+    toutes_les = coalesce((p->>'toutes_les')::int, toutes_les),
+    intervalle_min = coalesce((p->>'intervalle_min')::int, intervalle_min),
+    passer_apres = coalesce((p->>'passer_apres')::int, passer_apres),
+    max_jour = coalesce((p->>'max_jour')::int, max_jour),
+    premieres_lecons = coalesce((p->>'premieres_lecons')::int, premieres_lecons),
+    son = coalesce((p->>'son')::boolean, son),
+    vie_max_jour = coalesce((p->>'vie_max_jour')::int, vie_max_jour),
+    vraie_vie_max_jour = coalesce((p->>'vraie_vie_max_jour')::int, vraie_vie_max_jour),
+    noel_mode = coalesce(p->>'noel_mode', noel_mode);
+end $$;

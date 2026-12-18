@@ -542,6 +542,7 @@ function vueParams() {
   montrer("params");
   $("#sons-on").checked = st.sons !== false;
   $("#anim-on").checked = st.animations !== false;
+  $("#neige-on").checked = st.neige !== false;
   $("#prm-plus").textContent = st.plusDemo ? "Accès test actif" : "Bientôt disponible";
   $$("#objectifs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.obj === st.objectif ? "true" : "false"));
   $("#rappel-bloc").hidden = !natif; // pas de rappel dans la version web
@@ -1550,7 +1551,8 @@ function confettis() {
 
 /* ---------- Réglages : sons et objectif ---------- */
 $("#sons-on").onchange = (e) => { st.sons = e.target.checked; save(); son("ok"); };
-$("#anim-on").onchange = (e) => { st.animations = e.target.checked; save(); majAnims(); };
+$("#anim-on").onchange = (e) => { st.animations = e.target.checked; save(); majAnims(); if (window.majNoel) majNoel(); };
+$("#neige-on").onchange = (e) => { st.neige = e.target.checked; save(); if (window.majNoel) majNoel(); };
 
 /* ---------- Avis pour le développeur ---------- */
 const AVIS = { type: null, note: null };

@@ -690,4 +690,7 @@ UI = [
 ("Fin de l'île", "End of the island", "Ende der Insel", "Fin de la isla"),
 ("Bats-le pour débloquer l'île suivante · +# XP", "Beat it to unlock the next island · +# XP", "Besiege ihn, um die nächste Insel freizuschalten · +# XP", "Véncelo para desbloquear la siguiente isla · +# XP"),
 ("Affronter le boss", "Face the boss", "Boss herausfordern", "Enfrentar al jefe"),
+("Neige de Noël", "Christmas snow", "Weihnachtsschnee", "Nieve de Navidad"),
+("Des flocons qui tombent sur l'écran pendant les fêtes.", "Snowflakes falling on the screen during the holidays.", "Schneeflocken, die während der Feiertage über den Bildschirm fallen.", "Copos que caen por la pantalla durante las fiestas."),
+("🎄 Joyeux Noël ! Tupi a sorti son bonnet.", "🎄 Merry Christmas! Tupi got out his hat.", "🎄 Frohe Weihnachten! Tupi hat seine Mütze ausgepackt.", "🎄 ¡Feliz Navidad! Tupi ha sacado su gorro."),
 ]

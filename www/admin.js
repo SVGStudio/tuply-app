@@ -557,6 +557,14 @@ async function ongletPubs() {
       <div class="msg" id="pr-msg" hidden></div>
     </div>
 
+    <h2 class="h2">Thème Noël</h2>
+    <div class="card stack">
+      <label class="adm-champ"><span>Neige, guirlande et Tupi en bonnet, pour tout le monde</span><select id="noel-mode">
+        ${[["auto", "Automatique (1er décembre au 6 janvier)"], ["on", "Toujours activé"], ["off", "Désactivé"]].map(([v, t]) => `<option value="${v}"${v === (R.noel_mode || "auto") ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <button class="btn" id="noel-go">Enregistrer</button>
+      <div class="msg" id="noel-msg" hidden></div>
+    </div>
+
     <h2 class="h2">Ajouter une pub</h2>
     <div class="card stack">
       <label class="field"><span>Vidéo (MP4 ou WebM, 50 Mo maximum)</span><input type="file" id="np-fichier" accept="video/mp4,video/webm,video/quicktime"></label>
@@ -593,6 +601,10 @@ async function ongletPubs() {
     $$("[data-reg]").forEach((i) => (p[i.dataset.reg] = Math.round(+i.value)));
     const { err: e } = await rpcAdmin("admin_pubs_reglages", { p });
     msgAdmin($("#pr-msg"), e || "Réglages enregistrés. Les appareils les reçoivent dans l'heure (ou à leur prochain lancement).", e ? "ko" : "ok");
+  };
+  $("#noel-go").onclick = async () => {
+    const { err: e } = await rpcAdmin("admin_pubs_reglages", { p: { noel_mode: $("#noel-mode").value } });
+    msgAdmin($("#noel-msg"), e || "Enregistré. Les appareils le reçoivent à leur prochain lancement.", e ? "ko" : "ok");
   };
   $("#np-go").onclick = async (ev) => {
     const b = ev.currentTarget, msg = $("#np-msg"), f = $("#np-fichier").files[0];

@@ -3,6 +3,13 @@
   Tupi est un petit python violet enroulé en anneau, comme le logo : sa tête est le point du logo.
   tupi(humeur, classe) renvoie son dessin SVG. Humeurs : content, joie, oups, dort, wow.
 */
+// Thème Noël, connu dès le départ (noel.js le met ensuite à jour avec la config du serveur)
+window.NOEL = (() => {
+  let mode = "auto";
+  try { mode = JSON.parse(localStorage.getItem("tuply.pubsConfig")).reglages.noel_mode || "auto"; } catch (e) {}
+  const d = new Date(), m = d.getMonth();
+  return mode === "on" || (mode === "auto" && (m === 11 || (m === 0 && d.getDate() <= 6)));
+})();
 window.tupi = (() => {
   const VI = "#5B4BFF", VI_FONCE = "#4334E0", LI = "#C6F432", INK = "#14162B", JOUE = "#FF9BB8";
 
@@ -48,6 +55,9 @@ window.tupi = (() => {
       <circle cx="88" cy="10" r="2.4" fill="#FF5A7A"/><circle cx="78" cy="12" r="1.8" fill="${LI}"/><circle cx="98" cy="12" r="1.8" fill="${LI}"/>`,
     bonnet: `<path d="M67 17Q84-6 114 4l-4 15z" fill="#E63946"/><rect x="64" y="13" width="49" height="9" rx="4.5" fill="#fff"/>
       <circle cx="115" cy="5" r="5.5" fill="#fff"/>`,
+    noel: `<path d="M67 17Q84-6 114 4l-4 15z" fill="#E63946"/><rect x="64" y="13" width="49" height="9" rx="4.5" fill="#fff"/>
+      <circle cx="115" cy="5" r="5.5" fill="#fff"/><path d="M70 56q18 9 36 0l1 7q-19 9-38 0z" fill="#E63946"/>
+      <path d="M98 60l4 13 6-2-3-12z" fill="#C92A36"/><path d="M76 59l2 5M86 61v5M96 60l-1 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`,
     noeud: `<path d="M88 61l-13-7v14zM88 61l13-7v14z" fill="#FF5A7A"/><circle cx="88" cy="61" r="4" fill="#E0365A"/>`,
     casque: `<path d="M63 34a25 25 0 0 1 50 0" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
       <rect x="58" y="28" width="11" height="17" rx="5" fill="${INK}"/><rect x="107" y="28" width="11" height="17" rx="5" fill="${INK}"/>
@@ -56,6 +66,7 @@ window.tupi = (() => {
 
   return (humeur = "content", classe = "", tenue = window.TUPI_TENUE) => {
     const h = yeux[humeur] ? humeur : "content";
+    if (!tenue && window.NOEL) tenue = "noel";
     return `<svg class="tupi ${classe}" viewBox="0 0 124 116" role="img" aria-label="Tupi, la mascotte de Tuply">
       <path d="${corps}" fill="none" stroke="${VI}" stroke-width="20" stroke-linecap="round"/>
       <path d="${corps}" fill="none" stroke="${LI}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 17" opacity=".95"/>
