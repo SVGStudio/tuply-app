@@ -601,5 +601,10 @@ window.TUPLY_I18N.ui = {
 "Vies illimitées avec Tuply Plus": "Unlimited lives with Tuply Plus",
 "Retour à l'accueil": "Back to home",
 "Vies illimitées": "Unlimited lives",
-"fais autant d'erreurs que tu veux, sans jamais être bloqué": "make as many mistakes as you like, without ever getting blocked"
+"fais autant d'erreurs que tu veux, sans jamais être bloqué": "make as many mistakes as you like, without ever getting blocked",
+"Publicité": "Ad",
+"Passer": "Skip",
+"Passer dans #": "Skip in #",
+"En savoir plus": "Learn more",
+"Pas de pub avec Tuply Plus": "No ads with Tuply Plus"
 };

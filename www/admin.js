@@ -92,7 +92,7 @@ $$("#adm-onglets button").forEach((b) => (b.onclick = () => { Admin.detail = nul
 function ouvrirOnglet(o) {
   Admin.onglet = o;
   $$("#adm-onglets button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.onglet === o ? "true" : "false"));
-  ({ stats: ongletStats, users: ongletUsers, notifs: ongletNotifs, avis: ongletAvis, plus: ongletPlus })[o]();
+  ({ stats: ongletStats, users: ongletUsers, notifs: ongletNotifs, avis: ongletAvis, plus: ongletPlus, pubs: ongletPubs })[o]();
 }
 const chargement = () => ($("#adm-corps").innerHTML = `<p class="mu">Chargement…</p>`);
 const erreurOnglet = (e) => ($("#adm-corps").innerHTML = `<div class="msg ko">${esc(e)}</div>`);
@@ -517,4 +517,121 @@ async function ongletPlus() {
     <div class="stack">${data.activations.map((a) => `<div class="card"><b>${esc(a.pseudo || "(sans pseudo)")}</b>
       <p class="mu small">${esc(a.email || "")} · ${fmtDate(a.cree)} · ${esc(a.plateforme || "?")} ${esc(a.version || "")}</p></div>`).join("") || `<p class="mu">Aucune activation.</p>`}</div>
     <p class="mu small">Les codes d'accès se gèrent dans Supabase (table plus_codes) : seule leur empreinte est enregistrée.</p>`;
+}
+
+/* ---------- Pubs maison ---------- */
+const PLATEFORMES_PUB = [["tous", "Partout"], ["android", "Android"], ["web", "Web"]];
+const dateLocale = (d) => (d ? new Date(new Date(d) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
+async function ongletPubs() {
+  chargement();
+  const { data, err } = await rpcAdmin("admin_pubs");
+  if (err) return erreurOnglet(err);
+  const R = data.reglages || {};
+  const champ = (k, l, min, max, aide) => `<label class="adm-champ"><span>${l}</span><input type="number" data-reg="${k}" min="${min}" max="${max}" value="${R[k]}"><small class="mu">${aide}</small></label>`;
+  $("#adm-corps").innerHTML = `
+    <h2 class="h2">Réglages</h2>
+    <div class="card stack">
+      <label class="switch"><span><b>Pubs activées</b><span class="s mu small">Seulement pour les comptes sans Tuply Plus, à la fin d'une leçon.</span></span>
+        <input type="checkbox" id="pr-actif" role="switch"${R.actif ? " checked" : ""}></label>
+      <div class="adm-reglages">
+        ${champ("toutes_les", "Une pub toutes les", 1, 20, "leçons terminées")}
+        ${champ("intervalle_min", "Temps minimum entre deux pubs", 0, 1440, "minutes")}
+        ${champ("max_jour", "Maximum par jour", 1, 50, "pubs par personne")}
+        ${champ("premieres_lecons", "Pas de pub pendant les", 0, 50, "premières leçons")}
+        ${champ("passer_apres", "Bouton « Passer » après", 0, 60, "secondes (0 : tout de suite)")}
+      </div>
+      <label class="switch"><span><b>Son</b><span class="s mu small">Sinon la vidéo démarre sans le son.</span></span>
+        <input type="checkbox" id="pr-son" role="switch"${R.son ? " checked" : ""}></label>
+      <button class="btn" id="pr-go">Enregistrer les réglages</button>
+      <div class="msg" id="pr-msg" hidden></div>
+    </div>
+
+    <h2 class="h2">Ajouter une pub</h2>
+    <div class="card stack">
+      <label class="field"><span>Vidéo (MP4 ou WebM, 50 Mo maximum)</span><input type="file" id="np-fichier" accept="video/mp4,video/webm,video/quicktime"></label>
+      <label class="field"><span>Nom de la pub</span><input id="np-titre" maxlength="80"></label>
+      <label class="field"><span>Lien du bouton (facultatif)</span><input id="np-lien" type="url" maxlength="300" placeholder="https://…"></label>
+      <label class="field"><span>Texte du bouton</span><input id="np-bouton" maxlength="30" placeholder="En savoir plus"></label>
+      <p class="mu small">La vidéo est recadrée automatiquement pour remplir l'écran (une vidéo en portrait, 9:16, rend le mieux).</p>
+      <button class="btn" id="np-go">Importer et ajouter</button>
+      <div class="msg" id="np-msg" hidden></div>
+    </div>
+
+    <h2 class="h2">Pubs (${data.pubs.length})</h2>
+    <div class="stack">${data.pubs.map((p) => `
+      <div class="card adm-pub" data-pub="${p.id}">
+        <video src="${esc(p.video)}" muted playsinline preload="metadata"></video>
+        <div class="stack">
+          <label class="switch"><span><b>${esc(p.titre)}</b><span class="s mu small">${p.vues} vues · ${p.finies} jusqu'au bout · ${p.clics} clics${p.vues ? ` (${Math.round((p.clics / p.vues) * 100)} %)` : ""}</span></span>
+            <input type="checkbox" data-champ="actif" role="switch"${p.actif ? " checked" : ""}></label>
+          <label class="adm-champ"><span>Nom</span><input data-champ="titre" maxlength="80" value="${esc(p.titre)}"></label>
+          <label class="adm-champ"><span>Lien du bouton</span><input data-champ="lien" maxlength="300" value="${esc(p.lien || "")}" placeholder="aucun"></label>
+          <label class="adm-champ"><span>Texte du bouton</span><input data-champ="texte_bouton" maxlength="30" value="${esc(p.texte_bouton || "")}" placeholder="En savoir plus"></label>
+          <label class="adm-champ"><span>Fréquence (1 à 10, plus haut = plus souvent)</span><input type="number" data-champ="poids" min="1" max="10" value="${p.poids}"></label>
+          <label class="adm-champ"><span>Où</span><select data-champ="plateformes">${PLATEFORMES_PUB.map(([v, t]) => `<option value="${v}"${v === p.plateformes ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+          <label class="adm-champ"><span>Début (facultatif)</span><input type="datetime-local" data-champ="debut" value="${dateLocale(p.debut)}"></label>
+          <label class="adm-champ"><span>Fin (facultatif)</span><input type="datetime-local" data-champ="fin" value="${dateLocale(p.fin)}"></label>
+          <div class="adm-puces"><button class="adm-puce" data-pub-go>Enregistrer</button><button class="adm-puce" data-pub-voir>Aperçu plein écran</button>
+            <button class="adm-puce" data-pub-zero>Remettre les stats à zéro</button><button class="adm-puce ko" data-pub-suppr>Supprimer</button></div>
+          <div class="msg" data-pub-msg hidden></div>
+        </div>
+      </div>`).join("") || `<p class="mu">Aucune pub.</p>`}</div>`;
+
+  $("#pr-go").onclick = async () => {
+    const p = { actif: $("#pr-actif").checked, son: $("#pr-son").checked };
+    $$("[data-reg]").forEach((i) => (p[i.dataset.reg] = Math.round(+i.value)));
+    const { err: e } = await rpcAdmin("admin_pubs_reglages", { p });
+    msgAdmin($("#pr-msg"), e || "Réglages enregistrés. Les appareils les reçoivent dans l'heure (ou à leur prochain lancement).", e ? "ko" : "ok");
+  };
+  $("#np-go").onclick = async (ev) => {
+    const b = ev.currentTarget, msg = $("#np-msg"), f = $("#np-fichier").files[0];
+    if (!f) return msgAdmin(msg, "Choisis d'abord une vidéo.", "ko");
+    if (f.size > 50 * 1024 * 1024) return msgAdmin(msg, "Cette vidéo dépasse 50 Mo. Compresse-la avant de l'importer.", "ko");
+    const titre = $("#np-titre").value.trim() || f.name.replace(/\.[^.]+$/, "");
+    b.disabled = true;
+    msgAdmin(msg, "Import en cours…", "info");
+    const nom = `${Date.now()}-${f.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-")}`;
+    const { error } = await sb.storage.from("pubs").upload(nom, f, { contentType: f.type || "video/mp4", cacheControl: "604800" });
+    if (error) { b.disabled = false; return msgAdmin(msg, "L'import a échoué : " + (error.message || error), "ko"); }
+    const url = sb.storage.from("pubs").getPublicUrl(nom).data.publicUrl;
+    const { err: e } = await rpcAdmin("admin_pub_enregistrer", { p_id: null, p: { titre, video: url, chemin_stockage: nom,
+      lien: $("#np-lien").value, texte_bouton: $("#np-bouton").value } });
+    b.disabled = false;
+    if (e) return msgAdmin(msg, e, "ko");
+    ongletPubs();
+  };
+  $$("[data-pub]").forEach((c) => {
+    const id = +c.dataset.pub, msg = c.querySelector("[data-pub-msg]");
+    const lire = () => {
+      const p = {};
+      c.querySelectorAll("[data-champ]").forEach((i) => {
+        const k = i.dataset.champ;
+        p[k] = i.type === "checkbox" ? i.checked : i.type === "datetime-local" ? (i.value ? new Date(i.value).toISOString() : "") : k === "poids" ? Math.max(1, Math.min(10, +i.value || 1)) : i.value;
+      });
+      return p;
+    };
+    const enregistrer = async () => {
+      const { err: e } = await rpcAdmin("admin_pub_enregistrer", { p_id: id, p: lire() });
+      msgAdmin(msg, e || "Enregistré.", e ? "ko" : "ok");
+    };
+    c.querySelector("[data-pub-go]").onclick = enregistrer;
+    c.querySelector('[data-champ="actif"]').onchange = enregistrer;
+    c.querySelector("[data-pub-voir]").onclick = () => {
+      const p = lire();
+      montrerPub({ id: 0, video: c.querySelector("video").getAttribute("src"), lien: p.lien, texte_bouton: p.texte_bouton },
+        { passer_apres: 0, son: $("#pr-son").checked });
+    };
+    c.querySelector("[data-pub-zero]").onclick = async (ev) => {
+      if (!confirmer(ev.currentTarget, "Confirmer ?")) return;
+      const { err: e } = await rpcAdmin("admin_pub_remettre_stats", { p_id: id });
+      if (!e) ongletPubs();
+    };
+    c.querySelector("[data-pub-suppr]").onclick = async (ev) => {
+      if (!confirmer(ev.currentTarget, "Appuie encore pour supprimer")) return;
+      const { data: chemin, err: e } = await rpcAdmin("admin_pub_supprimer", { p_id: id });
+      if (e) return msgAdmin(msg, e, "ko");
+      if (chemin) await sb.storage.from("pubs").remove([chemin]);
+      ongletPubs();
+    };
+  });
 }

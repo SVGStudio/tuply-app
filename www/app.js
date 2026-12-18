@@ -969,6 +969,7 @@ function vueFin(r) {
   $("#d-home").textContent = r.defis ? "Retour aux défis" : nx ? "Retour au parcours" : "Voir le parcours";
   $("#d-home").onclick = () => go({ v: r.defis ? "defis" : "home" }, true);
   if (window.proposerCompte) window.proposerCompte(r);
+  if (window.pubFinLecon) window.pubFinLecon(r);
 }
 
 /* ---------- Défis du jour et révisions ---------- */

@@ -931,3 +931,137 @@ end $$;
 revoke all on function public.notifs_signal() from public, anon, authenticated;
 drop trigger if exists notifs_signal on public.notifs;
 create trigger notifs_signal after insert on public.notifs for each row execute function public.notifs_signal();
+
+-- ============================================================
+-- Pubs maison (vidéos) pour les comptes sans Tuply Plus, gérées depuis le tableau de bord admin.
+-- Pas de régie ni de traceur : les vidéos sont chez nous, on compte seulement les vues et les clics.
+-- ============================================================
+create table if not exists public.pubs (
+  id bigint generated always as identity primary key,
+  cree timestamptz not null default now(),
+  titre text not null check (char_length(titre) between 1 and 80),
+  video text not null,                 -- chemin dans l'appli (pubs/x.mp4) ou URL du stockage Supabase
+  chemin_stockage text,                -- fichier dans le bucket « pubs », pour le supprimer avec la pub
+  lien text check (char_length(lien) <= 300),   -- bouton « En savoir plus » (facultatif)
+  texte_bouton text check (char_length(texte_bouton) <= 30),
+  actif boolean not null default true,
+  poids smallint not null default 1 check (poids between 1 and 10),  -- plus il est haut, plus elle passe souvent
+  debut timestamptz, fin timestamptz,  -- période de diffusion (facultatif)
+  plateformes text not null default 'tous' check (plateformes in ('tous', 'android', 'web')),
+  vues integer not null default 0,
+  finies integer not null default 0,
+  clics integer not null default 0
+);
+create table if not exists public.pubs_reglages (
+  id boolean primary key default true check (id),
+  actif boolean not null default true,
+  toutes_les integer not null default 2 check (toutes_les between 1 and 20),        -- une pub toutes les N leçons
+  intervalle_min integer not null default 10 check (intervalle_min between 0 and 1440), -- minutes mini entre deux pubs
+  passer_apres integer not null default 5 check (passer_apres between 0 and 60),    -- secondes avant « Passer »
+  max_jour integer not null default 6 check (max_jour between 1 and 50),
+  premieres_lecons integer not null default 3 check (premieres_lecons between 0 and 50), -- pas de pub au début
+  son boolean not null default false
+);
+insert into public.pubs_reglages (id) values (true) on conflict do nothing;
+insert into public.pubs (titre, video, lien, texte_bouton)
+  select 'SVG Studios', 'pubs/svg-studios.mp4', null, null
+  where not exists (select 1 from public.pubs);
+
+revoke all on table public.pubs, public.pubs_reglages from anon, authenticated;
+alter table public.pubs enable row level security;
+alter table public.pubs_reglages enable row level security;
+
+-- Lu par l'appli : réglages et pubs actives (sans les compteurs)
+create or replace function public.pubs_config(p_plateforme text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'reglages', (select to_jsonb(r) - 'id' from public.pubs_reglages r),
+    'pubs', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'titre', titre, 'video', video, 'lien', lien,
+        'texte_bouton', texte_bouton, 'poids', poids))
+      from public.pubs where actif and (debut is null or debut <= now()) and (fin is null or fin > now())
+        and (plateformes = 'tous' or plateformes = case when p_plateforme = 'android' then 'android' else 'web' end)), '[]'::jsonb));
+$$;
+-- Compteurs : vue, vue jusqu'au bout, clic
+create or replace function public.pub_stat(p_id bigint, p_quoi text) returns void
+language sql security definer set search_path = '' as $$
+  update public.pubs set
+    vues = vues + (p_quoi = 'vue')::int, finies = finies + (p_quoi = 'finie')::int, clics = clics + (p_quoi = 'clic')::int
+  where id = p_id;
+$$;
+revoke all on function public.pubs_config(text), public.pub_stat(bigint, text) from public;
+grant execute on function public.pubs_config(text), public.pub_stat(bigint, text) to anon, authenticated;
+
+create or replace function public.admin_pubs() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return jsonb_build_object(
+    'reglages', (select to_jsonb(r) - 'id' from public.pubs_reglages r),
+    'pubs', coalesce((select jsonb_agg(to_jsonb(p) order by p.id desc) from public.pubs p), '[]'::jsonb));
+end $$;
+create or replace function public.admin_pubs_reglages(p jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  update public.pubs_reglages set
+    actif = coalesce((p->>'actif')::boolean, actif),
+    toutes_les = coalesce((p->>'toutes_les')::int, toutes_les),
+    intervalle_min = coalesce((p->>'intervalle_min')::int, intervalle_min),
+    passer_apres = coalesce((p->>'passer_apres')::int, passer_apres),
+    max_jour = coalesce((p->>'max_jour')::int, max_jour),
+    premieres_lecons = coalesce((p->>'premieres_lecons')::int, premieres_lecons),
+    son = coalesce((p->>'son')::boolean, son);
+end $$;
+-- Crée (p_id null) ou modifie une pub
+create or replace function public.admin_pub_enregistrer(p_id bigint, p jsonb) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare v bigint := p_id;
+begin
+  perform public.admin_verifier();
+  if v is null then
+    insert into public.pubs (titre, video, chemin_stockage) values (p->>'titre', p->>'video', p->>'chemin_stockage') returning id into v;
+  end if;
+  update public.pubs set
+    titre = coalesce(nullif(trim(p->>'titre'), ''), titre),
+    lien = case when p ? 'lien' then nullif(trim(p->>'lien'), '') else lien end,
+    texte_bouton = case when p ? 'texte_bouton' then nullif(trim(p->>'texte_bouton'), '') else texte_bouton end,
+    actif = coalesce((p->>'actif')::boolean, actif),
+    poids = coalesce((p->>'poids')::smallint, poids),
+    plateformes = coalesce(p->>'plateformes', plateformes),
+    debut = case when p ? 'debut' then nullif(p->>'debut', '')::timestamptz else debut end,
+    fin = case when p ? 'fin' then nullif(p->>'fin', '')::timestamptz else fin end
+  where id = v;
+  return v;
+end $$;
+create or replace function public.admin_pub_supprimer(p_id bigint) returns text
+language plpgsql security definer set search_path = '' as $$
+declare c text;
+begin
+  perform public.admin_verifier();
+  delete from public.pubs where id = p_id returning chemin_stockage into c;
+  return c;  -- l'appli supprime ensuite le fichier du stockage
+end $$;
+create or replace function public.admin_pub_remettre_stats(p_id bigint) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  update public.pubs set vues = 0, finies = 0, clics = 0 where id = p_id;
+end $$;
+revoke all on function public.admin_pubs(), public.admin_pubs_reglages(jsonb), public.admin_pub_enregistrer(bigint, jsonb),
+  public.admin_pub_supprimer(bigint), public.admin_pub_remettre_stats(bigint) from public, anon;
+grant execute on function public.admin_pubs(), public.admin_pubs_reglages(jsonb), public.admin_pub_enregistrer(bigint, jsonb),
+  public.admin_pub_supprimer(bigint), public.admin_pub_remettre_stats(bigint) to authenticated;
+
+-- Stockage des vidéos importées depuis le tableau de bord : lecture publique, écriture admin seulement.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+  values ('pubs', 'pubs', true, 52428800, array['video/mp4', 'video/webm', 'video/quicktime'])
+  on conflict (id) do update set public = true, file_size_limit = 52428800, allowed_mime_types = excluded.allowed_mime_types;
+drop policy if exists "pubs : admin ajoute" on storage.objects;
+create policy "pubs : admin ajoute" on storage.objects for insert to authenticated
+  with check (bucket_id = 'pubs' and public.est_admin());
+drop policy if exists "pubs : admin supprime" on storage.objects;
+create policy "pubs : admin supprime" on storage.objects for delete to authenticated
+  using (bucket_id = 'pubs' and public.est_admin());
+drop policy if exists "pubs : admin voit" on storage.objects;
+create policy "pubs : admin voit" on storage.objects for select to authenticated
+  using (bucket_id = 'pubs' and public.est_admin());
