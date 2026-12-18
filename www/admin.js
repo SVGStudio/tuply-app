@@ -539,6 +539,7 @@ async function ongletPubs() {
         ${champ("max_jour", "Maximum par jour", 1, 50, "pubs par personne")}
         ${champ("premieres_lecons", "Pas de pub pendant les", 0, 50, "premières leçons")}
         ${champ("passer_apres", "Bouton « Passer » après", 0, 60, "secondes (0 : tout de suite)")}
+        ${champ("vie_max_jour", "Vies récupérables avec une pub", 0, 20, "par jour et par personne (0 : désactivé)")}
       </div>
       <label class="switch"><span><b>Son</b><span class="s mu small">Sinon la vidéo démarre sans le son.</span></span>
         <input type="checkbox" id="pr-son" role="switch"${R.son ? " checked" : ""}></label>

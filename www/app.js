@@ -337,7 +337,7 @@ function render(r) {
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
      defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
-     vies: () => { majVies(); montrer("vies"); }, serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
+     vies: () => { majVies(); montrer("vies"); if (window.majViePub) window.majViePub(); }, serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
      admin: () => (window.vueAdmin ? window.vueAdmin(r) : go({ v: "params" }, true)) })[r.v]();
 }
 addEventListener("popstate", (e) => render(e.state));

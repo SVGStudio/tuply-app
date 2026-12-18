@@ -1065,3 +1065,20 @@ create policy "pubs : admin supprime" on storage.objects for delete to authentic
 drop policy if exists "pubs : admin voit" on storage.objects;
 create policy "pubs : admin voit" on storage.objects for select to authenticated
   using (bucket_id = 'pubs' and public.est_admin());
+
+-- Pub contre une vie : nombre maximum de vies récupérables par jour en regardant une pub (0 : désactivé)
+alter table public.pubs_reglages add column if not exists vie_max_jour integer not null default 3 check (vie_max_jour between 0 and 20);
+create or replace function public.admin_pubs_reglages(p jsonb) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  update public.pubs_reglages set
+    actif = coalesce((p->>'actif')::boolean, actif),
+    toutes_les = coalesce((p->>'toutes_les')::int, toutes_les),
+    intervalle_min = coalesce((p->>'intervalle_min')::int, intervalle_min),
+    passer_apres = coalesce((p->>'passer_apres')::int, passer_apres),
+    max_jour = coalesce((p->>'max_jour')::int, max_jour),
+    premieres_lecons = coalesce((p->>'premieres_lecons')::int, premieres_lecons),
+    son = coalesce((p->>'son')::boolean, son),
+    vie_max_jour = coalesce((p->>'vie_max_jour')::int, vie_max_jour);
+end $$;

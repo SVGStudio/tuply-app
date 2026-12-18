@@ -606,5 +606,8 @@ window.TUPLY_I18N.ui = {
 "Passer": "Saltar",
 "Passer dans #": "Saltar en #",
 "En savoir plus": "Más información",
-"Pas de pub avec Tuply Plus": "Sin anuncios con Tuply Plus"
+"Pas de pub avec Tuply Plus": "Sin anuncios con Tuply Plus",
+"Regarder une pub pour récupérer une vie": "Ver un anuncio para recuperar una vida",
+"Encore # sur # aujourd'hui": "Te quedan # de # hoy",
+"Abandonner": "Abandonar"
 };

@@ -55,7 +55,8 @@ window.pubFinLecon = (r) => {
   setTimeout(() => montrerPub(choisirPub(c.pubs), R), 900);
 };
 
-function montrerPub(pub, R) {
+// opts.recompense : fonction appelée si la vidéo est regardée jusqu'au bout (pub contre une vie)
+function montrerPub(pub, R, opts = {}) {
   if (!pub || $("#pub")) return;
   const o = document.createElement("div");
   o.id = "pub";
@@ -74,7 +75,7 @@ function montrerPub(pub, R) {
   const essai = v.play();
   if (essai && essai.catch) essai.catch(() => { v.muted = true; v.play().catch(() => {}); });
 
-  let vue = false, fini = false, reste = R.passer_apres;
+  let vue = false, fini = false, reste = opts.recompense ? 0 : R.passer_apres;
   const b = $("#pub-passer");
   const fermer = () => {
     clearInterval(t);
@@ -83,6 +84,7 @@ function montrerPub(pub, R) {
     document.body.classList.remove("pub-ouverte");
   };
   const majPasser = () => {
+    if (opts.recompense) { b.textContent = fini ? window.tr("Fermer") + " ✕" : window.tr("Abandonner"); b.disabled = false; return; }
     if (reste > 0 && !fini) { b.textContent = window.tr(`Passer dans ${reste}`); b.disabled = true; }
     else { b.textContent = window.tr("Passer") + " ✕"; b.disabled = false; }
   };
@@ -91,19 +93,57 @@ function montrerPub(pub, R) {
   v.addEventListener("playing", () => {
     if (vue) return;
     vue = true;
+    st.pubs = st.pubs || { depuis: 0, derniere: 0, jour: "", nJour: 0 };
     st.pubs.depuis = 0;
     st.pubs.derniere = Date.now();
     st.pubs.nJour = (st.pubs.nJour || 0) + 1;
     save();
     statPub(pub.id, "vue");
   });
-  v.addEventListener("ended", () => { fini = true; statPub(pub.id, "finie"); majPasser(); });
+  v.addEventListener("ended", () => {
+    if (fini) return;
+    fini = true;
+    statPub(pub.id, "finie");
+    majPasser();
+    if (opts.recompense) { opts.recompense(); setTimeout(fermer, 600); }
+  });
   v.addEventListener("error", fermer); // vidéo introuvable ou hors ligne : pas de pub
   b.onclick = fermer;
   $("#pub-plus").onclick = () => { fermer(); go({ v: "plus" }); };
   const l = $("#pub-lien");
   if (l) l.onclick = () => { statPub(pub.id, "clic"); window.open(pub.lien, "_blank", "noopener"); };
 }
+
+/* ---------- Pub contre une vie (écran « Plus de vies ») ---------- */
+function viesPubAujourdhui() {
+  if (!st.viesPub || st.viesPub.date !== jour()) st.viesPub = { date: jour(), n: 0 };
+  return st.viesPub;
+}
+window.majViePub = () => {
+  const b = $("#vies-pub"), t = $("#vies-pub-n");
+  if (!b) return;
+  const c = configPubs(), R = c && c.reglages;
+  const max = (R && R.vie_max_jour) || 0, deja = viesPubAujourdhui().n;
+  const ok = !st.plusDemo && R && R.actif && c.pubs && c.pubs.length && max > 0 && deja < max;
+  b.hidden = !ok;
+  t.hidden = !ok;
+  if (ok) t.textContent = window.tr(`Encore ${max - deja} sur ${max} aujourd'hui`);
+};
+const boutonViePub = $("#vies-pub");
+if (boutonViePub) boutonViePub.onclick = () => {
+  const c = configPubs();
+  if (!c || !c.pubs || !c.pubs.length) return;
+  montrerPub(choisirPub(c.pubs), c.reglages, {
+    recompense: () => {
+      viesPubAujourdhui().n++;
+      vies();
+      st.vies.n = Math.min(VIES_MAX, st.vies.n + 1);
+      save();
+      majVies();
+      go({ v: "home" }, true);
+    },
+  });
+};
 
 /* ---------- Démarrage : config chargée au lancement puis toutes les heures ---------- */
 if (sb) {

@@ -631,4 +631,7 @@ UI = [
 ("Passer dans #", "Skip in #", "Überspringen in #", "Saltar en #"),
 ("En savoir plus", "Learn more", "Mehr erfahren", "Más información"),
 ("Pas de pub avec Tuply Plus", "No ads with Tuply Plus", "Keine Werbung mit Tuply Plus", "Sin anuncios con Tuply Plus"),
+("Regarder une pub pour récupérer une vie", "Watch an ad to get a life back", "Werbung ansehen und ein Leben zurückholen", "Ver un anuncio para recuperar una vida"),
+("Encore # sur # aujourd'hui", "# of # left today", "Heute noch # von #", "Te quedan # de # hoy"),
+("Abandonner", "Give up", "Abbrechen", "Abandonar"),
 ]
