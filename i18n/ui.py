@@ -634,4 +634,13 @@ UI = [
 ("Regarder une pub pour récupérer une vie", "Watch an ad to get a life back", "Werbung ansehen und ein Leben zurückholen", "Ver un anuncio para recuperar una vida"),
 ("Encore # sur # aujourd'hui", "# of # left today", "Heute noch # von #", "Te quedan # de # hoy"),
 ("Abandonner", "Give up", "Abbrechen", "Abandonar"),
+("Ne perds pas ta série ! Une leçon de # minutes suffit.", "Don't lose your streak! A #-minute lesson is enough.", "Verlier deine Serie nicht! Eine Lektion von # Minuten reicht.", "¡No pierdas tu racha! Basta una lección de # minutos."),
+("Révision intelligente", "Smart review", "Intelligente Wiederholung", "Repaso inteligente"),
+("Tuply repère les exercices que tu as ratés ou réussis avec de l'aide, et te les repropose au bon moment. {} à revoir.", "Tuply spots the exercises you missed or got with help, and brings them back at the right time. {} to review.", "Tuply merkt sich die Übungen, die du verpasst oder mit Hilfe gelöst hast, und bringt sie zum richtigen Zeitpunkt zurück. {} zu wiederholen.", "Tuply detecta los ejercicios que fallaste o hiciste con ayuda y te los vuelve a proponer en el buen momento. {} por repasar."),
+("# point faible", "# weak spot", "# Schwachstelle", "# punto débil"),
+("# points faibles", "# weak spots", "# Schwachstellen", "# puntos débiles"),
+("Pas de point faible pour l'instant : continue, Tuply les repère tout seul.", "No weak spots for now: keep going, Tuply spots them by itself.", "Gerade keine Schwachstellen: Mach weiter, Tuply findet sie von selbst.", "Ningún punto débil por ahora: sigue, Tuply los detecta solo."),
+("Découvrir Tuply Plus", "Discover Tuply Plus", "Tuply Plus entdecken", "Descubrir Tuply Plus"),
+("Réviser mes points faibles", "Review my weak spots", "Meine Schwachstellen wiederholen", "Repasar mis puntos débiles"),
+("tes points faibles reproposés au bon moment, quand tu veux", "your weak spots brought back at the right time, whenever you want", "deine Schwachstellen zum richtigen Zeitpunkt, wann du willst", "tus puntos débiles en el momento justo, cuando quieras"),
 ]

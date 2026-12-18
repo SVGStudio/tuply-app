@@ -609,5 +609,13 @@ window.TUPLY_I18N.ui = {
 "Pas de pub avec Tuply Plus": "No ads with Tuply Plus",
 "Regarder une pub pour récupérer une vie": "Watch an ad to get a life back",
 "Encore # sur # aujourd'hui": "# of # left today",
-"Abandonner": "Give up"
+"Abandonner": "Give up",
+"Ne perds pas ta série ! Une leçon de # minutes suffit.": "Don't lose your streak! A #-minute lesson is enough.",
+"Révision intelligente": "Smart review",
+"Tuply repère les exercices que tu as ratés ou réussis avec de l'aide, et te les repropose au bon moment. {} à revoir.": "Tuply spots the exercises you missed or got with help, and brings them back at the right time. {} to review.",
+"# point faible": "# weak spot",
+"# points faibles": "# weak spots",
+"Pas de point faible pour l'instant : continue, Tuply les repère tout seul.": "No weak spots for now: keep going, Tuply spots them by itself.",
+"Réviser mes points faibles": "Review my weak spots",
+"tes points faibles reproposés au bon moment, quand tu veux": "your weak spots brought back at the right time, whenever you want"
 };

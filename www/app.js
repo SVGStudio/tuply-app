@@ -505,17 +505,26 @@ function vueParams() {
 const Cap = window.Capacitor;
 const natif = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
 const Notifs = natif && Cap.Plugins && Cap.Plugins.LocalNotifications;
+// Rappels : une notification par jour pour les 7 prochains jours, à l'heure choisie.
+// Pas de rappel aujourd'hui si tu as déjà pratiqué. Replanifié à chaque ouverture et à chaque leçon finie.
+const RAPPEL_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
 async function planifierRappel() {
   if (!Notifs) return;
   try {
-    await Notifs.cancel({ notifications: [{ id: 1 }] });
+    await Notifs.cancel({ notifications: RAPPEL_IDS.map((id) => ({ id })) });
     if (!st.rappel.actif) return;
-    const [hour, minute] = st.rappel.heure.split(":").map(Number), s = serie();
-    await Notifs.schedule({ notifications: [{
-      id: 1, title: "Tuply",
-      body: window.tr(s > 0 ? `Ta série de ${pluriel(s, "jour")} t'attend. 5 minutes de Python ?` : "5 minutes de Python aujourd'hui ? Ta prochaine leçon t'attend."),
-      schedule: { on: { hour, minute }, allowWhileIdle: true },
-    }] });
+    const [h, m] = st.rappel.heure.split(":").map(Number), s = serie(), fait = st.jours.includes(jour());
+    const liste = [];
+    for (let d = 0; d < 7; d++) {
+      const quand = new Date(); quand.setDate(quand.getDate() + d); quand.setHours(h, m, 0, 0);
+      if (d === 0 && (fait || quand <= new Date())) continue;
+      // Demain, la série vaudra encore s (si tu pratiques aujourd'hui) ou sera à sauver
+      const body = s > 0
+        ? window.tr(d === 0 ? `Ta série de ${pluriel(s, "jour")} t'attend. 5 minutes de Python ?` : `Ne perds pas ta série ! Une leçon de 5 minutes suffit.`)
+        : window.tr("5 minutes de Python aujourd'hui ? Ta prochaine leçon t'attend.");
+      liste.push({ id: RAPPEL_IDS[d], title: "Tuply", body, schedule: { at: quand, allowWhileIdle: true } });
+    }
+    if (liste.length) await Notifs.schedule({ notifications: liste });
   } catch (e) { console.warn("Rappel :", e); }
 }
 function messageRappel(t) { $("#rappel-msg").textContent = t; $("#rappel-msg").hidden = false; }
@@ -1049,7 +1058,30 @@ function vueDefis() {
       (st.plusDemo ? `<button class="btn alt" id="defi-encore">Encore 3 défis <span class="tag-plus">Plus</span></button>`
         : `<button class="link plain" data-go="plus">Envie de plus de défis${NB}? Découvre Tuply Plus</button>`));
   if (prochain >= 0) $("#defi-go").onclick = () => go({ v: "defi", i: prochain });
+  dessinerRevision();
   if ($("#defi-encore")) $("#defi-encore").onclick = () => { if (sessionBonus()) go({ v: "defi", i: 0 }); };
+}
+// Révision intelligente (Tuply Plus) : jusqu'à 5 exercices sur tes points faibles, à la demande.
+// D'abord les révisions arrivées à échéance, puis les autres exercices ratés (les plus proches d'abord),
+// puis ceux réussis avec un indice ou la solution. Chaque réussite repousse la révision suivante (2, 4, 7 jours…).
+function pointsFaibles() {
+  const rev = Object.entries(st.revis).filter(([k]) => exoParCle(k)).sort((a, b) => a[1].due.localeCompare(b[1].due)).map(([k]) => k);
+  const aides = Object.entries(st.exos).filter(([k, v]) => v === "a" && !st.revis[k] && exoParCle(k)).map(([k]) => k);
+  return [...rev, ...aides];
+}
+function dessinerRevision() {
+  const box = $("#revision-box");
+  if (!box) return;
+  const n = pointsFaibles().length;
+  box.innerHTML = `<div class="card stack revision-carte"><b>Révision intelligente <span class="tag-plus">Plus</span></b>
+    <p class="mu small">${n ? `Tuply repère les exercices que tu as ratés ou réussis avec de l'aide, et te les repropose au bon moment. ${n > 1 ? `${n} points faibles` : "1 point faible"} à revoir.` : "Pas de point faible pour l'instant : continue, Tuply les repère tout seul."}</p>
+    ${!st.plusDemo ? `<button class="btn alt" data-go="plus">Découvrir Tuply Plus</button>` : n ? `<button class="btn" id="revision-go">Réviser mes points faibles</button>` : ""}</div>`;
+  if ($("#revision-go")) $("#revision-go").onclick = () => {
+    const refs = pointsFaibles().slice(0, 5).map((cle) => ({ k: "rev", cle }));
+    st.session = { date: jour(), refs, etat: refs.map(() => 0), gain: 0, revision: true, retour: st.session && !st.session.revision ? st.session : st.session && st.session.retour };
+    save();
+    go({ v: "defi", i: 0 });
+  };
 }
 function vueDefi(i) {
   const S = st.session;
@@ -1083,6 +1115,8 @@ function vueDefi(i) {
       const n = S.etat.findIndex((e) => !e);
       if (n >= 0) return go({ v: "defi", i: n }, true);
       marquerJour();
+      if (S.retour !== undefined) st.session = S.retour || null; // fin de la révision : on retrouve les défis du jour
+      save();
       const badges = verifierBadges();
       planifierRappel();
       go({ v: "done", defis: true, gain: S.gain, propres: S.etat.filter((e) => e === 1).length, n: S.refs.length, badges }, true);

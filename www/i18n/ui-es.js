@@ -609,5 +609,13 @@ window.TUPLY_I18N.ui = {
 "Pas de pub avec Tuply Plus": "Sin anuncios con Tuply Plus",
 "Regarder une pub pour récupérer une vie": "Ver un anuncio para recuperar una vida",
 "Encore # sur # aujourd'hui": "Te quedan # de # hoy",
-"Abandonner": "Abandonar"
+"Abandonner": "Abandonar",
+"Ne perds pas ta série ! Une leçon de # minutes suffit.": "¡No pierdas tu racha! Basta una lección de # minutos.",
+"Révision intelligente": "Repaso inteligente",
+"Tuply repère les exercices que tu as ratés ou réussis avec de l'aide, et te les repropose au bon moment. {} à revoir.": "Tuply detecta los ejercicios que fallaste o hiciste con ayuda y te los vuelve a proponer en el buen momento. {} por repasar.",
+"# point faible": "# punto débil",
+"# points faibles": "# puntos débiles",
+"Pas de point faible pour l'instant : continue, Tuply les repère tout seul.": "Ningún punto débil por ahora: sigue, Tuply los detecta solo.",
+"Réviser mes points faibles": "Repasar mis puntos débiles",
+"tes points faibles reproposés au bon moment, quand tu veux": "tus puntos débiles en el momento justo, cuando quieras"
 };
