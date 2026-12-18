@@ -1180,3 +1180,65 @@ begin
 end $$;
 revoke all on function public.maj_annoncer(integer, text, jsonb) from public, anon, authenticated;
 grant execute on function public.maj_annoncer(integer, text, jsonb) to service_role;
+
+-- ============================================================
+-- Tuply Plus sur le compte : offert depuis l'admin (1 mois, 1 an, à vie) ou retiré.
+-- Une ligne dans plus_statut a priorité ; sinon une activation par code donne Plus.
+-- ============================================================
+create table if not exists public.plus_statut (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  actif boolean not null,
+  jusqu timestamptz,            -- null = à vie
+  maj timestamptz not null default now()
+);
+alter table public.plus_statut enable row level security;
+revoke all on table public.plus_statut from anon, authenticated;
+
+create or replace function public.a_plus(p_id uuid) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select case
+    when s.user_id is not null then jsonb_build_object('plus', s.actif and (s.jusqu is null or s.jusqu > now()),
+      'jusqu', s.jusqu, 'source', case when s.actif then 'offert' else 'retire' end)
+    when exists (select 1 from public.plus_activations a where a.user_id = p_id) then jsonb_build_object('plus', true, 'jusqu', null, 'source', 'code')
+    else jsonb_build_object('plus', false, 'jusqu', null, 'source', null) end
+  from (select 1) x left join public.plus_statut s on s.user_id = p_id;
+$$;
+revoke all on function public.a_plus(uuid) from public, anon, authenticated;
+
+create or replace function public.mon_plus() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select public.a_plus(auth.uid());
+$$;
+revoke all on function public.mon_plus() from public, anon;
+grant execute on function public.mon_plus() to authenticated;
+
+-- p_duree : 'mois', 'an', 'vie' ou 'retirer'
+create or replace function public.admin_offrir_plus(p_id uuid, p_duree text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare base timestamptz;
+begin
+  perform public.admin_verifier();
+  if p_duree = 'retirer' then
+    insert into public.plus_statut (user_id, actif, jusqu) values (p_id, false, null)
+    on conflict (user_id) do update set actif = false, jusqu = null, maj = now();
+  elsif p_duree in ('mois', 'an', 'vie') then
+    select greatest(now(), coalesce(case when s.actif then s.jusqu end, now())) into base from public.plus_statut s where s.user_id = p_id;
+    base := coalesce(base, now());
+    insert into public.plus_statut (user_id, actif, jusqu)
+    values (p_id, true, case p_duree when 'vie' then null when 'an' then base + interval '1 year' else base + interval '1 month' end)
+    on conflict (user_id) do update set actif = true, jusqu = excluded.jusqu, maj = now();
+  else raise exception 'durée inconnue';
+  end if;
+  return public.a_plus(p_id);
+end $$;
+revoke all on function public.admin_offrir_plus(uuid, text) from public, anon;
+grant execute on function public.admin_offrir_plus(uuid, text) to authenticated;
+
+create or replace function public.admin_plus_de(p_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return public.a_plus(p_id);
+end $$;
+revoke all on function public.admin_plus_de(uuid) from public, anon;
+grant execute on function public.admin_plus_de(uuid) to authenticated;

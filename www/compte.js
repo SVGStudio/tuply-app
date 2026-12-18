@@ -51,7 +51,7 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, vv, vvCode, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, plusJusqu, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, vv, vvCode, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
@@ -109,9 +109,24 @@ async function synchroniser() {
   st.compte = Compte.user.id;
   ecrireLocal();
   await envoyer();
+  await lirePlus();
   verifierBadges();
   // Rafraîchit l'écran affiché avec la progression fusionnée
   rafraichirVue();
+}
+// Tuply Plus enregistré sur le compte (code, ou offert/retiré depuis l'admin)
+async function lirePlus() {
+  try {
+    const { data, error } = await sb.rpc("mon_plus");
+    if (error || !data) return;
+    const avant = !!st.plusDemo;
+    st.plusDemo = !!data.plus; st.plusCode = !!data.plus; st.plusJusqu = data.jusqu || null;
+    if (avant !== st.plusDemo) {
+      if (!st.plusDemo && typeof GELS_MAX === "function") st.gels = Math.min(st.gels || 0, GELS_MAX());
+      ecrireLocal();
+      rafraichirVue();
+    }
+  } catch (e) { /* hors ligne : on garde l'état connu */ }
 }
 // Appelé par save() dans app.js : on regroupe les envois
 window.apresSauvegarde = () => {

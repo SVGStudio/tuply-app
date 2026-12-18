@@ -1,30 +1,26 @@
 {
- "code": 8,
- "nom": "1.8",
+ "code": 9,
+ "nom": "1.9",
  "notes": {
   "fr": [
-   "Mode histoire : aide Tupi à retrouver la mémoire, île après île",
-   "Album de stickers, avec des stickers brillants et rares",
-   "Code au lit : 2 minutes de révision avant de dormir",
-   "5 mini-jeux à coder puis à jouer, adaptés à ton niveau"
+   "Python dans la vraie vie : 8 mini-programmes utiles",
+   "Carte de profil à partager en image",
+   "Tuply Plus suit maintenant ton compte sur tous tes appareils"
   ],
   "en": [
-   "Story mode: help Tupi get its memory back, island by island",
-   "Sticker album, with shiny and rare stickers",
-   "Code in bed: 2 minutes of review before sleeping",
-   "5 mini-games to code and then play, matched to your level"
+   "Python in real life: 8 useful mini-programs",
+   "Profile card to share as an image",
+   "Tuply Plus now follows your account on all your devices"
   ],
   "de": [
-   "Story-Modus: Hilf Tupi, Insel für Insel sein Gedächtnis wiederzufinden",
-   "Sticker-Album mit Glitzer- und seltenen Stickern",
-   "Code im Bett: 2 Minuten Wiederholung vor dem Schlafen",
-   "5 Minispiele zum Programmieren und Spielen, passend zu deinem Level"
+   "Python im echten Leben: 8 nützliche Miniprogramme",
+   "Profilkarte zum Teilen als Bild",
+   "Tuply Plus folgt jetzt deinem Konto auf all deinen Geräten"
   ],
   "es": [
-   "Modo historia: ayuda a Tupi a recuperar la memoria, isla tras isla",
-   "Álbum de stickers, con stickers brillantes y raros",
-   "Código en la cama: 2 minutos de repaso antes de dormir",
-   "5 minijuegos para programar y luego jugar, adaptados a tu nivel"
+   "Python en la vida real: 8 miniprogramas útiles",
+   "Tarjeta de perfil para compartir como imagen",
+   "Tuply Plus ahora sigue a tu cuenta en todos tus dispositivos"
   ]
  }
 }

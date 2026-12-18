@@ -235,6 +235,15 @@ async function ficheUser(id) {
       <div class="msg" id="adm-ligue-msg" hidden></div>
     </div>
 
+    <h2 class="h2">Tuply Plus</h2>
+    <div class="card stack">
+      <p id="adm-plus-etat" class="mu">Chargement…</p>
+      <div class="adm-puces"><button class="adm-puce" data-plus="mois">Offrir 1 mois</button><button class="adm-puce" data-plus="an">Offrir 1 an</button>
+        <button class="adm-puce" data-plus="vie">Offrir à vie</button><button class="adm-puce ko" data-plus="retirer">Retirer Tuply Plus</button></div>
+      <p class="mu small">La personne le reçoit à sa prochaine synchronisation (à l'ouverture de l'appli), sur tous ses appareils.</p>
+      <div class="msg" id="adm-plus-msg" hidden></div>
+    </div>
+
     <h2 class="h2">Pseudo</h2>
     <div class="card stack">
       <div class="adm-ligne"><input id="adm-pseudo" maxlength="30" value="${esc(u.pseudo || "")}" autocomplete="off" autocapitalize="off"><button class="btn" id="adm-pseudo-go">Changer</button></div>
@@ -290,6 +299,19 @@ async function ficheUser(id) {
     if (err) return msgAdmin($("#adm-ligue-msg"), err, "ko");
     apres($("#adm-ligue-msg"), "Ligue enregistrée.");
   };
+  const etatPlus = (p) => {
+    if (!p) return "—";
+    if (!p.plus) return p.source === "retire" ? "Pas de Tuply Plus (retiré)" : "Pas de Tuply Plus";
+    if (p.source === "code") return "Tuply Plus actif (code d'accès)";
+    return p.jusqu ? `Tuply Plus offert jusqu'au ${fmtDate(p.jusqu)}` : "Tuply Plus offert à vie";
+  };
+  rpcAdmin("admin_plus_de", { p_id: id }).then(({ data: p, err: ep }) => { const el = $("#adm-plus-etat"); if (el) el.textContent = ep || etatPlus(p); });
+  $$("[data-plus]").forEach((b) => (b.onclick = async () => {
+    if (b.dataset.plus === "retirer" && !confirm("Retirer Tuply Plus à ce compte ?")) return;
+    const { data: p, err: ep } = await rpcAdmin("admin_offrir_plus", { p_id: id, p_duree: b.dataset.plus });
+    if (!ep) $("#adm-plus-etat").textContent = etatPlus(p);
+    msgAdmin($("#adm-plus-msg"), ep || "Enregistré.", ep ? "ko" : "ok");
+  }));
   $("#adm-pseudo-go").onclick = async () => {
     const { data, err } = await rpcAdmin("admin_pseudo", { p_id: id, p_pseudo: $("#adm-pseudo").value });
     if (err) return msgAdmin($("#adm-pseudo-msg"), err, "ko");
