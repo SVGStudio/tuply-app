@@ -1,26 +1,30 @@
 {
- "code": 7,
- "nom": "1.7",
+ "code": 8,
+ "nom": "1.8",
  "notes": {
   "fr": [
-   "Thème de Noël : neige, décorations et Tupi en tenue de fête",
-   "Paramètres › Mise à jour affiche les nouveautés de chaque version",
-   "Une notification te prévient dès qu'une nouvelle version est disponible"
+   "Mode histoire : aide Tupi à retrouver la mémoire, île après île",
+   "Album de stickers, avec des stickers brillants et rares",
+   "Code au lit : 2 minutes de révision avant de dormir",
+   "5 mini-jeux à coder puis à jouer, adaptés à ton niveau"
   ],
   "en": [
-   "Christmas theme: snow, decorations and Tupi in festive gear",
-   "Settings › Update now shows what's new in each version",
-   "A notification tells you as soon as a new version is available"
+   "Story mode: help Tupi get its memory back, island by island",
+   "Sticker album, with shiny and rare stickers",
+   "Code in bed: 2 minutes of review before sleeping",
+   "5 mini-games to code and then play, matched to your level"
   ],
   "de": [
-   "Weihnachtsthema: Schnee, Deko und Tupi im Festtagslook",
-   "Einstellungen › Update zeigt die Neuheiten jeder Version",
-   "Eine Benachrichtigung sagt dir sofort, wenn eine neue Version da ist"
+   "Story-Modus: Hilf Tupi, Insel für Insel sein Gedächtnis wiederzufinden",
+   "Sticker-Album mit Glitzer- und seltenen Stickern",
+   "Code im Bett: 2 Minuten Wiederholung vor dem Schlafen",
+   "5 Minispiele zum Programmieren und Spielen, passend zu deinem Level"
   ],
   "es": [
-   "Tema de Navidad: nieve, adornos y Tupi vestido de fiesta",
-   "Ajustes › Actualización muestra las novedades de cada versión",
-   "Una notificación te avisa en cuanto hay una nueva versión"
+   "Modo historia: ayuda a Tupi a recuperar la memoria, isla tras isla",
+   "Álbum de stickers, con stickers brillantes y raros",
+   "Código en la cama: 2 minutos de repaso antes de dormir",
+   "5 minijuegos para programar y luego jugar, adaptados a tu nivel"
   ]
  }
 }
