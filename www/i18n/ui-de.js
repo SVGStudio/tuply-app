@@ -650,5 +650,18 @@ window.TUPLY_I18N.ui = {
 "J'apprends Python avec Tuply": "Ich lerne Python mit Tuply",
 "J'apprends Python avec Tuply ! https://svgstudio.github.io/tuply-app/": "Ich lerne Python mit Tuply! https://svgstudio.github.io/tuply-app/",
 "Ma carte de profil Tuply": "Meine Tuply-Profilkarte",
-"Partager": "Teilen"
+"Partager": "Teilen",
+"Boss : {}": "Boss: {}",
+"Boss · {}": "Boss · {}",
+"Défi final · +# XP": "Finale Challenge · +# XP",
+"Termine les leçons de l'île pour l'affronter": "Schließe die Lektionen der Insel ab, um ihn herauszufordern",
+"Boss vaincu": "Boss besiegt",
+"Boss vaincu !": "Boss besiegt!",
+"Boss à affronter": "Boss wartet",
+"Île conquise": "Insel erobert",
+"{} · L'île suivante est ouverte.": "{} · Die nächste Insel ist offen.",
+"{} · Toutes les îles sont conquises.": "{} · Alle Inseln sind erobert.",
+"Fin de l'île": "Ende der Insel",
+"Bats-le pour débloquer l'île suivante · +# XP": "Besiege ihn, um die nächste Insel freizuschalten · +# XP",
+"Affronter le boss": "Boss herausfordern"
 };

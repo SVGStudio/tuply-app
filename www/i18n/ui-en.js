@@ -650,5 +650,18 @@ window.TUPLY_I18N.ui = {
 "J'apprends Python avec Tuply": "I'm learning Python with Tuply",
 "J'apprends Python avec Tuply ! https://svgstudio.github.io/tuply-app/": "I'm learning Python with Tuply! https://svgstudio.github.io/tuply-app/",
 "Ma carte de profil Tuply": "My Tuply profile card",
-"Partager": "Share"
+"Partager": "Share",
+"Boss : {}": "Boss: {}",
+"Boss · {}": "Boss · {}",
+"Défi final · +# XP": "Final challenge · +# XP",
+"Termine les leçons de l'île pour l'affronter": "Finish the island's lessons to face it",
+"Boss vaincu": "Boss defeated",
+"Boss vaincu !": "Boss defeated!",
+"Boss à affronter": "Boss to beat",
+"Île conquise": "Island conquered",
+"{} · L'île suivante est ouverte.": "{} · The next island is open.",
+"{} · Toutes les îles sont conquises.": "{} · All islands are conquered.",
+"Fin de l'île": "End of the island",
+"Bats-le pour débloquer l'île suivante · +# XP": "Beat it to unlock the next island · +# XP",
+"Affronter le boss": "Face the boss"
 };

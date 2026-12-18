@@ -9,7 +9,7 @@ const BASES = P.modules.slice(0, NB_BASES);
 const nomModule = (i) => (P.modules[i].plus ? `Module avancé ${i - NB_BASES + 1}` : `Module ${i + 1}`);
 const DEFIS = window.TUPLY_DEFIS || [];
 // Barème d'XP
-const XP = { exercice: 5, exerciceAide: 2, lecon: 10, module: 30, defi: 5, revision: 3 };
+const XP = { exercice: 5, exerciceAide: 2, lecon: 10, module: 30, defi: 5, revision: 3, boss: 30 };
 // Révision espacée : nombre de jours avant la révision suivante, après 1, 2 puis 3 réussites
 const ECARTS_REVISION = [1, 3, 7];
 const DELAI_MAX_MS = 5000; // au-delà, on arrête le programme (boucle infinie probable)
@@ -36,6 +36,7 @@ const ETAT_VIDE = () => ({
   revis: {},     // "idLeçon#n" → { due: "AAAA-MM-JJ", n: réussites }
   revisOk: 0,    // révisions réussies
   defisOk: {},   // id du défi → 1
+  boss: {},      // index du module → 1 quand son boss est vaincu (carte d'aventure)
   session: null, // défis du jour
   badges: [],
   rappel: { actif: false, heure: "18:00" },
@@ -159,7 +160,11 @@ function gagner(xp) {
 /* ---------- Parcours : état des modules et des leçons ---------- */
 const fait = (l) => st.faites.includes(l.id);
 const modFini = (m) => m.lecons.length > 0 && m.lecons.every(fait);
-const modOuvert = (i) => P.modules[i].lecons.length > 0 && (P.modules[i].plus ? !!st.plusDemo : i === 0 || modFini(P.modules[i - 1]) || P.modules[i].lecons.some(fait));
+const BOSS = () => (window.TUPLY_BOSS && (window.TUPLY_BOSS[window.TUPLY_I18N.LANG] || window.TUPLY_BOSS.fr)) || [];
+const aBoss = (i) => i < NB_BASES && !!BOSS()[i];
+// Boss vaincu, ou module entièrement passé au choix du niveau : l'île suivante s'ouvre
+const bossVaincu = (i) => !aBoss(i) || !!(st.boss || {})[i] || P.modules[i].lecons.every((l) => st.sautes.includes(l.id));
+const modOuvert = (i) => P.modules[i].lecons.length > 0 && (P.modules[i].plus ? !!st.plusDemo : i === 0 || (modFini(P.modules[i - 1]) && bossVaincu(i - 1)) || P.modules[i].lecons.some(fait));
 const modGagne = (m) => modFini(m) && !m.lecons.some((l) => st.sautes.includes(l.id));
 const modProgres = (m) => (m.lecons.length ? m.lecons.filter(fait).length / m.lecons.length : 0);
 function prochaine() {
@@ -316,7 +321,7 @@ const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).
 
 /* ---------- Navigation ---------- */
 const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies", "vv"];
-const VUE_DOM = { defi: "ex", bac: "ex", vvp: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
+const VUE_DOM = { defi: "ex", bac: "ex", vvp: "ex", boss: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
   render(route);
@@ -336,7 +341,7 @@ function render(r) {
   if (!r || !(VUES.includes(r.v) || VUE_DOM[r.v])) r = { v: st.niveau === null ? "welcome" : "home" };
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
      defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
-     defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
+     defi: () => vueDefi(r.i), boss: () => vueBoss(r.m), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
      vv: () => window.vueVraieVie(), vvp: () => window.vueProgrammeVV(r.id),
      vies: () => { majVies(); montrer("vies"); if (window.majViePub) window.majViePub(); }, serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
      admin: () => (window.vueAdmin ? window.vueAdmin(r) : go({ v: "params" }, true)) })[r.v]();
@@ -390,6 +395,11 @@ function vueAccueil() {
       ${anneau(modProgres(m))}</div>
       <button class="btn lime" id="resume-go">Continuer</button></div>`;
     $("#resume-go").onclick = () => go({ v: "lesson", m: p.m, l: p.l });
+  } else if (BASES.some((m, i) => modFini(m) && !bossVaincu(i))) {
+    const bi = BASES.findIndex((m, i) => modFini(m) && !bossVaincu(i));
+    $("#resume").innerHTML = `<div class="resume"><div class="k">Fin de l'île</div><div class="t">Boss : ${esc(BOSS()[bi].nom)}</div>
+      <div class="d">Bats-le pour débloquer l'île suivante · +${XP.boss} XP</div>
+      <button class="btn lime" data-boss="${bi}">Affronter le boss</button></div>`;
   } else {
     $("#resume").innerHTML = `<div class="resume"><div class="t">Bravo${NB}!</div><div class="d">Tu as terminé toutes les leçons disponibles. De nouveaux modules arrivent bientôt.</div></div>`;
   }
@@ -405,7 +415,7 @@ function vueAccueil() {
     return `<button class="row ${cls}" data-mod="${i}" ${cls === "locked" ? 'aria-disabled="true"' : ""}>${dot.replace(`>${i + 1}<`, `>${num}<`)}<span><b>${esc(m.titre)}${tag}</b><span class="s">${sous}</span></span></button>`;
   };
   const avances = P.modules.slice(NB_BASES);
-  $("#modules").innerHTML = BASES.map(ligneModule).join("") + (st.plusDemo && avances.length
+  $("#modules").innerHTML = carteIles(cur) + (st.plusDemo && avances.length
     ? `<h2 class="h2 avances-titre">Modules avancés <span class="tag-plus">Plus</span></h2>` + avances.map((m, k) => ligneModule(m, NB_BASES + k)).join("")
     : `<button class="row plus-row" data-go="plus"><span class="dot plus">${ICON_PLUS}</span><span><b>Modules avancés <span class="tag-plus">Plus</span></b>
     <span class="s">Programmation objet, projets guidés · avec Tuply Plus</span></span></button>`);
@@ -426,7 +436,52 @@ function vueModule(mi) {
     const d = fait(l), c = i === curL;
     return `<button class="row ${c ? "cur" : ""}" data-lesson="${mi}:${i}"><span class="dot ${d ? "done" : c ? "cur" : ""}">${d ? ICON_CHECK : i + 1}</span>
       <span><b>${esc(l.titre)}</b><span class="s">${l.duree} min · ${pluriel(l.exercices.length, "exercice")}</span></span></button>`;
-  }).join("");
+  }).join("") + ligneBoss(mi);
+}
+function ligneBoss(mi) {
+  if (!aBoss(mi)) return "";
+  const b = BOSS()[mi], gagne = !!(st.boss || {})[mi], pret = modFini(P.modules[mi]);
+  const sous = gagne ? "Boss vaincu" : pret ? `Défi final · +${XP.boss} XP` : "Termine les leçons de l'île pour l'affronter";
+  return `<button class="row boss-row ${pret ? "" : "locked"}" ${pret ? `data-boss="${mi}"` : 'aria-disabled="true"'}><span class="dot ${gagne ? "done" : pret ? "boss" : "lock"}">${gagne ? ICON_CHECK : pret ? ICON_BOSS : ICON_LOCK}</span>
+    <span><b>Boss : ${esc(b.nom)}</b><span class="s">${sous}</span></span></button>`;
+}
+const ICON_BOSS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`;
+/* ---------- Carte d'aventure : les modules de base deviennent des îles ---------- */
+function carteIles(cur) {
+  const iles = BASES.map((m, i) => {
+    const fini = modFini(m), ouvert = modOuvert(i), gagne = fini && bossVaincu(i);
+    const etat = !m.lecons.length || !ouvert ? "lock" : gagne ? "done" : i === cur || fini ? "cur" : "open";
+    const sous = etat === "lock" ? (m.lecons.length ? "à débloquer" : "bientôt disponible")
+      : gagne ? "Île conquise" : fini ? "Boss à affronter" : `${m.lecons.filter(fait).length}/${m.lecons.length}`;
+    const drapeau = aBoss(i) ? `<span class="ile-boss ${(st.boss || {})[i] ? "ok" : ""}" aria-hidden="true">${ICON_BOSS}</span>` : "";
+    return `<button class="ile ${etat} ${i % 2 ? "d" : "g"}" data-mod="${i}" ${etat === "lock" ? 'aria-disabled="true"' : ""}>
+      <span class="ile-rond">${etat === "done" ? ICON_CHECK : etat === "lock" ? ICON_LOCK : i + 1}${drapeau}</span>
+      <span class="ile-txt"><b>${esc(m.titre)}</b><span class="s">${sous}</span></span></button>`;
+  });
+  return `<div class="carte-iles">${iles.join("")}</div>`;
+}
+function vueBoss(mi) {
+  const m = P.modules[mi];
+  if (!m || !aBoss(mi) || !modFini(m)) return go({ v: "home" }, true);
+  const b = BOSS()[mi];
+  let gain = 0, propre = false;
+  afficherExercice({ type: "code", ...b }, {
+    kicker: `Boss · ${b.nom}`,
+    etape: [0, 1],
+    reussi(p) {
+      propre = p;
+      st.boss = st.boss || {};
+      if (!st.boss[mi]) gain += gagner(XP.boss);
+      st.boss[mi] = 1;
+      save();
+    },
+    suite() {
+      marquerJour();
+      save();
+      const badges = verifierBadges();
+      go({ v: "done", boss: mi, gain, propres: propre ? 1 : 0, n: 1, badges }, true);
+    },
+  });
 }
 
 /* ---------- Badges ---------- */
@@ -940,7 +995,13 @@ function vueFin(r) {
   $("#d-tupi").innerHTML = tupi("joie", "hero");
   const s = serie();
   let nx = null;
-  if (r.defis) {
+  if (r.boss != null) {
+    const b = BOSS()[r.boss];
+    $("#d-t").textContent = `Boss vaincu${NB}!`;
+    $("#d-s").textContent = P.modules[r.boss + 1] ? `${b ? b.nom : ""} · L'île suivante est ouverte.` : `${b ? b.nom : ""} · Toutes les îles sont conquises.`;
+    $("#d-ex").textContent = `${r.propres}/${r.n}`;
+    if (P.modules[r.boss + 1] && modOuvert(r.boss + 1)) nx = { m: r.boss + 1, l: 0 };
+  } else if (r.defis) {
     $("#d-t").textContent = `Défis du jour terminés${NB}!`;
     $("#d-s").textContent = "Reviens demain pour de nouveaux défis.";
     $("#d-ex").textContent = `${r.propres}/${r.n}`;
@@ -1610,7 +1671,7 @@ $("#reset").onclick = (e) => {
 };
 
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-go],[data-lvl],[data-mod],[data-lesson],[data-tab],[data-back],[data-close],[data-choice],[data-lchoice]");
+  const t = e.target.closest("[data-go],[data-lvl],[data-mod],[data-lesson],[data-tab],[data-back],[data-close],[data-choice],[data-lchoice],[data-boss]");
   if (!t) return;
   if (t.tagName === "A") e.preventDefault();
   const d = t.dataset;
@@ -1621,7 +1682,8 @@ document.addEventListener("click", (e) => {
     P.modules.slice(0, jusqua).forEach((m) => m.lecons.forEach((l) => { if (!fait(l)) { st.faites.push(l.id); st.sautes.push(l.id); } }));
     save();
     go({ v: "home" }, true);
-  } else if (d.mod) { if (!t.classList.contains("locked")) go({ v: "module", m: +d.mod }); }
+  } else if (d.mod) { if (!t.classList.contains("locked") && !t.getAttribute("aria-disabled")) go({ v: "module", m: +d.mod }); }
+  else if (d.boss) go({ v: "boss", m: +d.boss });
   else if (d.lesson) { const [m, l] = d.lesson.split(":").map(Number); go({ v: "lesson", m, l }); }
   else if (d.tab) go({ v: d.tab }, true);
   else if ("back" in d) retour();
