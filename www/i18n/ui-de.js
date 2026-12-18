@@ -593,5 +593,13 @@ window.TUPLY_I18N.ui = {
 "Téléchargement… # %": "Wird heruntergeladen… # %",
 "Autorise Tuply à installer des applications dans l'écran qui vient de s'ouvrir, puis appuie à nouveau sur Mettre à jour.": "Erlaube Tuply auf dem gerade geöffneten Bildschirm, Apps zu installieren, und tipp dann nochmal auf Aktualisieren.",
 "Android va te demander de confirmer l'installation. Ta progression est gardée.": "Android fragt dich gleich, ob du die Installation bestätigst. Dein Fortschritt bleibt erhalten.",
-"Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.": "Der Download öffnet sich in deinem Browser. Öffne danach die Datei, um die neue Version zu installieren."
+"Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.": "Der Download öffnet sich in deinem Browser. Öffne danach die Datei, um die neue Version zu installieren.",
+"Vies restantes": "Verbleibende Leben",
+"Plus de vies pour aujourd'hui": "Keine Leben mehr für heute",
+"Tu as utilisé tes # vies. Elles reviennent toutes demain. En attendant, tu peux relever les défis du jour ou t'entraîner dans le terrain de jeu.": "Du hast deine # Leben aufgebraucht. Morgen sind alle wieder da. Bis dahin kannst du die Herausforderungen des Tages machen oder im Spielplatz üben.",
+"Aller aux défis": "Zu den Herausforderungen",
+"Vies illimitées avec Tuply Plus": "Unbegrenzte Leben mit Tuply Plus",
+"Retour à l'accueil": "Zurück zur Startseite",
+"Vies illimitées": "Unbegrenzte Leben",
+"fais autant d'erreurs que tu veux, sans jamais être bloqué": "mach so viele Fehler, wie du willst, ohne je blockiert zu sein"
 };

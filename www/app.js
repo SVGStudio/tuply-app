@@ -315,7 +315,7 @@ const sansTextes = (c) => c.replace(/#[^\n]*/g, "").replace(/("|')(?:\\.|(?!\1)[
 const contient = (code, mot) => (/^\w+$/.test(mot) ? new RegExp(`\\b${mot}\\b`).test(sansTextes(code)) : sansTextes(code).includes(mot));
 
 /* ---------- Navigation ---------- */
-const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin"];
+const VUES = ["welcome", "level", "home", "module", "defis", "quetes", "ligue", "profil", "lesson", "ex", "done", "compte", "confid", "serie", "plus", "params", "avis", "admin", "vies"];
 const VUE_DOM = { defi: "ex", bac: "ex" }; // un défi et le terrain de jeu réutilisent l'écran des exercices
 function go(route, remplacer = false) {
   history[remplacer ? "replaceState" : "pushState"](route, "", "#" + route.v);
@@ -337,7 +337,7 @@ function render(r) {
   ({ welcome: () => montrer("welcome"), level: () => montrer("level"), home: vueAccueil, module: () => vueModule(r.m),
      defis: vueDefis, ligue: vueLigue, quetes: vueQuetes, profil: vueProfil, lesson: () => vueLecon(r.m, r.l, r.s), ex: () => vueExercice(r.m, r.l, r.e),
      defi: () => vueDefi(r.i), done: () => vueFin(r), compte: () => vueCompte(), confid: () => montrer("confid"),
-     serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
+     vies: () => { majVies(); montrer("vies"); }, serie: vueSerie, plus: vuePlus, bac: vueBac, params: vueParams, avis: vueAvis,
      admin: () => (window.vueAdmin ? window.vueAdmin(r) : go({ v: "params" }, true)) })[r.v]();
 }
 addEventListener("popstate", (e) => render(e.state));
@@ -351,6 +351,7 @@ function anneau(f, taille = 72) {
       stroke-dasharray="${c * f} ${c}" transform="rotate(-90 ${taille / 2} ${taille / 2})"/>` : ""}</svg>`;
 }
 function vueAccueil() {
+  majVies();
   montrer("home");
   appliquerGels();
   const s = serie();
@@ -544,6 +545,30 @@ $("#rappel-heure").addEventListener("change", async (e) => {
   if (st.rappel.actif) messageRappel(`Rappel programmé tous les jours à ${st.rappel.heure.replace(":", " h ")}.`);
 });
 
+/* ---------- Vies : 5 par jour, une erreur en leçon en coûte une. Illimitées avec Tuply Plus. ---------- */
+const VIES_MAX = 5;
+const viesIllimitees = () => !!st.plusDemo;
+function vies() {
+  if (!st.vies || st.vies.date !== jour()) st.vies = { n: VIES_MAX, date: jour() }; // rechargées chaque jour
+  return st.vies.n;
+}
+function majVies() {
+  const n = viesIllimitees() ? "∞" : String(vies());
+  $$(".vies-n").forEach((e) => (e.textContent = n));
+  $$(".vies").forEach((e) => e.classList.toggle("zero", n === "0"));
+}
+function perdreVie() {
+  if (viesIllimitees()) return;
+  vies();
+  if (st.vies.n > 0) st.vies.n--;
+  save();
+  majVies();
+  $$(".vies").forEach((e) => anime(e, "secoue"));
+  if (st.vies.n === 0) setTimeout(() => { L = null; go({ v: "vies" }, true); }, 1400);
+}
+// Avant d'entrer dans une leçon : sans vie, on montre l'écran « Plus de vies »
+const sansVie = () => !viesIllimitees() && vies() <= 0;
+
 /* ---------- Leçon en cours ---------- */
 let L = null; // { m, l, propres:Set, gain }
 function demarrer(mi, li) {
@@ -574,6 +599,8 @@ function quizHtml(q, attr) {
 }
 
 function vueLecon(mi, li, s = 0) {
+  if (sansVie()) return go({ v: "vies" }, true);
+  majVies();
   const l = demarrer(mi, li);
   if (!l) return go({ v: "home" }, true);
   const E = etapesDe(l);
@@ -625,6 +652,7 @@ function choixEtape(t) {
     $("#l-go").disabled = false;
   } else {
     t.classList.add("bad"); t.disabled = true;
+    perdreVie();
     m.className = "msg ko"; m.innerHTML = `<div><b>Pas tout à fait.</b><span class="sub">${q.aide ? fmt(q.aide) : "Relis l'étape et essaie une autre réponse."}</span></div>`;
     m.hidden = false;
     son("ko"); anime(t, "secoue");
@@ -642,12 +670,15 @@ function aReviser(cle) {
 }
 
 function vueExercice(mi, li, ei) {
+  if (sansVie()) return go({ v: "vies" }, true);
+  majVies();
   const l = demarrer(mi, li), ex = l && l.exercices[ei];
   if (!ex) return go({ v: "home" }, true);
   const cle = `${l.id}#${ei}`;
   afficherExercice(ex, {
     kicker: `Exercice ${ei + 1} sur ${l.exercices.length}`,
     etape: [etapesDe(l).length + ei, nbEtapes(l)],
+    lecon: true, // une erreur coûte une vie
     rate: () => aReviser(cle),
     reussi(propre) {
       compter_("exo"); if (propre) compter_("propre"); if (!X.echecs && !X.aide) compter_("parfait");
@@ -665,6 +696,7 @@ function vueExercice(mi, li, ei) {
 
 function afficherExercice(ex, ctx) {
   montrer("ex");
+  const cv = $("#v-ex .vies"); if (cv) cv.hidden = !ctx.lecon; // les vies ne comptent qu'en leçon
   X = { ex, ctx, indices: 0, reussi: false, choix: null, rates: new Set(), echecs: 0, aide: false };
   $("#v-ex").classList.toggle("libre", !!ctx.libre);
   $("#check").hidden = !!ctx.libre;
@@ -716,6 +748,7 @@ function afficherExercice(ex, ctx) {
 // Un essai de validation raté : au 3e essai de code raté (ou au 1er QCM raté), l'exercice part en révision
 function echec() {
   X.echecs++;
+  if (X.ctx.lecon) perdreVie();
   if (X.ex.type === "qcm" || X.echecs === 3) X.ctx.rate && X.ctx.rate();
 }
 

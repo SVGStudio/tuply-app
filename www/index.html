@@ -40,7 +40,8 @@
 <section class="screen with-nav" id="v-home" hidden>
   <div class="top">
     <div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="14" cy="16" r="10" fill="none" stroke="#5B4BFF" stroke-width="5"/><circle cx="23" cy="7" r="4.5" fill="#14162B"/></svg>Tuply</div>
-    <button class="pill" id="streak-pill" data-go="serie" aria-label="Voir ma série"></button>
+    <span class="top-droite"><span class="pill vies-pill vies" aria-label="Vies restantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><b class="vies-n" data-notr>5</b></span>
+    <button class="pill" id="streak-pill" data-go="serie" aria-label="Voir ma série"></button></span>
   </div>
   <h1 class="title" id="home-title">Prêt à boucler la boucle ?</h1>
   <div class="tupi-bulle" id="home-tupi"></div>
@@ -73,6 +74,22 @@
     <div class="stat"><b id="df-reussis"></b><span>défis réussis</span></div>
     <div class="stat"><b id="df-revisions"></b><span>à réviser</span></div>
     <div class="stat"><b id="df-dispo"></b><span>débloqués</span></div>
+  </div>
+</section>
+
+<!-- Plus de vies -->
+<section class="screen" id="v-vies" hidden>
+  <div class="grow"></div>
+  <div class="vies-vide centre stack">
+    <div class="vies-coeurs" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+    <h1 class="title">Plus de vies pour aujourd'hui</h1>
+    <p class="mu">Tu as utilisé tes 5 vies. Elles reviennent toutes demain. En attendant, tu peux relever les défis du jour ou t'entraîner dans le terrain de jeu.</p>
+  </div>
+  <div class="grow"></div>
+  <div class="stack">
+    <button class="btn" data-tab="defis">Aller aux défis</button>
+    <button class="btn alt" data-go="plus">Vies illimitées avec Tuply Plus</button>
+    <button class="link plain" data-tab="home">Retour à l'accueil</button>
   </div>
 </section>
 
@@ -237,6 +254,7 @@
   <h2 class="h2">Apprendre plus</h2>
   <div class="card stack avantages">
     <div><span class="dot">🧩</span><span><b>Modules avancés</b><span class="s">programmation objet et projets guidés : 6 leçons en plus</span></span></div>
+    <div><span class="dot">❤️</span><span><b>Vies illimitées <span class="tag-new">Nouveau</span></b><span class="s">fais autant d'erreurs que tu veux, sans jamais être bloqué</span></span></div>
     <div><span class="dot">⚡</span><span><b>Défis à volonté</b><span class="s">une nouvelle série dès que tu as fini celle du jour</span></span></div>
     <div><span class="dot">🏅</span><span><b>Certificats de réussite <span class="tag-new">Nouveau</span></b><span class="s">un certificat à ton nom pour chaque module terminé, à imprimer</span></span></div>
     <div><span class="dot">📁</span><span><b>Carnet de programmes <span class="tag-new">Nouveau</span></b><span class="s">garde jusqu'à 20 programmes dans le terrain de jeu</span></span></div>
@@ -322,6 +340,7 @@
   <div class="bar-top">
     <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="progress"><i class="lesson-bar"></i></div>
+    <span class="vies" aria-label="Vies restantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><b class="vies-n" data-notr>5</b></span>
     <button class="icon" data-close aria-label="Quitter la leçon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="mu small" id="l-k"></p>
@@ -337,6 +356,7 @@
   <div class="bar-top">
     <button class="icon" data-back aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="progress"><i class="lesson-bar"></i></div>
+    <span class="vies" aria-label="Vies restantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><b class="vies-n" data-notr>5</b></span>
     <button class="icon" data-close aria-label="Quitter la leçon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="mu small" id="e-k"></p>

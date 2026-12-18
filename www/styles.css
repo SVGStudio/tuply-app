@@ -624,3 +624,14 @@ textarea:focus{outline:none;border-color:var(--vi)}
 .maj-tete{display:flex;align-items:center;justify-content:space-between;gap:12px}.maj-tete .btn{width:auto;flex:none}
 .maj-version{display:block;font-variant-numeric:tabular-nums}
 .maj-msg{margin:0}.maj-msg.ok{color:var(--ok-ink,#3a7d0a)}.maj-msg.ko{color:var(--ko-ink)}
+/* Vies */
+.top-droite{display:flex;align-items:center;gap:8px}
+.vies{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#F0436A;flex:none}
+.vies svg{width:20px;height:20px}
+.vies.zero{color:var(--mu)}
+.vies-pill{background:#FFE8EE;color:#E02F5A}
+.vies-pill b{color:#E02F5A}
+.bar-top .vies{margin:0 2px}
+.vies-vide .title{margin-top:8px}
+.vies-coeurs{display:flex;justify-content:center;gap:6px;color:#D9D6E3}
+.vies-coeurs svg{width:34px;height:34px}

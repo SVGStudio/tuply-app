@@ -616,4 +616,13 @@ UI = [
 ("Autorise Tuply à installer des applications dans l'écran qui vient de s'ouvrir, puis appuie à nouveau sur Mettre à jour.", "Allow Tuply to install apps on the screen that just opened, then tap Update again.", "Erlaube Tuply auf dem gerade geöffneten Bildschirm, Apps zu installieren, und tipp dann nochmal auf Aktualisieren.", "Permite a Tuply instalar aplicaciones en la pantalla que se acaba de abrir y luego vuelve a pulsar Actualizar."),
 ("Android va te demander de confirmer l'installation. Ta progression est gardée.", "Android will ask you to confirm the installation. Your progress is kept.", "Android fragt dich gleich, ob du die Installation bestätigst. Dein Fortschritt bleibt erhalten.", "Android te pedirá que confirmes la instalación. Tu progreso se conserva."),
 ("Le téléchargement s'ouvre dans ton navigateur. Ouvre ensuite le fichier pour installer la nouvelle version.", "The download opens in your browser. Then open the file to install the new version.", "Der Download öffnet sich in deinem Browser. Öffne danach die Datei, um die neue Version zu installieren.", "La descarga se abre en tu navegador. Luego abre el archivo para instalar la nueva versión."),
+# --- Vies
+("Vies restantes", "Lives left", "Verbleibende Leben", "Vidas restantes"),
+("Plus de vies pour aujourd'hui", "No lives left for today", "Keine Leben mehr für heute", "No te quedan vidas por hoy"),
+("Tu as utilisé tes # vies. Elles reviennent toutes demain. En attendant, tu peux relever les défis du jour ou t'entraîner dans le terrain de jeu.", "You've used your # lives. They all come back tomorrow. Meanwhile, you can do today's challenges or practise in the playground.", "Du hast deine # Leben aufgebraucht. Morgen sind alle wieder da. Bis dahin kannst du die Herausforderungen des Tages machen oder im Spielplatz üben.", "Has usado tus # vidas. Mañana vuelven todas. Mientras tanto, puedes hacer los retos del día o practicar en la zona de juegos."),
+("Aller aux défis", "Go to challenges", "Zu den Herausforderungen", "Ir a los retos"),
+("Vies illimitées avec Tuply Plus", "Unlimited lives with Tuply Plus", "Unbegrenzte Leben mit Tuply Plus", "Vidas ilimitadas con Tuply Plus"),
+("Retour à l'accueil", "Back to home", "Zurück zur Startseite", "Volver al inicio"),
+("Vies illimitées", "Unlimited lives", "Unbegrenzte Leben", "Vidas ilimitadas"),
+("fais autant d'erreurs que tu veux, sans jamais être bloqué", "make as many mistakes as you like, without ever getting blocked", "mach so viele Fehler, wie du willst, ohne je blockiert zu sein", "equivócate tanto como quieras, sin quedarte nunca bloqueado"),
 ]
