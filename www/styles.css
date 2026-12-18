@@ -517,3 +517,40 @@ textarea:focus{outline:none;border-color:var(--vi)}
 @media (min-width:960px){.nav-pastille{left:auto;right:14px;top:50%;margin-top:-9px}#v-quetes:not([hidden]){display:block;max-width:none;padding-left:max(48px,calc((100vw - 240px - 760px) / 2));padding-right:max(48px,calc((100vw - 240px - 760px) / 2))}}
 .missions{margin-top:0}
 .missions-tete .s{display:block}
+
+/* ---------- Tuply Plus : personnaliser, réparer la série, certificats, carnet ---------- */
+.perso-apercu{display:flex;align-items:center;gap:18px;justify-content:center;padding:20px}
+.pz-maquette{display:flex;flex-direction:column;gap:8px;width:130px}
+.pz-maquette i{display:block;height:12px;border-radius:6px}
+.pz-maquette i+i{width:70%}
+.pz-maquette b{color:#fff;font-size:13px;text-align:center;border-radius:10px;padding:7px 0}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme,.tenue{position:relative;border:2px solid transparent;background:#fff;border-radius:16px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600}
+.theme[aria-checked="true"],.tenue[aria-checked="true"]{border-color:var(--vi)}
+.theme i{width:34px;height:34px;border-radius:50%;display:block}
+.tenues{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tenue .tupi{width:64px}
+.tenue span{text-align:center;line-height:1.2}
+.cadenas{position:absolute;top:6px;right:8px;font-style:normal;font-size:12px}
+.perso-dot{font-size:18px}
+.repar{border:2px solid var(--vi-soft)}
+.repar .btn{min-height:46px;font-size:16px}
+.carnet{display:flex;flex-direction:column;gap:8px}
+.carnet-l{display:flex;gap:8px;align-items:center}
+.carnet select,.carnet input{flex:1;min-width:0;font:15px Inter,system-ui,sans-serif;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+.carnet .icon.rond{font-size:24px;font-weight:700;color:var(--vi);width:42px;height:42px}
+.certif{background:#fff;border-radius:24px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;border:3px double var(--vi);box-shadow:inset 0 0 0 8px var(--vi-soft)}
+.ct-tete{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ct-k{font:700 24px/1.2 var(--title);color:var(--vi);text-transform:uppercase;letter-spacing:.04em}
+.ct-nom{font:700 30px/1.2 var(--title);border-bottom:2px solid var(--ln);padding:0 18px 4px;margin:4px 0 6px;word-break:break-word}
+.ct-mod{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}
+.ct-mod span{color:var(--mu);font-size:14px;font-weight:600}
+.ct-mod b{font:700 21px/1.25 var(--title)}
+.ct-date{margin-top:8px;font-weight:600}
+@media print{
+  body *{visibility:hidden}
+  .certif,.certif *{visibility:visible}
+  .certif{position:fixed;inset:20mm;box-shadow:none}
+  .certif .tupi{animation:none}
+}
+.tag-new{display:inline-block;background:var(--li);color:var(--ink);font:700 11px/1 var(--title);padding:3px 7px;border-radius:99px;vertical-align:middle;margin-left:4px}
