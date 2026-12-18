@@ -1,1 +1,26 @@
-{ "code": 6, "nom": "1.6" }
+{
+ "code": 6,
+ "nom": "1.6",
+ "notes": {
+  "fr": [
+   "Carte d'aventure : les modules deviennent des îles, avec un boss à battre au bout de chacune",
+   "Python dans la vraie vie : des mini-programmes utiles à modifier et lancer",
+   "Carte de profil à partager en image"
+  ],
+  "en": [
+   "Adventure map: modules become islands, with a boss to beat at the end of each one",
+   "Python in real life: handy mini-programs to tweak and run",
+   "Profile card to share as an image"
+  ],
+  "de": [
+   "Abenteuerkarte: Die Module werden zu Inseln, mit einem Boss am Ende jeder Insel",
+   "Python im echten Leben: nützliche Mini-Programme zum Ändern und Starten",
+   "Profilkarte zum Teilen als Bild"
+  ],
+  "es": [
+   "Mapa de aventura: los módulos se convierten en islas, con un jefe que vencer al final de cada una",
+   "Python en la vida real: miniprogramas útiles para modificar y ejecutar",
+   "Tarjeta de perfil para compartir como imagen"
+  ]
+ }
+}

@@ -12,7 +12,7 @@
 "use strict";
 
 const ANNONCES = { jeton: "tuply.jeton", dernier: "tuply.annonceDernier", file: [], timer: null, enCours: false };
-const LIENS_ANNONCE = { home: 1, defis: 1, quetes: 1, ligue: 1, profil: 1, serie: 1, plus: 1, avis: 1 };
+const LIENS_ANNONCE = { home: 1, defis: 1, quetes: 1, ligue: 1, profil: 1, serie: 1, plus: 1, avis: 1, params: 1 };
 
 function jetonAppareil() {
   let j = localStorage.getItem(ANNONCES.jeton);

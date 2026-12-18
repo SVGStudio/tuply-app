@@ -666,5 +666,7 @@ window.TUPLY_I18N.ui = {
 "Affronter le boss": "Enfrentar al jefe",
 "Neige de Noël": "Nieve de Navidad",
 "Des flocons qui tombent sur l'écran pendant les fêtes.": "Copos que caen por la pantalla durante las fiestas.",
-"🎄 Joyeux Noël ! Tupi a sorti son bonnet.": "🎄 ¡Feliz Navidad! Tupi ha sacado su gorro."
+"🎄 Joyeux Noël ! Tupi a sorti son bonnet.": "🎄 ¡Feliz Navidad! Tupi ha sacado su gorro.",
+"Nouveautés de la version {}": "Novedades de la versión {}",
+"Nouveautés de ta version {}": "Novedades de tu versión {}"
 };

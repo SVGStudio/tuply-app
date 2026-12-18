@@ -1131,3 +1131,52 @@ begin
     vraie_vie_max_jour = coalesce((p->>'vraie_vie_max_jour')::int, vraie_vie_max_jour),
     noel_mode = coalesce(p->>'noel_mode', noel_mode);
 end $$;
+
+-- ============================================================
+-- Mises à jour : notification instantanée quand une nouvelle version de l'APK est publiée.
+-- Appelée par la publication du site (GitHub Actions) avec la clé serveur, rangée dans les secrets GitHub.
+-- Une seule annonce par version. Le lien « params » ouvre Paramètres › Mise à jour.
+-- ============================================================
+alter table public.notifs drop constraint if exists notifs_lien_check;
+alter table public.notifs add constraint notifs_lien_check
+  check (lien in ('home', 'defis', 'quetes', 'ligue', 'profil', 'serie', 'plus', 'avis', 'params'));
+
+create table if not exists public.maj_annonces (
+  code integer primary key,
+  nom text not null,
+  notif bigint references public.notifs (id) on delete set null,
+  cree timestamptz not null default now()
+);
+revoke all on table public.maj_annonces from anon, authenticated;
+alter table public.maj_annonces enable row level security;
+
+create or replace function public.maj_annoncer(p_code integer, p_nom text, p_notes jsonb default '{}'::jsonb)
+returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_id bigint; t jsonb := '{}'::jsonb; l text; liste text;
+  titres jsonb := '{"fr": "Tuply {} est disponible", "en": "Tuply {} is available", "de": "Tuply {} ist da", "es": "Tuply {} ya está disponible"}';
+  vide jsonb := '{"fr": "Ouvre Paramètres › Mise à jour pour l''installer.", "en": "Open Settings › Update to install it.", "de": "Öffne Einstellungen › Update, um sie zu installieren.", "es": "Abre Ajustes › Actualización para instalarla."}';
+begin
+  if p_code is null or p_code <= 0 or coalesce(trim(p_nom), '') = '' then raise exception 'version invalide'; end if;
+  if exists (select 1 from public.maj_annonces where code = p_code) then
+    return jsonb_build_object('envoye', false, 'raison', 'déjà annoncée');
+  end if;
+  if exists (select 1 from public.maj_annonces where code > p_code) then
+    return jsonb_build_object('envoye', false, 'raison', 'version plus récente déjà annoncée');
+  end if;
+  foreach l in array array['fr', 'en', 'de', 'es'] loop
+    select string_agg('• ' || x, E'\n') into liste
+      from jsonb_array_elements_text(case when jsonb_typeof(coalesce(p_notes->l, p_notes->'fr')) = 'array'
+                                          then coalesce(p_notes->l, p_notes->'fr') else '[]'::jsonb end) x;
+    t := t || jsonb_build_object(l, jsonb_build_object(
+      'titre', left(replace(titres->>l, '{}', left(trim(p_nom), 20)), 80),
+      'message', left(coalesce(liste, vide->>l), 400)));
+  end loop;
+  insert into public.notifs (textes, plateformes, lien, expire)
+    values (t, 'android', 'params', now() + interval '7 days')
+    returning id into v_id;
+  insert into public.maj_annonces (code, nom, notif) values (p_code, left(trim(p_nom), 20), v_id);
+  return jsonb_build_object('envoye', true, 'notif', v_id);
+end $$;
+revoke all on function public.maj_annoncer(integer, text, jsonb) from public, anon, authenticated;
+grant execute on function public.maj_annoncer(integer, text, jsonb) to service_role;

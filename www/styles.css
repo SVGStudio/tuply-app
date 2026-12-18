@@ -686,3 +686,7 @@ body.noel .screen::before { content: ""; display: block; height: 10px; margin: -
               radial-gradient(circle, #E63946 0 3px, transparent 4px) 14px 0/28px 10px; opacity: .9; }
 body.noel .btn:not(.ghost) { box-shadow: inset 0 -3px 0 rgba(255,255,255,.18); }
 body.noel .pill#streak-pill::after { content: " 🎄"; }
+
+/* Nouveautés d'une version (Paramètres › Mise à jour) */
+.maj-notes{background:var(--vi-soft);border-radius:14px;padding:10px 14px}
+.maj-notes ul{margin:6px 0 0;padding-left:18px}.maj-notes li{margin:3px 0}

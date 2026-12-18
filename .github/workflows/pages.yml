@@ -55,11 +55,33 @@ jobs:
             TAILLE=$(stat -c %s "$APK")
             if [ -n "$CODE" ]; then
               printf '{ "code": %s, "nom": "%s", "apk": "https://svgstudio.github.io/tuply-app/apk/tuply.apk", "taille": %s }\n' "$CODE" "$NOM" "$TAILLE" > _site/version.json
+              # Nouveautés : reprises de www/version.json quand c'est la même version que l'APK
+              python3 - "$CODE" <<'PY'
+          import json, sys
+          src = json.load(open("www/version.json")); out = json.load(open("_site/version.json"))
+          if src.get("code") == int(sys.argv[1]) and src.get("notes"): out["notes"] = src["notes"]
+          json.dump(out, open("_site/version.json", "w"), ensure_ascii=False)
+          PY
               cat _site/version.json
             fi
           else
             echo "APK ou aapt2 introuvable : pas de version.json"
           fi
+      - name: Notification instantanée de la nouvelle version (appareils Android)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_CLE_SERVEUR: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          # La clé serveur reste dans les secrets GitHub : elle n'est jamais dans l'appli ni dans le site.
+          # maj_annoncer n'envoie qu'une fois par version : relancer la publication ne renvoie rien.
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_CLE_SERVEUR" ] || [ ! -f _site/version.json ]; then
+            echo "Secrets Supabase absents ou pas de version.json : pas de notification"; exit 0
+          fi
+          python3 -c 'import json; v=json.load(open("_site/version.json")); print(json.dumps({"p_code": v["code"], "p_nom": v["nom"], "p_notes": v.get("notes", {})}))' > /tmp/maj.json
+          curl -sS -X POST "$SUPABASE_URL/rest/v1/rpc/maj_annoncer" \
+            -H "apikey: $SUPABASE_CLE_SERVEUR" -H "Authorization: Bearer $SUPABASE_CLE_SERVEUR" \
+            -H "Content-Type: application/json" --data @/tmp/maj.json || echo "Notification non envoyée"
+          echo
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

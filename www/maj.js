@@ -48,6 +48,22 @@
     if (jauge != null) j.firstElementChild.style.width = jauge + "%";
   }
 
+  // Nouveautés d'une version (champ notes de version.json, une liste par langue)
+  function montrerNotes(v, titre) {
+    const box = el("maj-notes");
+    if (!box) return;
+    const n = v && v.notes, L = (window.TUPLY_I18N && window.TUPLY_I18N.LANG) || "fr";
+    const liste = n && (n[L] || n.fr);
+    box.hidden = !(liste && liste.length);
+    if (box.hidden) return;
+    box.innerHTML = "";
+    const h = document.createElement("b");
+    h.textContent = t(titre).replace("{}", v.nom || "");
+    const ul = document.createElement("ul");
+    for (const x of liste) { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }
+    box.append(h, ul);
+  }
+
   async function montrerVersion() {
     const v = await versionInstallee();
     const nom = el("maj-version");
@@ -69,6 +85,7 @@
         // Android : on compare à l'APK publié sur le site
         enLigne = await lireJson(SITE + "version.json");
         nouvelle = +enLigne.code > v.code;
+        if (!enLigne.notes && !nouvelle) try { enLigne.notes = (await (await fetch("version.json")).json()).notes; } catch (e) {}
       } else {
         // Web : chaque publication a un numéro (balise tuply-build) ; s'il a changé, il suffit de recharger
         const meta = document.querySelector('meta[name="tuply-build"]');
@@ -78,11 +95,16 @@
           nouvelle = (await r.text()).trim() !== meta.content;
         }
         enLigne = v;
+        if (nouvelle) try { enLigne = await lireJson("version.json"); } catch (e) {}
       }
       if (nouvelle) {
         afficher({ msg: t(surAndroid ? "Nouvelle version {} disponible." : "Une nouvelle version de Tuply est en ligne.").replace("{}", enLigne.nom), type: "info",
                    bouton: surAndroid ? "Mettre à jour" : "Recharger" });
-      } else afficher({ msg: t("Tuply est à jour."), type: "ok" });
+        montrerNotes(enLigne, "Nouveautés de la version {}");
+      } else {
+        afficher({ msg: t("Tuply est à jour."), type: "ok" });
+        montrerNotes(surAndroid && enLigne.notes ? enLigne : await versionInstallee(), "Nouveautés de ta version {}");
+      }
     } catch (e) {
       afficher({ msg: discret ? "" : t("Impossible de vérifier pour le moment. Vérifie ta connexion internet."), type: "ko" });
     }

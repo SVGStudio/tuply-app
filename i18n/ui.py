@@ -693,4 +693,6 @@ UI = [
 ("Neige de Noël", "Christmas snow", "Weihnachtsschnee", "Nieve de Navidad"),
 ("Des flocons qui tombent sur l'écran pendant les fêtes.", "Snowflakes falling on the screen during the holidays.", "Schneeflocken, die während der Feiertage über den Bildschirm fallen.", "Copos que caen por la pantalla durante las fiestas."),
 ("🎄 Joyeux Noël ! Tupi a sorti son bonnet.", "🎄 Merry Christmas! Tupi got out his hat.", "🎄 Frohe Weihnachten! Tupi hat seine Mütze ausgepackt.", "🎄 ¡Feliz Navidad! Tupi ha sacado su gorro."),
+("Nouveautés de la version {}", "What's new in version {}", "Neu in Version {}", "Novedades de la versión {}"),
+("Nouveautés de ta version {}", "What's new in your version {}", "Neu in deiner Version {}", "Novedades de tu versión {}"),
 ]
