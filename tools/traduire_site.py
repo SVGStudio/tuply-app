@@ -94,6 +94,8 @@ def chemins(soup, l):
                 continue
             if v.split("#")[0] in PAGES or v.split("#")[0] == "":
                 continue
+            if v.startswith("assets/img/ecran-"):  # captures de l'appli dans la langue de la page
+                v = v.replace("assets/img/", f"assets/img/{l}/", 1)
             el[a] = "../" + v
 
 def alternates(soup, page, l):
