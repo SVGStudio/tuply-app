@@ -568,5 +568,12 @@ window.TUPLY_I18N.ui = {
 "Le pseudo « {} » est déjà pris par un autre compte. Choisis-en un autre pour que tes amis te trouvent.": "The username “{}” is already used by another account. Pick another one so your friends can find you.",
 "Changer de pseudo": "Change username",
 "Nouveau pseudo": "New username",
-"Changer": "Change"
+"Changer": "Change",
+"Annonces": "Announcements",
+"Annonces de Tuply": "Tuply announcements",
+"Les nouveautés et les messages de l'équipe Tuply, en notification.": "News and messages from the Tuply team, as notifications.",
+"Voir": "View",
+"Fermer": "Close",
+"Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.": "Allow browser notifications to get them even when the tab is in the background.",
+"Autoriser": "Allow"
 };

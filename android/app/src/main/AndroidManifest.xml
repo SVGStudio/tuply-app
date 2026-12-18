@@ -63,4 +63,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Notifications : rappel quotidien et annonces de Tuply -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>

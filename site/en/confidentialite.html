@@ -68,6 +68,8 @@
 <p>Tuply Plus is not available yet. Testers who enter an access code must be logged in. For each attempt, we keep the date, the account ID and whether the code was correct (to block repeated attempts). When access is turned on, we also keep the email, the username, the app version and the device type, to know who turned on access in case of a problem. This information is kept for at most 2 years.</p>
 <h2>Daily reminder</h2>
 <p>The reminder is scheduled directly on your phone. No data is sent for it. You can turn it off in Profile › Settings.</p>
+<h2>Tuply announcements</h2>
+<p>To receive Tuply announcements (news, messages from the team), the app picks a random device number. It sends it to our server with the device type (Android or web) and the app language, to know which announcements to show you and how many devices received them. If you're signed in, this number is linked to your account, so a message can be addressed to you personally. You can turn announcements off in Profile › Settings.</p>
 <h2>Where is your data?</h2>
 <ul>
 <li><b>Accounts, progress, feedback:</b> with our host Supabase, on servers located in Frankfurt, Germany (European Union).</li>
@@ -81,6 +83,7 @@
 <ul>
 <li><b>Account and online progress:</b> as long as your account exists. They are deleted as soon as you delete your account.</li>
 <li><b>Feedback and Plus test access:</b> at most 2 years.</li>
+<li><b>Device number for announcements:</b> as long as the app uses it. It is no longer linked to your account once you delete it.</li>
 <li><b>Progress on the device:</b> as long as you don't uninstall the app or clear the browser data.</li>
 </ul>
 <h2>Security</h2>
@@ -111,5 +114,6 @@
 </nav>
 </footer>
 <script src="../site.js"></script>
+<script src="../annonces.js"></script>
 </body>
 </html>

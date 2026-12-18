@@ -589,4 +589,12 @@ UI = [
 ("Changer de pseudo", "Change username", "Nutzernamen ändern", "Cambiar nombre de usuario"),
 ("Nouveau pseudo", "New username", "Neuer Nutzername", "Nuevo nombre de usuario"),
 ("Changer", "Change", "Ändern", "Cambiar"),
+# --- Annonces de Tuply (annonces.js)
+("Annonces", "Announcements", "Ankündigungen", "Anuncios"),
+("Annonces de Tuply", "Tuply announcements", "Tuply-Ankündigungen", "Anuncios de Tuply"),
+("Les nouveautés et les messages de l'équipe Tuply, en notification.", "News and messages from the Tuply team, as notifications.", "Neuigkeiten und Nachrichten vom Tuply-Team als Benachrichtigung.", "Las novedades y los mensajes del equipo de Tuply, en notificación."),
+("Voir", "View", "Ansehen", "Ver"),
+("Fermer", "Close", "Schließen", "Cerrar"),
+("Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.", "Allow browser notifications to get them even when the tab is in the background.", "Erlaube Browser-Benachrichtigungen, um sie auch bei einem Tab im Hintergrund zu erhalten.", "Permite las notificaciones del navegador para recibirlas también cuando la pestaña está en segundo plano."),
+("Autoriser", "Allow", "Erlauben", "Permitir"),
 ]
