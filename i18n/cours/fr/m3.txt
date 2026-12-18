@@ -571,3 +571,122 @@ True
 False
 @ defis.6.explication
 Majuscules et minuscules comptent : il n'y a pas de P majuscule dans python.
+@ defis.7.question
+Que va afficher ce code ?
+@ defis.7.code
+print(7 != 7)
+@ defis.7.choix.0
+True
+@ defis.7.choix.1
+False
+@ defis.7.choix.2
+7
+@ defis.7.explication
+!= veut dire « différent de ». 7 n'est pas différent de 7, donc False.
+@ defis.8.question
+Que va afficher ce code ?
+@ defis.8.code
+age = 15
+print(age >= 15)
+@ defis.8.choix.0
+True
+@ defis.8.choix.1
+False
+@ defis.8.choix.2
+15
+@ defis.8.explication
+>= veut dire « supérieur ou égal ». 15 est égal à 15, donc True.
+@ defis.9.consigne
+Corrige le bug : avec 25 degrés, ce code doit afficher Il fait chaud.
+@ defis.9.depart
+temp = 25
+if temp > 20
+    print("Il fait chaud")
+@ defis.9.attendu
+Il fait chaud
+@ defis.9.indices.0
+Exécute le code : la ligne du if est incomplète.
+@ defis.9.indices.1
+Une ligne if se termine par deux-points : if temp > 20:
+@ defis.9.solution
+temp = 25
+if temp > 20:
+    print("Il fait chaud")
+@ defis.10.consigne
+Corrige le bug : avec une note de 15, ce code doit afficher Bien.
+@ defis.10.depart
+note = 15
+if note >= 10:
+    print("Passable")
+elif note >= 14:
+    print("Bien")
+@ defis.10.attendu
+Bien
+@ defis.10.indices.0
+Python s'arrête à la première condition vraie. 15 >= 10 est déjà vrai.
+@ defis.10.indices.1
+Teste d'abord note >= 14, puis note >= 10 dans le elif.
+@ defis.10.solution
+note = 15
+if note >= 14:
+    print("Bien")
+elif note >= 10:
+    print("Passable")
+@ defis.11.question
+Que va afficher ce code ?
+@ defis.11.code
+x = 7
+if x > 10:
+    print("A")
+elif x > 5:
+    print("B")
+elif x > 0:
+    print("C")
+@ defis.11.choix.0
+C
+@ defis.11.choix.1
+B puis C
+@ defis.11.choix.2
+B
+@ defis.11.explication
+x > 5 est la première condition vraie : on affiche B, et les elif suivants sont ignorés.
+@ defis.12.question
+Que va afficher ce code ?
+@ defis.12.code
+print(True and not False)
+@ defis.12.choix.0
+False
+@ defis.12.choix.1
+True
+@ defis.12.choix.2
+Erreur
+@ defis.12.explication
+not False vaut True, et True and True vaut True.
+@ defis.13.consigne
+Corrige le bug : le programme doit afficher Il y a un a.
+@ defis.13.depart
+mot = "chat"
+if mot in "a":
+    print("Il y a un a")
+@ defis.13.attendu
+Il y a un a
+@ defis.13.indices.0
+On cherche le petit texte dans le grand : l'ordre compte.
+@ defis.13.indices.1
+Écris if "a" in mot:
+@ defis.13.solution
+mot = "chat"
+if "a" in mot:
+    print("Il y a un a")
+@ defis.14.question
+Que va afficher ce code ?
+@ defis.14.code
+print("thon" in "Python" and "y" in "Python")
+@ defis.14.choix.0
+False
+@ defis.14.choix.1
+True
+@ defis.14.choix.2
+Erreur
+@ defis.14.explication
+« thon » et « y » sont tous les deux dans « Python » : True and True donne True.

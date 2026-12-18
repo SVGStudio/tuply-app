@@ -666,6 +666,61 @@ TUPLY_MODULES.push({
       choix: ["P, y, t (une lettre par ligne)", "P, y, t, h", "Toutes les lettres de Python"],
       bonne: 0,
       explication: "On affiche P, y, t, puis on s'arrête en arrivant sur h, avant de l'afficher."
+    },
+    {
+      id: "d-range-avance-2",
+      lecon: "range-avance",
+      genre: "predire",
+      type: "qcm",
+      question: "Combien de nombres ce code affiche-t-il ?",
+      code: "for i in range(0, 20, 5):\n    print(i)",
+      choix: ["4", "5", "20"],
+      bonne: 0,
+      explication: "range(0, 20, 5) donne 0, 5, 10 et 15 : le 20 est exclu, donc 4 nombres."
+    },
+    {
+      id: "d-boucles-for-2",
+      lecon: "boucles-for",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut afficher Tour 1, Tour 2 et Tour 3, chacun sur sa ligne.",
+      depart: "for i in range(1, 4):\nprint(\"Tour\", i)",
+      attendu: "Tour 1\nTour 2\nTour 3",
+      indices: ["Exécute le code : Python attend un bloc décalé après le for.", "Décale la ligne du print de 4 espaces."],
+      solution: "for i in range(1, 4):\n    print(\"Tour\", i)"
+    },
+    {
+      id: "d-for-texte-2",
+      lecon: "for-texte",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut afficher chaque lettre de chat, une par ligne.",
+      depart: "for lettre in \"chat\":\n    print(\"lettre\")",
+      attendu: "c\nh\na\nt",
+      indices: ["Avec des guillemets, on affiche le mot « lettre », pas la variable.", "Écris print(lettre), sans guillemets."],
+      solution: "for lettre in \"chat\":\n    print(lettre)"
+    },
+    {
+      id: "d-while-2",
+      lecon: "while",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce compte à rebours doit afficher 3, 2, 1, puis Partez !",
+      depart: "n = 3\nwhile n >= 0:\n    print(n)\n    n -= 1\nprint(\"Partez !\")",
+      attendu: "3\n2\n1\nPartez !",
+      indices: ["Exécute le code : il affiche un 0 en trop.", "La boucle doit continuer tant que n > 0."],
+      solution: "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Partez !\")"
+    },
+    {
+      id: "d-break-2",
+      lecon: "break",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "n = 0\nwhile True:\n    n += 2\n    if n > 5:\n        break\nprint(n)",
+      choix: ["5", "6", "4"],
+      bonne: 1,
+      explication: "n vaut 2, puis 4, puis 6. 6 > 5 : break arrête la boucle, et on affiche 6."
     }
   ]
 });

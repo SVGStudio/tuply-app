@@ -559,5 +559,14 @@ window.TUPLY_I18N.ui = {
 "Océan, Forêt, Corail, Framboise, Nuit…": "Ocean, Forest, Coral, Raspberry, Night…",
 "Tenues pour Tupi": "Outfits for Tupi",
 "casquette, lunettes de soleil, casque audio, couronne…": "cap, sunglasses, headphones, crown…",
-"Voir l'aperçu": "See the preview"
+"Voir l'aperçu": "See the preview",
+"Ce pseudo est déjà pris. Choisis-en un autre.": "This username is already taken. Pick another one.",
+"Ce pseudo vient d'être pris par quelqu'un d'autre. Choisis-en un autre.": "Someone just took this username. Pick another one.",
+"Ton pseudo doit faire au moins # caractères.": "Your username must be at least # characters long.",
+"Le changement de pseudo n'est pas encore installé sur le serveur.": "Changing your username isn't set up on the server yet.",
+"Ce pseudo n'est pas valide (# à # caractères).": "This username isn't valid (# to # characters).",
+"Le pseudo « {} » est déjà pris par un autre compte. Choisis-en un autre pour que tes amis te trouvent.": "The username “{}” is already used by another account. Pick another one so your friends can find you.",
+"Changer de pseudo": "Change username",
+"Nouveau pseudo": "New username",
+"Changer": "Change"
 };

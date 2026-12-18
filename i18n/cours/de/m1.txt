@@ -512,3 +512,94 @@ zaehler += 1
 print(zaehler)
 @ lecons.5.exercices.0.exige.1
 alter
+@ defis.11.consigne
+Behebe den Fehler: Dieser Code soll Hallo! anzeigen.
+@ defis.11.depart
+print "Hallo!"
+@ defis.11.attendu
+Hallo!
+@ defis.11.indices.0
+Führ den Code aus: Python will etwas um den Text herum.
+@ defis.11.indices.1
+Was print anzeigt, kommt in Klammern: print("Hallo!").
+@ defis.11.solution
+print("Hallo!")
+@ defis.12.question
+Welche Art von Fehler verursacht dieser Code?
+@ defis.12.code
+print("Hallo"
+@ defis.12.choix.0
+NameError
+@ defis.12.choix.1
+SyntaxError
+@ defis.12.choix.2
+Kein Fehler
+@ defis.12.explication
+Die schließende Klammer fehlt: Der Satz ist falsch gebaut, das ist ein SyntaxError.
+@ defis.13.consigne
+Behebe den Fehler: Dieser Code soll Tschüss anzeigen.
+@ defis.13.depart
+prnt("Tschüss")
+@ defis.13.attendu
+Tschüss
+@ defis.13.indices.0
+Führ den Code aus: Python kennt diesen Namen nicht (NameError).
+@ defis.13.indices.1
+Es fehlt ein Buchstabe: print.
+@ defis.13.solution
+print("Tschüss")
+@ defis.14.question
+Was zeigt dieser Code an?
+@ defis.14.explication
+Die Division mit / ergibt immer eine Kommazahl: 10 / 4 = 2.5.
+@ defis.15.consigne
+Behebe den Fehler: Wir teilen 23 Bonbons unter 4 Kindern auf. Zeig an, wie viele jedes bekommt, also 5.
+@ defis.15.indices.0
+/ ergibt 5.75: Wir wollen nur den ganzzahligen Teil.
+@ defis.15.indices.1
+Nimm die ganzzahlige Division // .
+@ defis.16.question
+Was zeigt dieser Code an?
+@ defis.16.explication
+b ist 3 + 2 = 5, dann zeigen wir 5 × 2 = 10 an.
+@ defis.17.consigne
+Behebe den Fehler: Dieser Code soll Punkte: 12 anzeigen.
+@ defis.17.depart
+punkte = 12
+print("Punkte:" punkte)
+@ defis.17.attendu
+Punkte: 12
+@ defis.17.indices.0
+Um mehrere Werte anzuzeigen, braucht print ein Trennzeichen dazwischen.
+@ defis.17.indices.1
+Setz ein Komma zwischen "Punkte:" und punkte.
+@ defis.17.solution
+punkte = 12
+print("Punkte:", punkte)
+@ defis.18.question
+Was zeigt dieser Code an?
+@ defis.18.explication
+print setzt ein Leerzeichen zwischen die Werte, und 1 + 1 ohne Anführungszeichen wird berechnet: 2.
+@ defis.19.question
+Was zeigt dieser Code an?
+@ defis.19.code
+leben = 3
+leben -= 1
+leben += 5
+print(leben)
+@ defis.19.explication
+3 − 1 = 2, dann 2 + 5 = 7.
+@ defis.20.consigne
+Behebe den Fehler: Wir addieren 20 Punkte, angezeigt werden soll 40.
+@ defis.20.depart
+punkte = 20
+punkte =+ 20
+print(punkte)
+@ defis.20.indices.0
+=+ ist nicht +=. Hier liest Python punkte = +20.
+@ defis.20.indices.1
+Schreib punkte += 20.
+@ defis.20.solution
+punkte = 20
+punkte += 20
+print(punkte)

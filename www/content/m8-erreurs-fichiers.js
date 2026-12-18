@@ -407,6 +407,50 @@ TUPLY_MODULES.push({
 
         with open("salut.txt", "r") as f:
             print(f.read())`
+    },
+    {
+      id: "d-lire-erreurs-2",
+      lecon: "lire-erreurs",
+      genre: "predire",
+      type: "qcm",
+      question: "Quelle erreur provoque ce code ?",
+      code: "nombres = [1, 2, 3]\nprint(nombres[3])",
+      choix: ["IndexError", "NameError", "TypeError"],
+      bonne: 0,
+      explication: "La liste a 3 éléments, aux indices 0, 1 et 2 : l'indice 3 n'existe pas."
+    },
+    {
+      id: "d-ecrire-1",
+      lecon: "ecrire-fichier",
+      genre: "predire",
+      type: "qcm",
+      question: "Après ce code, combien de lignes contient le fichier courses.txt ?",
+      code: "with open(\"courses.txt\", \"w\") as f:\n    f.write(\"pain\\n\")\n    f.write(\"lait\\n\")\n    f.write(\"oeufs\\n\")",
+      choix: ["1", "3", "0"],
+      bonne: 1,
+      explication: "Chaque write se termine par \\n, le retour à la ligne : 3 lignes."
+    },
+    {
+      id: "d-ecrire-2",
+      lecon: "ecrire-fichier",
+      genre: "predire",
+      type: "qcm",
+      question: "Que contient le fichier note.txt à la fin ?",
+      code: "with open(\"note.txt\", \"w\") as f:\n    f.write(\"A\")\n\nwith open(\"note.txt\", \"w\") as f:\n    f.write(\"B\")",
+      choix: ["AB", "B", "A"],
+      bonne: 1,
+      explication: "Le mode \"w\" efface le fichier à chaque ouverture : il ne reste que B."
+    },
+    {
+      id: "d-fichier-2",
+      lecon: "lire-fichier",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "with open(\"nombres.txt\", \"w\") as f:\n    f.write(\"5\\n8\\n\")\n\nn = 0\nwith open(\"nombres.txt\", \"r\") as f:\n    for ligne in f:\n        n += int(ligne)\nprint(n)",
+      choix: ["58", "13", "2"],
+      bonne: 1,
+      explication: "On lit les lignes 5 et 8, on les convertit en nombres et on les additionne : 13."
     }
   ]
 });

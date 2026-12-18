@@ -538,6 +538,94 @@ TUPLY_MODULES.push({
       choix: ["True", "False"],
       bonne: 1,
       explication: "Majuscules et minuscules comptent : il n'y a pas de P majuscule dans python."
+    },
+    {
+      id: "d-comparaisons-2",
+      lecon: "comparaisons",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(7 != 7)",
+      choix: ["True", "False", "7"],
+      bonne: 1,
+      explication: "!= veut dire « différent de ». 7 n'est pas différent de 7, donc False."
+    },
+    {
+      id: "d-comparaisons-3",
+      lecon: "comparaisons",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "age = 15\nprint(age >= 15)",
+      choix: ["True", "False", "15"],
+      bonne: 0,
+      explication: ">= veut dire « supérieur ou égal ». 15 est égal à 15, donc True."
+    },
+    {
+      id: "d-if-3",
+      lecon: "if-else",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : avec 25 degrés, ce code doit afficher Il fait chaud.",
+      depart: "temp = 25\nif temp > 20\n    print(\"Il fait chaud\")",
+      attendu: "Il fait chaud",
+      indices: ["Exécute le code : la ligne du if est incomplète.", "Une ligne if se termine par deux-points : if temp > 20:"],
+      solution: "temp = 25\nif temp > 20:\n    print(\"Il fait chaud\")"
+    },
+    {
+      id: "d-elif-2",
+      lecon: "elif",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : avec une note de 15, ce code doit afficher Bien.",
+      depart: "note = 15\nif note >= 10:\n    print(\"Passable\")\nelif note >= 14:\n    print(\"Bien\")",
+      attendu: "Bien",
+      indices: ["Python s'arrête à la première condition vraie. 15 >= 10 est déjà vrai.", "Teste d'abord note >= 14, puis note >= 10 dans le elif."],
+      solution: "note = 15\nif note >= 14:\n    print(\"Bien\")\nelif note >= 10:\n    print(\"Passable\")"
+    },
+    {
+      id: "d-elif-3",
+      lecon: "elif",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "x = 7\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelif x > 0:\n    print(\"C\")",
+      choix: ["C", "B puis C", "B"],
+      bonne: 2,
+      explication: "x > 5 est la première condition vraie : on affiche B, et les elif suivants sont ignorés."
+    },
+    {
+      id: "d-logique-3",
+      lecon: "logique",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(True and not False)",
+      choix: ["False", "True", "Erreur"],
+      bonne: 1,
+      explication: "not False vaut True, et True and True vaut True."
+    },
+    {
+      id: "d-in-2",
+      lecon: "in-texte",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : le programme doit afficher Il y a un a.",
+      depart: "mot = \"chat\"\nif mot in \"a\":\n    print(\"Il y a un a\")",
+      attendu: "Il y a un a",
+      indices: ["On cherche le petit texte dans le grand : l'ordre compte.", "Écris if \"a\" in mot:"],
+      solution: "mot = \"chat\"\nif \"a\" in mot:\n    print(\"Il y a un a\")"
+    },
+    {
+      id: "d-in-3",
+      lecon: "in-texte",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(\"thon\" in \"Python\" and \"y\" in \"Python\")",
+      choix: ["False", "True", "Erreur"],
+      bonne: 1,
+      explication: "« thon » et « y » sont tous les deux dans « Python » : True and True donne True."
     }
   ]
 });

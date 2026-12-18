@@ -280,3 +280,43 @@ print(sum(preise.values()))
 Was zeigt dieser Code an?
 @ defis.4.explication
 b, a bildet das Tupel (2, 1), das in a und b entpackt wird: Die beiden Werte werden vertauscht.
+@ defis.5.consigne
+Behebe den Fehler: Wenn keine Birnen auf Lager sind, wollen wir 0 statt eines Fehlers anzeigen.
+@ defis.5.depart
+lager = {"Äpfel": 4}
+print(lager["Birnen"])
+@ defis.5.indices.0
+Mit eckigen Klammern führt ein fehlender Schlüssel zu einem KeyError.
+@ defis.5.indices.1
+Mit get kannst du einen Standardwert angeben: lager.get("Birnen", 0).
+@ defis.5.solution
+lager = {"Äpfel": 4}
+print(lager.get("Birnen", 0))
+@ defis.6.question
+Was zeigt dieser Code an?
+@ defis.6.code
+alter = {"Ana": 12, "Leo": 14}
+summe = 0
+for name in alter:
+    summe += alter[name]
+print(summe)
+@ defis.6.choix.0
+26
+@ defis.6.choix.1
+2
+@ defis.6.choix.2
+AnaLeo
+@ defis.6.explication
+Die Schleife geht die Schlüssel durch. alter[name] liefert jedes Alter: 12 + 14 = 26.
+@ defis.7.consigne
+Behebe den Fehler: Wir wollen 3 anzeigen, den ersten Wert des Punkts.
+@ defis.7.depart
+punkt = (3, 7)
+print(punkt[1])
+@ defis.7.indices.0
+Wie bei Listen zählt man ab 0.
+@ defis.7.indices.1
+Der erste Wert ist punkt[0].
+@ defis.7.solution
+punkt = (3, 7)
+print(punkt[0])

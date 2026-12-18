@@ -751,3 +751,134 @@ compteur += 1
 compteur += 1
 compteur += 1
 print(compteur)
+@ defis.11.consigne
+Corrige le bug : ce code doit afficher Salut !
+@ defis.11.depart
+print "Salut !"
+@ defis.11.attendu
+Salut !
+@ defis.11.indices.0
+Exécute le code : Python réclame quelque chose autour du texte.
+@ defis.11.indices.1
+Ce que print affiche va entre parenthèses : print("Salut !").
+@ defis.11.solution
+print("Salut !")
+@ defis.12.question
+Quel type d'erreur provoque ce code ?
+@ defis.12.code
+print("Bonjour"
+@ defis.12.choix.0
+NameError
+@ defis.12.choix.1
+SyntaxError
+@ defis.12.choix.2
+Aucune erreur
+@ defis.12.explication
+Il manque la parenthèse fermante : la phrase est mal construite, c'est une SyntaxError.
+@ defis.13.consigne
+Corrige le bug : ce code doit afficher Au revoir.
+@ defis.13.depart
+prnt("Au revoir")
+@ defis.13.attendu
+Au revoir
+@ defis.13.indices.0
+Exécute le code : Python ne connaît pas ce nom (NameError).
+@ defis.13.indices.1
+Il manque une lettre : print.
+@ defis.13.solution
+print("Au revoir")
+@ defis.14.question
+Que va afficher ce code ?
+@ defis.14.code
+print(10 / 4)
+@ defis.14.choix.0
+2
+@ defis.14.choix.1
+2.5
+@ defis.14.choix.2
+2.4
+@ defis.14.explication
+La division / donne toujours un nombre décimal : 10 / 4 = 2.5.
+@ defis.15.consigne
+Corrige le bug : on partage 23 bonbons entre 4 enfants. Affiche combien chacun en reçoit, c'est-à-dire 5.
+@ defis.15.depart
+print(23 / 4)
+@ defis.15.attendu
+5
+@ defis.15.indices.0
+/ donne 5.75 : on veut seulement la partie entière.
+@ defis.15.indices.1
+Utilise la division entière // .
+@ defis.15.solution
+print(23 // 4)
+@ defis.16.question
+Que va afficher ce code ?
+@ defis.16.code
+a = 3
+b = a + 2
+print(b * 2)
+@ defis.16.choix.0
+10
+@ defis.16.choix.1
+8
+@ defis.16.choix.2
+7
+@ defis.16.explication
+b vaut 3 + 2 = 5, puis on affiche 5 × 2 = 10.
+@ defis.17.consigne
+Corrige le bug : ce code doit afficher Score : 12
+@ defis.17.depart
+score = 12
+print("Score :" score)
+@ defis.17.attendu
+Score : 12
+@ defis.17.indices.0
+Pour afficher plusieurs valeurs, print a besoin d'un séparateur entre elles.
+@ defis.17.indices.1
+Ajoute une virgule entre "Score :" et score.
+@ defis.17.solution
+score = 12
+print("Score :", score)
+@ defis.18.question
+Que va afficher ce code ?
+@ defis.18.code
+print(1, "+", 1, "=", 1 + 1)
+@ defis.18.choix.0
+1 + 1 = 2
+@ defis.18.choix.1
+1+1=2
+@ defis.18.choix.2
+1 + 1 = 1 + 1
+@ defis.18.explication
+print met un espace entre chaque valeur, et 1 + 1 sans guillemets est calculé : 2.
+@ defis.19.question
+Que va afficher ce code ?
+@ defis.19.code
+vies = 3
+vies -= 1
+vies += 5
+print(vies)
+@ defis.19.choix.0
+9
+@ defis.19.choix.1
+7
+@ defis.19.choix.2
+2
+@ defis.19.explication
+3 − 1 = 2, puis 2 + 5 = 7.
+@ defis.20.consigne
+Corrige le bug : on ajoute 20 points, il faut afficher 40.
+@ defis.20.depart
+points = 20
+points =+ 20
+print(points)
+@ defis.20.attendu
+40
+@ defis.20.indices.0
+=+ n'est pas +=. Ici, Python comprend points = +20.
+@ defis.20.indices.1
+Écris points += 20.
+@ defis.20.solution
+points = 20
+points += 20
+print(points)

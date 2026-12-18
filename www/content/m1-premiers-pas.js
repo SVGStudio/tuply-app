@@ -661,6 +661,116 @@ TUPLY_MODULES.push({
         compteur += 1
         compteur += 1
         print(compteur)`
+    },
+    {
+      id: "d-print-3",
+      lecon: "print",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher Salut !",
+      depart: "print \"Salut !\"",
+      attendu: "Salut !",
+      indices: ["Exécute le code : Python réclame quelque chose autour du texte.", "Ce que print affiche va entre parenthèses : print(\"Salut !\")."],
+      solution: "print(\"Salut !\")"
+    },
+    {
+      id: "d-erreurs-2",
+      lecon: "erreurs-base",
+      genre: "predire",
+      type: "qcm",
+      question: "Quel type d'erreur provoque ce code ?",
+      code: "print(\"Bonjour\"",
+      choix: ["NameError", "SyntaxError", "Aucune erreur"],
+      bonne: 1,
+      explication: "Il manque la parenthèse fermante : la phrase est mal construite, c'est une SyntaxError."
+    },
+    {
+      id: "d-erreurs-3",
+      lecon: "erreurs-base",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher Au revoir.",
+      depart: "prnt(\"Au revoir\")",
+      attendu: "Au revoir",
+      indices: ["Exécute le code : Python ne connaît pas ce nom (NameError).", "Il manque une lettre : print."],
+      solution: "print(\"Au revoir\")"
+    },
+    {
+      id: "d-calculs-3",
+      lecon: "calculs",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(10 / 4)",
+      choix: ["2", "2.5", "2.4"],
+      bonne: 1,
+      explication: "La division / donne toujours un nombre décimal : 10 / 4 = 2.5."
+    },
+    {
+      id: "d-division-3",
+      lecon: "division-entiere",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on partage 23 bonbons entre 4 enfants. Affiche combien chacun en reçoit, c'est-à-dire 5.",
+      depart: "print(23 / 4)",
+      attendu: "5",
+      indices: ["/ donne 5.75 : on veut seulement la partie entière.", "Utilise la division entière // ."],
+      solution: "print(23 // 4)"
+    },
+    {
+      id: "d-variables-3",
+      lecon: "variables",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "a = 3\nb = a + 2\nprint(b * 2)",
+      choix: ["10", "8", "7"],
+      bonne: 0,
+      explication: "b vaut 3 + 2 = 5, puis on affiche 5 × 2 = 10."
+    },
+    {
+      id: "d-afficher-2",
+      lecon: "afficher-plusieurs",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher Score : 12",
+      depart: "score = 12\nprint(\"Score :\" score)",
+      attendu: "Score : 12",
+      indices: ["Pour afficher plusieurs valeurs, print a besoin d'un séparateur entre elles.", "Ajoute une virgule entre \"Score :\" et score."],
+      solution: "score = 12\nprint(\"Score :\", score)"
+    },
+    {
+      id: "d-afficher-3",
+      lecon: "afficher-plusieurs",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(1, \"+\", 1, \"=\", 1 + 1)",
+      choix: ["1 + 1 = 2", "1+1=2", "1 + 1 = 1 + 1"],
+      bonne: 0,
+      explication: "print met un espace entre chaque valeur, et 1 + 1 sans guillemets est calculé : 2."
+    },
+    {
+      id: "d-modifier-2",
+      lecon: "modifier-variable",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "vies = 3\nvies -= 1\nvies += 5\nprint(vies)",
+      choix: ["9", "7", "2"],
+      bonne: 1,
+      explication: "3 − 1 = 2, puis 2 + 5 = 7."
+    },
+    {
+      id: "d-modifier-3",
+      lecon: "modifier-variable",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on ajoute 20 points, il faut afficher 40.",
+      depart: "points = 20\npoints =+ 20\nprint(points)",
+      attendu: "40",
+      indices: ["=+ n'est pas +=. Ici, Python comprend points = +20.", "Écris points += 20."],
+      solution: "points = 20\npoints += 20\nprint(points)"
     }
   ]
 });

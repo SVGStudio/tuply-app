@@ -515,3 +515,94 @@ contador += 1
 contador += 1
 contador += 1
 print(contador)
+@ defis.11.consigne
+Corrige el error: este código debe mostrar ¡Hola!
+@ defis.11.depart
+print "¡Hola!"
+@ defis.11.attendu
+¡Hola!
+@ defis.11.indices.0
+Ejecuta el código: Python pide algo alrededor del texto.
+@ defis.11.indices.1
+Lo que muestra print va entre paréntesis: print("¡Hola!").
+@ defis.11.solution
+print("¡Hola!")
+@ defis.12.question
+¿Qué tipo de error provoca este código?
+@ defis.12.code
+print("Hola"
+@ defis.12.choix.0
+NameError
+@ defis.12.choix.1
+SyntaxError
+@ defis.12.choix.2
+Ningún error
+@ defis.12.explication
+Falta el paréntesis de cierre: la frase está mal construida, es un SyntaxError.
+@ defis.13.consigne
+Corrige el error: este código debe mostrar Adiós.
+@ defis.13.depart
+prnt("Adiós")
+@ defis.13.attendu
+Adiós
+@ defis.13.indices.0
+Ejecuta el código: Python no conoce este nombre (NameError).
+@ defis.13.indices.1
+Falta una letra: print.
+@ defis.13.solution
+print("Adiós")
+@ defis.14.question
+¿Qué mostrará este código?
+@ defis.14.explication
+La división con / siempre da un número decimal: 10 / 4 = 2.5.
+@ defis.15.consigne
+Corrige el error: repartimos 23 caramelos entre 4 niños. Muestra cuántos recibe cada uno, es decir 5.
+@ defis.15.indices.0
+/ da 5.75: solo queremos la parte entera.
+@ defis.15.indices.1
+Usa la división entera // .
+@ defis.16.question
+¿Qué mostrará este código?
+@ defis.16.explication
+b vale 3 + 2 = 5, y luego mostramos 5 × 2 = 10.
+@ defis.17.consigne
+Corrige el error: este código debe mostrar Puntos: 12
+@ defis.17.depart
+puntos = 12
+print("Puntos:" puntos)
+@ defis.17.attendu
+Puntos: 12
+@ defis.17.indices.0
+Para mostrar varios valores, print necesita un separador entre ellos.
+@ defis.17.indices.1
+Pon una coma entre "Puntos:" y puntos.
+@ defis.17.solution
+puntos = 12
+print("Puntos:", puntos)
+@ defis.18.question
+¿Qué mostrará este código?
+@ defis.18.explication
+print pone un espacio entre cada valor, y 1 + 1 sin comillas se calcula: 2.
+@ defis.19.question
+¿Qué mostrará este código?
+@ defis.19.code
+vidas = 3
+vidas -= 1
+vidas += 5
+print(vidas)
+@ defis.19.explication
+3 − 1 = 2, y luego 2 + 5 = 7.
+@ defis.20.consigne
+Corrige el error: sumamos 20 puntos, hay que mostrar 40.
+@ defis.20.depart
+puntos = 20
+puntos =+ 20
+print(puntos)
+@ defis.20.indices.0
+=+ no es +=. Aquí Python entiende puntos = +20.
+@ defis.20.indices.1
+Escribe puntos += 20.
+@ defis.20.solution
+puntos = 20
+puntos += 20
+print(puntos)

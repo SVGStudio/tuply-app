@@ -353,3 +353,42 @@ with open("saludo.txt", "w") as f:
 
 with open("saludo.txt", "r") as f:
     print(f.read())
+@ defis.4.question
+¿Qué error provoca este código?
+@ defis.4.code
+numeros = [1, 2, 3]
+print(numeros[3])
+@ defis.4.explication
+La lista tiene 3 elementos, en los índices 0, 1 y 2: el índice 3 no existe.
+@ defis.5.question
+Después de este código, ¿cuántas líneas tiene el archivo compra.txt?
+@ defis.5.code
+with open("compra.txt", "w") as f:
+    f.write("pan\n")
+    f.write("leche\n")
+    f.write("huevos\n")
+@ defis.5.explication
+Cada write termina con \n, el salto de línea: 3 líneas.
+@ defis.6.question
+¿Qué contiene el archivo nota.txt al final?
+@ defis.6.code
+with open("nota.txt", "w") as f:
+    f.write("A")
+
+with open("nota.txt", "w") as f:
+    f.write("B")
+@ defis.6.explication
+El modo "w" borra el archivo cada vez que se abre: solo queda B.
+@ defis.7.question
+¿Qué mostrará este código?
+@ defis.7.code
+with open("numeros.txt", "w") as f:
+    f.write("5\n8\n")
+
+n = 0
+with open("numeros.txt", "r") as f:
+    for linea in f:
+        n += int(linea)
+print(n)
+@ defis.7.explication
+Leemos las líneas 5 y 8, las convertimos en números y las sumamos: 13.

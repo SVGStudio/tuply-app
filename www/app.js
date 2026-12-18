@@ -51,6 +51,7 @@ const ETAT_VIDE = () => ({
   animations: true,  // transitions et petits mouvements
 });
 let st = ETAT_VIDE();
+window.etatVide = ETAT_VIDE;
 try { st = Object.assign(st, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) {}
 window.sonsActifs = () => st.sons !== false;
 // Animations : coupées si la personne l'a choisi, ou si son appareil demande moins de mouvement
@@ -944,14 +945,27 @@ function melanger(liste, graine) {
   for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Choisit les défis à proposer, en variant d'un jour à l'autre :
+// d'abord ceux jamais réussis et pas proposés ces 3 derniers jours, puis ceux proposés il y a le plus longtemps.
+// Le tirage dépend aussi de l'appareil, pour que deux amis n'aient pas toujours les mêmes défis le même jour.
+function choisirDefis(liste, n, graine) {
+  if (n <= 0) return [];
+  if (!st.graine) st.graine = Math.random().toString(36).slice(2, 10);
+  const vus = st.defisVus || (st.defisVus = {}), auj = Date.parse(jour());
+  const age = (id) => (vus[id] ? Math.round((auj - Date.parse(vus[id])) / 864e5) : 9999);
+  const tri = melanger(liste, graine + st.graine).map((d) => ({ d, a: age(d.id), ok: st.defisOk[d.id] ? 1 : 0 }));
+  tri.sort((x, y) => ((x.a < 3) - (y.a < 3)) || (x.ok - y.ok) || (y.a - x.a));
+  const choix = tri.slice(0, n).map((x) => x.d);
+  choix.forEach((d) => (vus[d.id] = jour()));
+  return choix;
+}
 function sessionDuJour() {
   const j = jour();
   if (st.session && st.session.date === j) return st.session;
   const dues = Object.entries(st.revis).filter(([k, r]) => r.due <= j && exoParCle(k))
     .sort((a, b) => a[1].due.localeCompare(b[1].due)).slice(0, 2).map(([cle]) => ({ k: "rev", cle }));
-  const dispo = defisDispo();
-  const tirage = [...melanger(dispo.filter((d) => !st.defisOk[d.id]), j), ...melanger(dispo.filter((d) => st.defisOk[d.id]), j)];
-  const refs = [...dues, ...tirage.slice(0, 3 - dues.length).map((d) => ({ k: "defi", id: d.id }))];
+  const tirage = choisirDefis(defisDispo(), 3 - dues.length, j);
+  const refs = [...dues, ...tirage.map((d) => ({ k: "defi", id: d.id }))];
   if (!refs.length) return null;
   st.session = { date: j, refs, etat: refs.map(() => 0), gain: 0 };
   save();
@@ -961,7 +975,7 @@ function sessionDuJour() {
 function sessionBonus() {
   const S = st.session, n = (S.bonus || 0) + 1, deja = new Set(S.refs.filter((r) => r.k === "defi").map((r) => r.id));
   const dispo = defisDispo().filter((d) => !deja.has(d.id));
-  const tirage = melanger(dispo.length >= 3 ? dispo : defisDispo(), jour() + "#" + n).slice(0, 3);
+  const tirage = choisirDefis(dispo.length >= 3 ? dispo : defisDispo(), 3, jour() + "#" + n);
   if (!tirage.length) return false;
   st.session = { date: S.date, refs: tirage.map((d) => ({ k: "defi", id: d.id })), etat: tirage.map(() => 0), gain: 0, bonus: n };
   save();
@@ -1004,6 +1018,7 @@ function vueDefi(i) {
   if (!S || S.date !== jour() || !S.refs[i]) return go({ v: "defis" }, true);
   const ref = S.refs[i], info = infoRef(ref);
   if (!info) { S.etat[i] = 1; save(); return go({ v: "defis" }, true); }
+  if (S.etat[i]) return go({ v: "defis" }, true); // déjà fait (retour arrière) : pas de seconde récompense
   afficherExercice(info.ex, {
     kicker: `${info.titre} · ${i + 1} sur ${S.refs.length}`,
     etape: [i, S.refs.length],

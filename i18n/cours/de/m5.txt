@@ -499,3 +499,79 @@ join geht den Text Buchstabe für Buchstabe durch und setzt zwischen jeden einen
 Wie viele Elemente enthält diese Liste?
 @ defis.6.explication
 0, 5, 10 und 15: 4 Zahlen.
+@ defis.7.question
+Was zeigt dieser Code an?
+@ defis.7.code
+obst = ["Apfel", "Kiwi", "Birne"]
+print(obst[-1])
+@ defis.7.choix.0
+Apfel
+@ defis.7.choix.1
+Birne
+@ defis.7.choix.2
+Kiwi
+@ defis.7.explication
+Der Index -1 steht für das letzte Element der Liste.
+@ defis.8.consigne
+Behebe den Fehler: Wir hängen 4 ans Ende der Liste, angezeigt werden soll [1, 2, 3, 4].
+@ defis.8.depart
+zahlen = [1, 2, 3]
+zahlen = zahlen.append(4)
+print(zahlen)
+@ defis.8.indices.0
+append ändert die Liste direkt und gibt nichts zurück (None).
+@ defis.8.indices.1
+Schreib einfach zahlen.append(4), ohne zahlen = davor.
+@ defis.8.solution
+zahlen = [1, 2, 3]
+zahlen.append(4)
+print(zahlen)
+@ defis.9.consigne
+Behebe den Fehler: Wir wollen jeden Vornamen anzeigen, einen pro Zeile.
+@ defis.9.depart
+namen = ["Ana", "Leo", "Max"]
+for n in namen:
+    print(namen)
+@ defis.9.attendu
+Ana
+Leo
+Max
+@ defis.9.indices.0
+In jeder Runde steht das aktuelle Element in n.
+@ defis.9.indices.1
+Zeig n an, nicht die ganze Liste.
+@ defis.9.solution
+namen = ["Ana", "Leo", "Max"]
+for n in namen:
+    print(n)
+@ defis.10.question
+Was zeigt dieser Code an?
+@ defis.10.code
+noten = [12, 8, 15]
+print(max(noten) - min(noten))
+@ defis.10.explication
+Die beste Note ist 15, die schlechteste 8: 15 − 8 = 7.
+@ defis.11.question
+Was zeigt dieser Code an?
+@ defis.11.explication
+Wir behalten die Indizes 1 und 2 (3 ist ausgeschlossen): 20 und 30.
+@ defis.12.consigne
+Behebe den Fehler: Wir wollen die Liste der Wörter: ['die', 'Katze', 'schläft']
+@ defis.12.depart
+satz = "die Katze schläft"
+woerter = satz.split(",")
+print(woerter)
+@ defis.12.attendu
+['die', 'Katze', 'schläft']
+@ defis.12.indices.0
+Im Satz gibt es kein Komma: Wir schneiden an der falschen Stelle.
+@ defis.12.indices.1
+Ohne etwas in den Klammern schneidet split an den Leerzeichen: satz.split().
+@ defis.12.solution
+satz = "die Katze schläft"
+woerter = satz.split()
+print(woerter)
+@ defis.13.question
+Was zeigt dieser Code an?
+@ defis.13.explication
+Wir bauen eine neue Liste, in der jedes Element mal 2 genommen wird.

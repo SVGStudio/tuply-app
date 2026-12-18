@@ -707,3 +707,104 @@ print(len([n for n in range(20) if n % 5 == 0]))
 20
 @ defis.6.explication
 0, 5, 10 et 15 : 4 nombres.
+@ defis.7.question
+Que va afficher ce code ?
+@ defis.7.code
+fruits = ["pomme", "kiwi", "poire"]
+print(fruits[-1])
+@ defis.7.choix.0
+pomme
+@ defis.7.choix.1
+poire
+@ defis.7.choix.2
+kiwi
+@ defis.7.explication
+L'indice -1 désigne le dernier élément de la liste.
+@ defis.8.consigne
+Corrige le bug : on ajoute 4 à la fin de la liste, il faut afficher [1, 2, 3, 4].
+@ defis.8.depart
+nombres = [1, 2, 3]
+nombres = nombres.append(4)
+print(nombres)
+@ defis.8.attendu
+[1, 2, 3, 4]
+@ defis.8.indices.0
+append modifie la liste directement et ne renvoie rien (None).
+@ defis.8.indices.1
+Écris simplement nombres.append(4), sans nombres = devant.
+@ defis.8.solution
+nombres = [1, 2, 3]
+nombres.append(4)
+print(nombres)
+@ defis.9.consigne
+Corrige le bug : on veut afficher chaque prénom, un par ligne.
+@ defis.9.depart
+prenoms = ["Ana", "Léo", "Max"]
+for p in prenoms:
+    print(prenoms)
+@ defis.9.attendu
+Ana
+Léo
+Max
+@ defis.9.indices.0
+À chaque tour, l'élément du moment est dans p.
+@ defis.9.indices.1
+Affiche p, pas la liste entière.
+@ defis.9.solution
+prenoms = ["Ana", "Léo", "Max"]
+for p in prenoms:
+    print(p)
+@ defis.10.question
+Que va afficher ce code ?
+@ defis.10.code
+notes = [12, 8, 15]
+print(max(notes) - min(notes))
+@ defis.10.choix.0
+3
+@ defis.10.choix.1
+7
+@ defis.10.choix.2
+15
+@ defis.10.explication
+La plus grande note est 15, la plus petite 8 : 15 − 8 = 7.
+@ defis.11.question
+Que va afficher ce code ?
+@ defis.11.code
+l = [10, 20, 30, 40, 50]
+print(l[1:3])
+@ defis.11.choix.0
+[20, 30]
+@ defis.11.choix.1
+[10, 20, 30]
+@ defis.11.choix.2
+[20, 30, 40]
+@ defis.11.explication
+On garde les indices 1 et 2 (le 3 est exclu) : 20 et 30.
+@ defis.12.consigne
+Corrige le bug : on veut la liste des mots : ['le', 'chat', 'dort']
+@ defis.12.depart
+phrase = "le chat dort"
+mots = phrase.split(",")
+print(mots)
+@ defis.12.attendu
+['le', 'chat', 'dort']
+@ defis.12.indices.0
+Il n'y a aucune virgule dans la phrase : on coupe au mauvais endroit.
+@ defis.12.indices.1
+Sans rien entre les parenthèses, split coupe aux espaces : phrase.split().
+@ defis.12.solution
+phrase = "le chat dort"
+mots = phrase.split()
+print(mots)
+@ defis.13.question
+Que va afficher ce code ?
+@ defis.13.code
+print([x * 2 for x in [1, 2, 3]])
+@ defis.13.choix.0
+[1, 2, 3, 1, 2, 3]
+@ defis.13.choix.1
+[2, 4, 6]
+@ defis.13.choix.2
+[1, 4, 9]
+@ defis.13.explication
+On construit une nouvelle liste avec chaque élément multiplié par 2.

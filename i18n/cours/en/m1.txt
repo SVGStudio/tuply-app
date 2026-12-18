@@ -510,3 +510,86 @@ counter += 1
 counter += 1
 counter += 1
 print(counter)
+@ defis.11.consigne
+Fix the bug: this code should display Hi!
+@ defis.11.depart
+print "Hi!"
+@ defis.11.attendu
+Hi!
+@ defis.11.indices.0
+Run the code: Python wants something around the text.
+@ defis.11.indices.1
+What print displays goes in parentheses: print("Hi!").
+@ defis.11.solution
+print("Hi!")
+@ defis.12.question
+What type of error does this code cause?
+@ defis.12.code
+print("Hello"
+@ defis.12.choix.0
+NameError
+@ defis.12.choix.1
+SyntaxError
+@ defis.12.choix.2
+No error
+@ defis.12.explication
+The closing parenthesis is missing: the sentence is badly built, so it's a SyntaxError.
+@ defis.13.consigne
+Fix the bug: this code should display Goodbye.
+@ defis.13.depart
+prnt("Goodbye")
+@ defis.13.attendu
+Goodbye
+@ defis.13.indices.0
+Run the code: Python doesn't know this name (NameError).
+@ defis.13.indices.1
+A letter is missing: print.
+@ defis.13.solution
+print("Goodbye")
+@ defis.14.question
+What will this code display?
+@ defis.14.explication
+Division with / always gives a decimal number: 10 / 4 = 2.5.
+@ defis.15.consigne
+Fix the bug: we share 23 sweets between 4 children. Display how many each one gets, which is 5.
+@ defis.15.indices.0
+/ gives 5.75: we only want the whole part.
+@ defis.15.indices.1
+Use integer division // .
+@ defis.16.question
+What will this code display?
+@ defis.16.explication
+b equals 3 + 2 = 5, then we display 5 × 2 = 10.
+@ defis.17.consigne
+Fix the bug: this code should display Score: 12
+@ defis.17.depart
+score = 12
+print("Score:" score)
+@ defis.17.attendu
+Score: 12
+@ defis.17.indices.0
+To display several values, print needs a separator between them.
+@ defis.17.indices.1
+Add a comma between "Score:" and score.
+@ defis.17.solution
+score = 12
+print("Score:", score)
+@ defis.18.question
+What will this code display?
+@ defis.18.explication
+print puts a space between each value, and 1 + 1 without quotes is calculated: 2.
+@ defis.19.question
+What will this code display?
+@ defis.19.code
+lives = 3
+lives -= 1
+lives += 5
+print(lives)
+@ defis.19.explication
+3 − 1 = 2, then 2 + 5 = 7.
+@ defis.20.consigne
+Fix the bug: we add 20 points, so it should display 40.
+@ defis.20.indices.0
+=+ is not +=. Here Python reads points = +20.
+@ defis.20.indices.1
+Write points += 20.

@@ -535,3 +535,90 @@ def times_table(n):
 
 times_table(2)
 times_table(9)
+@ defis.6.question
+How many times is Hi displayed?
+@ defis.6.code
+def greet():
+    print("Hi")
+
+greet()
+greet()
+@ defis.6.explication
+The definition displays nothing. Each call greet() displays Hi: 2 calls, 2 times.
+@ defis.7.consigne
+Fix the bug: this code should display Hello Ana.
+@ defis.7.depart
+def greet(name):
+    print("Hello", name)
+
+greet()
+@ defis.7.attendu
+Hello Ana
+@ defis.7.indices.0
+Run the code: the function expects a value for name.
+@ defis.7.indices.1
+Call greet("Ana").
+@ defis.7.solution
+def greet(name):
+    print("Hello", name)
+
+greet("Ana")
+@ defis.8.consigne
+Fix the bug: without a second value, power should square the number. power(5) should give 25.
+@ defis.8.depart
+def power(x, n):
+    return x ** n
+
+print(power(5))
+@ defis.8.indices.0
+Run the code: a value for n is missing.
+@ defis.8.indices.1
+Give n a default value: def power(x, n=2):
+@ defis.8.solution
+def power(x, n=2):
+    return x ** n
+
+print(power(5))
+@ defis.9.question
+What will this code display?
+@ defis.9.code
+def double(x):
+    return x * 2
+
+def quadruple(x):
+    return double(double(x))
+
+print(quadruple(3))
+@ defis.9.explication
+double(3) gives 6, then double(6) gives 12.
+@ defis.10.consigne
+Fix the bug: square_area should use square and return 16 for a side of 4.
+@ defis.10.depart
+def square(x):
+    return x * x
+
+def square_area(side):
+    square(side)
+
+print(square_area(4))
+@ defis.10.indices.0
+Run the code: it displays None, square_area returns nothing.
+@ defis.10.indices.1
+Write return square(side).
+@ defis.10.solution
+def square(x):
+    return x * x
+
+def square_area(side):
+    return square(side)
+
+print(square_area(4))
+@ defis.11.question
+What will this code display?
+@ defis.11.code
+def positives(l):
+    return [x for x in l if x > 0]
+
+print(positives([3, -1, 0, 5]))
+@ defis.11.explication
+We keep the numbers strictly greater than 0: 0 isn't one of them.

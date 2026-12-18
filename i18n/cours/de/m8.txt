@@ -357,3 +357,42 @@ with open("gruss.txt", "w") as f:
 
 with open("gruss.txt", "r") as f:
     print(f.read())
+@ defis.4.question
+Welchen Fehler verursacht dieser Code?
+@ defis.4.code
+zahlen = [1, 2, 3]
+print(zahlen[3])
+@ defis.4.explication
+Die Liste hat 3 Elemente, mit den Indizes 0, 1 und 2: Den Index 3 gibt es nicht.
+@ defis.5.question
+Wie viele Zeilen hat die Datei einkauf.txt nach diesem Code?
+@ defis.5.code
+with open("einkauf.txt", "w") as f:
+    f.write("Brot\n")
+    f.write("Milch\n")
+    f.write("Eier\n")
+@ defis.5.explication
+Jedes write endet mit \n, dem Zeilenumbruch: 3 Zeilen.
+@ defis.6.question
+Was steht am Ende in der Datei notiz.txt?
+@ defis.6.code
+with open("notiz.txt", "w") as f:
+    f.write("A")
+
+with open("notiz.txt", "w") as f:
+    f.write("B")
+@ defis.6.explication
+Der Modus "w" leert die Datei bei jedem Öffnen: Nur B bleibt übrig.
+@ defis.7.question
+Was zeigt dieser Code an?
+@ defis.7.code
+with open("zahlen.txt", "w") as f:
+    f.write("5\n8\n")
+
+n = 0
+with open("zahlen.txt", "r") as f:
+    for zeile in f:
+        n += int(zeile)
+print(n)
+@ defis.7.explication
+Wir lesen die Zeilen 5 und 8, wandeln sie in Zahlen um und addieren sie: 13.

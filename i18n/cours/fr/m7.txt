@@ -703,3 +703,112 @@ def somme(l):
     return s
 
 print(somme([1, 2, 3, 4]))
+@ defis.6.question
+Combien de fois Coucou est-il affiché ?
+@ defis.6.code
+def saluer():
+    print("Coucou")
+
+saluer()
+saluer()
+@ defis.6.choix.0
+1
+@ defis.6.choix.1
+2
+@ defis.6.choix.2
+3
+@ defis.6.explication
+La définition n'affiche rien. Chaque appel saluer() affiche Coucou : 2 appels, 2 fois.
+@ defis.7.consigne
+Corrige le bug : ce code doit afficher Bonjour Ana.
+@ defis.7.depart
+def saluer(nom):
+    print("Bonjour", nom)
+
+saluer()
+@ defis.7.attendu
+Bonjour Ana
+@ defis.7.indices.0
+Exécute le code : la fonction attend une valeur pour nom.
+@ defis.7.indices.1
+Appelle saluer("Ana").
+@ defis.7.solution
+def saluer(nom):
+    print("Bonjour", nom)
+
+saluer("Ana")
+@ defis.8.consigne
+Corrige le bug : sans deuxième valeur, puissance doit mettre au carré. puissance(5) doit donner 25.
+@ defis.8.depart
+def puissance(x, n):
+    return x ** n
+
+print(puissance(5))
+@ defis.8.attendu
+25
+@ defis.8.indices.0
+Exécute le code : il manque une valeur pour n.
+@ defis.8.indices.1
+Donne une valeur par défaut à n : def puissance(x, n=2):
+@ defis.8.solution
+def puissance(x, n=2):
+    return x ** n
+
+print(puissance(5))
+@ defis.9.question
+Que va afficher ce code ?
+@ defis.9.code
+def double(x):
+    return x * 2
+
+def quadruple(x):
+    return double(double(x))
+
+print(quadruple(3))
+@ defis.9.choix.0
+6
+@ defis.9.choix.1
+12
+@ defis.9.choix.2
+9
+@ defis.9.explication
+double(3) donne 6, puis double(6) donne 12.
+@ defis.10.consigne
+Corrige le bug : aire_carre doit utiliser carre et renvoyer 16 pour un côté de 4.
+@ defis.10.depart
+def carre(x):
+    return x * x
+
+def aire_carre(cote):
+    carre(cote)
+
+print(aire_carre(4))
+@ defis.10.attendu
+16
+@ defis.10.indices.0
+Exécute le code : il affiche None, aire_carre ne renvoie rien.
+@ defis.10.indices.1
+Écris return carre(cote).
+@ defis.10.solution
+def carre(x):
+    return x * x
+
+def aire_carre(cote):
+    return carre(cote)
+
+print(aire_carre(4))
+@ defis.11.question
+Que va afficher ce code ?
+@ defis.11.code
+def positifs(l):
+    return [x for x in l if x > 0]
+
+print(positifs([3, -1, 0, 5]))
+@ defis.11.choix.0
+[3, 0, 5]
+@ defis.11.choix.1
+[3, 5]
+@ defis.11.choix.2
+[-1]
+@ defis.11.explication
+On garde les nombres strictement plus grands que 0 : 0 n'en fait pas partie.

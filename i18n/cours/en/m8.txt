@@ -339,3 +339,36 @@ with open("hi.txt", "w") as f:
 
 with open("hi.txt", "r") as f:
     print(f.read())
+@ defis.4.question
+What error does this code cause?
+@ defis.4.code
+numbers = [1, 2, 3]
+print(numbers[3])
+@ defis.4.explication
+The list has 3 items, at indexes 0, 1 and 2: index 3 doesn't exist.
+@ defis.5.question
+After this code, how many lines does the file shopping.txt contain?
+@ defis.5.code
+with open("shopping.txt", "w") as f:
+    f.write("bread\n")
+    f.write("milk\n")
+    f.write("eggs\n")
+@ defis.5.explication
+Each write ends with \n, the line break: 3 lines.
+@ defis.6.question
+What does the file note.txt contain at the end?
+@ defis.6.explication
+Mode "w" erases the file each time it's opened: only B is left.
+@ defis.7.question
+What will this code display?
+@ defis.7.code
+with open("numbers.txt", "w") as f:
+    f.write("5\n8\n")
+
+n = 0
+with open("numbers.txt", "r") as f:
+    for line in f:
+        n += int(line)
+print(n)
+@ defis.7.explication
+We read the lines 5 and 8, convert them to numbers and add them up: 13.

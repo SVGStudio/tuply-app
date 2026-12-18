@@ -391,3 +391,88 @@ begin
 end $$;
 revoke all on function public.quete_amis() from public, anon;
 grant execute on function public.quete_amis() to authenticated;
+
+
+-- ============================================================
+-- Pseudos uniques : deux comptes ne peuvent plus avoir le même pseudo
+-- (sans tenir compte des majuscules ni des espaces autour).
+-- ============================================================
+
+-- 1) Doublons déjà présents : le compte le plus ancien garde son pseudo,
+--    les suivants reçoivent un numéro (Ange, puis Ange2, Ange3…). Ne fait rien s'il n'y a pas de doublon.
+update public.progression set pseudo = null where pseudo is not null and trim(pseudo) = '';
+do $$
+declare r record; base text; essai text; n int;
+begin
+  for r in
+    select p.user_id, trim(p.pseudo) as ps
+    from public.progression p
+    left join auth.users u on u.id = p.user_id
+    where p.pseudo is not null
+      and exists (
+        select 1 from public.progression q
+        left join auth.users v on v.id = q.user_id
+        where q.user_id <> p.user_id and q.pseudo is not null
+          and lower(trim(q.pseudo)) = lower(trim(p.pseudo))
+          and (coalesce(v.created_at, q.maj), q.user_id::text) < (coalesce(u.created_at, p.maj), p.user_id::text))
+    order by coalesce(u.created_at, p.maj)
+  loop
+    base := left(r.ps, 26); n := 2;
+    loop
+      essai := base || n;
+      exit when not exists (select 1 from public.progression where pseudo is not null and lower(trim(pseudo)) = lower(essai));
+      n := n + 1;
+    end loop;
+    update public.progression set pseudo = essai where user_id = r.user_id;
+  end loop;
+end $$;
+
+-- 2) La base refuse désormais deux fois le même pseudo.
+create unique index if not exists progression_pseudo_unique
+  on public.progression (lower(trim(pseudo))) where pseudo is not null;
+
+-- 3) Avant de créer un compte, l'appli vérifie que le pseudo est libre (réponse oui ou non, rien d'autre).
+create or replace function public.pseudo_disponible(p_pseudo text) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select not exists (
+    select 1 from public.progression
+    where pseudo is not null and lower(trim(pseudo)) = lower(trim(p_pseudo))
+      and user_id is distinct from auth.uid());
+$$;
+revoke all on function public.pseudo_disponible(text) from public;
+grant execute on function public.pseudo_disponible(text) to anon, authenticated;
+
+-- 4) Changer de pseudo depuis l'appli (Paramètres › Compte). Réponses : ok, pris, invalide.
+create or replace function public.changer_pseudo(p_pseudo text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); p text := trim(p_pseudo);
+begin
+  if uid is null then raise exception 'connexion requise'; end if;
+  if p is null or char_length(p) < 2 or char_length(p) > 30 then return 'invalide'; end if;
+  if exists (select 1 from public.progression
+             where pseudo is not null and lower(trim(pseudo)) = lower(p) and user_id <> uid) then
+    return 'pris';
+  end if;
+  insert into public.progression (user_id, pseudo) values (uid, p)
+    on conflict (user_id) do update set pseudo = excluded.pseudo, maj = now();
+  return 'ok';
+exception when unique_violation then
+  return 'pris';
+end $$;
+revoke all on function public.changer_pseudo(text) from public, anon;
+grant execute on function public.changer_pseudo(text) to authenticated;
+
+-- 5) À la création du compte, le pseudo est réservé tout de suite (ligne de progression créée).
+--    Si quelqu'un l'a pris entre-temps, la création du compte est refusée.
+create or replace function public.reserver_pseudo() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare p text := nullif(trim(new.raw_user_meta_data ->> 'pseudo'), '');
+begin
+  insert into public.progression (user_id, pseudo) values (new.id, left(p, 30))
+    on conflict (user_id) do nothing;
+  return new;
+end $$;
+revoke all on function public.reserver_pseudo() from public, anon, authenticated;
+drop trigger if exists reserver_pseudo on auth.users;
+create trigger reserver_pseudo after insert on auth.users
+  for each row execute function public.reserver_pseudo();

@@ -552,3 +552,90 @@ def alles_addieren(l):
     return s
 
 print(alles_addieren([1, 2, 3, 4]))
+@ defis.6.question
+Wie oft wird Hallo angezeigt?
+@ defis.6.code
+def begruessen():
+    print("Hallo")
+
+begruessen()
+begruessen()
+@ defis.6.explication
+Die Definition zeigt nichts an. Jeder Aufruf begruessen() zeigt Hallo an: 2 Aufrufe, 2 Mal.
+@ defis.7.consigne
+Behebe den Fehler: Dieser Code soll Hallo Ana anzeigen.
+@ defis.7.depart
+def begruessen(name):
+    print("Hallo", name)
+
+begruessen()
+@ defis.7.attendu
+Hallo Ana
+@ defis.7.indices.0
+Führ den Code aus: Die Funktion erwartet einen Wert für name.
+@ defis.7.indices.1
+Ruf begruessen("Ana") auf.
+@ defis.7.solution
+def begruessen(name):
+    print("Hallo", name)
+
+begruessen("Ana")
+@ defis.8.consigne
+Behebe den Fehler: Ohne zweiten Wert soll potenz quadrieren. potenz(5) soll 25 ergeben.
+@ defis.8.depart
+def potenz(x, n):
+    return x ** n
+
+print(potenz(5))
+@ defis.8.indices.0
+Führ den Code aus: Es fehlt ein Wert für n.
+@ defis.8.indices.1
+Gib n einen Standardwert: def potenz(x, n=2):
+@ defis.8.solution
+def potenz(x, n=2):
+    return x ** n
+
+print(potenz(5))
+@ defis.9.question
+Was zeigt dieser Code an?
+@ defis.9.code
+def doppelt(x):
+    return x * 2
+
+def vierfach(x):
+    return doppelt(doppelt(x))
+
+print(vierfach(3))
+@ defis.9.explication
+doppelt(3) ergibt 6, dann ergibt doppelt(6) 12.
+@ defis.10.consigne
+Behebe den Fehler: flaeche_quadrat soll quadrat benutzen und für die Seite 4 den Wert 16 zurückgeben.
+@ defis.10.depart
+def quadrat(x):
+    return x * x
+
+def flaeche_quadrat(seite):
+    quadrat(seite)
+
+print(flaeche_quadrat(4))
+@ defis.10.indices.0
+Führ den Code aus: Er zeigt None an, flaeche_quadrat gibt nichts zurück.
+@ defis.10.indices.1
+Schreib return quadrat(seite).
+@ defis.10.solution
+def quadrat(x):
+    return x * x
+
+def flaeche_quadrat(seite):
+    return quadrat(seite)
+
+print(flaeche_quadrat(4))
+@ defis.11.question
+Was zeigt dieser Code an?
+@ defis.11.code
+def positive(l):
+    return [x for x in l if x > 0]
+
+print(positive([3, -1, 0, 5]))
+@ defis.11.explication
+Wir behalten die Zahlen, die echt größer als 0 sind: 0 gehört nicht dazu.

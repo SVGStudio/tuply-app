@@ -655,6 +655,72 @@ TUPLY_MODULES.push({
             return s
 
         print(somme([1, 2, 3, 4]))`
+    },
+    {
+      id: "d-def-2",
+      lecon: "def",
+      genre: "predire",
+      type: "qcm",
+      question: "Combien de fois Coucou est-il affiché ?",
+      code: "def saluer():\n    print(\"Coucou\")\n\nsaluer()\nsaluer()",
+      choix: ["1", "2", "3"],
+      bonne: 1,
+      explication: "La définition n'affiche rien. Chaque appel saluer() affiche Coucou : 2 appels, 2 fois."
+    },
+    {
+      id: "d-parametres-2",
+      lecon: "parametres",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher Bonjour Ana.",
+      depart: "def saluer(nom):\n    print(\"Bonjour\", nom)\n\nsaluer()",
+      attendu: "Bonjour Ana",
+      indices: ["Exécute le code : la fonction attend une valeur pour nom.", "Appelle saluer(\"Ana\")."],
+      solution: "def saluer(nom):\n    print(\"Bonjour\", nom)\n\nsaluer(\"Ana\")"
+    },
+    {
+      id: "d-defaut-2",
+      lecon: "parametres-defaut",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : sans deuxième valeur, puissance doit mettre au carré. puissance(5) doit donner 25.",
+      depart: "def puissance(x, n):\n    return x ** n\n\nprint(puissance(5))",
+      attendu: "25",
+      indices: ["Exécute le code : il manque une valeur pour n.", "Donne une valeur par défaut à n : def puissance(x, n=2):"],
+      solution: "def puissance(x, n=2):\n    return x ** n\n\nprint(puissance(5))"
+    },
+    {
+      id: "d-ensemble-1",
+      lecon: "fonctions-ensemble",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "def double(x):\n    return x * 2\n\ndef quadruple(x):\n    return double(double(x))\n\nprint(quadruple(3))",
+      choix: ["6", "12", "9"],
+      bonne: 1,
+      explication: "double(3) donne 6, puis double(6) donne 12."
+    },
+    {
+      id: "d-ensemble-2",
+      lecon: "fonctions-ensemble",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : aire_carre doit utiliser carre et renvoyer 16 pour un côté de 4.",
+      depart: "def carre(x):\n    return x * x\n\ndef aire_carre(cote):\n    carre(cote)\n\nprint(aire_carre(4))",
+      attendu: "16",
+      indices: ["Exécute le code : il affiche None, aire_carre ne renvoie rien.", "Écris return carre(cote)."],
+      solution: "def carre(x):\n    return x * x\n\ndef aire_carre(cote):\n    return carre(cote)\n\nprint(aire_carre(4))"
+    },
+    {
+      id: "d-fonctions-listes-2",
+      lecon: "fonctions-listes",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "def positifs(l):\n    return [x for x in l if x > 0]\n\nprint(positifs([3, -1, 0, 5]))",
+      choix: ["[3, 0, 5]", "[3, 5]", "[-1]"],
+      bonne: 1,
+      explication: "On garde les nombres strictement plus grands que 0 : 0 n'en fait pas partie."
     }
   ]
 });

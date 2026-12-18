@@ -270,3 +270,113 @@ print(sum(notas) / len(notas))
 ¿Qué mostrará este código?
 @ defis.0.explication
 split da tres textos, y [1:] se queda con todo menos el primero. Siguen siendo textos.
+@ defis.1.question
+¿Qué mostrará este código?
+@ defis.1.code
+notas = [12, 15, 9]
+print(sum(notas) / len(notas))
+@ defis.1.explication
+36 / 3 = 12.0: la división con / siempre da un número decimal.
+@ defis.2.consigne
+Corrige el error: media debe devolver 14.0 para las notas [12, 16].
+@ defis.2.depart
+def media(notas):
+    return sum(notas) / 3
+
+print(media([12, 16]))
+@ defis.2.indices.0
+No siempre hay 3 notas.
+@ defis.2.indices.1
+Divide entre el número de notas: len(notas).
+@ defis.2.solution
+def media(notas):
+    return sum(notas) / len(notas)
+
+print(media([12, 16]))
+@ defis.3.question
+¿Qué mostrará este código?
+@ defis.3.code
+def calificacion(med):
+    if med >= 16:
+        return "Sobresaliente"
+    elif med >= 12:
+        return "Notable"
+    return "Aprobado"
+
+print(calificacion(12))
+@ defis.3.choix.0
+Sobresaliente
+@ defis.3.choix.1
+Notable
+@ defis.3.choix.2
+Aprobado
+@ defis.3.explication
+12 >= 16 es falso, 12 >= 12 es verdadero: la función devuelve Notable.
+@ defis.4.consigne
+Corrige el error: calificacion(18) debe devolver Sobresaliente.
+@ defis.4.depart
+def calificacion(med):
+    if med >= 12:
+        return "Notable"
+    elif med >= 16:
+        return "Sobresaliente"
+    return "Aprobado"
+
+print(calificacion(18))
+@ defis.4.attendu
+Sobresaliente
+@ defis.4.indices.0
+18 >= 12 es verdadero: la función se detiene en el primer return.
+@ defis.4.indices.1
+Comprueba primero med >= 16 y luego med >= 12.
+@ defis.4.solution
+def calificacion(med):
+    if med >= 16:
+        return "Sobresaliente"
+    elif med >= 12:
+        return "Notable"
+    return "Aprobado"
+
+print(calificacion(18))
+@ defis.5.question
+¿Qué mostrará este código?
+@ defis.5.code
+cuaderno = {"Lina": [14, 16], "Tom": [8, 10], "Sam": [11, 13]}
+n = 0
+for nombre, notas in cuaderno.items():
+    if min(notas) >= 10:
+        n += 1
+print(n)
+@ defis.5.explication
+Lina (nota más baja 14) y Sam (11) no tienen ninguna nota por debajo de 10. Tom tiene un 8.
+@ defis.6.consigne
+Corrige el error: queremos mostrar el nombre del alumno con la mejor nota, Sam.
+@ defis.6.depart
+cuaderno = {"Sam": 18, "Lina": 15, "Tom": 9}
+mejor = ""
+record = 0
+for nombre, nota in cuaderno.items():
+    if nota > record:
+        mejor = nombre
+print(mejor)
+@ defis.6.indices.0
+record se queda en 0: cualquier nota lo supera.
+@ defis.6.indices.1
+Cuando encuentres una nota mejor, pon también record = nota.
+@ defis.6.solution
+cuaderno = {"Sam": 18, "Lina": 15, "Tom": 9}
+mejor = ""
+record = 0
+for nombre, nota in cuaderno.items():
+    if nota > record:
+        mejor = nombre
+        record = nota
+print(mejor)
+@ defis.7.question
+¿Qué mostrará este código?
+@ defis.7.code
+linea = "Tom;9;11\n"
+trozos = linea.strip().split(";")
+print(trozos[0], len(trozos))
+@ defis.7.explication
+strip quita el salto de línea, split corta en los puntos y coma: ["Tom", "9", "11"].

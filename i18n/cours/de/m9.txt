@@ -270,3 +270,113 @@ print(sum(noten) / len(noten))
 Was zeigt dieser Code an?
 @ defis.0.explication
 split ergibt drei Texte, und [1:] behält alles außer dem ersten. Es sind immer noch Texte.
+@ defis.1.question
+Was zeigt dieser Code an?
+@ defis.1.code
+noten = [12, 15, 9]
+print(sum(noten) / len(noten))
+@ defis.1.explication
+36 / 3 = 12.0: Die Division mit / ergibt immer eine Kommazahl.
+@ defis.2.consigne
+Behebe den Fehler: durchschnitt soll für die Noten [12, 16] den Wert 14.0 zurückgeben.
+@ defis.2.depart
+def durchschnitt(noten):
+    return sum(noten) / 3
+
+print(durchschnitt([12, 16]))
+@ defis.2.indices.0
+Es sind nicht immer 3 Noten.
+@ defis.2.indices.1
+Teil durch die Anzahl der Noten: len(noten).
+@ defis.2.solution
+def durchschnitt(noten):
+    return sum(noten) / len(noten)
+
+print(durchschnitt([12, 16]))
+@ defis.3.question
+Was zeigt dieser Code an?
+@ defis.3.code
+def bewertung(schnitt):
+    if schnitt >= 16:
+        return "Sehr gut"
+    elif schnitt >= 12:
+        return "Gut"
+    return "Bestanden"
+
+print(bewertung(12))
+@ defis.3.choix.0
+Sehr gut
+@ defis.3.choix.1
+Gut
+@ defis.3.choix.2
+Bestanden
+@ defis.3.explication
+12 >= 16 ist falsch, 12 >= 12 ist wahr: Die Funktion gibt Gut zurück.
+@ defis.4.consigne
+Behebe den Fehler: bewertung(18) soll Sehr gut zurückgeben.
+@ defis.4.depart
+def bewertung(schnitt):
+    if schnitt >= 12:
+        return "Gut"
+    elif schnitt >= 16:
+        return "Sehr gut"
+    return "Bestanden"
+
+print(bewertung(18))
+@ defis.4.attendu
+Sehr gut
+@ defis.4.indices.0
+18 >= 12 ist wahr: Die Funktion hört beim ersten return auf.
+@ defis.4.indices.1
+Prüf zuerst schnitt >= 16, dann schnitt >= 12.
+@ defis.4.solution
+def bewertung(schnitt):
+    if schnitt >= 16:
+        return "Sehr gut"
+    elif schnitt >= 12:
+        return "Gut"
+    return "Bestanden"
+
+print(bewertung(18))
+@ defis.5.question
+Was zeigt dieser Code an?
+@ defis.5.code
+notenbuch = {"Lina": [14, 16], "Tom": [8, 10], "Sam": [11, 13]}
+n = 0
+for name, noten in notenbuch.items():
+    if min(noten) >= 10:
+        n += 1
+print(n)
+@ defis.5.explication
+Lina (schlechteste Note 14) und Sam (11) haben keine Note unter 10. Tom hat eine 8.
+@ defis.6.consigne
+Behebe den Fehler: Wir wollen den Namen des Schülers mit der besten Note anzeigen, Sam.
+@ defis.6.depart
+notenbuch = {"Sam": 18, "Lina": 15, "Tom": 9}
+bester = ""
+rekord = 0
+for name, note in notenbuch.items():
+    if note > rekord:
+        bester = name
+print(bester)
+@ defis.6.indices.0
+rekord bleibt bei 0: Jede Note schlägt ihn.
+@ defis.6.indices.1
+Wenn du eine bessere Note findest, setz auch rekord = note.
+@ defis.6.solution
+notenbuch = {"Sam": 18, "Lina": 15, "Tom": 9}
+bester = ""
+rekord = 0
+for name, note in notenbuch.items():
+    if note > rekord:
+        bester = name
+        rekord = note
+print(bester)
+@ defis.7.question
+Was zeigt dieser Code an?
+@ defis.7.code
+zeile = "Tom;9;11\n"
+stuecke = zeile.strip().split(";")
+print(stuecke[0], len(stuecke))
+@ defis.7.explication
+strip entfernt den Zeilenumbruch, split schneidet an den Semikolons: ["Tom", "9", "11"].

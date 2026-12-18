@@ -537,3 +537,95 @@ Remplace 1 par 0.
 @ defis.7.solution
 mot = "Python"
 print(mot[0])
+@ defis.8.question
+Que va afficher ce code ?
+@ defis.8.code
+print("ha" * 2 + "!")
+@ defis.8.choix.0
+ha2!
+@ defis.8.choix.1
+haha!
+@ defis.8.choix.2
+ha ha !
+@ defis.8.explication
+"ha" * 2 répète le texte : "haha", puis + colle le point d'exclamation.
+@ defis.9.consigne
+Corrige le bug : ce code doit afficher Lina a 14 ans.
+@ defis.9.depart
+nom = "Lina"
+age = 14
+print("{nom} a {age} ans")
+@ defis.9.attendu
+Lina a 14 ans
+@ defis.9.indices.0
+Les accolades ne sont remplacées que dans une f-string.
+@ defis.9.indices.1
+Ajoute un f juste avant les guillemets.
+@ defis.9.solution
+nom = "Lina"
+age = 14
+print(f"{nom} a {age} ans")
+@ defis.10.question
+Que va afficher ce code ?
+@ defis.10.code
+prix = 4
+print(f"Total : {prix * 3} €")
+@ defis.10.choix.0
+Total : {prix * 3} €
+@ defis.10.choix.1
+Total : 12 €
+@ defis.10.choix.2
+Total : 4 * 3 €
+@ defis.10.explication
+Dans une f-string, ce qui est entre accolades est calculé : 4 × 3 = 12.
+@ defis.11.question
+Que va afficher ce code ?
+@ defis.11.code
+print(float("2") * 3)
+@ defis.11.choix.0
+6
+@ defis.11.choix.1
+6.0
+@ defis.11.choix.2
+222
+@ defis.11.explication
+float("2") donne le nombre décimal 2.0, et 2.0 × 3 = 6.0.
+@ defis.12.consigne
+Corrige le bug : ce code doit afficher BONJOUR en majuscules.
+@ defis.12.depart
+mot = "bonjour"
+print(mot.upper)
+@ defis.12.attendu
+BONJOUR
+@ defis.12.indices.0
+Une méthode s'appelle avec des parenthèses, même vides.
+@ defis.12.indices.1
+Écris mot.upper().
+@ defis.12.solution
+mot = "bonjour"
+print(mot.upper())
+@ defis.13.question
+Que va afficher ce code ?
+@ defis.13.code
+print("le chat".replace("chat", "chien"))
+@ defis.13.choix.0
+le chat
+@ defis.13.choix.1
+le chien
+@ defis.13.choix.2
+chien
+@ defis.13.explication
+replace remplace le premier texte par le second : « chat » devient « chien ».
+@ defis.14.question
+Que va afficher ce code ?
+@ defis.14.code
+mot = "bonjour"
+print(mot[1:4])
+@ defis.14.choix.0
+onj
+@ defis.14.choix.1
+bonj
+@ defis.14.choix.2
+onjo
+@ defis.14.explication
+On prend les indices 1, 2 et 3 (le 4 est exclu) : o, n, j.

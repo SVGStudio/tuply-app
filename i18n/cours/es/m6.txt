@@ -282,3 +282,43 @@ print(sum(precios.values()))
 ¿Qué mostrará este código?
 @ defis.4.explication
 b, a forma la tupla (2, 1), desempaquetada en a y b: los dos valores se intercambian.
+@ defis.5.consigne
+Corrige el error: si no hay peras en el stock, queremos mostrar 0 en vez de un error.
+@ defis.5.depart
+stock = {"manzanas": 4}
+print(stock["peras"])
+@ defis.5.indices.0
+Con corchetes, una clave que no existe provoca un KeyError.
+@ defis.5.indices.1
+get permite dar un valor por defecto: stock.get("peras", 0).
+@ defis.5.solution
+stock = {"manzanas": 4}
+print(stock.get("peras", 0))
+@ defis.6.question
+¿Qué mostrará este código?
+@ defis.6.code
+edades = {"Ana": 12, "Leo": 14}
+total = 0
+for nombre in edades:
+    total += edades[nombre]
+print(total)
+@ defis.6.choix.0
+26
+@ defis.6.choix.1
+2
+@ defis.6.choix.2
+AnaLeo
+@ defis.6.explication
+El bucle recorre las claves. edades[nombre] da cada edad: 12 + 14 = 26.
+@ defis.7.consigne
+Corrige el error: queremos mostrar 3, el primer valor del punto.
+@ defis.7.depart
+punto = (3, 7)
+print(punto[1])
+@ defis.7.indices.0
+Como con las listas, se cuenta desde 0.
+@ defis.7.indices.1
+El primer valor es punto[0].
+@ defis.7.solution
+punto = (3, 7)
+print(punto[0])

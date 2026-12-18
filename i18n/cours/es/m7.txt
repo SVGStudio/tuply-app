@@ -556,3 +556,90 @@ def doble(x):
     print(x * 2)
 
 doble(4)
+@ defis.6.question
+¿Cuántas veces se muestra Hola?
+@ defis.6.code
+def saludar():
+    print("Hola")
+
+saludar()
+saludar()
+@ defis.6.explication
+La definición no muestra nada. Cada llamada saludar() muestra Hola: 2 llamadas, 2 veces.
+@ defis.7.consigne
+Corrige el error: este código debe mostrar Hola Ana.
+@ defis.7.depart
+def saludar(nombre):
+    print("Hola", nombre)
+
+saludar()
+@ defis.7.attendu
+Hola Ana
+@ defis.7.indices.0
+Ejecuta el código: la función espera un valor para nombre.
+@ defis.7.indices.1
+Llama a saludar("Ana").
+@ defis.7.solution
+def saludar(nombre):
+    print("Hola", nombre)
+
+saludar("Ana")
+@ defis.8.consigne
+Corrige el error: sin segundo valor, potencia debe elevar al cuadrado. potencia(5) debe dar 25.
+@ defis.8.depart
+def potencia(x, n):
+    return x ** n
+
+print(potencia(5))
+@ defis.8.indices.0
+Ejecuta el código: falta un valor para n.
+@ defis.8.indices.1
+Da a n un valor por defecto: def potencia(x, n=2):
+@ defis.8.solution
+def potencia(x, n=2):
+    return x ** n
+
+print(potencia(5))
+@ defis.9.question
+¿Qué mostrará este código?
+@ defis.9.code
+def doble(x):
+    return x * 2
+
+def cuadruple(x):
+    return doble(doble(x))
+
+print(cuadruple(3))
+@ defis.9.explication
+doble(3) da 6, y luego doble(6) da 12.
+@ defis.10.consigne
+Corrige el error: area_cuadrado debe usar cuadrado y devolver 16 para un lado de 4.
+@ defis.10.depart
+def cuadrado(x):
+    return x * x
+
+def area_cuadrado(lado):
+    cuadrado(lado)
+
+print(area_cuadrado(4))
+@ defis.10.indices.0
+Ejecuta el código: muestra None, area_cuadrado no devuelve nada.
+@ defis.10.indices.1
+Escribe return cuadrado(lado).
+@ defis.10.solution
+def cuadrado(x):
+    return x * x
+
+def area_cuadrado(lado):
+    return cuadrado(lado)
+
+print(area_cuadrado(4))
+@ defis.11.question
+¿Qué mostrará este código?
+@ defis.11.code
+def positivos(l):
+    return [x for x in l if x > 0]
+
+print(positivos([3, -1, 0, 5]))
+@ defis.11.explication
+Nos quedamos con los números estrictamente mayores que 0: el 0 no cuenta.

@@ -441,3 +441,93 @@ Both need to be true: replace or with and.
 What will this code print?
 @ defis.6.explication
 Capital and lowercase letters matter: there is no capital P in python.
+@ defis.7.question
+What will this code display?
+@ defis.7.explication
+!= means "not equal to". 7 is not different from 7, so False.
+@ defis.8.question
+What will this code display?
+@ defis.8.explication
+>= means "greater than or equal to". 15 equals 15, so True.
+@ defis.9.consigne
+Fix the bug: at 25 degrees, this code should display It's hot.
+@ defis.9.depart
+temp = 25
+if temp > 20
+    print("It's hot")
+@ defis.9.attendu
+It's hot
+@ defis.9.indices.0
+Run the code: the if line is incomplete.
+@ defis.9.indices.1
+An if line ends with a colon: if temp > 20:
+@ defis.9.solution
+temp = 25
+if temp > 20:
+    print("It's hot")
+@ defis.10.consigne
+Fix the bug: with a grade of 15, this code should display Good.
+@ defis.10.depart
+grade = 15
+if grade >= 10:
+    print("Pass")
+elif grade >= 14:
+    print("Good")
+@ defis.10.attendu
+Good
+@ defis.10.indices.0
+Python stops at the first true condition. 15 >= 10 is already true.
+@ defis.10.indices.1
+Test grade >= 14 first, then grade >= 10 in the elif.
+@ defis.10.solution
+grade = 15
+if grade >= 14:
+    print("Good")
+elif grade >= 10:
+    print("Pass")
+@ defis.11.question
+What will this code display?
+@ defis.11.choix.0
+C
+@ defis.11.choix.1
+B then C
+@ defis.11.choix.2
+B
+@ defis.11.explication
+x > 5 is the first true condition: we display B, and the following elifs are skipped.
+@ defis.12.question
+What will this code display?
+@ defis.12.choix.0
+False
+@ defis.12.choix.1
+True
+@ defis.12.choix.2
+Error
+@ defis.12.explication
+not False equals True, and True and True equals True.
+@ defis.13.consigne
+Fix the bug: the program should display There's an a.
+@ defis.13.depart
+word = "cat"
+if word in "a":
+    print("There's an a")
+@ defis.13.attendu
+There's an a
+@ defis.13.indices.0
+We look for the small text inside the big one: the order matters.
+@ defis.13.indices.1
+Write if "a" in word:
+@ defis.13.solution
+word = "cat"
+if "a" in word:
+    print("There's an a")
+@ defis.14.question
+What will this code display?
+@ defis.14.choix.0
+False
+@ defis.14.choix.1
+True
+@ defis.14.choix.2
+Error
+@ defis.14.explication
+"thon" and "y" are both in "Python": True and True gives True.

@@ -580,4 +580,13 @@ UI = [
 ("Tenues pour Tupi", "Outfits for Tupi", "Outfits für Tupi", "Atuendos para Tupi"),
 ("casquette, lunettes de soleil, casque audio, couronne…", "cap, sunglasses, headphones, crown…", "Kappe, Sonnenbrille, Kopfhörer, Krone…", "gorra, gafas de sol, auriculares, corona…"),
 ("Voir l'aperçu", "See the preview", "Vorschau ansehen", "Ver la vista previa"),
+("Ce pseudo est déjà pris. Choisis-en un autre.", "This username is already taken. Pick another one.", "Dieser Nutzername ist schon vergeben. Wähl einen anderen.", "Este nombre de usuario ya está cogido. Elige otro."),
+("Ce pseudo vient d'être pris par quelqu'un d'autre. Choisis-en un autre.", "Someone just took this username. Pick another one.", "Jemand hat sich diesen Nutzernamen gerade geschnappt. Wähl einen anderen.", "Alguien acaba de coger este nombre de usuario. Elige otro."),
+("Ton pseudo doit faire au moins # caractères.", "Your username must be at least # characters long.", "Dein Nutzername muss mindestens # Zeichen lang sein.", "Tu nombre de usuario debe tener al menos # caracteres."),
+("Le changement de pseudo n'est pas encore installé sur le serveur.", "Changing your username isn't set up on the server yet.", "Das Ändern des Nutzernamens ist auf dem Server noch nicht eingerichtet.", "El cambio de nombre de usuario aún no está instalado en el servidor."),
+("Ce pseudo n'est pas valide (# à # caractères).", "This username isn't valid (# to # characters).", "Dieser Nutzername ist ungültig (# bis # Zeichen).", "Este nombre de usuario no es válido (de # a # caracteres)."),
+("Le pseudo « {} » est déjà pris par un autre compte. Choisis-en un autre pour que tes amis te trouvent.", "The username “{}” is already used by another account. Pick another one so your friends can find you.", "Der Nutzername „{}“ gehört schon einem anderen Konto. Wähl einen anderen, damit deine Freunde dich finden.", "El nombre de usuario «{}» ya lo usa otra cuenta. Elige otro para que tus amigos te encuentren."),
+("Changer de pseudo", "Change username", "Nutzernamen ändern", "Cambiar nombre de usuario"),
+("Nouveau pseudo", "New username", "Neuer Nutzername", "Nuevo nombre de usuario"),
+("Changer", "Change", "Ändern", "Cambiar"),
 ]

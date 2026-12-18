@@ -391,3 +391,47 @@ print(a, b)
 2 2
 @ defis.4.explication
 b, a forme le tuple (2, 1), déballé dans a et b : les deux valeurs sont échangées.
+@ defis.5.consigne
+Corrige le bug : s'il n'y a pas de poires dans le stock, on veut afficher 0 au lieu d'une erreur.
+@ defis.5.depart
+stock = {"pommes": 4}
+print(stock["poires"])
+@ defis.5.attendu
+0
+@ defis.5.indices.0
+Avec les crochets, une clé absente provoque une KeyError.
+@ defis.5.indices.1
+get permet de donner une valeur par défaut : stock.get("poires", 0).
+@ defis.5.solution
+stock = {"pommes": 4}
+print(stock.get("poires", 0))
+@ defis.6.question
+Que va afficher ce code ?
+@ defis.6.code
+ages = {"Ana": 12, "Léo": 14}
+total = 0
+for nom in ages:
+    total += ages[nom]
+print(total)
+@ defis.6.choix.0
+26
+@ defis.6.choix.1
+2
+@ defis.6.choix.2
+AnaLéo
+@ defis.6.explication
+La boucle parcourt les clés. ages[nom] donne chaque âge : 12 + 14 = 26.
+@ defis.7.consigne
+Corrige le bug : on veut afficher 3, la première valeur du point.
+@ defis.7.depart
+point = (3, 7)
+print(point[1])
+@ defis.7.attendu
+3
+@ defis.7.indices.0
+Comme pour les listes, on compte à partir de 0.
+@ defis.7.indices.1
+La première valeur est point[0].
+@ defis.7.solution
+point = (3, 7)
+print(point[0])

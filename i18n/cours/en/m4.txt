@@ -405,3 +405,67 @@ P, y, t (one letter per line)
 All the letters of Python
 @ defis.8.explication
 P, y, t are printed, then the loop stops when it reaches h, before printing it.
+@ defis.9.question
+How many numbers does this code display?
+@ defis.9.explication
+range(0, 20, 5) gives 0, 5, 10 and 15: 20 is excluded, so 4 numbers.
+@ defis.10.consigne
+Fix the bug: we want to display Round 1, Round 2 and Round 3, each on its own line.
+@ defis.10.depart
+for i in range(1, 4):
+print("Round", i)
+@ defis.10.attendu
+Round 1
+Round 2
+Round 3
+@ defis.10.indices.0
+Run the code: Python expects an indented block after the for.
+@ defis.10.indices.1
+Indent the print line by 4 spaces.
+@ defis.10.solution
+for i in range(1, 4):
+    print("Round", i)
+@ defis.11.consigne
+Fix the bug: we want to display each letter of cats, one per line.
+@ defis.11.depart
+for letter in "cats":
+    print("letter")
+@ defis.11.attendu
+c
+a
+t
+s
+@ defis.11.indices.0
+With quotes, we display the word "letter", not the variable.
+@ defis.11.indices.1
+Write print(letter), without quotes.
+@ defis.11.solution
+for letter in "cats":
+    print(letter)
+@ defis.12.consigne
+Fix the bug: this countdown should display 3, 2, 1, then Go!
+@ defis.12.depart
+n = 3
+while n >= 0:
+    print(n)
+    n -= 1
+print("Go!")
+@ defis.12.attendu
+3
+2
+1
+Go!
+@ defis.12.indices.0
+Run the code: it displays an extra 0.
+@ defis.12.indices.1
+The loop should keep going while n > 0.
+@ defis.12.solution
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Go!")
+@ defis.13.question
+What will this code display?
+@ defis.13.explication
+n becomes 2, then 4, then 6. 6 > 5: break stops the loop, and we display 6.

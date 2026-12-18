@@ -317,3 +317,135 @@ print("Lina;14;16".split(";")[1:])
 ['Lina']
 @ defis.0.explication
 split donne trois textes, et [1:] garde tout sauf le premier. Ce sont encore des textes.
+@ defis.1.question
+Que va afficher ce code ?
+@ defis.1.code
+notes = [12, 15, 9]
+print(sum(notes) / len(notes))
+@ defis.1.choix.0
+12
+@ defis.1.choix.1
+12.0
+@ defis.1.choix.2
+36
+@ defis.1.explication
+36 / 3 = 12.0 : la division / donne toujours un nombre décimal.
+@ defis.2.consigne
+Corrige le bug : moyenne doit renvoyer 14.0 pour les notes [12, 16].
+@ defis.2.depart
+def moyenne(notes):
+    return sum(notes) / 3
+
+print(moyenne([12, 16]))
+@ defis.2.attendu
+14.0
+@ defis.2.indices.0
+Il n'y a pas toujours 3 notes.
+@ defis.2.indices.1
+Divise par le nombre de notes : len(notes).
+@ defis.2.solution
+def moyenne(notes):
+    return sum(notes) / len(notes)
+
+print(moyenne([12, 16]))
+@ defis.3.question
+Que va afficher ce code ?
+@ defis.3.code
+def mention(moy):
+    if moy >= 16:
+        return "Très bien"
+    elif moy >= 12:
+        return "Bien"
+    return "Passable"
+
+print(mention(12))
+@ defis.3.choix.0
+Très bien
+@ defis.3.choix.1
+Bien
+@ defis.3.choix.2
+Passable
+@ defis.3.explication
+12 >= 16 est faux, 12 >= 12 est vrai : la fonction renvoie Bien.
+@ defis.4.consigne
+Corrige le bug : mention(18) doit renvoyer Très bien.
+@ defis.4.depart
+def mention(moy):
+    if moy >= 12:
+        return "Bien"
+    elif moy >= 16:
+        return "Très bien"
+    return "Passable"
+
+print(mention(18))
+@ defis.4.attendu
+Très bien
+@ defis.4.indices.0
+18 >= 12 est vrai : la fonction s'arrête au premier return.
+@ defis.4.indices.1
+Teste d'abord moy >= 16, puis moy >= 12.
+@ defis.4.solution
+def mention(moy):
+    if moy >= 16:
+        return "Très bien"
+    elif moy >= 12:
+        return "Bien"
+    return "Passable"
+
+print(mention(18))
+@ defis.5.question
+Que va afficher ce code ?
+@ defis.5.code
+carnet = {"Lina": [14, 16], "Tom": [8, 10], "Sam": [11, 13]}
+n = 0
+for nom, notes in carnet.items():
+    if min(notes) >= 10:
+        n += 1
+print(n)
+@ defis.5.choix.0
+1
+@ defis.5.choix.1
+2
+@ defis.5.choix.2
+3
+@ defis.5.explication
+Lina (plus petite note 14) et Sam (11) n'ont aucune note sous 10. Tom a un 8.
+@ defis.6.consigne
+Corrige le bug : on veut afficher le nom de l'élève qui a la meilleure note, Sam.
+@ defis.6.depart
+carnet = {"Sam": 18, "Lina": 15, "Tom": 9}
+meilleur = ""
+record = 0
+for nom, note in carnet.items():
+    if note > record:
+        meilleur = nom
+print(meilleur)
+@ defis.6.attendu
+Sam
+@ defis.6.indices.0
+record reste à 0 : chaque note le bat.
+@ defis.6.indices.1
+Quand on trouve une meilleure note, mets aussi record = note.
+@ defis.6.solution
+carnet = {"Sam": 18, "Lina": 15, "Tom": 9}
+meilleur = ""
+record = 0
+for nom, note in carnet.items():
+    if note > record:
+        meilleur = nom
+        record = note
+print(meilleur)
+@ defis.7.question
+Que va afficher ce code ?
+@ defis.7.code
+ligne = "Tom;9;11\n"
+morceaux = ligne.strip().split(";")
+print(morceaux[0], len(morceaux))
+@ defis.7.choix.0
+Tom 3
+@ defis.7.choix.1
+Tom 2
+@ defis.7.choix.2
+Tom;9;11 1
+@ defis.7.explication
+strip enlève le retour à la ligne, split coupe aux points-virgules : ["Tom", "9", "11"].

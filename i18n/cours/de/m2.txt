@@ -404,3 +404,79 @@ print(wort[1])
 @ defis.7.solution
 wort = "Python"
 print(wort[0])
+@ defis.8.question
+Was zeigt dieser Code an?
+@ defis.8.explication
+"ha" * 2 wiederholt den Text: "haha", dann hängt + das Ausrufezeichen an.
+@ defis.9.consigne
+Behebe den Fehler: Dieser Code soll Lina ist 14 Jahre alt anzeigen.
+@ defis.9.depart
+vorname = "Lina"
+alter = 14
+print("{vorname} ist {alter} Jahre alt")
+@ defis.9.attendu
+Lina ist 14 Jahre alt
+@ defis.9.indices.0
+Geschweifte Klammern werden nur in einem f-String ersetzt.
+@ defis.9.indices.1
+Setz ein f direkt vor die Anführungszeichen.
+@ defis.9.solution
+vorname = "Lina"
+alter = 14
+print(f"{vorname} ist {alter} Jahre alt")
+@ defis.10.question
+Was zeigt dieser Code an?
+@ defis.10.code
+preis = 4
+print(f"Gesamt: {preis * 3} €")
+@ defis.10.choix.0
+Gesamt: {preis * 3} €
+@ defis.10.choix.1
+Gesamt: 12 €
+@ defis.10.choix.2
+Gesamt: 4 * 3 €
+@ defis.10.explication
+In einem f-String wird berechnet, was in geschweiften Klammern steht: 4 × 3 = 12.
+@ defis.11.question
+Was zeigt dieser Code an?
+@ defis.11.explication
+float("2") ergibt die Kommazahl 2.0, und 2.0 × 3 = 6.0.
+@ defis.12.consigne
+Behebe den Fehler: Dieser Code soll HALLO in Großbuchstaben anzeigen.
+@ defis.12.depart
+wort = "hallo"
+print(wort.upper)
+@ defis.12.attendu
+HALLO
+@ defis.12.indices.0
+Eine Methode ruft man mit Klammern auf, auch mit leeren.
+@ defis.12.indices.1
+Schreib wort.upper().
+@ defis.12.solution
+wort = "hallo"
+print(wort.upper())
+@ defis.13.question
+Was zeigt dieser Code an?
+@ defis.13.code
+print("die Katze".replace("Katze", "Maus"))
+@ defis.13.choix.0
+die Katze
+@ defis.13.choix.1
+die Maus
+@ defis.13.choix.2
+Maus
+@ defis.13.explication
+replace ersetzt den ersten Text durch den zweiten: "Katze" wird zu "Maus".
+@ defis.14.question
+Was zeigt dieser Code an?
+@ defis.14.code
+wort = "hallo"
+print(wort[1:4])
+@ defis.14.choix.0
+all
+@ defis.14.choix.1
+hall
+@ defis.14.choix.2
+allo
+@ defis.14.explication
+Wir nehmen die Indizes 1, 2 und 3 (4 ist ausgeschlossen): a, l, l.

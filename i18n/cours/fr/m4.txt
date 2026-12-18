@@ -790,3 +790,89 @@ P, y, t, h
 Toutes les lettres de Python
 @ defis.8.explication
 On affiche P, y, t, puis on s'arrête en arrivant sur h, avant de l'afficher.
+@ defis.9.question
+Combien de nombres ce code affiche-t-il ?
+@ defis.9.code
+for i in range(0, 20, 5):
+    print(i)
+@ defis.9.choix.0
+4
+@ defis.9.choix.1
+5
+@ defis.9.choix.2
+20
+@ defis.9.explication
+range(0, 20, 5) donne 0, 5, 10 et 15 : le 20 est exclu, donc 4 nombres.
+@ defis.10.consigne
+Corrige le bug : on veut afficher Tour 1, Tour 2 et Tour 3, chacun sur sa ligne.
+@ defis.10.depart
+for i in range(1, 4):
+print("Tour", i)
+@ defis.10.attendu
+Tour 1
+Tour 2
+Tour 3
+@ defis.10.indices.0
+Exécute le code : Python attend un bloc décalé après le for.
+@ defis.10.indices.1
+Décale la ligne du print de 4 espaces.
+@ defis.10.solution
+for i in range(1, 4):
+    print("Tour", i)
+@ defis.11.consigne
+Corrige le bug : on veut afficher chaque lettre de chat, une par ligne.
+@ defis.11.depart
+for lettre in "chat":
+    print("lettre")
+@ defis.11.attendu
+c
+h
+a
+t
+@ defis.11.indices.0
+Avec des guillemets, on affiche le mot « lettre », pas la variable.
+@ defis.11.indices.1
+Écris print(lettre), sans guillemets.
+@ defis.11.solution
+for lettre in "chat":
+    print(lettre)
+@ defis.12.consigne
+Corrige le bug : ce compte à rebours doit afficher 3, 2, 1, puis Partez !
+@ defis.12.depart
+n = 3
+while n >= 0:
+    print(n)
+    n -= 1
+print("Partez !")
+@ defis.12.attendu
+3
+2
+1
+Partez !
+@ defis.12.indices.0
+Exécute le code : il affiche un 0 en trop.
+@ defis.12.indices.1
+La boucle doit continuer tant que n > 0.
+@ defis.12.solution
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Partez !")
+@ defis.13.question
+Que va afficher ce code ?
+@ defis.13.code
+n = 0
+while True:
+    n += 2
+    if n > 5:
+        break
+print(n)
+@ defis.13.choix.0
+5
+@ defis.13.choix.1
+6
+@ defis.13.choix.2
+4
+@ defis.13.explication
+n vaut 2, puis 4, puis 6. 6 > 5 : break arrête la boucle, et on affiche 6.

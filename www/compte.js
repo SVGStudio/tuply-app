@@ -51,7 +51,7 @@ function fusionner(a, b) {
 }
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, ...reste } = st;
+  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, ligueAttente, compte, animations, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
@@ -59,7 +59,15 @@ const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st));
 /* ---------- Synchronisation ---------- */
 async function envoyer() {
   if (!sb || !Compte.user) return;
-  const { error } = await sb.from("progression").upsert({ user_id: Compte.user.id, pseudo: Compte.pseudo || null, etat: etatPartage(), maj: new Date().toISOString() });
+  const ligne = { user_id: Compte.user.id, etat: etatPartage(), maj: new Date().toISOString() };
+  if (Compte.pseudo && !Compte.pseudoPris) ligne.pseudo = Compte.pseudo;
+  let { error } = await sb.from("progression").upsert(ligne);
+  // Pseudo déjà pris par un autre compte : on sauvegarde quand même la progression, sans le pseudo
+  if (error && error.code === "23505" && ligne.pseudo) {
+    Compte.pseudoPris = true;
+    delete ligne.pseudo;
+    ({ error } = await sb.from("progression").upsert(ligne));
+  }
   Compte.erreur = error ? erreurBase(error, "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement.") : null;
   if (!error) Compte.derniere = new Date();
   majCarteCompte();
@@ -69,7 +77,16 @@ async function synchroniser() {
   const { data, error } = await sb.from("progression").select("pseudo, etat").eq("user_id", Compte.user.id).maybeSingle();
   if (error) { Compte.erreur = erreurBase(error); return majCarteCompte(); }
   Compte.pseudo = (data && data.pseudo) || (Compte.user.user_metadata && Compte.user.user_metadata.pseudo) || "";
-  if (data && data.etat) { Object.assign(st, fusionner(st, data.etat)); ecrireLocal(); }
+  if (st.compte && st.compte !== Compte.user.id) {
+    // La progression de cet appareil appartient à un autre compte : on ne la mélange pas,
+    // on repart de la sauvegarde de ce compte (sinon ses XP passeraient d'un compte à l'autre).
+    const garder = { rappel: st.rappel, sons: st.sons, animations: st.animations, bac: st.bac, objectif: st.objectif };
+    const neuf = Object.assign(window.etatVide(), garder);
+    for (const k of Object.keys(st)) delete st[k];
+    Object.assign(st, neuf, data && data.etat ? fusionner(data.etat, neuf) : {});
+  } else if (data && data.etat) Object.assign(st, fusionner(st, data.etat));
+  st.compte = Compte.user.id;
+  ecrireLocal();
   await envoyer();
   verifierBadges();
   // Rafraîchit l'écran affiché avec la progression fusionnée
@@ -105,6 +122,7 @@ function erreurCompte(e) {
   if (/invalid.*email|email.*invalid|validate email/i.test(m)) return "Cette adresse e-mail n'est pas valide.";
   if (/rate limit|too many/i.test(m)) return "Trop d'essais d'affilée. Réessaie dans quelques minutes.";
   if (/Failed to fetch|NetworkError|network/i.test(m)) return "Pas de connexion internet. Réessaie quand tu es connecté.";
+  if (/Database error saving new user/i.test(m)) return "Ce pseudo vient d'être pris par quelqu'un d'autre. Choisis-en un autre.";
   return "Une erreur est survenue : " + m;
 }
 
@@ -164,11 +182,13 @@ async function validerCompte(e) {
   if (!/^\S+@\S+\.\S+$/.test(email)) return messageCompte("Cette adresse e-mail n'est pas valide.");
   if (mdp.length < 8) return messageCompte("Le mot de passe doit faire au moins 8 caractères.");
   if (modeCompte === "creer" && !pseudo) return messageCompte("Choisis un pseudo (il peut être inventé).");
+  if (modeCompte === "creer" && pseudo.length < 2) return messageCompte("Ton pseudo doit faire au moins 2 caractères.");
   if (modeCompte === "creer" && !$("#c-accord").checked) return messageCompte("Accepte les conditions d'utilisation et la politique de confidentialité pour créer un compte.");
   const b = $("#c-go");
   b.disabled = true;
   try {
     if (modeCompte === "creer") {
+      if ((await pseudoLibre(pseudo)) === false) return messageCompte("Ce pseudo est déjà pris. Choisis-en un autre.");
       const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { data: { pseudo } } });
       if (error) throw error;
       Compte.pseudo = pseudo;
@@ -202,6 +222,28 @@ async function motDePasseOublie() {
   messageCompte(error ? erreurCompte(error) : "Si un compte existe avec cette adresse, un e-mail pour changer le mot de passe vient d'être envoyé.", error ? "ko" : "info");
 }
 
+/* ---------- Pseudo unique ---------- */
+// Vrai si libre, faux si pris, null si on ne peut pas vérifier (hors ligne, serveur pas à jour)
+async function pseudoLibre(pseudo) {
+  try {
+    const { data, error } = await sb.rpc("pseudo_disponible", { p_pseudo: pseudo });
+    return error ? null : data;
+  } catch (e) { return null; }
+}
+async function changerPseudo(pseudo) {
+  pseudo = pseudo.trim();
+  if (pseudo.length < 2) return "Ton pseudo doit faire au moins 2 caractères.";
+  try {
+    const { data, error } = await sb.rpc("changer_pseudo", { p_pseudo: pseudo });
+    if (error) return error.code === "PGRST202" || error.code === "42883" ? "Le changement de pseudo n'est pas encore installé sur le serveur." : "Impossible de joindre le serveur pour le moment.";
+    if (data === "pris") return "Ce pseudo est déjà pris. Choisis-en un autre.";
+    if (data !== "ok") return "Ce pseudo n'est pas valide (2 à 30 caractères).";
+  } catch (e) { return "Pas de connexion : réessaie plus tard."; }
+  Compte.pseudo = pseudo;
+  Compte.pseudoPris = false;
+  return null;
+}
+
 /* ---------- Carte « Compte » des paramètres ---------- */
 function majCarteCompte() {
   const c = $("#compte-card");
@@ -219,8 +261,20 @@ function majCarteCompte() {
   c.innerHTML = `<b>Connecté${Compte.pseudo ? " : " + esc(Compte.pseudo) : ""}</b>
     <p class="mu small">${esc(Compte.user.email || "")}<br>${h ? `Progression sauvegardée en ligne à ${h}.` : "Synchronisation…"}</p>
     ${Compte.erreur ? `<p class="small" style="color:var(--ko-ink)">${esc(Compte.erreur)}</p>` : ""}
+    ${Compte.pseudoPris ? `<p class="small" style="color:var(--ko-ink)">Le pseudo « ${esc(Compte.pseudo)} » est déjà pris par un autre compte. Choisis-en un autre pour que tes amis te trouvent.</p>` : ""}
+    <details class="pseudo-bloc"${Compte.pseudoPris ? " open" : ""}><summary class="link">Changer de pseudo</summary>
+      <div class="amis-champ"><input id="c-nv-pseudo" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="Nouveau pseudo"><button class="btn" id="c-nv-go">Changer</button></div>
+      <p class="small" id="c-nv-msg" hidden></p></details>
     <button class="btn alt" id="c-deco">Me déconnecter</button>
     <button class="link plain" id="c-suppr" style="color:var(--ko-ink)">Supprimer mon compte</button>`;
+  $("#c-nv-go").onclick = async (e) => {
+    const b = e.currentTarget, msg = $("#c-nv-msg");
+    b.disabled = true;
+    const err = await changerPseudo($("#c-nv-pseudo").value);
+    b.disabled = false;
+    if (err) { msg.textContent = err; msg.style.color = "var(--ko-ink)"; msg.hidden = false; return; }
+    majCarteCompte();
+  };
   $("#c-deco").onclick = async () => {
     await envoyer();
     await sb.auth.signOut();

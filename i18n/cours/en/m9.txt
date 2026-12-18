@@ -270,3 +270,113 @@ print(sum(grades) / len(grades))
 What will this code print?
 @ defis.0.explication
 split gives three texts, and [1:] keeps everything except the first. They're still texts.
+@ defis.1.question
+What will this code display?
+@ defis.1.code
+grades = [12, 15, 9]
+print(sum(grades) / len(grades))
+@ defis.1.explication
+36 / 3 = 12.0: division with / always gives a decimal number.
+@ defis.2.consigne
+Fix the bug: average should return 14.0 for the grades [12, 16].
+@ defis.2.depart
+def average(grades):
+    return sum(grades) / 3
+
+print(average([12, 16]))
+@ defis.2.indices.0
+There aren't always 3 grades.
+@ defis.2.indices.1
+Divide by the number of grades: len(grades).
+@ defis.2.solution
+def average(grades):
+    return sum(grades) / len(grades)
+
+print(average([12, 16]))
+@ defis.3.question
+What will this code display?
+@ defis.3.code
+def rating(avg):
+    if avg >= 16:
+        return "Very good"
+    elif avg >= 12:
+        return "Good"
+    return "Pass"
+
+print(rating(12))
+@ defis.3.choix.0
+Very good
+@ defis.3.choix.1
+Good
+@ defis.3.choix.2
+Pass
+@ defis.3.explication
+12 >= 16 is false, 12 >= 12 is true: the function returns Good.
+@ defis.4.consigne
+Fix the bug: rating(18) should return Very good.
+@ defis.4.depart
+def rating(avg):
+    if avg >= 12:
+        return "Good"
+    elif avg >= 16:
+        return "Very good"
+    return "Pass"
+
+print(rating(18))
+@ defis.4.attendu
+Very good
+@ defis.4.indices.0
+18 >= 12 is true: the function stops at the first return.
+@ defis.4.indices.1
+Test avg >= 16 first, then avg >= 12.
+@ defis.4.solution
+def rating(avg):
+    if avg >= 16:
+        return "Very good"
+    elif avg >= 12:
+        return "Good"
+    return "Pass"
+
+print(rating(18))
+@ defis.5.question
+What will this code display?
+@ defis.5.code
+gradebook = {"Lina": [14, 16], "Tom": [8, 10], "Sam": [11, 13]}
+n = 0
+for name, grades in gradebook.items():
+    if min(grades) >= 10:
+        n += 1
+print(n)
+@ defis.5.explication
+Lina (lowest grade 14) and Sam (11) have no grade below 10. Tom has an 8.
+@ defis.6.consigne
+Fix the bug: we want to display the name of the pupil with the best grade, Sam.
+@ defis.6.depart
+gradebook = {"Sam": 18, "Lina": 15, "Tom": 9}
+best = ""
+record = 0
+for name, grade in gradebook.items():
+    if grade > record:
+        best = name
+print(best)
+@ defis.6.indices.0
+record stays at 0: every grade beats it.
+@ defis.6.indices.1
+When you find a better grade, also set record = grade.
+@ defis.6.solution
+gradebook = {"Sam": 18, "Lina": 15, "Tom": 9}
+best = ""
+record = 0
+for name, grade in gradebook.items():
+    if grade > record:
+        best = name
+        record = grade
+print(best)
+@ defis.7.question
+What will this code display?
+@ defis.7.code
+line = "Tom;9;11\n"
+pieces = line.strip().split(";")
+print(pieces[0], len(pieces))
+@ defis.7.explication
+strip removes the line break, split cuts at the semicolons: ["Tom", "9", "11"].

@@ -452,3 +452,96 @@ Las dos tienen que ser verdaderas: sustituye or por and.
 ¿Qué mostrará este código?
 @ defis.6.explication
 Las mayúsculas y minúsculas cuentan: no hay ninguna P mayúscula en python.
+@ defis.7.question
+¿Qué mostrará este código?
+@ defis.7.explication
+!= significa «distinto de». 7 no es distinto de 7, así que False.
+@ defis.8.question
+¿Qué mostrará este código?
+@ defis.8.code
+edad = 15
+print(edad >= 15)
+@ defis.8.explication
+>= significa «mayor o igual que». 15 es igual a 15, así que True.
+@ defis.9.consigne
+Corrige el error: con 25 grados, este código debe mostrar Hace calor.
+@ defis.9.depart
+temp = 25
+if temp > 20
+    print("Hace calor")
+@ defis.9.attendu
+Hace calor
+@ defis.9.indices.0
+Ejecuta el código: la línea del if está incompleta.
+@ defis.9.indices.1
+Una línea if termina con dos puntos: if temp > 20:
+@ defis.9.solution
+temp = 25
+if temp > 20:
+    print("Hace calor")
+@ defis.10.consigne
+Corrige el error: con una nota de 15, este código debe mostrar Notable.
+@ defis.10.depart
+nota = 15
+if nota >= 10:
+    print("Aprobado")
+elif nota >= 14:
+    print("Notable")
+@ defis.10.attendu
+Notable
+@ defis.10.indices.0
+Python se detiene en la primera condición verdadera. 15 >= 10 ya es verdadero.
+@ defis.10.indices.1
+Comprueba primero nota >= 14 y luego nota >= 10 en el elif.
+@ defis.10.solution
+nota = 15
+if nota >= 14:
+    print("Notable")
+elif nota >= 10:
+    print("Aprobado")
+@ defis.11.question
+¿Qué mostrará este código?
+@ defis.11.choix.0
+C
+@ defis.11.choix.1
+B y luego C
+@ defis.11.choix.2
+B
+@ defis.11.explication
+x > 5 es la primera condición verdadera: se muestra B, y los elif siguientes se saltan.
+@ defis.12.question
+¿Qué mostrará este código?
+@ defis.12.choix.0
+False
+@ defis.12.choix.1
+True
+@ defis.12.choix.2
+Error
+@ defis.12.explication
+not False vale True, y True and True vale True.
+@ defis.13.consigne
+Corrige el error: el programa debe mostrar Hay una a.
+@ defis.13.depart
+palabra = "gato"
+if palabra in "a":
+    print("Hay una a")
+@ defis.13.attendu
+Hay una a
+@ defis.13.indices.0
+Buscamos el texto pequeño dentro del grande: el orden importa.
+@ defis.13.indices.1
+Escribe if "a" in palabra:
+@ defis.13.solution
+palabra = "gato"
+if "a" in palabra:
+    print("Hay una a")
+@ defis.14.question
+¿Qué mostrará este código?
+@ defis.14.choix.0
+False
+@ defis.14.choix.1
+True
+@ defis.14.choix.2
+Error
+@ defis.14.explication
+«thon» e «y» están los dos en «Python»: True and True da True.

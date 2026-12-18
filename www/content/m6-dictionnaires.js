@@ -377,6 +377,39 @@ TUPLY_MODULES.push({
       choix: ["1 2", "2 1", "2 2"],
       bonne: 1,
       explication: "b, a forme le tuple (2, 1), déballé dans a et b : les deux valeurs sont échangées."
+    },
+    {
+      id: "d-dico-outils-2",
+      lecon: "dico-outils",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : s'il n'y a pas de poires dans le stock, on veut afficher 0 au lieu d'une erreur.",
+      depart: "stock = {\"pommes\": 4}\nprint(stock[\"poires\"])",
+      attendu: "0",
+      indices: ["Avec les crochets, une clé absente provoque une KeyError.", "get permet de donner une valeur par défaut : stock.get(\"poires\", 0)."],
+      solution: "stock = {\"pommes\": 4}\nprint(stock.get(\"poires\", 0))"
+    },
+    {
+      id: "d-dico-boucle-2",
+      lecon: "dico-boucle",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "ages = {\"Ana\": 12, \"Léo\": 14}\ntotal = 0\nfor nom in ages:\n    total += ages[nom]\nprint(total)",
+      choix: ["26", "2", "AnaLéo"],
+      bonne: 0,
+      explication: "La boucle parcourt les clés. ages[nom] donne chaque âge : 12 + 14 = 26."
+    },
+    {
+      id: "d-tuples-2",
+      lecon: "tuples",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut afficher 3, la première valeur du point.",
+      depart: "point = (3, 7)\nprint(point[1])",
+      attendu: "3",
+      indices: ["Comme pour les listes, on compte à partir de 0.", "La première valeur est point[0]."],
+      solution: "point = (3, 7)\nprint(point[0])"
     }
   ]
 });

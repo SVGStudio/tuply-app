@@ -411,3 +411,67 @@ P, y, t (una letra por línea)
 Todas las letras de Python
 @ defis.8.explication
 Se muestran P, y, t, y el bucle se detiene al llegar a h, antes de mostrarla.
+@ defis.9.question
+¿Cuántos números muestra este código?
+@ defis.9.explication
+range(0, 20, 5) da 0, 5, 10 y 15: el 20 queda excluido, así que son 4 números.
+@ defis.10.consigne
+Corrige el error: queremos mostrar Ronda 1, Ronda 2 y Ronda 3, cada una en su línea.
+@ defis.10.depart
+for i in range(1, 4):
+print("Ronda", i)
+@ defis.10.attendu
+Ronda 1
+Ronda 2
+Ronda 3
+@ defis.10.indices.0
+Ejecuta el código: Python espera un bloque con sangría después del for.
+@ defis.10.indices.1
+Mete 4 espacios delante de la línea del print.
+@ defis.10.solution
+for i in range(1, 4):
+    print("Ronda", i)
+@ defis.11.consigne
+Corrige el error: queremos mostrar cada letra de gato, una por línea.
+@ defis.11.depart
+for letra in "gato":
+    print("letra")
+@ defis.11.attendu
+g
+a
+t
+o
+@ defis.11.indices.0
+Con comillas, se muestra la palabra «letra», no la variable.
+@ defis.11.indices.1
+Escribe print(letra), sin comillas.
+@ defis.11.solution
+for letra in "gato":
+    print(letra)
+@ defis.12.consigne
+Corrige el error: esta cuenta atrás debe mostrar 3, 2, 1 y luego ¡Ya!
+@ defis.12.depart
+n = 3
+while n >= 0:
+    print(n)
+    n -= 1
+print("¡Ya!")
+@ defis.12.attendu
+3
+2
+1
+¡Ya!
+@ defis.12.indices.0
+Ejecuta el código: muestra un 0 de más.
+@ defis.12.indices.1
+El bucle debe seguir mientras n > 0.
+@ defis.12.solution
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("¡Ya!")
+@ defis.13.question
+¿Qué mostrará este código?
+@ defis.13.explication
+n vale 2, luego 4, luego 6. 6 > 5: break detiene el bucle, y se muestra 6.

@@ -454,3 +454,96 @@ Beide müssen wahr sein: Ersetze or durch and.
 Was zeigt dieser Code an?
 @ defis.6.explication
 Groß- und Kleinbuchstaben zählen: In python gibt es kein großes P.
+@ defis.7.question
+Was zeigt dieser Code an?
+@ defis.7.explication
+!= heißt "ungleich". 7 ist nicht ungleich 7, also False.
+@ defis.8.question
+Was zeigt dieser Code an?
+@ defis.8.code
+alter = 15
+print(alter >= 15)
+@ defis.8.explication
+>= heißt "größer oder gleich". 15 ist gleich 15, also True.
+@ defis.9.consigne
+Behebe den Fehler: Bei 25 Grad soll dieser Code Es ist heiß anzeigen.
+@ defis.9.depart
+temp = 25
+if temp > 20
+    print("Es ist heiß")
+@ defis.9.attendu
+Es ist heiß
+@ defis.9.indices.0
+Führ den Code aus: Die if-Zeile ist unvollständig.
+@ defis.9.indices.1
+Eine if-Zeile endet mit einem Doppelpunkt: if temp > 20:
+@ defis.9.solution
+temp = 25
+if temp > 20:
+    print("Es ist heiß")
+@ defis.10.consigne
+Behebe den Fehler: Bei der Note 15 soll dieser Code Gut anzeigen.
+@ defis.10.depart
+note = 15
+if note >= 10:
+    print("Bestanden")
+elif note >= 14:
+    print("Gut")
+@ defis.10.attendu
+Gut
+@ defis.10.indices.0
+Python hört bei der ersten wahren Bedingung auf. 15 >= 10 ist schon wahr.
+@ defis.10.indices.1
+Prüf zuerst note >= 14, dann note >= 10 im elif.
+@ defis.10.solution
+note = 15
+if note >= 14:
+    print("Gut")
+elif note >= 10:
+    print("Bestanden")
+@ defis.11.question
+Was zeigt dieser Code an?
+@ defis.11.choix.0
+C
+@ defis.11.choix.1
+B, dann C
+@ defis.11.choix.2
+B
+@ defis.11.explication
+x > 5 ist die erste wahre Bedingung: Wir zeigen B an, die folgenden elif werden übersprungen.
+@ defis.12.question
+Was zeigt dieser Code an?
+@ defis.12.choix.0
+False
+@ defis.12.choix.1
+True
+@ defis.12.choix.2
+Fehler
+@ defis.12.explication
+not False ist True, und True and True ist True.
+@ defis.13.consigne
+Behebe den Fehler: Das Programm soll Da ist ein a anzeigen.
+@ defis.13.depart
+wort = "Katze"
+if wort in "a":
+    print("Da ist ein a")
+@ defis.13.attendu
+Da ist ein a
+@ defis.13.indices.0
+Wir suchen den kleinen Text im großen: Die Reihenfolge zählt.
+@ defis.13.indices.1
+Schreib if "a" in wort:
+@ defis.13.solution
+wort = "Katze"
+if "a" in wort:
+    print("Da ist ein a")
+@ defis.14.question
+Was zeigt dieser Code an?
+@ defis.14.choix.0
+False
+@ defis.14.choix.1
+True
+@ defis.14.choix.2
+Fehler
+@ defis.14.explication
+"thon" und "y" sind beide in "Python": True and True ergibt True.

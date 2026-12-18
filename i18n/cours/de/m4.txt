@@ -425,3 +425,67 @@ P, y, t (ein Buchstabe pro Zeile)
 Alle Buchstaben von Python
 @ defis.8.explication
 P, y, t werden angezeigt, dann hört die Schleife bei h auf, bevor es angezeigt wird.
+@ defis.9.question
+Wie viele Zahlen zeigt dieser Code an?
+@ defis.9.explication
+range(0, 20, 5) ergibt 0, 5, 10 und 15: 20 ist ausgeschlossen, also 4 Zahlen.
+@ defis.10.consigne
+Behebe den Fehler: Wir wollen Runde 1, Runde 2 und Runde 3 anzeigen, jede in einer eigenen Zeile.
+@ defis.10.depart
+for i in range(1, 4):
+print("Runde", i)
+@ defis.10.attendu
+Runde 1
+Runde 2
+Runde 3
+@ defis.10.indices.0
+Führ den Code aus: Python erwartet nach dem for einen eingerückten Block.
+@ defis.10.indices.1
+Rück die print-Zeile um 4 Leerzeichen ein.
+@ defis.10.solution
+for i in range(1, 4):
+    print("Runde", i)
+@ defis.11.consigne
+Behebe den Fehler: Wir wollen jeden Buchstaben von Hund anzeigen, einen pro Zeile.
+@ defis.11.depart
+for buchstabe in "Hund":
+    print("buchstabe")
+@ defis.11.attendu
+H
+u
+n
+d
+@ defis.11.indices.0
+Mit Anführungszeichen zeigen wir das Wort "buchstabe" an, nicht die Variable.
+@ defis.11.indices.1
+Schreib print(buchstabe), ohne Anführungszeichen.
+@ defis.11.solution
+for buchstabe in "Hund":
+    print(buchstabe)
+@ defis.12.consigne
+Behebe den Fehler: Dieser Countdown soll 3, 2, 1 und dann Los! anzeigen.
+@ defis.12.depart
+n = 3
+while n >= 0:
+    print(n)
+    n -= 1
+print("Los!")
+@ defis.12.attendu
+3
+2
+1
+Los!
+@ defis.12.indices.0
+Führ den Code aus: Er zeigt eine 0 zu viel an.
+@ defis.12.indices.1
+Die Schleife soll laufen, solange n > 0 ist.
+@ defis.12.solution
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Los!")
+@ defis.13.question
+Was zeigt dieser Code an?
+@ defis.13.explication
+n wird 2, dann 4, dann 6. 6 > 5: break beendet die Schleife, und wir zeigen 6 an.

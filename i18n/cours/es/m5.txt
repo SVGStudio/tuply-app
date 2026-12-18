@@ -496,3 +496,79 @@ join recorre el texto letra por letra y pone un guion entre cada una.
 ¿Cuántos elementos contiene esta lista?
 @ defis.6.explication
 0, 5, 10 y 15: 4 números.
+@ defis.7.question
+¿Qué mostrará este código?
+@ defis.7.code
+frutas = ["manzana", "kiwi", "pera"]
+print(frutas[-1])
+@ defis.7.choix.0
+manzana
+@ defis.7.choix.1
+pera
+@ defis.7.choix.2
+kiwi
+@ defis.7.explication
+El índice -1 es el último elemento de la lista.
+@ defis.8.consigne
+Corrige el error: añadimos 4 al final de la lista, hay que mostrar [1, 2, 3, 4].
+@ defis.8.depart
+numeros = [1, 2, 3]
+numeros = numeros.append(4)
+print(numeros)
+@ defis.8.indices.0
+append modifica la lista directamente y no devuelve nada (None).
+@ defis.8.indices.1
+Escribe solo numeros.append(4), sin numeros = delante.
+@ defis.8.solution
+numeros = [1, 2, 3]
+numeros.append(4)
+print(numeros)
+@ defis.9.consigne
+Corrige el error: queremos mostrar cada nombre, uno por línea.
+@ defis.9.depart
+nombres = ["Ana", "Leo", "Max"]
+for n in nombres:
+    print(nombres)
+@ defis.9.attendu
+Ana
+Leo
+Max
+@ defis.9.indices.0
+En cada vuelta, el elemento del momento está en n.
+@ defis.9.indices.1
+Muestra n, no la lista entera.
+@ defis.9.solution
+nombres = ["Ana", "Leo", "Max"]
+for n in nombres:
+    print(n)
+@ defis.10.question
+¿Qué mostrará este código?
+@ defis.10.code
+notas = [12, 8, 15]
+print(max(notas) - min(notas))
+@ defis.10.explication
+La nota más alta es 15, la más baja 8: 15 − 8 = 7.
+@ defis.11.question
+¿Qué mostrará este código?
+@ defis.11.explication
+Nos quedamos con los índices 1 y 2 (el 3 queda excluido): 20 y 30.
+@ defis.12.consigne
+Corrige el error: queremos la lista de palabras: ['el', 'gato', 'duerme']
+@ defis.12.depart
+frase = "el gato duerme"
+palabras = frase.split(",")
+print(palabras)
+@ defis.12.attendu
+['el', 'gato', 'duerme']
+@ defis.12.indices.0
+No hay ninguna coma en la frase: cortamos en el sitio equivocado.
+@ defis.12.indices.1
+Sin nada entre los paréntesis, split corta en los espacios: frase.split().
+@ defis.12.solution
+frase = "el gato duerme"
+palabras = frase.split()
+print(palabras)
+@ defis.13.question
+¿Qué mostrará este código?
+@ defis.13.explication
+Construimos una nueva lista con cada elemento multiplicado por 2.

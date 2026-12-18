@@ -402,3 +402,79 @@ print(word[1])
 @ defis.7.solution
 word = "Python"
 print(word[0])
+@ defis.8.question
+What will this code display?
+@ defis.8.explication
+"ha" * 2 repeats the text: "haha", then + sticks the exclamation mark on.
+@ defis.9.consigne
+Fix the bug: this code should display Lina is 14 years old.
+@ defis.9.depart
+name = "Lina"
+age = 14
+print("{name} is {age} years old")
+@ defis.9.attendu
+Lina is 14 years old
+@ defis.9.indices.0
+Curly braces are only replaced in an f-string.
+@ defis.9.indices.1
+Add an f just before the quotes.
+@ defis.9.solution
+name = "Lina"
+age = 14
+print(f"{name} is {age} years old")
+@ defis.10.question
+What will this code display?
+@ defis.10.code
+price = 4
+print(f"Total: {price * 3} €")
+@ defis.10.choix.0
+Total: {price * 3} €
+@ defis.10.choix.1
+Total: 12 €
+@ defis.10.choix.2
+Total: 4 * 3 €
+@ defis.10.explication
+In an f-string, what's between curly braces is calculated: 4 × 3 = 12.
+@ defis.11.question
+What will this code display?
+@ defis.11.explication
+float("2") gives the decimal number 2.0, and 2.0 × 3 = 6.0.
+@ defis.12.consigne
+Fix the bug: this code should display HELLO in capitals.
+@ defis.12.depart
+word = "hello"
+print(word.upper)
+@ defis.12.attendu
+HELLO
+@ defis.12.indices.0
+A method is called with parentheses, even empty ones.
+@ defis.12.indices.1
+Write word.upper().
+@ defis.12.solution
+word = "hello"
+print(word.upper())
+@ defis.13.question
+What will this code display?
+@ defis.13.code
+print("the cat".replace("cat", "dog"))
+@ defis.13.choix.0
+the cat
+@ defis.13.choix.1
+the dog
+@ defis.13.choix.2
+dog
+@ defis.13.explication
+replace swaps the first text for the second: "cat" becomes "dog".
+@ defis.14.question
+What will this code display?
+@ defis.14.code
+word = "welcome"
+print(word[1:4])
+@ defis.14.choix.0
+elc
+@ defis.14.choix.1
+welc
+@ defis.14.choix.2
+elco
+@ defis.14.explication
+We take indexes 1, 2 and 3 (4 is excluded): e, l, c.

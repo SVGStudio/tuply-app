@@ -502,6 +502,83 @@ TUPLY_MODULES.push({
       solution: py`
         mot = "Python"
         print(mot[0])`
+    },
+    {
+      id: "d-textes-3",
+      lecon: "textes",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(\"ha\" * 2 + \"!\")",
+      choix: ["ha2!", "haha!", "ha ha !"],
+      bonne: 1,
+      explication: "\"ha\" * 2 répète le texte : \"haha\", puis + colle le point d'exclamation."
+    },
+    {
+      id: "d-fstrings-2",
+      lecon: "fstrings",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher Lina a 14 ans.",
+      depart: "nom = \"Lina\"\nage = 14\nprint(\"{nom} a {age} ans\")",
+      attendu: "Lina a 14 ans",
+      indices: ["Les accolades ne sont remplacées que dans une f-string.", "Ajoute un f juste avant les guillemets."],
+      solution: "nom = \"Lina\"\nage = 14\nprint(f\"{nom} a {age} ans\")"
+    },
+    {
+      id: "d-fstrings-3",
+      lecon: "fstrings",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "prix = 4\nprint(f\"Total : {prix * 3} €\")",
+      choix: ["Total : {prix * 3} €", "Total : 12 €", "Total : 4 * 3 €"],
+      bonne: 1,
+      explication: "Dans une f-string, ce qui est entre accolades est calculé : 4 × 3 = 12."
+    },
+    {
+      id: "d-types-3",
+      lecon: "types",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(float(\"2\") * 3)",
+      choix: ["6", "6.0", "222"],
+      bonne: 1,
+      explication: "float(\"2\") donne le nombre décimal 2.0, et 2.0 × 3 = 6.0."
+    },
+    {
+      id: "d-methodes-2",
+      lecon: "methodes-texte",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : ce code doit afficher BONJOUR en majuscules.",
+      depart: "mot = \"bonjour\"\nprint(mot.upper)",
+      attendu: "BONJOUR",
+      indices: ["Une méthode s'appelle avec des parenthèses, même vides.", "Écris mot.upper()."],
+      solution: "mot = \"bonjour\"\nprint(mot.upper())"
+    },
+    {
+      id: "d-methodes-3",
+      lecon: "methodes-texte",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print(\"le chat\".replace(\"chat\", \"chien\"))",
+      choix: ["le chat", "le chien", "chien"],
+      bonne: 1,
+      explication: "replace remplace le premier texte par le second : « chat » devient « chien »."
+    },
+    {
+      id: "d-indices-3",
+      lecon: "indices-texte",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "mot = \"bonjour\"\nprint(mot[1:4])",
+      choix: ["onj", "bonj", "onjo"],
+      bonne: 0,
+      explication: "On prend les indices 1, 2 et 3 (le 4 est exclu) : o, n, j."
     }
   ]
 });

@@ -263,3 +263,37 @@ print(sum(prices.values()))
 What will this code print?
 @ defis.4.explication
 b, a makes the tuple (2, 1), unpacked into a and b: the two values are swapped.
+@ defis.5.consigne
+Fix the bug: if there are no pears in stock, we want to display 0 instead of an error.
+@ defis.5.depart
+stock = {"apples": 4}
+print(stock["pears"])
+@ defis.5.indices.0
+With square brackets, a missing key causes a KeyError.
+@ defis.5.indices.1
+get lets you give a default value: stock.get("pears", 0).
+@ defis.5.solution
+stock = {"apples": 4}
+print(stock.get("pears", 0))
+@ defis.6.question
+What will this code display?
+@ defis.6.code
+ages = {"Ana": 12, "Leo": 14}
+total = 0
+for name in ages:
+    total += ages[name]
+print(total)
+@ defis.6.choix.0
+26
+@ defis.6.choix.1
+2
+@ defis.6.choix.2
+AnaLeo
+@ defis.6.explication
+The loop goes through the keys. ages[name] gives each age: 12 + 14 = 26.
+@ defis.7.consigne
+Fix the bug: we want to display 3, the first value of the point.
+@ defis.7.indices.0
+As with lists, counting starts at 0.
+@ defis.7.indices.1
+The first value is point[0].

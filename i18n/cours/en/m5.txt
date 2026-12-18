@@ -489,3 +489,79 @@ join goes through the text letter by letter and puts a dash between each one.
 How many items does this list contain?
 @ defis.6.explication
 0, 5, 10 and 15: 4 numbers.
+@ defis.7.question
+What will this code display?
+@ defis.7.code
+fruits = ["apple", "kiwi", "pear"]
+print(fruits[-1])
+@ defis.7.choix.0
+apple
+@ defis.7.choix.1
+pear
+@ defis.7.choix.2
+kiwi
+@ defis.7.explication
+Index -1 means the last item of the list.
+@ defis.8.consigne
+Fix the bug: we add 4 to the end of the list, so it should display [1, 2, 3, 4].
+@ defis.8.depart
+numbers = [1, 2, 3]
+numbers = numbers.append(4)
+print(numbers)
+@ defis.8.indices.0
+append changes the list directly and returns nothing (None).
+@ defis.8.indices.1
+Just write numbers.append(4), without numbers = in front.
+@ defis.8.solution
+numbers = [1, 2, 3]
+numbers.append(4)
+print(numbers)
+@ defis.9.consigne
+Fix the bug: we want to display each first name, one per line.
+@ defis.9.depart
+names = ["Ana", "Leo", "Max"]
+for n in names:
+    print(names)
+@ defis.9.attendu
+Ana
+Leo
+Max
+@ defis.9.indices.0
+On each turn, the current item is in n.
+@ defis.9.indices.1
+Display n, not the whole list.
+@ defis.9.solution
+names = ["Ana", "Leo", "Max"]
+for n in names:
+    print(n)
+@ defis.10.question
+What will this code display?
+@ defis.10.code
+grades = [12, 8, 15]
+print(max(grades) - min(grades))
+@ defis.10.explication
+The highest grade is 15, the lowest 8: 15 − 8 = 7.
+@ defis.11.question
+What will this code display?
+@ defis.11.explication
+We keep indexes 1 and 2 (3 is excluded): 20 and 30.
+@ defis.12.consigne
+Fix the bug: we want the list of words: ['the', 'cat', 'sleeps']
+@ defis.12.depart
+sentence = "the cat sleeps"
+words = sentence.split(",")
+print(words)
+@ defis.12.attendu
+['the', 'cat', 'sleeps']
+@ defis.12.indices.0
+There's no comma in the sentence: we cut in the wrong place.
+@ defis.12.indices.1
+With nothing between the parentheses, split cuts at spaces: sentence.split().
+@ defis.12.solution
+sentence = "the cat sleeps"
+words = sentence.split()
+print(words)
+@ defis.13.question
+What will this code display?
+@ defis.13.explication
+We build a new list with each item multiplied by 2.

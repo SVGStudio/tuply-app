@@ -675,6 +675,83 @@ TUPLY_MODULES.push({
       choix: ["4", "5", "20"],
       bonne: 0,
       explication: "0, 5, 10 et 15 : 4 nombres."
+    },
+    {
+      id: "d-listes-2",
+      lecon: "listes",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "fruits = [\"pomme\", \"kiwi\", \"poire\"]\nprint(fruits[-1])",
+      choix: ["pomme", "poire", "kiwi"],
+      bonne: 1,
+      explication: "L'indice -1 désigne le dernier élément de la liste."
+    },
+    {
+      id: "d-listes-modifier-2",
+      lecon: "listes-modifier",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on ajoute 4 à la fin de la liste, il faut afficher [1, 2, 3, 4].",
+      depart: "nombres = [1, 2, 3]\nnombres = nombres.append(4)\nprint(nombres)",
+      attendu: "[1, 2, 3, 4]",
+      indices: ["append modifie la liste directement et ne renvoie rien (None).", "Écris simplement nombres.append(4), sans nombres = devant."],
+      solution: "nombres = [1, 2, 3]\nnombres.append(4)\nprint(nombres)"
+    },
+    {
+      id: "d-listes-boucle-2",
+      lecon: "listes-boucle",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut afficher chaque prénom, un par ligne.",
+      depart: "prenoms = [\"Ana\", \"Léo\", \"Max\"]\nfor p in prenoms:\n    print(prenoms)",
+      attendu: "Ana\nLéo\nMax",
+      indices: ["À chaque tour, l'élément du moment est dans p.", "Affiche p, pas la liste entière."],
+      solution: "prenoms = [\"Ana\", \"Léo\", \"Max\"]\nfor p in prenoms:\n    print(p)"
+    },
+    {
+      id: "d-listes-outils-2",
+      lecon: "listes-outils",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "notes = [12, 8, 15]\nprint(max(notes) - min(notes))",
+      choix: ["3", "7", "15"],
+      bonne: 1,
+      explication: "La plus grande note est 15, la plus petite 8 : 15 − 8 = 7."
+    },
+    {
+      id: "d-listes-tranches-2",
+      lecon: "listes-tranches",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "l = [10, 20, 30, 40, 50]\nprint(l[1:3])",
+      choix: ["[20, 30]", "[10, 20, 30]", "[20, 30, 40]"],
+      bonne: 0,
+      explication: "On garde les indices 1 et 2 (le 3 est exclu) : 20 et 30."
+    },
+    {
+      id: "d-split-2",
+      lecon: "split-join",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut la liste des mots : ['le', 'chat', 'dort']",
+      depart: "phrase = \"le chat dort\"\nmots = phrase.split(\",\")\nprint(mots)",
+      attendu: "['le', 'chat', 'dort']",
+      indices: ["Il n'y a aucune virgule dans la phrase : on coupe au mauvais endroit.", "Sans rien entre les parenthèses, split coupe aux espaces : phrase.split()."],
+      solution: "phrase = \"le chat dort\"\nmots = phrase.split()\nprint(mots)"
+    },
+    {
+      id: "d-comprehensions-2",
+      lecon: "comprehensions",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "print([x * 2 for x in [1, 2, 3]])",
+      choix: ["[1, 2, 3, 1, 2, 3]", "[2, 4, 6]", "[1, 4, 9]"],
+      bonne: 1,
+      explication: "On construit une nouvelle liste avec chaque élément multiplié par 2."
     }
   ]
 });

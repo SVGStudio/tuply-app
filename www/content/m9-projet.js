@@ -302,6 +302,83 @@ TUPLY_MODULES.push({
       choix: ["['14', '16']", "[14, 16]", "['Lina']"],
       bonne: 0,
       explication: "split donne trois textes, et [1:] garde tout sauf le premier. Ce sont encore des textes."
+    },
+    {
+      id: "d-moyenne-1",
+      lecon: "projet-moyenne",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "notes = [12, 15, 9]\nprint(sum(notes) / len(notes))",
+      choix: ["12", "12.0", "36"],
+      bonne: 1,
+      explication: "36 / 3 = 12.0 : la division / donne toujours un nombre décimal."
+    },
+    {
+      id: "d-moyenne-2",
+      lecon: "projet-moyenne",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : moyenne doit renvoyer 14.0 pour les notes [12, 16].",
+      depart: "def moyenne(notes):\n    return sum(notes) / 3\n\nprint(moyenne([12, 16]))",
+      attendu: "14.0",
+      indices: ["Il n'y a pas toujours 3 notes.", "Divise par le nombre de notes : len(notes)."],
+      solution: "def moyenne(notes):\n    return sum(notes) / len(notes)\n\nprint(moyenne([12, 16]))"
+    },
+    {
+      id: "d-mention-1",
+      lecon: "projet-mention",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "def mention(moy):\n    if moy >= 16:\n        return \"Très bien\"\n    elif moy >= 12:\n        return \"Bien\"\n    return \"Passable\"\n\nprint(mention(12))",
+      choix: ["Très bien", "Bien", "Passable"],
+      bonne: 1,
+      explication: "12 >= 16 est faux, 12 >= 12 est vrai : la fonction renvoie Bien."
+    },
+    {
+      id: "d-mention-2",
+      lecon: "projet-mention",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : mention(18) doit renvoyer Très bien.",
+      depart: "def mention(moy):\n    if moy >= 12:\n        return \"Bien\"\n    elif moy >= 16:\n        return \"Très bien\"\n    return \"Passable\"\n\nprint(mention(18))",
+      attendu: "Très bien",
+      indices: ["18 >= 12 est vrai : la fonction s'arrête au premier return.", "Teste d'abord moy >= 16, puis moy >= 12."],
+      solution: "def mention(moy):\n    if moy >= 16:\n        return \"Très bien\"\n    elif moy >= 12:\n        return \"Bien\"\n    return \"Passable\"\n\nprint(mention(18))"
+    },
+    {
+      id: "d-bulletin-1",
+      lecon: "projet-bulletin",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "carnet = {\"Lina\": [14, 16], \"Tom\": [8, 10], \"Sam\": [11, 13]}\nn = 0\nfor nom, notes in carnet.items():\n    if min(notes) >= 10:\n        n += 1\nprint(n)",
+      choix: ["1", "2", "3"],
+      bonne: 1,
+      explication: "Lina (plus petite note 14) et Sam (11) n'ont aucune note sous 10. Tom a un 8."
+    },
+    {
+      id: "d-bulletin-2",
+      lecon: "projet-bulletin",
+      genre: "bug",
+      type: "code",
+      consigne: "Corrige le bug : on veut afficher le nom de l'élève qui a la meilleure note, Sam.",
+      depart: "carnet = {\"Sam\": 18, \"Lina\": 15, \"Tom\": 9}\nmeilleur = \"\"\nrecord = 0\nfor nom, note in carnet.items():\n    if note > record:\n        meilleur = nom\nprint(meilleur)",
+      attendu: "Sam",
+      indices: ["record reste à 0 : chaque note le bat.", "Quand on trouve une meilleure note, mets aussi record = note."],
+      solution: "carnet = {\"Sam\": 18, \"Lina\": 15, \"Tom\": 9}\nmeilleur = \"\"\nrecord = 0\nfor nom, note in carnet.items():\n    if note > record:\n        meilleur = nom\n        record = note\nprint(meilleur)"
+    },
+    {
+      id: "d-projet-2",
+      lecon: "projet-sauvegarde",
+      genre: "predire",
+      type: "qcm",
+      question: "Que va afficher ce code ?",
+      code: "ligne = \"Tom;9;11\\n\"\nmorceaux = ligne.strip().split(\";\")\nprint(morceaux[0], len(morceaux))",
+      choix: ["Tom 3", "Tom 2", "Tom;9;11 1"],
+      bonne: 0,
+      explication: "strip enlève le retour à la ligne, split coupe aux points-virgules : [\"Tom\", \"9\", \"11\"]."
     }
   ]
 });

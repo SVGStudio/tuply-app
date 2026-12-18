@@ -404,3 +404,79 @@ Sustituye 1 por 0.
 @ defis.7.solution
 palabra = "Python"
 print(palabra[0])
+@ defis.8.question
+¿Qué mostrará este código?
+@ defis.8.explication
+"ha" * 2 repite el texto: "haha", y luego + pega el signo de exclamación.
+@ defis.9.consigne
+Corrige el error: este código debe mostrar Lina tiene 14 años.
+@ defis.9.depart
+nombre = "Lina"
+edad = 14
+print("{nombre} tiene {edad} años")
+@ defis.9.attendu
+Lina tiene 14 años
+@ defis.9.indices.0
+Las llaves solo se sustituyen en una f-string.
+@ defis.9.indices.1
+Pon una f justo antes de las comillas.
+@ defis.9.solution
+nombre = "Lina"
+edad = 14
+print(f"{nombre} tiene {edad} años")
+@ defis.10.question
+¿Qué mostrará este código?
+@ defis.10.code
+precio = 4
+print(f"Total: {precio * 3} €")
+@ defis.10.choix.0
+Total: {precio * 3} €
+@ defis.10.choix.1
+Total: 12 €
+@ defis.10.choix.2
+Total: 4 * 3 €
+@ defis.10.explication
+En una f-string, lo que está entre llaves se calcula: 4 × 3 = 12.
+@ defis.11.question
+¿Qué mostrará este código?
+@ defis.11.explication
+float("2") da el número decimal 2.0, y 2.0 × 3 = 6.0.
+@ defis.12.consigne
+Corrige el error: este código debe mostrar HOLA en mayúsculas.
+@ defis.12.depart
+palabra = "hola"
+print(palabra.upper)
+@ defis.12.attendu
+HOLA
+@ defis.12.indices.0
+Un método se llama con paréntesis, aunque estén vacíos.
+@ defis.12.indices.1
+Escribe palabra.upper().
+@ defis.12.solution
+palabra = "hola"
+print(palabra.upper())
+@ defis.13.question
+¿Qué mostrará este código?
+@ defis.13.code
+print("el gato".replace("gato", "perro"))
+@ defis.13.choix.0
+el gato
+@ defis.13.choix.1
+el perro
+@ defis.13.choix.2
+perro
+@ defis.13.explication
+replace cambia el primer texto por el segundo: «gato» se convierte en «perro».
+@ defis.14.question
+¿Qué mostrará este código?
+@ defis.14.code
+palabra = "bonito"
+print(palabra[1:4])
+@ defis.14.choix.0
+oni
+@ defis.14.choix.1
+boni
+@ defis.14.choix.2
+onit
+@ defis.14.explication
+Tomamos los índices 1, 2 y 3 (el 4 queda excluido): o, n, i.
