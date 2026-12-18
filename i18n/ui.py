@@ -597,4 +597,6 @@ UI = [
 ("Fermer", "Close", "Schließen", "Cerrar"),
 ("Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.", "Allow browser notifications to get them even when the tab is in the background.", "Erlaube Browser-Benachrichtigungen, um sie auch bei einem Tab im Hintergrund zu erhalten.", "Permite las notificaciones del navegador para recibirlas también cuando la pestaña está en segundo plano."),
 ("Autoriser", "Allow", "Erlauben", "Permitir"),
+("Notifications instantanées", "Instant notifications", "Sofortige Benachrichtigungen", "Notificaciones instantáneas"),
+("Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.", "Get announcements right away. Android then shows a small permanent “Tuply” notification. Otherwise, they arrive within 15 minutes.", "Erhalte Ankündigungen sofort. Android zeigt dann eine kleine dauerhafte „Tuply“-Benachrichtigung. Sonst kommen sie innerhalb von 15 Minuten.", "Recibe los anuncios al instante. Android muestra entonces una pequeña notificación «Tuply» permanente. Si no, llegan en menos de 15 minutos."),
 ]

@@ -49,8 +49,10 @@ public class TuplyWidgetPlugin extends Plugin {
             .putString("langue", call.getString("langue", "fr"))
             .putLong("dernier", dernier)
             .putBoolean("actif", actif)
-            .apply();
+            .putBoolean("instant", Boolean.TRUE.equals(call.getBoolean("instant", true)))
+            .commit();
         AnnoncesWorker.planifier(c, actif);
+        AnnoncesService.demarrerSiActif(c);
         call.resolve();
     }
 

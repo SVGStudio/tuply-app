@@ -407,7 +407,7 @@ async function ongletNotifs() {
       <div class="bandeau-annonce apercu" id="n-apercu"></div>
       <div class="msg" id="n-retour" hidden></div>
       <button class="btn" id="n-go">Envoyer la notification</button>
-      <p class="mu small">Arrivée : tout de suite sur les appareils où Tuply est ouvert (appli ou site), et en moins de 15 minutes environ sur les téléphones Android où l'appli est fermée (version de l'appli avec les annonces). Sur le web, une notification du navigateur s'affiche si la personne l'a autorisée.</p>
+      <p class="mu small">Arrivée : tout de suite sur les appareils où Tuply est ouvert (appli ou site), et aussi tout de suite sur les téléphones Android où l'appli est fermée, si les notifications instantanées sont activées (sinon en moins de 15 minutes). Sur le web, une notification du navigateur s'affiche si la personne l'a autorisée.</p>
     </div>
     <h2 class="h2">Déjà envoyées</h2>
     <div class="stack" id="n-historique"><p class="mu">Chargement…</p></div>`;

@@ -64,12 +64,19 @@ public class AnnoncesWorker extends Worker {
     @Override
     public Result doWork() {
         Context c = getApplicationContext();
+        // Secours : si le service instantané a été arrêté par le système, on le relance
+        AnnoncesService.demarrerSiActif(c);
+        return verifier(c) ? Result.success() : Result.retry();
+    }
+
+    /** Demande les nouvelles annonces au serveur et les affiche. Faux en cas d'erreur réseau. */
+    static synchronized boolean verifier(Context c) {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        if (!p.getBoolean("actif", true)) return Result.success();
+        if (!p.getBoolean("actif", true)) return true;
         String url = p.getString("url", ""), cle = p.getString("cle", ""), jeton = p.getString("jeton", "");
         String langue = p.getString("langue", "fr");
         long dernier = p.getLong("dernier", 0);
-        if (url.isEmpty() || cle.isEmpty() || jeton.isEmpty()) return Result.success();
+        if (url.isEmpty() || cle.isEmpty() || jeton.isEmpty()) return true;
         try {
             JSONObject corps = new JSONObject();
             corps.put("p_jeton", jeton);
@@ -89,7 +96,7 @@ public class AnnoncesWorker extends Worker {
             try (OutputStream o = h.getOutputStream()) {
                 o.write(corps.toString().getBytes(StandardCharsets.UTF_8));
             }
-            if (h.getResponseCode() != 200) return Result.retry();
+            if (h.getResponseCode() != 200) return false;
             JSONObject r;
             try (InputStream in = h.getInputStream()) {
                 ByteArrayOutputStream b = new ByteArrayOutputStream();
@@ -107,10 +114,10 @@ public class AnnoncesWorker extends Worker {
                     if (n.optLong("id") > dejaVu) afficher(c, n, langue);
                 }
             }
-            p.edit().putLong("dernier", Math.max(dejaVu, r.optLong("dernier", dernier))).apply();
-            return Result.success();
+            p.edit().putLong("dernier", Math.max(dejaVu, r.optLong("dernier", dernier))).commit();
+            return true;
         } catch (Exception e) {
-            return Result.retry();
+            return false;
         }
     }
 

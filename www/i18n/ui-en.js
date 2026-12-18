@@ -575,5 +575,7 @@ window.TUPLY_I18N.ui = {
 "Voir": "View",
 "Fermer": "Close",
 "Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.": "Allow browser notifications to get them even when the tab is in the background.",
-"Autoriser": "Allow"
+"Autoriser": "Allow",
+"Notifications instantanées": "Instant notifications",
+"Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Get announcements right away. Android then shows a small permanent “Tuply” notification. Otherwise, they arrive within 15 minutes."
 };

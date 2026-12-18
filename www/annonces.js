@@ -5,7 +5,8 @@
   à Supabase s'il y a de nouvelles annonces (fonction notifs_recevoir) :
   - appli ouverte : un bandeau en haut de l'écran, et une notification du système si l'appli
     est en arrière-plan (Android, ou onglet du navigateur caché si les notifications sont autorisées) ;
-  - appli Android fermée : la tâche de fond AnnoncesWorker.java vérifie toutes les 15 minutes environ.
+  - appli Android fermée : le service AnnoncesService.java reste connecté à Supabase Realtime et reçoit
+    l'annonce tout de suite (désactivable) ; AnnoncesWorker.java vérifie aussi toutes les 15 minutes, en secours.
   Réglage : Paramètres › Annonces de Tuply.
 */
 "use strict";
@@ -37,7 +38,7 @@ async function reglerNatif(dernier) {
   if (!W || !W.annonces) return;
   try {
     await W.annonces({ url: CFG.supabaseUrl, cle: CFG.supabaseAnonKey, jeton: jetonAppareil(), langue: window.TUPLY_I18N.LANG,
-      dernier: String(dernier || 0), actif: annoncesActives() });
+      dernier: String(dernier || 0), actif: annoncesActives(), instant: st.annoncesInstant !== false });
   } catch (e) { /* ancienne version de l'appli sans la tâche de fond */ }
 }
 
@@ -118,6 +119,8 @@ function majReglageAnnonces() {
   const c = $("#annonces-on");
   if (!c) return;
   c.checked = annoncesActives();
+  const inst = $("#annonces-instant-l");
+  if (inst) { inst.hidden = !natif || !annoncesActives(); $("#annonces-instant").checked = st.annoncesInstant !== false; }
   const m = $("#annonces-msg");
   if (!natif && annoncesActives() && "Notification" in window && Notification.permission === "default") {
     m.innerHTML = `${window.tr("Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.")} <button class="link plain" id="annonces-perm">${window.tr("Autoriser")}</button>`;
@@ -137,6 +140,13 @@ if (caseAnnonces) caseAnnonces.addEventListener("change", async (e) => {
   reglerNatif(+localStorage.getItem(ANNONCES.dernier) || 0);
   majReglageAnnonces();
   if (st.annonces) verifierAnnonces();
+});
+
+const caseInstant = $("#annonces-instant");
+if (caseInstant) caseInstant.addEventListener("change", (e) => {
+  st.annoncesInstant = e.target.checked;
+  save();
+  reglerNatif(+localStorage.getItem(ANNONCES.dernier) || 0);
 });
 
 /* ---------- Démarrage ---------- */
