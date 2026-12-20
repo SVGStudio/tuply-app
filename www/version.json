@@ -4,19 +4,23 @@
  "notes": {
   "fr": [
    "Les comptes reviennent : connexion, synchronisation, amis et ligue",
-   "Toutes les notifications de la 1.10 (amis, ligue, série en danger)"
+   "Toutes les notifications de la 1.10 (amis, ligue, série en danger)",
+   "Tu as encore la 1.9 ? Connecte-toi à ton compte, désinstalle-la, puis installe celle-ci."
   ],
   "en": [
    "Accounts are back: sign-in, sync, friends and league",
-   "All the 1.10 notifications (friends, league, streak in danger)"
+   "All the 1.10 notifications (friends, league, streak in danger)",
+   "Still on 1.9? Sign in to your account, uninstall it, then install this one."
   ],
   "de": [
    "Konten sind zurück: Anmeldung, Synchronisierung, Freunde und Liga",
-   "Alle Benachrichtigungen aus 1.10 (Freunde, Liga, Serie in Gefahr)"
+   "Alle Benachrichtigungen aus 1.10 (Freunde, Liga, Serie in Gefahr)",
+   "Hast du noch die 1.9? Melde dich in deinem Konto an, deinstalliere sie und installiere dann diese."
   ],
   "es": [
    "Vuelven las cuentas: inicio de sesión, sincronización, amigos y liga",
-   "Todas las notificaciones de la 1.10 (amigos, liga, racha en peligro)"
+   "Todas las notificaciones de la 1.10 (amigos, liga, racha en peligro)",
+   "¿Sigues con la 1.9? Inicia sesión en tu cuenta, desinstálala y luego instala esta."
   ]
  }
 }
