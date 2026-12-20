@@ -1,30 +1,22 @@
 {
- "code": 10,
- "nom": "1.10",
+ "code": 11,
+ "nom": "1.11",
  "notes": {
   "fr": [
-   "Important : désinstalle d'abord l'ancienne version, puis installe celle-ci. Connecte-toi à ton compte avant, pour garder ta progression.",
-   "Notifications d'amis : demande reçue, demande acceptée, ami qui te dépasse",
-   "Ligue : alerte quand quelqu'un te dépasse, et rappel le dimanche avant la fin",
-   "Alerte « Série en danger » le soir si tu n'as pas encore pratiqué"
+   "Les comptes reviennent : connexion, synchronisation, amis et ligue",
+   "Toutes les notifications de la 1.10 (amis, ligue, série en danger)"
   ],
   "en": [
-   "Important: uninstall the old version first, then install this one. Sign in to your account beforehand to keep your progress.",
-   "Friend notifications: request received, request accepted, a friend passing you",
-   "League: alert when someone passes you, and a reminder on Sunday before the end",
-   "“Streak in danger” alert in the evening if you haven't practiced yet"
+   "Accounts are back: sign-in, sync, friends and league",
+   "All the 1.10 notifications (friends, league, streak in danger)"
   ],
   "de": [
-   "Wichtig: Deinstalliere zuerst die alte Version und installiere dann diese. Melde dich vorher in deinem Konto an, um deinen Fortschritt zu behalten.",
-   "Freunde-Benachrichtigungen: Anfrage erhalten, Anfrage angenommen, ein Freund überholt dich",
-   "Liga: Hinweis, wenn dich jemand überholt, und Erinnerung am Sonntag vor dem Ende",
-   "Hinweis „Serie in Gefahr“ am Abend, wenn du noch nicht geübt hast"
+   "Konten sind zurück: Anmeldung, Synchronisierung, Freunde und Liga",
+   "Alle Benachrichtigungen aus 1.10 (Freunde, Liga, Serie in Gefahr)"
   ],
   "es": [
-   "Importante: desinstala primero la versión anterior y luego instala esta. Inicia sesión en tu cuenta antes para conservar tu progreso.",
-   "Notificaciones de amigos: solicitud recibida, solicitud aceptada, un amigo que te adelanta",
-   "Liga: aviso cuando alguien te adelanta y recordatorio el domingo antes del final",
-   "Aviso «Racha en peligro» por la noche si aún no has practicado"
+   "Vuelven las cuentas: inicio de sesión, sincronización, amigos y liga",
+   "Todas las notificaciones de la 1.10 (amigos, liga, racha en peligro)"
   ]
  }
 }

@@ -10,6 +10,6 @@
   Tant que ces deux valeurs sont vides, l'application fonctionne sans compte (mode invité).
 */
 window.TUPLY_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "", // clé sb_publishable_... (ou anon)
+  supabaseUrl: "https://izoaljhzknwzzogvuuml.supabase.co",
+  supabaseAnonKey: "sb_publishable_b3xpOKAIxZforfunn0FBog_LYnAWsID", // clé sb_publishable_... (ou anon)
 };
