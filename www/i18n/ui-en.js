@@ -718,5 +718,14 @@ window.TUPLY_I18N.ui = {
 "Gagné ! Touche une lettre pour rejouer.": "You won! Tap a letter to play again.",
 "Perdu ! Le mot était « {} ».": "You lost! The word was “{}”.",
 "Ton code": "Your code",
-"Ton programme n'a rien affiché, mais il fallait « {} ». Corrige ton code !": "Your program printed nothing, but it should be “{}”. Fix your code!"
+"Ton programme n'a rien affiché, mais il fallait « {} ». Corrige ton code !": "Your program printed nothing, but it should be “{}”. Fix your code!",
+"Série en danger": "Streak in danger",
+"Une alerte le soir si tu n'as pas encore pratiqué, pour ne pas perdre ta série.": "An alert in the evening if you haven't practiced yet, so you don't lose your streak.",
+"Amis et ligue": "Friends and league",
+"Une demande d'ami, un ami qui accepte, quelqu'un qui te dépasse en ligue, la fin de la ligue le dimanche. Il faut être connecté à ton compte.": "A friend request, a friend who accepts, someone passing you in the league, the end of the league on Sunday. You need to be signed in to your account.",
+"Reçois les notifications tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.": "Get notifications right away. Android then shows a small permanent “Tuply” notification. Otherwise, they arrive within 15 minutes.",
+"Ta série est en danger !": "Your streak is in danger!",
+"Plus que quelques heures pour la sauver : une leçon suffit.": "Only a few hours left to save it: one lesson is enough.",
+"La ligue se termine ce soir": "The league ends tonight",
+"Dernières heures pour monter de division. Une leçon de plus ?": "Last hours to move up a division. One more lesson?"
 };

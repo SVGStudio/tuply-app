@@ -40,6 +40,8 @@ public class AnnoncesWorker extends Worker {
 
     static final String PREFS = "tuply_annonces";
     static final String CANAL = "annonces";
+    /** Notifications personnelles (demandes d'ami, ligue, Tuply Plus offert) : canal à part, réglable dans Android. */
+    static final String CANAL_AMIS = "amis";
     static final String TRAVAIL = "tuply-annonces";
 
     public AnnoncesWorker(@NonNull Context c, @NonNull WorkerParameters p) {
@@ -126,6 +128,9 @@ public class AnnoncesWorker extends Worker {
             NotificationChannel canal = new NotificationChannel(CANAL, "Annonces de Tuply", NotificationManager.IMPORTANCE_DEFAULT);
             canal.setDescription("Les nouveautés et les messages de l'équipe Tuply");
             c.getSystemService(NotificationManager.class).createNotificationChannel(canal);
+            NotificationChannel amis = new NotificationChannel(CANAL_AMIS, "Amis et ligue", NotificationManager.IMPORTANCE_DEFAULT);
+            amis.setDescription("Demandes d'ami, amis qui acceptent, dépassé en ligue, Tuply Plus offert");
+            c.getSystemService(NotificationManager.class).createNotificationChannel(amis);
         }
     }
 
@@ -144,7 +149,8 @@ public class AnnoncesWorker extends Worker {
         PendingIntent pi = ouvrir == null ? null
             : PendingIntent.getActivity(c, (int) n.optLong("id"), ouvrir, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String message = t.optString("message", "");
-        NotificationCompat.Builder b = new NotificationCompat.Builder(c, CANAL)
+        String genre = n.optString("genre", "annonce");
+        NotificationCompat.Builder b = new NotificationCompat.Builder(c, "annonce".equals(genre) ? CANAL : CANAL_AMIS)
             .setSmallIcon(R.drawable.ic_launcher_tupi_mono)
             .setContentTitle(t.optString("titre", "Tuply"))
             .setContentText(message)
