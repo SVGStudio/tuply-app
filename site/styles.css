@@ -214,3 +214,7 @@ video.tuto{display:block;width:100%;margin-top:20px;border-radius:24px;backgroun
 .annonce-site-lien{flex:none;background:var(--vi);color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:9px 14px;font-size:14px}
 .annonce-site-x{flex:none;border:0;background:none;font-size:18px;width:36px;height:36px;border-radius:10px;cursor:pointer;color:var(--mu,#5A5F7A)}
 .annonce-site-x:hover{background:var(--vi-soft)}
+/* Tuply Plus sur l'accueil : pastilles violettes sur fond clair */
+.plus-chips{margin-top:0}
+.plus-chips li{border-color:var(--vi);color:var(--vi)}
+.final .btn{margin:6px}
