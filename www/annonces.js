@@ -7,7 +7,11 @@
     est en arrière-plan (Android, ou onglet du navigateur caché si les notifications sont autorisées) ;
   - appli Android fermée : le service AnnoncesService.java reste connecté à Supabase Realtime et reçoit
     l'annonce tout de suite (désactivable) ; AnnoncesWorker.java vérifie aussi toutes les 15 minutes, en secours.
-  Réglage : Paramètres › Annonces de Tuply.
+  Les mêmes canaux portent les notifications personnelles (genre ≠ « annonce ») : demande d'ami,
+  ami qui accepte, dépassé en ligue ou par un ami, Tuply Plus offert. Elles sont créées par la base
+  (supabase/schema.sql) pour le compte connecté.
+  Réglages : Paramètres › Notifications (annonces de l'équipe, amis et ligue), enregistrés par appareil
+  sur le serveur (notifs_preferences).
 */
 "use strict";
 
@@ -24,6 +28,22 @@ function jetonAppareil() {
   return j;
 }
 const annoncesActives = () => st.annonces !== false;
+const socialesActives = () => st.notifsSociales !== false;
+// L'appareil interroge le serveur si au moins un des deux réglages est allumé
+const notifsActives = () => annoncesActives() || socialesActives();
+window.socialesActives = socialesActives;
+
+// Envoie les préférences de l'appareil au serveur (une fois, puis à chaque changement)
+async function envoyerPreferences() {
+  const cle = `${annoncesActives() ? 1 : 0}${socialesActives() ? 1 : 0}`;
+  if (!sb || st.notifsPrefs === cle) return;
+  try {
+    const { error } = await sb.rpc("notifs_preferences", {
+      p_jeton: jetonAppareil(), p_plateforme: natif ? "android" : "web", p_annonces: annoncesActives(), p_sociales: socialesActives(),
+    });
+    if (!error) { st.notifsPrefs = cle; save(); }
+  } catch (e) { /* hors ligne : on réessaiera à la prochaine vérification */ }
+}
 const pluginNatif = () => natif && ((Cap.Plugins && Cap.Plugins.TuplyWidget) || (Cap.registerPlugin && (pluginNatif.p = pluginNatif.p || Cap.registerPlugin("TuplyWidget"))));
 // Texte de l'annonce dans la langue de l'appli (le français sert par défaut)
 function texteAnnonce(n) {
@@ -38,14 +58,15 @@ async function reglerNatif(dernier) {
   if (!W || !W.annonces) return;
   try {
     await W.annonces({ url: CFG.supabaseUrl, cle: CFG.supabaseAnonKey, jeton: jetonAppareil(), langue: window.TUPLY_I18N.LANG,
-      dernier: String(dernier || 0), actif: annoncesActives(), instant: st.annoncesInstant !== false });
+      dernier: String(dernier || 0), actif: notifsActives(), instant: st.annoncesInstant !== false });
   } catch (e) { /* ancienne version de l'appli sans la tâche de fond */ }
 }
 
 async function verifierAnnonces() {
-  if (!sb || !annoncesActives() || ANNONCES.enCours) return;
+  if (!sb || !notifsActives() || ANNONCES.enCours) return;
   ANNONCES.enCours = true;
   try {
+    await envoyerPreferences();
     let depuis = +localStorage.getItem(ANNONCES.dernier) || 0;
     const W = pluginNatif();
     if (W && W.annoncesDernier) {
@@ -66,6 +87,8 @@ async function verifierAnnonces() {
 
 function recevoirAnnonce(n) {
   const t = texteAnnonce(n);
+  // Demande d'ami ou ami accepté : la liste d'amis et la pastille du Profil se mettent à jour
+  if ((n.genre === "ami_demande" || n.genre === "ami_accepte") && window.rafraichirAmis) window.rafraichirAmis();
   if (document.hidden) notifierSysteme(n, t);
   ANNONCES.file.push(n);
   if (ANNONCES.file.length === 1) montrerBandeau();
@@ -120,27 +143,33 @@ function majReglageAnnonces() {
   if (!c) return;
   c.checked = annoncesActives();
   const inst = $("#annonces-instant-l");
-  if (inst) { inst.hidden = !natif || !annoncesActives(); $("#annonces-instant").checked = st.annoncesInstant !== false; }
+  const soc = $("#notifs-sociales-on");
+  if (soc) soc.checked = socialesActives();
+  if (inst) { inst.hidden = !natif || !notifsActives(); $("#annonces-instant").checked = st.annoncesInstant !== false; }
   const m = $("#annonces-msg");
-  if (!natif && annoncesActives() && "Notification" in window && Notification.permission === "default") {
+  if (!natif && notifsActives() && "Notification" in window && Notification.permission === "default") {
     m.innerHTML = `${window.tr("Autorise les notifications du navigateur pour les recevoir aussi quand l'onglet est en arrière-plan.")} <button class="link plain" id="annonces-perm">${window.tr("Autoriser")}</button>`;
     m.hidden = false;
     $("#annonces-perm").onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} majReglageAnnonces(); };
   } else m.hidden = true;
 }
 window.majReglageAnnonces = majReglageAnnonces;
-const caseAnnonces = $("#annonces-on");
-if (caseAnnonces) caseAnnonces.addEventListener("change", async (e) => {
-  st.annonces = e.target.checked;
+async function changerReglageNotifs(on) {
   save();
-  if (st.annonces && Notifs) { try { await Notifs.requestPermissions(); } catch (err) {} }
-  if (st.annonces && !natif && "Notification" in window && Notification.permission === "default") {
+  if (on && Notifs) { try { await Notifs.requestPermissions(); } catch (err) {} }
+  if (on && !natif && "Notification" in window && Notification.permission === "default") {
     try { await Notification.requestPermission(); } catch (err) {}
   }
   reglerNatif(+localStorage.getItem(ANNONCES.dernier) || 0);
   majReglageAnnonces();
-  if (st.annonces) verifierAnnonces();
-});
+  await envoyerPreferences();
+  if (typeof planifierRappel === "function") planifierRappel(); // fin de ligue du dimanche
+  if (on) verifierAnnonces();
+}
+const caseAnnonces = $("#annonces-on");
+if (caseAnnonces) caseAnnonces.addEventListener("change", (e) => { st.annonces = e.target.checked; changerReglageNotifs(st.annonces); });
+const caseSociales = $("#notifs-sociales-on");
+if (caseSociales) caseSociales.addEventListener("change", (e) => { st.notifsSociales = e.target.checked; changerReglageNotifs(st.notifsSociales); });
 
 const caseInstant = $("#annonces-instant");
 if (caseInstant) caseInstant.addEventListener("change", (e) => {
@@ -153,7 +182,7 @@ if (caseInstant) caseInstant.addEventListener("change", (e) => {
 if (sb) {
   setTimeout(async () => {
     // Appli Android : on demande une fois l'autorisation d'afficher des notifications (Android 13 et plus)
-    if (Notifs && annoncesActives() && !st.annoncesDemande) {
+    if (Notifs && notifsActives() && !st.annoncesDemande) {
       st.annoncesDemande = true;
       save();
       try { await Notifs.requestPermissions(); } catch (e) {}
@@ -164,5 +193,14 @@ if (sb) {
   setInterval(verifierAnnonces, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierAnnonces(); });
   // Connexion ou déconnexion : l'appareil est relié (ou plus) au compte pour les annonces ciblées
-  sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "INITIAL_SESSION") setTimeout(verifierAnnonces, 1500); });
+  // et les demandes d'ami en attente s'affichent sur la pastille du Profil.
+  sb.auth.onAuthStateChange((ev) => {
+    if (ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "INITIAL_SESSION") {
+      setTimeout(() => {
+        verifierAnnonces();
+        if (window.rafraichirAmis) window.rafraichirAmis();
+        if (typeof planifierRappel === "function") planifierRappel();
+      }, 1500);
+    }
+  });
 }

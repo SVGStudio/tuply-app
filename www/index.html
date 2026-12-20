@@ -207,13 +207,17 @@
       <input type="checkbox" id="rappel-on" role="switch"></label>
     <label class="heure" id="rappel-heure-l"><span>Heure du rappel</span><input type="time" id="rappel-heure" value="18:00"></label>
     <p class="mu small" id="rappel-msg" hidden></p>
+    <label class="switch"><span><b>Série en danger</b><span class="s mu small">Une alerte le soir si tu n'as pas encore pratiqué, pour ne pas perdre ta série.</span></span>
+      <input type="checkbox" id="alerte-serie-on" role="switch" checked></label>
   </div>
   </div>
-  <h2 class="h2">Annonces</h2>
+  <h2 class="h2">Notifications</h2>
   <div class="card stack">
     <label class="switch"><span><b>Annonces de Tuply</b><span class="s mu small">Les nouveautés et les messages de l'équipe Tuply, en notification.</span></span>
       <input type="checkbox" id="annonces-on" role="switch" checked></label>
-    <label class="switch" id="annonces-instant-l" hidden><span><b>Notifications instantanées</b><span class="s mu small">Reçois les annonces tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.</span></span>
+    <label class="switch"><span><b>Amis et ligue</b><span class="s mu small">Une demande d'ami, un ami qui accepte, quelqu'un qui te dépasse en ligue, la fin de la ligue le dimanche. Il faut être connecté à ton compte.</span></span>
+      <input type="checkbox" id="notifs-sociales-on" role="switch" checked></label>
+    <label class="switch" id="annonces-instant-l" hidden><span><b>Notifications instantanées</b><span class="s mu small">Reçois les notifications tout de suite. Android affiche alors une petite notification « Tuply » permanente. Sinon, elles arrivent en moins de 15 minutes.</span></span>
       <input type="checkbox" id="annonces-instant" role="switch" checked></label>
     <p class="mu small" id="annonces-msg" hidden></p>
   </div>
@@ -500,7 +504,7 @@
   <button data-tab="defis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Défis</button>
   <button data-tab="quetes"><span class="nav-pastille" id="nav-quetes" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-7-1s5 1 7 1c2 0 7 2 7-1s-5-3-7 1"/></svg>Quêtes</button>
   <button data-tab="ligue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>Ligue</button>
-  <button data-tab="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
+  <button data-tab="profil"><span class="nav-pastille" id="nav-profil" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
 </nav>
 
 <script src="config.js"></script>

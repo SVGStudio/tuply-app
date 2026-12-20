@@ -1242,3 +1242,187 @@ begin
 end $$;
 revoke all on function public.admin_plus_de(uuid) from public, anon;
 grant execute on function public.admin_plus_de(uuid) to authenticated;
+
+-- ============================================================
+-- Notifications personnelles : demandes d'ami, ami accepté, dépassé en ligue ou par un ami,
+-- Tuply Plus offert. Elles passent par la même table que les annonces (cible = la personne),
+-- donc elles arrivent sur tous les appareils reliés au compte, appli fermée comprise (Android).
+-- Réglage par appareil : Paramètres › Notifications › Amis et ligue (notifs_preferences).
+-- ============================================================
+alter table public.notifs add column if not exists genre text not null default 'annonce';
+alter table public.notifs drop constraint if exists notifs_genre_check;
+alter table public.notifs add constraint notifs_genre_check
+  check (genre in ('annonce', 'ami_demande', 'ami_accepte', 'ligue_depasse', 'ami_depasse', 'plus_offert'));
+create index if not exists notifs_cible_genre on public.notifs (cible, genre, cree) where cible is not null;
+
+alter table public.appareils add column if not exists annonces boolean not null default true;
+alter table public.appareils add column if not exists sociales boolean not null default true;
+
+-- Préférences de l'appareil (annonces de l'équipe, notifications d'amis et de ligue).
+create or replace function public.notifs_preferences(p_jeton uuid, p_plateforme text, p_annonces boolean, p_sociales boolean)
+returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if p_jeton is null or p_plateforme not in ('android', 'web', 'site') then raise exception 'appareil invalide'; end if;
+  insert into public.appareils as a (jeton, plateforme, annonces, sociales)
+    values (p_jeton, p_plateforme, coalesce(p_annonces, true), coalesce(p_sociales, true))
+    on conflict (jeton) do update set
+      annonces = coalesce(p_annonces, a.annonces), sociales = coalesce(p_sociales, a.sociales), vu = now();
+end $$;
+revoke all on function public.notifs_preferences(uuid, text, boolean, boolean) from public;
+grant execute on function public.notifs_preferences(uuid, text, boolean, boolean) to anon, authenticated;
+
+-- Même fonction qu'avant, avec le genre de chaque notification et les préférences de l'appareil.
+create or replace function public.notifs_recevoir(p_jeton uuid, p_plateforme text, p_langue text, p_depuis bigint, p_compte boolean default null)
+returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid; ap record; res jsonb; ids bigint[]; dernier bigint;
+begin
+  if p_jeton is null or p_plateforme not in ('android', 'web', 'site') then raise exception 'appareil invalide'; end if;
+  insert into public.appareils as a (jeton, user_id, plateforme, langue)
+    values (p_jeton, case when p_compte then auth.uid() end, p_plateforme, left(p_langue, 5))
+    on conflict (jeton) do update set
+      vu = now(), plateforme = excluded.plateforme, langue = coalesce(excluded.langue, a.langue),
+      user_id = case when p_compte is null then a.user_id when p_compte then auth.uid() else null end
+    returning * into ap;
+  uid := ap.user_id;
+  select coalesce(max(id), 0) into dernier from public.notifs;
+  select coalesce(jsonb_agg(jsonb_build_object('id', n.id, 'cree', n.cree, 'textes', n.textes, 'lien', n.lien, 'genre', n.genre) order by n.id), '[]'::jsonb),
+         array_agg(n.id)
+    into res, ids
+    from public.notifs n
+    where n.expire > now()
+      and (case when p_depuis is null or p_depuis <= 0 then n.cree > now() - interval '1 day' else n.id > p_depuis end)
+      and (n.cible is null or n.cible = uid)
+      and (n.plateformes = 'tous' or n.plateformes = case when p_plateforme = 'android' then 'android' else 'web' end)
+      and (case when n.genre = 'annonce' then ap.annonces else ap.sociales end);
+  if ids is not null then
+    update public.notifs set recus = recus + 1 where id = any(ids);
+  end if;
+  return jsonb_build_object('dernier', dernier, 'notifs', res);
+end $$;
+
+-- L'admin ne voit que les annonces envoyées à la main, pas les notifications personnelles.
+create or replace function public.admin_notifs() returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform public.admin_verifier();
+  return coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'cree', n.cree, 'textes', n.textes,
+      'cible', p.pseudo, 'plateformes', n.plateformes, 'lien', n.lien, 'expire', n.expire, 'recus', n.recus) order by n.id desc)
+    from (select * from public.notifs where genre = 'annonce' order by id desc limit 100) n
+    left join public.progression p on p.user_id = n.cible), '[]'::jsonb);
+end $$;
+
+-- Envoie une notification à une personne. « {} » dans les textes est remplacé par p_nom.
+-- p_delai : pas de deuxième notification du même genre à la même personne avant ce délai.
+create or replace function public.notif_perso(p_cible uuid, p_genre text, p_textes jsonb, p_nom text, p_lien text, p_delai interval default null)
+returns void
+language plpgsql security definer set search_path = '' as $$
+declare t jsonb := '{}'::jsonb; l text; nom text := left(coalesce(nullif(trim(p_nom), ''), 'Anonyme'), 30);
+begin
+  if p_cible is null then return; end if;
+  if p_delai is not null and exists (select 1 from public.notifs
+      where cible = p_cible and genre = p_genre and cree > now() - p_delai) then
+    return;
+  end if;
+  foreach l in array array['fr', 'en', 'de', 'es'] loop
+    if p_textes ? l then
+      t := t || jsonb_build_object(l, jsonb_build_object(
+        'titre', left(replace(p_textes->l->>'titre', '{}', nom), 80),
+        'message', left(replace(coalesce(p_textes->l->>'message', ''), '{}', nom), 400)));
+    end if;
+  end loop;
+  insert into public.notifs (textes, cible, genre, lien, expire)
+    values (t, p_cible, p_genre, p_lien, now() + interval '3 days');
+exception when others then null; -- une notification ratée ne doit jamais bloquer l'action
+end $$;
+revoke all on function public.notif_perso(uuid, text, jsonb, text, text, interval) from public, anon, authenticated;
+
+create or replace function public.pseudo_de(p_id uuid) returns text
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select pseudo from public.progression where user_id = p_id), 'Anonyme');
+$$;
+revoke all on function public.pseudo_de(uuid) from public, anon, authenticated;
+
+-- Amis : demande reçue, demande acceptée.
+create or replace function public.amis_notifier() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' and not new.accepte then
+    perform public.notif_perso(new.a, 'ami_demande', '{
+      "fr": {"titre": "Nouvelle demande d''ami", "message": "{} veut être ton ami sur Tuply. Réponds dans ton Profil."},
+      "en": {"titre": "New friend request", "message": "{} wants to be your friend on Tuply. Answer in your Profile."},
+      "de": {"titre": "Neue Freundschaftsanfrage", "message": "{} möchte auf Tuply mit dir befreundet sein. Antworte in deinem Profil."},
+      "es": {"titre": "Nueva solicitud de amistad", "message": "{} quiere ser tu amigo en Tuply. Responde en tu Perfil."}}'::jsonb,
+      public.pseudo_de(new.de), 'profil');
+  elsif tg_op = 'UPDATE' and new.accepte and not old.accepte then
+    perform public.notif_perso(new.de, 'ami_accepte', '{
+      "fr": {"titre": "{} a accepté ta demande", "message": "Vous êtes maintenant amis : compare vos XP dans ton Profil."},
+      "en": {"titre": "{} accepted your request", "message": "You are now friends: compare your XP in your Profile."},
+      "de": {"titre": "{} hat deine Anfrage angenommen", "message": "Ihr seid jetzt Freunde: Vergleicht eure XP in deinem Profil."},
+      "es": {"titre": "{} aceptó tu solicitud", "message": "Ahora sois amigos: compara vuestros XP en tu Perfil."}}'::jsonb,
+      public.pseudo_de(new.a), 'profil');
+  end if;
+  return new;
+end $$;
+revoke all on function public.amis_notifier() from public, anon, authenticated;
+drop trigger if exists amis_notifier on public.amis;
+create trigger amis_notifier after insert or update of accepte on public.amis
+  for each row execute function public.amis_notifier();
+
+-- Ligue : quand tes XP de la semaine passent devant quelqu'un de ton groupe ou un ami,
+-- il est prévenu (au plus une fois toutes les 6 heures, pour ne pas spammer).
+create or replace function public.ligue_notifier() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare r record; nom text; deja uuid[] := array[]::uuid[];
+begin
+  if new.xp <= old.xp then return new; end if;
+  nom := public.pseudo_de(new.user_id);
+  for r in select user_id from public.ligue_membres
+      where groupe_id = new.groupe_id and user_id <> new.user_id
+        and xp > 0 and xp >= old.xp and xp < new.xp loop
+    perform public.notif_perso(r.user_id, 'ligue_depasse', '{
+      "fr": {"titre": "{} t''a dépassé en ligue", "message": "Une leçon rapide et tu reprends ta place !"},
+      "en": {"titre": "{} passed you in the league", "message": "One quick lesson and you get your spot back!"},
+      "de": {"titre": "{} hat dich in der Liga überholt", "message": "Eine kurze Lektion und du holst dir deinen Platz zurück!"},
+      "es": {"titre": "{} te ha adelantado en la liga", "message": "¡Una lección rápida y recuperas tu puesto!"}}'::jsonb,
+      nom, 'ligue', interval '6 hours');
+    deja := deja || r.user_id;
+  end loop;
+  for r in select lm.user_id from public.amis x
+      join public.ligue_membres lm on lm.user_id = case when x.de = new.user_id then x.a else x.de end and lm.semaine = new.semaine
+      where x.accepte and (x.de = new.user_id or x.a = new.user_id)
+        and lm.xp > 0 and lm.xp >= old.xp and lm.xp < new.xp and not (lm.user_id = any(deja)) loop
+    perform public.notif_perso(r.user_id, 'ami_depasse', '{
+      "fr": {"titre": "{} t''a dépassé cette semaine", "message": "Ton ami a plus d''XP que toi cette semaine. Tu relèves le défi ?"},
+      "en": {"titre": "{} passed you this week", "message": "Your friend has more XP than you this week. Up for the challenge?"},
+      "de": {"titre": "{} hat dich diese Woche überholt", "message": "Dein Freund hat diese Woche mehr XP als du. Nimmst du die Herausforderung an?"},
+      "es": {"titre": "{} te ha adelantado esta semana", "message": "Tu amigo tiene más XP que tú esta semana. ¿Aceptas el reto?"}}'::jsonb,
+      nom, 'profil', interval '12 hours');
+  end loop;
+  return new;
+exception when others then return new;
+end $$;
+revoke all on function public.ligue_notifier() from public, anon, authenticated;
+drop trigger if exists ligue_notifier on public.ligue_membres;
+create trigger ligue_notifier after update of xp on public.ligue_membres
+  for each row execute function public.ligue_notifier();
+
+-- Tuply Plus offert depuis l'admin.
+create or replace function public.plus_notifier() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.actif and (tg_op = 'INSERT' or not old.actif or new.jusqu is distinct from old.jusqu) then
+    perform public.notif_perso(new.user_id, 'plus_offert', '{
+      "fr": {"titre": "Tuply Plus t''est offert !", "message": "Vies illimitées, plus de gels de série et défis à volonté : profite de Tuply Plus."},
+      "en": {"titre": "You got Tuply Plus for free!", "message": "Unlimited lives, more streak freezes and unlimited challenges: enjoy Tuply Plus."},
+      "de": {"titre": "Tuply Plus geschenkt!", "message": "Unbegrenzte Leben, mehr Serien-Freezes und unbegrenzte Challenges: Viel Spaß mit Tuply Plus."},
+      "es": {"titre": "¡Te regalan Tuply Plus!", "message": "Vidas ilimitadas, más protectores de racha y retos ilimitados: disfruta de Tuply Plus."}}'::jsonb,
+      null, 'plus');
+  end if;
+  return new;
+end $$;
+revoke all on function public.plus_notifier() from public, anon, authenticated;
+drop trigger if exists plus_notifier on public.plus_statut;
+create trigger plus_notifier after insert or update on public.plus_statut
+  for each row execute function public.plus_notifier();

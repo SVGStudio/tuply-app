@@ -1,26 +1,26 @@
 {
- "code": 9,
- "nom": "1.9",
+ "code": 10,
+ "nom": "1.10",
  "notes": {
   "fr": [
-   "Python dans la vraie vie : 8 mini-programmes utiles",
-   "Carte de profil à partager en image",
-   "Tuply Plus suit maintenant ton compte sur tous tes appareils"
+   "Notifications d'amis : demande reçue, demande acceptée, ami qui te dépasse",
+   "Ligue : alerte quand quelqu'un te dépasse, et rappel le dimanche avant la fin",
+   "Alerte « Série en danger » le soir si tu n'as pas encore pratiqué"
   ],
   "en": [
-   "Python in real life: 8 useful mini-programs",
-   "Profile card to share as an image",
-   "Tuply Plus now follows your account on all your devices"
+   "Friend notifications: request received, request accepted, a friend passing you",
+   "League: alert when someone passes you, and a reminder on Sunday before the end",
+   "“Streak in danger” alert in the evening if you haven't practiced yet"
   ],
   "de": [
-   "Python im echten Leben: 8 nützliche Miniprogramme",
-   "Profilkarte zum Teilen als Bild",
-   "Tuply Plus folgt jetzt deinem Konto auf all deinen Geräten"
+   "Freunde-Benachrichtigungen: Anfrage erhalten, Anfrage angenommen, ein Freund überholt dich",
+   "Liga: Hinweis, wenn dich jemand überholt, und Erinnerung am Sonntag vor dem Ende",
+   "Hinweis „Serie in Gefahr“ am Abend, wenn du noch nicht geübt hast"
   ],
   "es": [
-   "Python en la vida real: 8 miniprogramas útiles",
-   "Tarjeta de perfil para compartir como imagen",
-   "Tuply Plus ahora sigue a tu cuenta en todos tus dispositivos"
+   "Notificaciones de amigos: solicitud recibida, solicitud aceptada, un amigo que te adelanta",
+   "Liga: aviso cuando alguien te adelanta y recordatorio el domingo antes del final",
+   "Aviso «Racha en peligro» por la noche si aún no has practicado"
   ]
  }
 }

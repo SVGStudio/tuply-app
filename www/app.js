@@ -554,6 +554,7 @@ function vueParams() {
   $("#rappel-heure").value = st.rappel.heure;
   $("#rappel-heure-l").hidden = !st.rappel.actif;
   $("#rappel-msg").hidden = true;
+  $("#alerte-serie-on").checked = st.alerteSerie !== false;
   $("#reset").textContent = "Tout recommencer à zéro";
   $("#reset").dataset.confirm = "";
   if (typeof majCarteCompte === "function") majCarteCompte();
@@ -567,22 +568,41 @@ const natif = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform());
 const Notifs = natif && Cap.Plugins && Cap.Plugins.LocalNotifications;
 // Rappels : une notification par jour pour les 7 prochains jours, à l'heure choisie.
 // Pas de rappel aujourd'hui si tu as déjà pratiqué. Replanifié à chaque ouverture et à chaque leçon finie.
+// En plus : « Série en danger » le soir (aujourd'hui si pas encore pratiqué, sinon demain soir),
+// et « Fin de la ligue » le dimanche à 18 h pour les comptes connectés (réglage Amis et ligue).
 const RAPPEL_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
+const ALERTE_SERIE_IDS = [9, 10], FIN_LIGUE_ID = 11;
 async function planifierRappel() {
   if (!Notifs) return;
   try {
-    await Notifs.cancel({ notifications: RAPPEL_IDS.map((id) => ({ id })) });
-    if (!st.rappel.actif) return;
+    await Notifs.cancel({ notifications: [...RAPPEL_IDS, ...ALERTE_SERIE_IDS, FIN_LIGUE_ID].map((id) => ({ id })) });
     const [h, m] = st.rappel.heure.split(":").map(Number), s = serie(), fait = st.jours.includes(jour());
     const liste = [];
-    for (let d = 0; d < 7; d++) {
+    // Série en danger : 21 h, ou une heure après le rappel s'il est programmé tard (23 h au plus)
+    if (st.alerteSerie !== false && s > 0) {
+      const hAlerte = st.rappel.actif && h >= 20 ? Math.min(h + 1, 23) : 21;
+      const quand = new Date(); quand.setHours(hAlerte, st.rappel.actif && h >= 20 && h < 23 ? m : 0, 0, 0);
+      if (fait || quand <= new Date()) quand.setDate(quand.getDate() + 1);
+      liste.push({ id: ALERTE_SERIE_IDS[0], title: window.tr("Ta série est en danger !"),
+        body: window.tr(`Ta série de ${pluriel(s, "jour")} est en jeu.`) + " " + window.tr("Plus que quelques heures pour la sauver : une leçon suffit."),
+        schedule: { at: quand, allowWhileIdle: true }, extra: { lien: "serie" } });
+    }
+    // Fin de la ligue : le dimanche à 18 h (la semaine de ligue se termine à minuit, heure de Paris)
+    if (window.socialesActives && window.socialesActives() && window.emailCompte && window.emailCompte()) {
+      const quand = new Date(); quand.setDate(quand.getDate() + ((7 - quand.getDay()) % 7)); quand.setHours(18, 0, 0, 0);
+      if (quand <= new Date()) quand.setDate(quand.getDate() + 7);
+      liste.push({ id: FIN_LIGUE_ID, title: window.tr("La ligue se termine ce soir"),
+        body: window.tr("Dernières heures pour monter de division. Une leçon de plus ?"),
+        schedule: { at: quand, allowWhileIdle: true }, extra: { lien: "ligue" } });
+    }
+    for (let d = 0; d < 7 && st.rappel.actif; d++) {
       const quand = new Date(); quand.setDate(quand.getDate() + d); quand.setHours(h, m, 0, 0);
       if (d === 0 && (fait || quand <= new Date())) continue;
       // Demain, la série vaudra encore s (si tu pratiques aujourd'hui) ou sera à sauver
       const body = s > 0
         ? window.tr(d === 0 ? `Ta série de ${pluriel(s, "jour")} t'attend. 5 minutes de Python ?` : `Ne perds pas ta série ! Une leçon de 5 minutes suffit.`)
         : window.tr("5 minutes de Python aujourd'hui ? Ta prochaine leçon t'attend.");
-      liste.push({ id: RAPPEL_IDS[d], title: "Tuply", body, schedule: { at: quand, allowWhileIdle: true } });
+      liste.push({ id: RAPPEL_IDS[d], title: "Tuply", body, schedule: { at: quand, allowWhileIdle: true }, extra: { lien: "home" } });
     }
     if (liste.length) await Notifs.schedule({ notifications: liste });
   } catch (e) { console.warn("Rappel :", e); }
@@ -605,6 +625,17 @@ $("#rappel-on").addEventListener("change", async (e) => {
   $("#rappel-heure-l").hidden = !on;
   await planifierRappel();
   messageRappel(on ? `Rappel programmé tous les jours à ${st.rappel.heure.replace(":", " h ")}.` : "Rappel désactivé.");
+});
+$("#alerte-serie-on").addEventListener("change", async (e) => {
+  const on = e.target.checked;
+  if (on && Notifs) {
+    let perm = { display: "denied" };
+    try { perm = await Notifs.requestPermissions(); } catch (err) {}
+    if (perm.display !== "granted") { e.target.checked = false; return messageRappel("Autorise les notifications de Tuply dans les réglages du téléphone, puis réessaie."); }
+  }
+  st.alerteSerie = on;
+  save();
+  await planifierRappel();
 });
 $("#rappel-heure").addEventListener("change", async (e) => {
   if (!e.target.value) return;
@@ -1457,7 +1488,21 @@ async function chargerAmis() {
   AMIS.charge = false;
   if (r.ok) AMIS.liste = r.data; else AMIS.msg = { cls: "ko", t: r.erreur };
   dessinerAmis();
+  majPastilleProfil();
 }
+// Pastille sur l'onglet Profil : le nombre de demandes d'ami reçues
+function majPastilleProfil() {
+  const b = $("#nav-profil");
+  if (!b) return;
+  const connecte = window.amis && window.emailCompte && window.emailCompte();
+  const n = connecte && AMIS.liste ? AMIS.liste.recues.length : 0;
+  b.hidden = !n; b.textContent = n;
+}
+// Appelée à la connexion et quand une notification d'ami arrive
+window.rafraichirAmis = () => {
+  if (!(window.emailCompte && window.emailCompte())) { AMIS.liste = null; majPastilleProfil(); return; }
+  chargerAmis();
+};
 function dessinerAmis() {
   const box = $("#p-amis");
   if (!box) return;
