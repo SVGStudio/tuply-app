@@ -224,18 +224,18 @@ async function validerCompte(e) {
   try {
     if (modeCompte === "creer") {
       if ((await pseudoLibre(pseudo)) === false) return messageCompte("Ce pseudo est déjà pris. Choisis-en un autre.");
-      const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { data: { pseudo } } });
+      const { data, error } = await sb.auth.signUp({ email, password: mdp, options: { data: { pseudo }, emailRedirectTo: URL_WEB } });
       if (error) throw error;
+      // Adresse déjà vérifiée : Supabase renvoie un faux compte, sans identité
+      if (data.user && !data.session && !(data.user.identities || []).length) throw new Error("User already registered");
       Compte.pseudo = pseudo;
-      // Sans vérification par e-mail (« Confirm email » désactivé dans Supabase), l'inscription
-      // connecte directement. Sinon, on tente quand même la connexion tout de suite.
+      // Avec la vérification par e-mail, pas de session tant que le lien reçu n'est pas ouvert :
+      // la connexion échoue et on affiche le message qui le demande.
       if (!data.session) {
         const { error: e2 } = await sb.auth.signInWithPassword({ email, password: mdp });
         if (e2) {
           changerMode("connexion");
-          return messageCompte(/confirm/i.test(e2.message || "")
-            ? "Ton compte est créé, mais Supabase demande encore de confirmer l'adresse e-mail. Désactive « Confirm email » dans Supabase (Authentication > Sign In / Providers > Email), ou clique sur le lien reçu."
-            : erreurCompte(e2), "info");
+          return messageCompte(erreurCompte(e2), "info");
         }
       }
     } else {
