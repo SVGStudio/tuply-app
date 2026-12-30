@@ -17,6 +17,6 @@ SHA=${GITHUB_SHA:-${WORKERS_CI_COMMIT_SHA:-$(git rev-parse HEAD)}}
 V=${SHA:0:7}
 sed -i -E "s#(src|href)=\"((content/|vendor/)?[A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2?v=$V\"#g" _site/app/index.html
 # Numéro de publication : la version web compare le sien à celui en ligne pour proposer de recharger
-sed -i "s#<head>#<head>\n<meta name=\"tuply-build\" content=\"$V\">#" _site/app/index.html
+sed -i "s#<head>#<head>\n<meta name=\"tuply-build\" content=\"$V\">\n<link rel=\"canonical\" href=\"https://tuply.svgstudios.app/app/\">#" _site/app/index.html
 echo "$V" > _site/app/build.txt
 touch _site/.nojekyll

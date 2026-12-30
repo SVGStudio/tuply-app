@@ -80,7 +80,7 @@ async function dessinerCarte() {
 async function partagerCarte() {
   const cv = await dessinerCarte();
   const url = cv.toDataURL("image/png");
-  const texte = window.tr("J'apprends Python avec Tuply ! https://svgstudio.github.io/tuply-app/");
+  const texte = window.tr("J'apprends Python avec Tuply ! https://tuply.svgstudios.app/");
   // Aperçu, avec les boutons Partager et Fermer
   const o = document.createElement("div");
   o.className = "carte-apercu";

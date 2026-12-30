@@ -10,6 +10,6 @@
 */
 window.TUPLY_CONFIG = {
   supabaseUrl: "https://izoaljhzknwzzogvuuml.supabase.co",
-  siteWeb: "https://svgstudio.github.io/tuply-app/app/",
+  siteWeb: "https://tuply.svgstudios.app/app/",
   supabaseAnonKey: "sb_publishable_b3xpOKAIxZforfunn0FBog_LYnAWsID",
 };

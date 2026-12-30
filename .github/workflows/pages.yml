@@ -1,4 +1,6 @@
-# Publie le site de présentation et l'appli web sur GitHub Pages.
+# L'adresse principale est https://tuply.svgstudios.app/ (Cloudflare, voir wrangler.jsonc).
+# Ici : copie sur GitHub Pages. À GARDER : les applis Android installées y cherchent leurs mises à jour
+# (version.json et apk/tuply.apk, voir www/maj.js et MiseAJourPlugin.java).
 #   site/  -> https://svgstudio.github.io/tuply-app/
 #   www/   -> https://svgstudio.github.io/tuply-app/app/
 # L'appli web utilise site/app-config.js (URL Supabase + clé publique) à la place de www/config.js.

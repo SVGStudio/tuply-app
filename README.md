@@ -12,7 +12,7 @@ Une application mobile en français, anglais, allemand et espagnol, avec Tupi, l
   <img src="docs/fin-de-lecon.png" width="200" alt="Fin de leçon">
 </p>
 
-**Site :** https://svgstudio.github.io/tuply-app/ · **Appli web :** https://svgstudio.github.io/tuply-app/app/
+**Site :** https://tuply.svgstudios.app/ · **Appli web :** https://tuply.svgstudios.app/app/
 
 ## L'application
 

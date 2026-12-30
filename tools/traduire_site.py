@@ -17,7 +17,10 @@ from urllib.parse import quote, unquote
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 RACINE = Path(__file__).resolve().parent.parent / "site"
-URL = "https://svgstudio.github.io/tuply-app/"
+URL = "https://tuply.svgstudios.app/"
+# Adresses publiques sans « .html » : Cloudflare redirige vers cette forme, GitHub Pages l'accepte aussi
+def public(page):
+    return "" if page == "index.html" else page.removesuffix(".html")
 LANGUES = ["en", "de", "es"]
 NOMS = {"fr": "Français", "en": "English", "de": "Deutsch", "es": "Español"}
 PAGES = ["index.html", "devlog.html", "confidentialite.html", "cookies.html", "conditions.html", "mentions-legales.html", "suppression-compte.html", "ateliers.html", "telecharger.html"]
@@ -100,9 +103,10 @@ def chemins(soup, l):
 
 def alternates(soup, page, l):
     head = soup.head
-    for x in head.find_all("link", rel="alternate"):
+    for x in head.find_all("link", rel=["alternate", "canonical"]):
         x.decompose()
-    fin = "" if page == "index.html" else page
+    fin = public(page)
+    head.append(soup.new_tag("link", rel="canonical", href=URL + l + "/" + fin)); head.append("\n")
     for lg in ["fr"] + LANGUES + ["x-default"]:
         href = URL + ("" if lg in ("fr", "x-default") else lg + "/") + fin
         tag = soup.new_tag("link", rel="alternate", hreflang=lg, href=href)
@@ -130,8 +134,9 @@ def francais(page):
     t = f.read_text(encoding="utf-8")
     t = re.sub(r'\n *<nav class="lang-switch".*?</nav>', "", t, flags=re.S)
     t = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', "", t)
-    fin = "" if page == "index.html" else page
-    liens = "".join(f'<link rel="alternate" hreflang="{lg}" href="{URL}{"" if lg in ("fr", "x-default") else lg + "/"}{fin}">\n'
+    fin = public(page)
+    t = re.sub(r'<link rel="canonical" href="[^"]+">\n', "", t)
+    liens = f'<link rel="canonical" href="{URL}{fin}">\n' + "".join(f'<link rel="alternate" hreflang="{lg}" href="{URL}{"" if lg in ("fr", "x-default") else lg + "/"}{fin}">\n'
                     for lg in ["fr"] + LANGUES + ["x-default"])
     t = t.replace("</head>", liens + "</head>", 1)
     sel = '<nav class="lang-switch" aria-label="Langue · Language">' + "".join(
@@ -187,7 +192,7 @@ def sitemap():
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for page in PAGES:
-        fin = "" if page == "index.html" else page
+        fin = public(page)
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{lg}" href="{URL}{"" if lg in ("fr", "x-default") else lg + "/"}{fin}"/>'
                        for lg in ["fr"] + LANGUES + ["x-default"])
         for lg in ["fr"] + LANGUES:
