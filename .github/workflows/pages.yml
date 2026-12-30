@@ -29,20 +29,7 @@ jobs:
           pip install --quiet beautifulsoup4
           python3 tools/traduire_site.py
       - name: Assembler le site
-        run: |
-          mkdir _site
-          cp -r site/. _site/
-          rm _site/app-config.js
-          cp -r www _site/app
-          cp site/app-config.js _site/app/config.js
-          # Numéro de version sur les fichiers de l'appli : après une mise à jour, le navigateur
-          # recharge les nouveaux fichiers au lieu de garder d'anciens en cache.
-          V=${GITHUB_SHA::7}
-          sed -i -E "s#(src|href)=\"((content/|vendor/)?[A-Za-z0-9.-]+\.(js|css))\"#\1=\"\2?v=$V\"#g" _site/app/index.html
-          # Numéro de publication : la version web compare le sien à celui en ligne pour proposer de recharger
-          sed -i "s#<head>#<head>\n<meta name=\"tuply-build\" content=\"$V\">#" _site/app/index.html
-          echo "$V" > _site/app/build.txt
-          touch _site/.nojekyll
+        run: bash tools/assembler_site.sh
       - name: Fichier de version de l'APK publié (pour « Mettre à jour » dans l'appli)
         run: |
           # On lit le numéro de version directement dans l'APK mis en ligne : version.json dit toujours la vérité.

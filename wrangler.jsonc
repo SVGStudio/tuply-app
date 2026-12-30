@@ -1,0 +1,11 @@
+{
+  // Publication sur Cloudflare : https://tuply.svgstudios.app/ (site) et /app/ (appli web)
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "tuply-app",
+  "compatibility_date": "2026-12-17",
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": true,
+  "build": { "command": "bash tools/assembler_site.sh" },
+  "assets": { "directory": "_site" }
+}
