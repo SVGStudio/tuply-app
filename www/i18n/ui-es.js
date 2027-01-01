@@ -93,7 +93,7 @@ window.TUPLY_I18N.ui = {
 "Gels de série": "Protectores de racha",
 "Paliers": "Hitos",
 "Tu as déjà pratiqué aujourd'hui. Reviens demain pour prolonger ta série.": "Ya has practicado hoy. Vuelve mañana para alargar tu racha.",
-"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement.": "Ganas un protector cada # días de racha (# como máximo). Si te saltas un día, un protector salva tu racha automáticamente.",
+"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement. Un jour gelé garde ta série, mais ne l'allonge pas.": "Ganas un protector cada # días de racha (# como máximo). Si te saltas un día, un protector salva tu racha automáticamente. Un día protegido mantiene tu racha, pero no la alarga.",
 "Jusqu'à # gels avec Tuply Plus": "Hasta # protectores con Tuply Plus",
 "Prochain palier : # jours": "Próximo hito: # días",
 "Encore # jours.": "Faltan # días.",

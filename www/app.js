@@ -45,6 +45,7 @@ const ETAT_VIDE = () => ({
   xpJours: {},       // "AAAA-MM-JJ" → XP gagnés ce jour-là
   gels: 0,           // gels de série en réserve
   geles: [],         // jours sauvés par un gel
+  gelsAttente: { plus: 0, jours: [] }, // gels gagnés et jours gelés pas encore enregistrés en ligne (compte.js)
   paliers: [],       // paliers de série déjà récompensés (en jours)
   bac: null,         // code du terrain de jeu
   plusDemo: false,   // Tuply Plus actif (pour l'instant : accès test par code, vérifié par Supabase)
@@ -95,10 +96,16 @@ const PHRASES_TUPI = [
 /* ---------- Série, gels et paliers ---------- */
 const GELS_MAX = () => (st.plusDemo ? 5 : 2);
 const PALIERS = [{ n: 3, xp: 10 }, { n: 7, xp: 25 }, { n: 14, xp: 50 }, { n: 30, xp: 100 }, { n: 50, xp: 150 }, { n: 100, xp: 300 }, { n: 200, xp: 500 }, { n: 365, xp: 1000 }];
-const joursSerie = () => new Set([...st.jours, ...st.geles]);
+const joursSerie = () => new Set([...st.jours, ...st.geles]); // jours qui tiennent la série (un jour gelé la garde, sans l'allonger)
 let annonce = null;   // ce qui s'est passé aujourd'hui, montré sur l'écran de fin : { serie, palier, gel, objectif }
-let gelUtilise = 0;   // jours sauvés par un gel à l'ouverture, montré sur l'accueil
+let gelUtilise = 0;   // jours tout juste sauvés par un gel : joue le son une fois sur l'accueil
 const annoncer = (k, v) => { annonce = annonce || {}; annonce[k] = v; };
+function gagnerGel() {
+  if (st.gels >= GELS_MAX()) return false;
+  st.gels++;
+  st.gelsAttente = { ...st.gelsAttente, plus: st.gelsAttente.plus + 1 };
+  return true;
+}
 function marquerJour() {
   const j = jour();
   if (st.jours.includes(j)) return false;
@@ -106,7 +113,7 @@ function marquerJour() {
   st.jours = st.jours.slice(-400);
   const s = serie();
   annoncer("serie", s);
-  if (s % 7 === 0 && st.gels < GELS_MAX()) { st.gels++; annoncer("gel", true); }
+  if (s % 7 === 0 && gagnerGel()) annoncer("gel", true);
   for (const p of PALIERS) if (s >= p.n && !st.paliers.includes(p.n)) { st.paliers.push(p.n); gagner(p.xp); annoncer("palier", p); }
   save();
   return true;
@@ -120,24 +127,32 @@ function appliquerGels() {
   if (!manques.length || manques.length > st.gels) return; // trop de jours manqués : la série est perdue
   st.gels -= manques.length;
   st.geles = [...st.geles, ...manques].slice(-100);
+  st.gelsAttente = { ...st.gelsAttente, jours: [...st.gelsAttente.jours, ...manques] };
   gelUtilise = manques.length;
   save();
 }
+// Nombre de jours pratiqués dans la série en cours. Les jours gelés font le pont mais ne comptent pas.
 function serie() {
-  const s = joursSerie(), d = new Date();
+  const s = joursSerie(), faits = new Set(st.jours), d = new Date();
   if (!s.has(jour(d))) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (s.has(jour(d))) { n++; d.setDate(d.getDate() - 1); }
+  while (s.has(jour(d))) { if (faits.has(jour(d))) n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 function plusJours(n) { const d = new Date(); d.setDate(d.getDate() + n); return jour(d); }
+// Jours gelés juste avant aujourd'hui (série sauvée, en attente d'une activité)
+function gelesRecents() {
+  let n = 0;
+  while (st.geles.includes(plusJours(-1 - n))) n++;
+  return n;
+}
 function record() {
-  const jours = [...joursSerie()].sort();
+  const jours = [...joursSerie()].sort(), faits = new Set(st.jours);
   let best = 0, cur = 0, prev = null;
   for (const j of jours) {
     const d = new Date(j + "T12:00:00");
-    cur = prev && Math.round((d - prev) / 864e5) === 1 ? cur + 1 : 1;
+    cur = (prev && Math.round((d - prev) / 864e5) === 1 ? cur : 0) + (faits.has(j) ? 1 : 0);
     best = Math.max(best, cur);
     prev = d;
   }
@@ -369,13 +384,14 @@ function vueAccueil() {
   $("#streak-alert").hidden = !enJeu;
   if (enJeu) $("#streak-alert").innerHTML = `<div class="grow"><b>Ta série de ${pluriel(s, "jour")} est en jeu.</b><br>
     <span class="small">Fais une leçon ou un défi aujourd'hui pour la garder.</span></div><button class="btn lime" data-tab="defis">Défis</button>`;
-  if (gelUtilise) {
+  const nGel = enJeu && st.reparee !== jour() ? gelesRecents() : 0;
+  if (nGel) {
     $("#streak-alert").hidden = false;
     $("#streak-alert").className = "alerte gel";
-    $("#streak-alert").innerHTML = `${ICON_GEL}<div class="grow"><b>${gelUtilise > 1 ? `${gelUtilise} gels ont` : "Un gel a"} sauvé ta série${NB}!</b><br>
+    $("#streak-alert").innerHTML = `${ICON_GEL}<div class="grow"><b>${nGel > 1 ? `${nGel} gels ont` : "Un gel a"} sauvé ta série${NB}!</b><br>
       <span class="small">Il te reste ${pluriel(st.gels, "gel")}. Fais une activité aujourd'hui pour continuer.</span></div>`;
+    if (gelUtilise) setTimeout(() => son("gel"), 300);
     gelUtilise = 0;
-    setTimeout(() => son("gel"), 300);
   } else $("#streak-alert").className = "alerte";
   const xj = xpDuJour(), fo = Math.min(1, xj / st.objectif);
   const vraies = st.faites.length - st.sautes.length;
@@ -1277,7 +1293,7 @@ function vueSerie() {
   $("#s-xp").textContent = xpDuJour();
   // Gels
   $("#s-gels").innerHTML = `<div class="gels">${Array.from({ length: GELS_MAX() }, (_, i) => `<span class="${i < st.gels ? "on" : ""}">${ICON_GEL}</span>`).join("")}</div>
-    <p class="small">Tu gagnes un gel tous les 7 jours de série (${GELS_MAX()} au maximum). Si tu manques un jour, un gel protège ta série automatiquement.</p>` +
+    <p class="small">Tu gagnes un gel tous les 7 jours de série (${GELS_MAX()} au maximum). Si tu manques un jour, un gel protège ta série automatiquement. Un jour gelé garde ta série, mais ne l'allonge pas.</p>` +
     (st.plusDemo ? "" : `<button class="link plain" data-go="plus">Jusqu'à 5 gels avec Tuply Plus</button>`);
   // Paliers
   const prochain = PALIERS.find((p) => p.n > s);
@@ -1397,7 +1413,7 @@ function recupererMission(cle) {
   else { const E = EQUIPE.etat; if (!E || M.ra || E.total < E.objectif) return; M.ra = true; xp = 50; gel = true; }
   gainMission = true; gagner(xp); gainMission = false;
   let gelOk = false;
-  if (gel && st.gels < GELS_MAX()) { st.gels++; gelOk = true; }
+  if (gel) gelOk = gagnerGel();
   save(); son("badge"); confettis();
   dessinerMissions(); majPastilleQuetes();
   const msg = document.createElement("div");

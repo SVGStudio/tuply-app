@@ -93,7 +93,7 @@ window.TUPLY_I18N.ui = {
 "Gels de série": "Streak freezes",
 "Paliers": "Milestones",
 "Tu as déjà pratiqué aujourd'hui. Reviens demain pour prolonger ta série.": "You've already practised today. Come back tomorrow to extend your streak.",
-"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement.": "You earn a freeze every # streak days (# max). If you miss a day, a freeze protects your streak automatically.",
+"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement. Un jour gelé garde ta série, mais ne l'allonge pas.": "You earn a freeze every # streak days (# max). If you miss a day, a freeze protects your streak automatically. A frozen day keeps your streak but doesn't extend it.",
 "Jusqu'à # gels avec Tuply Plus": "Up to # freezes with Tuply Plus",
 "Prochain palier : # jours": "Next milestone: # days",
 "Encore # jours.": "# days to go.",

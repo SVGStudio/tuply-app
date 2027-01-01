@@ -93,7 +93,7 @@ window.TUPLY_I18N.ui = {
 "Gels de série": "Serien-Freezes",
 "Paliers": "Meilensteine",
 "Tu as déjà pratiqué aujourd'hui. Reviens demain pour prolonger ta série.": "Du hast heute schon geübt. Komm morgen wieder, um deine Serie zu verlängern.",
-"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement.": "Du bekommst alle # Serientage einen Freeze (höchstens #). Wenn du einen Tag verpasst, schützt ein Freeze deine Serie automatisch.",
+"Tu gagnes un gel tous les # jours de série (# au maximum). Si tu manques un jour, un gel protège ta série automatiquement. Un jour gelé garde ta série, mais ne l'allonge pas.": "Du bekommst alle # Serientage einen Freeze (höchstens #). Wenn du einen Tag verpasst, schützt ein Freeze deine Serie automatisch. Ein eingefrorener Tag erhält deine Serie, verlängert sie aber nicht.",
 "Jusqu'à # gels avec Tuply Plus": "Bis zu # Freezes mit Tuply Plus",
 "Prochain palier : # jours": "Nächster Meilenstein: # Tage",
 "Encore # jours.": "Noch # Tage.",

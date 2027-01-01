@@ -112,7 +112,7 @@
     for (let j = ajouter(avant, 1); j <= fin; j = ajouter(j, 1)) manques.push(j);
     if (manques.length < 1 || manques.length > 7) return null;
     let ancienne = 0;
-    for (let j = avant; s.has(j); j = ajouter(j, -1)) ancienne++;
+    for (let j = avant; s.has(j); j = ajouter(j, -1)) if (st.jours.includes(j)) ancienne++;
     if (ancienne < 3) return null;
     return { manques, ancienne };
   }

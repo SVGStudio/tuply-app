@@ -88,8 +88,8 @@ public class WidgetSerie extends AppWidgetProvider {
                 serie = serieEnregistree;
                 enJeu = serie > 0;
             } else if (d - 1 <= gels) {
-                // des gels vont sauver la série : on les montre déjà
-                serie = serieEnregistree + d - 1;
+                // des gels vont sauver la série : on les montre déjà (un jour gelé n'allonge pas la série)
+                serie = serieEnregistree;
                 enJeu = true;
                 Calendar g = Calendar.getInstance();
                 for (int i = 1; i < d; i++) {

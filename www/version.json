@@ -1,26 +1,26 @@
 {
- "code": 11,
- "nom": "1.11",
+ "code": 12,
+ "nom": "1.12",
  "notes": {
   "fr": [
-   "Les comptes reviennent : connexion, synchronisation, amis et ligue",
-   "Toutes les notifications de la 1.10 (amis, ligue, série en danger)",
-   "Tu as encore la 1.9 ? Connecte-toi à ton compte, désinstalle-la, puis installe celle-ci."
+   "Gels de série corrigés : un gel utilisé est vraiment dépensé, même avec un compte",
+   "Sans leçon et sans gel, la série s'arrête",
+   "Un jour gelé garde ta série, mais ne l'allonge plus"
   ],
   "en": [
-   "Accounts are back: sign-in, sync, friends and league",
-   "All the 1.10 notifications (friends, league, streak in danger)",
-   "Still on 1.9? Sign in to your account, uninstall it, then install this one."
+   "Streak freezes fixed: a used freeze is really spent, even with an account",
+   "No lesson and no freeze left: the streak ends",
+   "A frozen day keeps your streak but no longer extends it"
   ],
   "de": [
-   "Konten sind zurück: Anmeldung, Synchronisierung, Freunde und Liga",
-   "Alle Benachrichtigungen aus 1.10 (Freunde, Liga, Serie in Gefahr)",
-   "Hast du noch die 1.9? Melde dich in deinem Konto an, deinstalliere sie und installiere dann diese."
+   "Freezes korrigiert: Ein benutzter Freeze ist wirklich verbraucht, auch mit Konto",
+   "Ohne Lektion und ohne Freeze endet die Serie",
+   "Ein eingefrorener Tag erhält deine Serie, verlängert sie aber nicht mehr"
   ],
   "es": [
-   "Vuelven las cuentas: inicio de sesión, sincronización, amigos y liga",
-   "Todas las notificaciones de la 1.10 (amigos, liga, racha en peligro)",
-   "¿Sigues con la 1.9? Inicia sesión en tu cuenta, desinstálala y luego instala esta."
+   "Protectores de racha corregidos: un protector usado se gasta de verdad, también con cuenta",
+   "Sin lección y sin protector, la racha se termina",
+   "Un día protegido mantiene tu racha, pero ya no la alarga"
   ]
  }
 }

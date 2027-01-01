@@ -43,15 +43,32 @@ function fusionner(a, b) {
     badges: u(a.badges, b.badges),
     xpJours: Object.fromEntries(Object.keys({ ...(a.xpJours || {}), ...(b.xpJours || {}) })
       .map((k) => [k, Math.max((a.xpJours || {})[k] || 0, (b.xpJours || {})[k] || 0)])),
-    gels: Math.max(a.gels || 0, b.gels || 0),
+    gels: Math.max(a.gels || 0, b.gels || 0), // appareil déjà lié au compte : voir fusionnerGels
     geles: u(a.geles, b.geles).sort().slice(-100),
     paliers: u(a.paliers, b.paliers),
     objectif: a.objectif || b.objectif || 20,
   };
 }
+// Gels d'un appareil déjà lié au compte : la sauvegarde en ligne fait foi, et on y applique seulement
+// ce que l'appareil a gagné ou utilisé depuis son dernier envoi (gelsAttente). Prendre le plus grand
+// des deux nombres rendait chaque gel utilisé, et la série ne s'arrêtait jamais.
+function fusionnerGels(local, ligne, jours) {
+  const att = local.gelsAttente || { plus: 0, jours: [] }, enLigne = ligne.gels || 0;
+  // Un jour pratiqué ou déjà gelé sur un autre appareil ne coûte pas de gel
+  let gel = att.jours.filter((j) => !jours.includes(j) && !(ligne.geles || []).includes(j));
+  let dispo = enLigne + att.plus;
+  let geles = [...new Set([...(local.geles || []), ...(ligne.geles || [])])];
+  if (gel.length <= dispo) dispo -= gel.length;
+  else { geles = geles.filter((j) => !gel.includes(j)); gel = []; } // gels déjà dépensés ailleurs : pas de sauvetage
+  return {
+    gels: Math.min(dispo, Math.max(GELS_MAX(), enLigne)),
+    geles: geles.filter((j) => !jours.includes(j)).sort().slice(-100),
+    gelsAttente: { plus: att.plus, jours: gel },
+  };
+}
 // Ce qui part en ligne : tout sauf les réglages propres au téléphone
 function etatPartage() {
-  const { session, rappel, compteProposeA, sons, bac, plusDemo, plusCode, plusJusqu, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, vv, vvCode, ...reste } = st;
+  const { session, gelsAttente, rappel, compteProposeA, sons, bac, plusDemo, plusCode, plusJusqu, ligueAttente, compte, animations, annonces, annoncesDemande, annoncesInstant, pubs, viesPub, vv, vvCode, ...reste } = st;
   return reste;
 }
 const ecrireLocal = () => { try { localStorage.setItem(CLE, JSON.stringify(st)); } catch (e) {} };
@@ -77,6 +94,10 @@ const rafraichirVue = () => {
 /* ---------- Synchronisation ---------- */
 async function envoyer() {
   if (!sb || !Compte.user) return;
+  // Pas encore synchronisé depuis l'ouverture (hors ligne au démarrage) : on fusionne d'abord,
+  // pour ne pas écraser ce qui a été fait sur un autre appareil
+  if (Compte.synchro !== Compte.user.id) return synchroniser();
+  const attente = st.gelsAttente;
   const ligne = { user_id: Compte.user.id, etat: etatPartage(), maj: new Date().toISOString() };
   if (Compte.pseudo && !Compte.pseudoPris) ligne.pseudo = Compte.pseudo;
   let { data, error } = await sb.from("progression").upsert(ligne).select("etat").maybeSingle();
@@ -86,14 +107,28 @@ async function envoyer() {
     delete ligne.pseudo;
     ({ data, error } = await sb.from("progression").upsert(ligne).select("etat").maybeSingle());
   }
+  if (!error) {
+    const a = st.gelsAttente; // ce qui a changé pendant l'envoi reste en attente
+    st.gelsAttente = { plus: Math.max(0, a.plus - attente.plus), jours: a.jours.filter((j) => !attente.jours.includes(j)) };
+    ecrireLocal();
+  }
   // Le serveur a gardé une modif de l'admin plus récente : on la reprend sur l'appareil
   if (!error && data && appliquerAdmin(data.etat)) { verifierBadges(); rafraichirVue(); }
   Compte.erreur = error ? erreurBase(error, "La dernière sauvegarde en ligne a échoué. Elle sera retentée au prochain changement.") : null;
   if (!error) Compte.derniere = new Date();
   majCarteCompte();
 }
-async function synchroniser() {
-  if (!sb || !Compte.user) return;
+// Une seule synchronisation à la fois par compte
+function synchroniser() {
+  if (!sb || !Compte.user) return Promise.resolve();
+  const id = Compte.user.id;
+  if (Compte.enCours && Compte.enCours.id === id) return Compte.enCours.p;
+  const c = { id };
+  c.p = faireSynchro().finally(() => { if (Compte.enCours === c) Compte.enCours = null; });
+  Compte.enCours = c;
+  return c.p;
+}
+async function faireSynchro() {
   const { data, error } = await sb.from("progression").select("pseudo, etat").eq("user_id", Compte.user.id).maybeSingle();
   if (error) { Compte.erreur = erreurBase(error); return majCarteCompte(); }
   Compte.pseudo = (data && data.pseudo) || (Compte.user.user_metadata && Compte.user.user_metadata.pseudo) || "";
@@ -104,10 +139,16 @@ async function synchroniser() {
     const neuf = Object.assign(window.etatVide(), garder);
     for (const k of Object.keys(st)) delete st[k];
     Object.assign(st, neuf, data && data.etat ? fusionner(data.etat, neuf) : {});
-  } else if (data && data.etat) Object.assign(st, fusionner(st, data.etat));
+  } else if (data && data.etat) {
+    const f = fusionner(st, data.etat);
+    Object.assign(f, st.compte ? fusionnerGels(st, data.etat, f.jours)
+      : { gelsAttente: { plus: Math.max(0, f.gels - (data.etat.gels || 0)), jours: [] } }); // première connexion de l'appareil
+    Object.assign(st, f);
+  }
   if (data && data.etat) appliquerAdmin(data.etat);
-  st.compte = Compte.user.id;
+  st.compte = Compte.synchro = Compte.user.id;
   ecrireLocal();
+  appliquerGels(); // avec les jours pratiqués sur les autres appareils
   await envoyer();
   await lirePlus();
   verifierBadges();
@@ -123,11 +164,19 @@ async function lirePlus() {
     st.plusDemo = !!data.plus; st.plusCode = !!data.plus; st.plusJusqu = data.jusqu || null;
     if (avant !== st.plusDemo) {
       if (!st.plusDemo && typeof GELS_MAX === "function") st.gels = Math.min(st.gels || 0, GELS_MAX());
-      ecrireLocal();
+      save();
       rafraichirVue();
     }
   } catch (e) { /* hors ligne : on garde l'état connu */ }
 }
+// Appli rouverte un autre jour sans avoir été fermée : série et gels à jour
+let jourAffiche = jour();
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || jourAffiche === jour()) return;
+  jourAffiche = jour();
+  rafraichirVue();
+  synchroniser();
+});
 // Appelé par save() dans app.js : on regroupe les envois
 window.apresSauvegarde = () => {
   if (!sb || !Compte.user) return;
