@@ -116,32 +116,35 @@ def selecteur(soup, page, l):
     for x in soup.select(".lang-switch"):
         x.decompose()
     nav = soup.select_one("header .top-in")
-    d = soup.new_tag("nav", attrs={"class": "lang-switch", "aria-label": "Langue · Language"})
+    d = soup.new_tag("details", attrs={"class": "lang-switch"})
+    s = soup.new_tag("summary", attrs={"aria-label": f"Langue · Language : {NOMS[l]}"}); s.string = l.upper()
+    liste = soup.new_tag("div", attrs={"class": "lang-list"})
+    d.append(s); d.append(liste)
     for lg in ["fr"] + LANGUES:
         if l == "fr":
             href = page if lg == "fr" else f"{lg}/{page}"
         else:
             href = f"../{page}" if lg == "fr" else (page if lg == l else f"../{lg}/{page}")
-        a = soup.new_tag("a", href=href, hreflang=lg, lang=lg, title=NOMS[lg])
-        a.string = lg.upper()
+        a = soup.new_tag("a", href=href, hreflang=lg, lang=lg)
+        a.string = NOMS[lg]
         if lg == l: a["aria-current"] = "true"
-        d.append(a)
+        liste.append(a)
     nav.append(d)
 
 def francais(page):
     """Ajoute le sélecteur et les liens hreflang à la page française, sans toucher au reste du fichier."""
     f = RACINE / page
     t = f.read_text(encoding="utf-8")
-    t = re.sub(r'\n *<nav class="lang-switch".*?</nav>', "", t, flags=re.S)
+    t = re.sub(r'\n *<(nav|details) class="lang-switch".*?</\1>', "", t, flags=re.S)
     t = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', "", t)
     fin = public(page)
     t = re.sub(r'<link rel="canonical" href="[^"]+">\n', "", t)
     liens = f'<link rel="canonical" href="{URL}{fin}">\n' + "".join(f'<link rel="alternate" hreflang="{lg}" href="{URL}{"" if lg in ("fr", "x-default") else lg + "/"}{fin}">\n'
                     for lg in ["fr"] + LANGUES + ["x-default"])
     t = t.replace("</head>", liens + "</head>", 1)
-    sel = '<nav class="lang-switch" aria-label="Langue · Language">' + "".join(
-        f'<a href="{page if lg == "fr" else lg + "/" + page}" hreflang="{lg}" lang="{lg}" title="{NOMS[lg]}"'
-        + (' aria-current="true"' if lg == "fr" else "") + f'>{lg.upper()}</a>' for lg in ["fr"] + LANGUES) + "</nav>"
+    sel = '<details class="lang-switch"><summary aria-label="Langue · Language : Français">FR</summary><div class="lang-list">' + "".join(
+        f'<a href="{page if lg == "fr" else lg + "/" + page}" hreflang="{lg}" lang="{lg}"'
+        + (' aria-current="true"' if lg == "fr" else "") + f'>{NOMS[lg]}</a>' for lg in ["fr"] + LANGUES) + "</div></details>"
     i = t.index("</header>")
     j = t.rindex("</div>", 0, i)
     t = t[:j] + "  " + sel + "\n  " + t[j:]
