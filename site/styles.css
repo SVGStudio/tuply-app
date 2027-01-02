@@ -127,8 +127,6 @@ details p{color:var(--mu);padding-bottom:20px}
 
 /* Tablettes et téléphones */
 @media (max-width:900px){
-  .nav a{display:none}
-  .nav a[href="devlog.html"]{display:inline}
   .hero{padding:48px 0 64px}
   .hero-in,.split,.split.rev{grid-template-columns:1fr}
   .hero-img{height:480px;max-width:440px;width:100%;margin:0 auto}
@@ -200,7 +198,22 @@ details p{color:var(--mu);padding-bottom:20px}
 .lang-switch a{font-weight:700;font-size:13px;color:var(--mu);text-decoration:none;padding:5px 9px;border-radius:99px;line-height:1}
 .lang-switch a:hover{color:var(--vi)}
 .lang-switch a[aria-current]{background:var(--vi);color:#fff}
-@media (max-width:900px){.nav{margin-left:auto}}
+
+/* Menu : tous les onglets restent visibles, quels que soient l'appareil et l'orientation.
+   Écran large : tout sur une ligne. Sinon : logo et langues en haut, onglets dessous, sur autant de lignes qu'il faut. */
+.nav a,.logo{white-space:nowrap}
+@media (max-width:1180px){
+  html{scroll-padding-top:150px}
+  .top-in{flex-wrap:wrap;height:auto;gap:10px 16px;padding-top:12px;padding-bottom:12px}
+  .nav{order:1;flex:0 0 100%;flex-wrap:wrap;justify-content:center;gap:8px}
+  .nav + .lang-switch{margin-left:auto}
+  .nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#fff;border:1px solid var(--ln);border-radius:99px}
+  .nav a[aria-current="page"]{background:var(--vi);border-color:var(--vi);color:#fff}
+}
+@media (max-width:480px){.top .wrap{padding-left:16px;padding-right:16px}.nav{gap:6px}.nav a{padding:0 12px;font-size:14px}}
+@media (min-width:700px) and (max-width:900px){.nav{gap:6px}.nav a{padding:0 10px}}
+/* Téléphone (portrait ou paysage) : l'en-tête défile avec la page pour ne pas cacher le contenu */
+@media (max-width:700px),(max-width:1180px) and (max-height:600px){html{scroll-padding-top:16px}.top{position:static}}
 .apk-meta{margin-top:14px;color:var(--mu);font-size:15px}
 video.tuto{display:block;width:100%;margin-top:20px;border-radius:24px;background:#000;aspect-ratio:16/9}
 

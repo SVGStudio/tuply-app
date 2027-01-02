@@ -743,3 +743,9 @@ body.nuit .screen{filter:brightness(.72) saturate(.75)}
 .touche{border:0;border-radius:10px;background:var(--vi-soft);color:var(--vi);font-weight:700;font-size:16px;padding:9px 0}
 .touche:disabled{opacity:.35}
 body.nuit .mu,body.nuit #v-ex .small{color:#c9c8e8}
+/* Écran large mais peu haut (téléphone en paysage) : menu de gauche resserré pour garder tous les onglets visibles */
+@media (min-width:960px) and (max-height:480px){
+  .nav{padding:10px 16px;gap:2px;overflow-y:auto}
+  .nav-logo{font-size:20px;padding:0 12px 6px}
+  .nav button{padding:7px 14px;font-size:15px}
+}
